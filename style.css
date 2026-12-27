@@ -500,3 +500,147 @@ details.help-box pre { margin: 8px 0 0; padding: 10px 12px; background: #0f172a;
   .chip { padding: 6px 10px; font-size: 12px; }
   .q-text { font-size: 16px; }
 }
+
+/* ---------- 字号调节 ---------- */
+html[data-font="sm"] { --q-font: 15px; --q-font-sm: 13.5px; }
+html[data-font="md"] { --q-font: 17px; --q-font-sm: 15px; }
+html[data-font="lg"] { --q-font: 19px; --q-font-sm: 17px; }
+.q-text { font-size: var(--q-font, 17px); }
+.li-q { font-size: var(--q-font-sm, 15px); }
+.feedback .explanation, .hint-box, .steps-list, .hint-list { font-size: var(--q-font-sm, 14px); }
+
+/* ---------- 首页章节选择 ---------- */
+.chapter-picker { display: flex; flex-direction: column; gap: 6px; }
+.chapter-select {
+  width: 100%; border: 1.5px solid var(--line); background: var(--card); color: var(--text);
+  border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none;
+}
+.chapter-select:focus { border-color: var(--primary); }
+.chapter-progress { font-size: 12px; color: var(--muted); padding: 0 2px; }
+
+/* ---------- 题目来源标签 / 存疑 ---------- */
+.tag-bank { font-weight: 600; }
+.tag-bank-textbook { background: #eef2ff; color: #4338ca; }
+.tag-bank-essay { background: #ecfdf5; color: #15803d; }
+.tag-bank-basic { background: #f1f5f9; color: #475569; }
+.tag-flag { background: #fef2f2; color: #b91c1c; }
+.issue-box {
+  margin: 10px 0 0; border: 1px dashed var(--line); border-radius: 10px;
+  padding: 6px 10px; background: #fafbff;
+}
+.issue-box summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+.issue-input {
+  width: 100%; margin-top: 6px; border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 9px; font-size: 13px; background: #fff; resize: vertical; outline: none;
+}
+.issue-input:focus { border-color: var(--primary); }
+.issue-actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.li-source { font-size: 12px; color: var(--muted); margin: 0 0 6px; overflow-wrap: anywhere; }
+
+/* ---------- 检索 / 筛选 ---------- */
+.search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.search-input {
+  flex: 1; min-width: 160px; border: 1.5px solid var(--line); background: #fbfcfe;
+  border-radius: 10px; padding: 8px 10px; font-size: 13px; outline: none;
+}
+.search-input:focus { border-color: var(--primary); }
+.mini-select {
+  border: 1.5px solid var(--line); background: #fbfcfe; border-radius: 10px;
+  padding: 8px 8px; font-size: 13px; outline: none; max-width: 190px;
+}
+.bank-results { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.bank-results .list-item { box-shadow: none; }
+.bank-block h3 .sub { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 6px; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
+.pager-info { font-size: 12px; color: var(--muted); }
+.filter-card { padding: 10px 12px; margin-bottom: 10px; }
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- 统计：章节进度 / 外观设置 ---------- */
+.chapter-stats { display: flex; flex-direction: column; gap: 8px; }
+.chapter-stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+  box-shadow: var(--shadow); padding: 10px 12px;
+}
+.chapter-stat summary {
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; font-size: 14px; list-style: none;
+}
+.chapter-stat summary::-webkit-details-marker { display: none; }
+.chapter-stat summary::after { content: "▾"; color: var(--muted); font-size: 12px; }
+.chapter-stat[open] summary::after { content: "▴"; }
+.chapter-stat summary .sub { font-size: 12px; color: var(--muted); margin-left: auto; }
+.chapter-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.chapter-row .cr-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 12.5px; margin-bottom: 4px; }
+.chapter-row .cr-name { font-weight: 600; color: var(--text); }
+.chapter-row .cr-num { color: var(--muted); font-size: 11.5px; text-align: right; }
+.pref-card { display: flex; flex-direction: column; gap: 10px; }
+.pref-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+.pref-row > span { flex: none; }
+.pref-row .seg { flex: 1; max-width: 300px; }
+.seg.seg-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* ---------- 深色主题 ---------- */
+html[data-theme="dark"] {
+  --bg: #0f1220;
+  --card: #181c2e;
+  --text: #e5e7eb;
+  --muted: #9aa3b8;
+  --line: #2a3048;
+  --primary: #818cf8;
+  --primary-dark: #a5b4fc;
+  --primary-soft: #232849;
+  --green: #4ade80;
+  --green-soft: #12261d;
+  --green-line: #1f4d3a;
+  --red: #f87171;
+  --red-soft: #2a1719;
+  --red-line: #5b2a2e;
+  --amber: #fbbf24;
+  --amber-soft: #2a2112;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
+}
+html[data-theme="dark"] .topbar { background: rgba(15, 18, 32, .88); }
+html[data-theme="dark"] .tabbar { background: rgba(24, 28, 46, .94); }
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .count-btn,
+html[data-theme="dark"] .seg-btn,
+html[data-theme="dark"] .icon-btn,
+html[data-theme="dark"] .option-letter,
+html[data-theme="dark"] .li-detail,
+html[data-theme="dark"] .feedback .explanation,
+html[data-theme="dark"] .feedback .answer-line,
+html[data-theme="dark"] details.help-box summary { color: var(--text); }
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .count-btn,
+html[data-theme="dark"] .icon-btn,
+html[data-theme="dark"] .option,
+html[data-theme="dark"] .fill-input,
+html[data-theme="dark"] .essay-area textarea,
+html[data-theme="dark"] .import-area,
+html[data-theme="dark"] .search-input,
+html[data-theme="dark"] .mini-select,
+html[data-theme="dark"] .chapter-select,
+html[data-theme="dark"] .issue-input,
+html[data-theme="dark"] .issue-box,
+html[data-theme="dark"] .bank-subj,
+html[data-theme="dark"] .summary-stat { background: #141829; border-color: var(--line); }
+html[data-theme="dark"] .seg { background: #121627; }
+html[data-theme="dark"] .progress { background: #252b42; }
+html[data-theme="dark"] .feedback { background: #141829; }
+html[data-theme="dark"] .hint-box { border-color: #5b4a1f; }
+html[data-theme="dark"] .icon-btn.starred { background: #2a2112; border-color: #5b4a1f; }
+html[data-theme="dark"] .tag-type,
+html[data-theme="dark"] .tag-chapter,
+html[data-theme="dark"] .tag-bank-basic { background: #232849; color: #a5b4fc; }
+html[data-theme="dark"] .tag-bank-textbook { background: #232849; color: #a5b4fc; }
+html[data-theme="dark"] .tag-bank-essay { background: #12261d; color: #4ade80; }
+html[data-theme="dark"] .tag-flag { background: #2a1719; color: #f87171; }
+html[data-theme="dark"] .subj-0 { background: #232849; color: #a5b4fc; }
+html[data-theme="dark"] .subj-1 { background: #102a3a; color: #7dd3fc; }
+html[data-theme="dark"] .subj-2 { background: #2a1a3a; color: #d8b4fe; }
+html[data-theme="dark"] .subj-3 { background: #2a2112; color: #fcd34d; }
+html[data-theme="dark"] .subj-4 { background: #12261d; color: #6ee7b7; }
+html[data-theme="dark"] .subj-5 { background: #2a1719; color: #fca5a5; }
+html[data-theme="dark"] .help code { background: #232849; }

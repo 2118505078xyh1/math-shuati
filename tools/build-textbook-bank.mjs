@@ -12,8 +12,14 @@ const reportOnly = process.argv.includes("--report");
 const errors = [];
 const warnings = [];
 const list = [];
-const stats = { total: 0, bySubject: {}, missingChapters: [] };
-const chNum = { fbf: "一二三四五六七八九" };
+const stats = { total: 0, bySubject: {}, missingChapters: [], skipped: [] };
+// 与 essay-bank.js 精讲题完全重复的教材习题，跳过以免同一道题出现两次
+const SKIP_SOURCES = new Set([
+  "钟玉泉《复变函数论》第五版 第一章习题(一)第5题",
+  "钟玉泉《复变函数论》第五版 第一章习题(二)第11题",
+  "钟玉泉《复变函数论》第五版 第三章习题(一)第11题",
+  "钟玉泉《复变函数论》第五版 第七章习题(一)第11题",
+]);
 
 function parseNum(label) {
   // "5（一）" / "5(一)" -> {n:"5", part:"一"}; "7.2" -> {n:"7.2"}
@@ -99,15 +105,24 @@ for (const book of order) {
       if (partial) { stats.missingChapters.push(`${book}/${ch.key}(题数不符)`); continue; }
     }
     const chNo = parseInt(ch.key.replace("ch", ""), 10);
+    let skipped = 0;
+    let kept = 0;
     items.forEach((it, idx) => {
       const at = `${book}/${ch.key}#${idx + 1}`;
       if (!validateItem(it, at)) return;
-      const id = `tb-${meta.code}-${String(chNo).padStart(2, "0")}-${String(idx + 1).padStart(2, "0")}`;
+      const source = sourceOf(book, ch.title, it);
+      if (SKIP_SOURCES.has(source)) {
+        skipped += 1;
+        stats.skipped.push(source);
+        return;
+      }
+      kept += 1;
+      const id = `tb-${meta.code}-${String(chNo).padStart(2, "0")}-${String(kept).padStart(2, "0")}`;
       list.push({
         id,
         subject: meta.subject,
         chapter: ch.title,
-        source: sourceOf(book, ch.title, it),
+        source,
         type: "essay",
         difficulty: it.difficulty,
         question: it.question.trim(),
@@ -117,6 +132,7 @@ for (const book of order) {
       });
       stats.bySubject[meta.subject] = (stats.bySubject[meta.subject] || 0) + 1;
     });
+    if (kept + skipped !== items.length) errors.push(`${book}/${ch.key}: 计数异常 kept=${kept} skipped=${skipped} total=${items.length}`);
   }
 }
 

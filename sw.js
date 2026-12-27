@@ -1,4 +1,4 @@
-const CACHE = "math-shuati-v4";
+const CACHE = "math-shuati-v5";
 const CORE = [
   "./",
   "./index.html",
@@ -32,23 +32,32 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// stale-while-revalidate：有缓存先用缓存（离线可用），同时后台拉新版本写回缓存
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(event.request, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match("./index.html"));
-    })
-  );
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(event.request);
+    const network = fetch(event.request)
+      .then((res) => {
+        if (res && res.ok) cache.put(event.request, res.clone());
+        return res;
+      })
+      .catch(() => null);
+
+    if (cached) {
+      event.waitUntil(network);
+      return cached;
+    }
+    const fresh = await network;
+    if (fresh) return fresh;
+    if (event.request.mode === "navigate") {
+      const fallback = await cache.match("./index.html");
+      if (fallback) return fallback;
+    }
+    return new Response("离线状态下暂无缓存", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  })());
 });

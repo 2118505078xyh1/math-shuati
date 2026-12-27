@@ -90,30 +90,30 @@
   "num": "38",
   "sec": "",
   "difficulty": 3,
-  "question": "设二维随机变量 $(\\xi,\\eta)$ 服从均匀分布：$$f(x,y)=\\begin{cases}1,&(x,y)\\in D,\\\\0,&\\text{其他},\\end{cases}$$ 其中 $D$ 为下图所示的阴影区域（配图见教材）。求随机变量 $\\zeta=\\xi\\eta$ 的密度函数。",
+  "question": "设二维随机变量 $(\\xi,\\eta)$ 在正方形区域 $D=\\{(x,y):|x|\\leqslant\\frac12,\\ |y|\\leqslant\\frac12\\}$ 上服从均匀分布，即 $$f(x,y)=\\begin{cases}1,&(x,y)\\in D,\\\\0,&\\text{其他}.\\end{cases}$$ 求随机变量 $\\zeta=\\xi\\eta$ 的密度函数。",
   "hints": [
-   "先写出 $F_\\zeta(z)=P(\\xi\\eta\\leqslant z)=\\iint_{D\\cap\\{xy\\leqslant z\\}}dxdy$。",
-   "若配图缺失，可按常见区域 $D=[0,1]^2$ 计算；对一般 $D$ 用同样方法。"
+   "$\\xi,\\eta$ 相互独立且都服从 $U(-\\frac12,\\frac12)$；先对 $z>0$ 用 $F_\\zeta(z)=P(\\xi\\eta\\leqslant z)$ 求面积，再利用对称性。",
+   "也可用乘积的密度公式 $f_\\zeta(z)=\\int f_\\xi(x)f_\\eta(z/x)\\frac{\\mathrm{d}x}{|x|}$，注意 $|x|\\geqslant 2|z|$。"
   ],
   "steps": [
    {
-    "text": "配图在 OCR 中缺失，以下按常见情形 $D=[0,1]^2$ 作答：此时联合密度为 $1$。",
-    "points": 4
-   },
-   {
-    "text": "当 $0<z<1$ 时，$F_\\zeta(z)=z+\\int_z^1\\frac{z}{x}\\,dx=z(1-\\ln z)$。",
+    "text": "当 $0<z<\\frac14$ 时，$P(\\xi\\eta>z)=\\int_{2z}^{1/2}\\left(\\frac12-\\frac{z}{x}\\right)\\mathrm{d}x=\\frac14-z+z\\ln(4z)$",
     "points": 6
    },
    {
-    "text": "当 $z\\leqslant0$ 时 $F_\\zeta(z)=0$，当 $z\\geqslant1$ 时 $F_\\zeta(z)=1$。",
-    "points": 4
+    "text": "由对称性 $F_\\zeta(z)=1-2P(\\xi\\eta>z)=\\frac12+2z-2z\\ln(4z)$（$0<z<\\frac14$）",
+    "points": 6
    },
    {
-    "text": "对 $F_\\zeta(z)$ 求导得 $f_\\zeta(z)=-\\ln z\\ (0<z<1)$，其余为 $0$。",
-    "points": 6
+    "text": "求导得 $z>0$ 时 $f_\\zeta(z)=-2\\ln(4z)$；由对称性 $f_\\zeta(z)=-2\\ln(4|z|)$",
+    "points": 5
+   },
+   {
+    "text": "当 $|z|\\geqslant\\frac14$ 时 $f_\\zeta(z)=0$，并验证归一化",
+    "points": 3
    }
   ],
-  "answer": "解：（因配图缺失，以下按常见情形 $D=[0,1]^2$ 作答。）此时 $$F_\\zeta(z)=\\begin{cases}0,&z\\leqslant0,\\\\z(1-\\ln z),&0<z<1,\\\\1,&z\\geqslant1.\\end{cases}$$ 求导得 $$f_\\zeta(z)=\\begin{cases}-\\ln z,&0<z<1,\\\\0,&\\text{其他}.\\end{cases}$$ 对一般区域 $D$，同样由 $F_\\zeta(z)=\\iint_{D\\cap\\{xy\\leqslant z\\}}dxdy$ 求导即可。"
+  "answer": "解：区域 $D=[-\\frac12,\\frac12]^2$ 的面积为 $1$，故 $(\\xi,\\eta)$ 的联合密度为 $f(x,y)=1$ 于 $D$ 上，且 $\\xi,\\eta$ 独立同分布于 $U(-\\frac12,\\frac12)$。\n先设 $0<z<\\frac14$。事件 $\\{\\xi\\eta>z\\}$ 要求 $\\xi,\\eta$ 同号，于是\n$$P(\\xi\\eta>z)=\\int_{2z}^{1/2}\\left(\\frac12-\\frac{z}{x}\\right)\\mathrm{d}x=\\left[\\frac{x}{2}-z\\ln x\\right]_{2z}^{1/2}=\\frac14-z+z\\ln(4z).$$\n由对称性 $P(\\xi\\eta<-z)=P(\\xi\\eta>z)$，所以\n$$F_\\zeta(z)=1-2P(\\xi\\eta>z)=\\frac12+2z-2z\\ln(4z),\\qquad 0<z<\\frac14.$$\n求导得 $0<z<\\frac14$ 时 $f_\\zeta(z)=2-2\\big(\\ln(4z)+1\\big)=-2\\ln(4z)$。\n当 $-\\frac14<z<0$ 时由对称性 $f_\\zeta(z)=f_\\zeta(-z)=-2\\ln(4|z|)$；当 $|z|\\geqslant\\frac14$ 时 $f_\\zeta(z)=0$。因此\n$$f_\\zeta(z)=\\begin{cases}-2\\ln(4|z|),&0<|z|<\\frac14,\\\\[2pt] 0,&\\text{其他}.\\end{cases}$$\n验证：$\\int_{-1/4}^{1/4}-2\\ln(4|z|)\\,\\mathrm{d}z=4\\int_0^{1/4}-\\ln(4z)\\,\\mathrm{d}z=4\\cdot\\frac14=1$。"
  },
  {
   "num": "39",

@@ -451,24 +451,29 @@
   "num": "10（二）",
   "sec": "",
   "difficulty": 3,
-  "question": "试求由上半平面到图 8.24 所示广义多角形区域的共形映射。（配图见教材）",
+  "question": "试求由上半平面到图 8.24 所示广义多角形区域（$L$ 形区域：竖条 $-h<u<0,\\ v>-H$ 与横条 $u>-h,\\ -H<v<0$ 的并，内角 $A_1(0)$ 为 $\\frac{3\\pi}{2}$，外角 $A_3(-h-H\\mathrm{i})$ 为 $\\frac{\\pi}{2}$，两臂宽分别为 $h$ 与 $H$）的共形映射。",
   "hints": [
-   "对广义多角形（含割线或无穷远顶点）用 Schwarz-Christoffel 公式，并按图确定顶点与内角。"
+   "按图 8.24 取实轴上的预像点：$a_4=-a\\mapsto A_4(\\infty)$，$a_1=0\\mapsto A_1(0)$，$a_2=1\\mapsto A_2(\\infty)$，$a_3=\\infty\\mapsto A_3(-h-H\\mathrm{i})$。",
+   "由 Schwarz-Christoffel 公式，导数为 $Cz^{1/2}(z-1)^{-1}(z+a)^{-1}$；再由两臂宽度 $h,H$ 定出 $a$ 与 $C$。"
   ],
   "steps": [
    {
-    "text": "设图 8.24 中多角形的有限顶点为 $w_k$，对应内角为 $\\alpha_k$，并在实轴上选取预像点 $x_k$。",
+    "text": "确定内角：$A_1$ 为 $\\frac{3\\pi}{2}$，$A_3$ 为 $\\frac{\\pi}{2}$，两个无穷远顶点 $A_2,A_4$ 的内角为 $0$",
+    "points": 5
+   },
+   {
+    "text": "写出 Schwarz-Christoffel 导数 $\\frac{\\mathrm{d}w}{\\mathrm{d}z}=C\\frac{\\sqrt{z}}{(z-1)(z+a)}$",
     "points": 6
    },
    {
-    "text": "对广义多角形，按外角（含割线端点、无穷远顶点）写出 Schwarz-Christoffel 微分 $$w'(z)=C\\prod_k(z-x_k)^{\\alpha_k/\\pi-1}.$$",
-    "points": 8
+    "text": "比较 $z=1$ 与 $z=-a$ 处对数奇点的虚部跳跃，得 $h=\\frac{\\pi|C|}{1+a}$、$H=\\frac{\\pi|C|\\sqrt{a}}{1+a}$，故 $a=(H/h)^2$",
+    "points": 6
    },
    {
-    "text": "积分得 $$w(z)=C\\int_0^z\\prod_k(t-x_k)^{\\alpha_k/\\pi-1}dt+C',$$ 再由图中顶点对应条件确定 $C,C'$ 及分支。",
-    "points": 6
+    "text": "取 $C=-\\mathrm{i}\\frac{h^2+H^2}{\\pi h}$ 使顶点对应正确，写出积分表达式",
+    "points": 3
    }
   ],
-  "answer": "解：（配图见教材图 8.24。）因题干未给出该图的具体图形，无法写出唯一的具体映射。一般地，设图 8.24 中广义多角形的有限顶点为 $w_k$，对应内角为 $\\alpha_k$，在上半平面实轴上取预像点 $x_k$，则共形映射由 Schwarz-Christoffel 公式给出为 $$w(z)=C\\int_0^z\\prod_{k}(t-x_k)^{\\alpha_k/\\pi-1}\\,dt+C',$$ 其中对割线端点、无穷远顶点按相应的外角修正；常数 $C,C'$ 及解析分支由图中各顶点与实轴上预像点的对应关系确定。"
+  "answer": "解：如图 8.24，取上半平面实轴上的预像点\n$$a_4=-a\\ (a>0)\\mapsto A_4(\\infty),\\quad a_1=0\\mapsto A_1(0),\\quad a_2=1\\mapsto A_2(\\infty),\\quad a_3=\\infty\\mapsto A_3(-h-H\\mathrm{i}).$$\n广义多角形在内角 $A_1(0)$ 处的内角为 $\\frac{3\\pi}{2}$，在外角 $A_3(-h-H\\mathrm{i})$ 处的内角为 $\\frac{\\pi}{2}$，在无穷远顶点 $A_2(\\infty),A_4(\\infty)$ 处内角为 $0$。由 Schwarz-Christoffel 公式，\n$$\\frac{\\mathrm{d}w}{\\mathrm{d}z}=C\\,z^{\\frac{3}{2}-1}(z-1)^{0-1}(z+a)^{0-1}=C\\,\\frac{\\sqrt{z}}{(z-1)(z+a)}.$$\n积分得\n$$w(z)=w(0)+C\\int_0^z\\frac{\\sqrt{t}}{(t-1)(t+a)}\\,\\mathrm{d}t,\\qquad w(0)=0,$$\n其中 $\\sqrt{t}$ 取上半平面内满足 $\\sqrt{1}=1$ 的分支，积分路径取在上半平面内。\n考察 $z=1$ 与 $z=-a$ 附近的性态：$z=1$ 时被积函数主部为 $\\frac{1}{1+a}\\cdot\\frac{1}{z-1}$，沿上半平面绕 $1$ 半周使 $\\log(z-1)$ 的虚部改变 $-\\pi$，故 $w$ 的实部跳跃为 $\\frac{\\pi|C|}{1+a}$，即竖条宽度 $h=\\frac{\\pi|C|}{1+a}$；同理在 $z=-a$ 处，$\\sqrt{-a}=\\mathrm{i}\\sqrt{a}$，实部/虚部跳跃给出横条高度 $H=\\frac{\\pi|C|\\sqrt{a}}{1+a}$。于是\n$$\\frac{H}{h}=\\sqrt{a}\\ \\Longrightarrow\\ a=\\left(\\frac{H}{h}\\right)^2,\\qquad |C|=\\frac{h(1+a)}{\\pi}=\\frac{h^2+H^2}{\\pi h}.$$\n取 $C=-\\mathrm{i}\\frac{h^2+H^2}{\\pi h}$（使 $z\\in(0,1)$ 时 $w$ 沿正虚轴向上、$z>1$ 时沿 $u=-h$ 向下），即得所求共形映射：\n$$\\boxed{\\,w(z)=-\\mathrm{i}\\,\\frac{h^2+H^2}{\\pi h}\\int_0^z\\frac{\\sqrt{t}}{(t-1)\\left(t+\\frac{H^2}{h^2}\\right)}\\,\\mathrm{d}t\\,}.$$\n（积分沿上半平面内路径，$\\sqrt{t}$ 取上半平面分支。）"
  }
 ]
