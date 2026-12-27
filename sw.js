@@ -1,4 +1,4 @@
-const CACHE = "math-shuati-v7";
+const CACHE = "math-shuati-v8";
 const CORE = [
   "./",
   "./index.html",
@@ -7,6 +7,8 @@ const CORE = [
   "./questions.js",
   "./essay-bank.js",
   "./textbook-bank.js",
+  "./license-config.js",
+  "./license.js",
   "./manifest.json",
   "./icon.svg",
   "./icons/icon-192.png",
@@ -14,6 +16,7 @@ const CORE = [
   "./vendor/katex/katex.min.css",
   "./vendor/katex/katex.min.js",
   "./vendor/katex/contrib/auto-render.min.js",
+  "./vendor/tweetnacl/nacl-fast.min.js",
 ];
 
 self.addEventListener("install", (event) => {

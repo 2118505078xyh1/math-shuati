@@ -1,0 +1,19 @@
+{
+  "name": "math-shuati-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "0701考研复试刷题 Capacitor 壳",
+  "scripts": {
+    "build:www": "node scripts/build-www.mjs",
+    "cap:add": "npm run build:www && npx cap add android",
+    "cap:sync": "npm run build:www && npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

@@ -33,9 +33,16 @@ math-shuati/
 ├─ textbook-bank.js      教材习题题库（1177 道，自动生成，按 6 本教材章节连续编号）
 ├─ bank-src/             教材习题源 JSON（按书/章/批次拆分）+ manifest.json
 ├─ manifest.json         PWA 清单
-├─ sw.js                 Service Worker（离线缓存）
+├─ sw.js                 Service Worker（离线缓存，stale-while-revalidate）
 ├─ icon.svg / icons/     图标
+├─ license-config.js     激活服务地址、Ed25519 公钥、版本范围
+├─ license.js            客户端激活门禁（原生 APK 启用，浏览器 PWA 默认免费）
+├─ capacitor.config.json Capacitor 打包配置（appId / appName / webDir=dist）
+├─ package.json          Capacitor 依赖与打包脚本
+├─ scripts/build-www.mjs 复制静态文件到 dist/ 供 APK 打包
+├─ server/               Go 激活授权后端（卡密生成/激活绑定/验签/解绑/停用）
 ├─ vendor/katex/         本地 KaTeX（公式渲染，离线可用）
+├─ vendor/tweetnacl/     本地 tweetnacl（客户端 Ed25519 验签）
 ├─ books/                官方教材 PDF（OCR 底稿，不参与网页发布）
 └─ tools/
    ├─ build-textbook-bank.mjs  由 bank-src/ 生成 textbook-bank.js
@@ -122,6 +129,35 @@ node tools/check-katex.mjs           # 全量 KaTeX 公式校验（--new 只查�
 
 > `questions.js` 的 60 题是按常见考点整理的基础题；`essay-bank.js` 的 93 道大题按官方教材章节整理，题干多取自教材习题或标准题型，提示、评分点与解答为重新编写；`textbook-bank.js` 的 1177 道按 6 本教材实际章节导入（复变函数 249、微分几何 147、近世代数 137、常微分方程 136、计算方法 174、概率论与数理统计 334；已跳过 4 道与 `essay-bank.js` 完全重复的复变习题）。教材习题的提示、步骤与参考答案为批量整理，供练习核对，个别题目（尤其依赖教材配图的题）可能需要对照原书补充。运行 `node tools/check-bank.mjs` 可查看当前各科题量并校验格式。
 
+## 售卖与激活授权（可选）
+
+浏览器 PWA 保持免费；付费版用 Capacitor 打包 APK，首次打开需输入一次性卡密，激活后绑定设备、永久使用当前大版本（v1.x）。
+
+```bash
+# 1. 启动授权后端（Go 标准库，无第三方依赖）
+cd server
+go run ./cmd/server -addr :8787 -data ./data
+
+# 2. 生成卡密（明文只输出这一次，保存好 CSV）
+go run ./cmd/license-admin -data ./data generate -n 20 -edition v1 -note "第一批" -out cards.csv
+
+# 3. 查看 / 解绑换机 / 停用
+go run ./cmd/license-admin -data ./data list
+go run ./cmd/license-admin -data ./data unbind -code XXXX-XXXX-XXXX-XXXX
+go run ./cmd/license-admin -data ./data revoke -code XXXX-XXXX-XXXX-XXXX
+
+# 4. 打包 APK（需 Android SDK / Android Studio）
+cd ..
+npm install
+npm run cap:sync
+npx cap open android
+```
+
+- 部署前把 `license-config.js` 的 `apiBase` 改成你的 HTTPS 地址，`publicKey` 用 `license-admin init` 打印的公钥；`server/data/private.key` 务必单独备份，不要提交。
+- 一码一设备：其他设备激活返回 409；复制已激活 APK 数据到别的设备会因 `device_id` 不一致而验签失败；换机用 `unbind` 解绑。
+- 浏览器测试门禁：打开 `index.html?license=1`，并在控制台设置 `localStorage.setItem('math_shuati_api_base','http://127.0.0.1:8787')` 后刷新。
+- 详细接口、卡密管理、Android 明文/HTTPS 注意事项见 [`server/README.md`](server/README.md)。
+
 ## 数据说明
 
 - 学习记录、错题本、收藏、自导入题目都保存在当前浏览器的 `localStorage`（键名 `math_shuati_v1`）。
@@ -130,6 +166,6 @@ node tools/check-katex.mjs           # 全量 KaTeX 公式校验（--new 只查�
 
 ## 后续路线（可选）
 
-1. 当前：纯前端 + 本地数据（已完成）
-2. 接 Go 后端：题库按需下发、服务端判分、账号授权、设备绑定
-3. 需要时用 Capacitor 把同一套前端打包成 APK
+1. 当前：纯前端 PWA + 本地数据（已完成）
+2. 售卖版：Go 激活授权后端 + Capacitor APK 壳（已完成骨架，需补 Android SDK 打包与 HTTPS 部署）
+3. 可选增强：题库加密/后端按 token 下发、在线支付自动发卡、服务端判分与账号同步

@@ -1849,5 +1849,13 @@
     }
   }
 
-  init();
+  function boot() {
+    if (window.LICENSE && typeof window.LICENSE.guard === "function") {
+      window.LICENSE.guard().then(init, init);
+    } else {
+      init();
+    }
+  }
+
+  boot();
 })();

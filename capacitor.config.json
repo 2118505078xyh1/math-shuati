@@ -1,0 +1,11 @@
+{
+  "appId": "com.kaoyan0701.shuati",
+  "appName": "0701考研复试刷题",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

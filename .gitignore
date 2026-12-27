@@ -3,3 +3,13 @@ books/
 .DS_Store
 Thumbs.db
 *.log
+
+# license server private data (keys, cards, event logs)
+server/data/
+# Node / Capacitor
+node_modules/
+dist/
+android/
+.gradle/
+*.apk
+*.aab
