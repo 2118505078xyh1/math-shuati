@@ -1,4 +1,4 @@
-const CACHE = "math-shuati-v6";
+const CACHE = "math-shuati-v7";
 const CORE = [
   "./",
   "./index.html",

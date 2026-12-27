@@ -355,8 +355,9 @@
     const view = $("#view-home");
 
     const subjectChips = ["全部"].concat(SUBJECTS).map((s) => {
-      const n = s === "全部" ? bank.length : (counts[s] || 0);
-      return `<button class="chip ${homeSel.subject === s ? "active" : ""}" data-subject="${escapeHtml(s)}" type="button">${escapeHtml(s)}<span class="chip-count">${n}</span></button>`;
+      const label = s === "全部" ? "全部科目" : s;
+      const n = s === "全部" ? "" : `<span class="chip-count">${counts[s] || 0}</span>`;
+      return `<button class="chip ${homeSel.subject === s ? "active" : ""}" data-subject="${escapeHtml(s)}" type="button">${escapeHtml(label)}${n}</button>`;
     }).join("");
 
     // 选中具体科目后，按教材章节进一步筛选（章节按教材顺序排列，并显示进度）
@@ -388,8 +389,11 @@
          </div>`
       : "";
 
+    // 题型数量随当前科目 + 章节范围变化，避免和科目总数看起来重复
+    const scope = bank.filter((q) => (homeSel.subject === "全部" || q.subject === homeSel.subject) && (homeSel.chapter === "全部" || q.chapter === homeSel.chapter));
+    const scopeEssays = scope.filter((q) => q.type === "essay").length;
     const kindChips = ["all", "essay", "objective"].map((k) => {
-      const n = k === "all" ? bank.length : k === "essay" ? essays : bank.length - essays;
+      const n = k === "all" ? scope.length : k === "essay" ? scopeEssays : scope.length - scopeEssays;
       return `<button class="chip ${homeSel.kind === k ? "active" : ""}" data-kind="${k}" type="button">${KIND_LABEL[k]}<span class="chip-count">${n}</span></button>`;
     }).join("");
 
@@ -418,7 +422,7 @@
       </div>
       ${dueHtml}
       ${resumeHtml}
-      <div class="section-title">选择科目 <span class="sub">共 ${bank.length} 题 · 大题 ${essays} 道</span></div>
+      <div class="section-title">选择科目 <span class="sub">共 6 科</span></div>
       <div class="chips" id="subjectChips">${subjectChips}</div>
       ${chapterHtml}
       <div class="section-title">题型</div>
