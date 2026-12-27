@@ -6,7 +6,7 @@ import vm from "node:vm";
 const root = path.resolve(import.meta.dirname, "..");
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const name of ["questions.js", "essay-bank.js"]) {
+for (const name of ["questions.js", "essay-bank.js", "textbook-bank.js"]) {
   const file = path.join(root, name);
   if (!fs.existsSync(file)) continue;
   vm.runInContext(fs.readFileSync(file, "utf8"), ctx, { filename: name });

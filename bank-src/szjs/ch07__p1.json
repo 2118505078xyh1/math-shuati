@@ -1,0 +1,377 @@
+[
+ {
+  "num": "7.1",
+  "sec": "习题7",
+  "difficulty": 1,
+  "question": "用 Euler 方法解初值问题 $$y'=ax+b,\\quad y(0)=0,$$ 并证明其截断误差 $$y(x_m)-y_m=\\frac{amh^2}{2}.$$",
+  "hints": [
+   "将区间等分，记 $x_m=mh$，先写出 Euler 迭代并求和。",
+   "用精确解 $y(x)=\\frac a2x^2+bx$ 与迭代解比较即可。"
+  ],
+  "steps": [
+   {
+    "text": "Euler 公式给出 $y_{m+1}=y_m+h(amh+b)$，且 $y_0=0$。",
+    "points": 6
+   },
+   {
+    "text": "累加得 $y_m=h\\sum_{k=0}^{m-1}(akh+b)=\\frac{ah^2m(m-1)}2+bmh$。",
+    "points": 8
+   },
+   {
+    "text": "精确解 $y(x_m)=\\frac a2m^2h^2+bmh$，相减得 $y(x_m)-y_m=\\frac{amh^2}{2}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：Euler 迭代为 $$y_{m+1}=y_m+h(amh+b),\\quad y_0=0.$$ 因而 $$y_m=h\\sum_{k=0}^{m-1}(akh+b)=\\frac{ah^2m(m-1)}2+bmh.$$ 又精确解为 $y(x)=\\frac a2x^2+bx$，故 $$y(x_m)-y_m=\\left(\\frac a2m^2h^2+bmh\\right)-\\left(\\frac{ah^2m(m-1)}2+bmh\\right)=\\frac{amh^2}{2}.$$"
+ },
+ {
+  "num": "7.2",
+  "sec": "习题7",
+  "difficulty": 2,
+  "question": "设改进的 Euler 法为 $$y_{m+1}=y_m+\\frac h2\\left[f(x_m,y_m)+f(x_m+h,y_m+hf(x_m,y_m))\\right].$$ 证明：改进的 Euler 方法是稳定的。",
+  "hints": [
+   "稳定性可由增量函数关于 $y$ 的 Lipschitz 性得到。",
+   "估计一步扰动经过格式后的放大倍数。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\varphi(x,y,h)=\\frac12[f(x,y)+f(x+h,y+hf(x,y))]$，并设 $f$ 关于 $y$ 满足 Lipschitz 常数 $L$。",
+    "points": 6
+   },
+   {
+    "text": "估计 $|\\varphi(x,y,h)-\\varphi(x,z,h)|\\le L(1+\\frac{hL}{2})|y-z|$。",
+    "points": 8
+   },
+   {
+    "text": "对任意两条数值解之差 $e_m$，有 $|e_{m+1}|\\le (1+hL(1+\\frac{hL}{2}))|e_m|$，故误差不被无界放大，方法稳定。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：记 $$\\varphi(x,y,h)=\\frac12[f(x,y)+f(x+h,y+hf(x,y))].$$ 由 $f$ 关于 $y$ 的 Lipschitz 条件，$$|\\varphi(x,y,h)-\\varphi(x,z,h)|\\le \\frac12\\left[L|y-z|+L|y-z+h(f(x,y)-f(x,z))|\\right]\\le L\\left(1+\\frac{hL}{2}\\right)|y-z|.$$ 设 $e_m$ 为两步数值解的差，则 $$|e_{m+1}|\\le |e_m|+h|\\varphi(x_m,y_m,h)-\\varphi(x_m,z_m,h)|\\le \\left(1+hL\\left(1+\\frac{hL}{2}\\right)\\right)|e_m|.$$ 因而初始扰动只按 $1+O(h)$ 放大，改进 Euler 方法稳定。"
+ },
+ {
+  "num": "7.3",
+  "sec": "习题7",
+  "difficulty": 3,
+  "question": "设 $\\xi_j$ 为常系数线性差分方程 $$a_ky_{m+k}+\\cdots+a_0y_m=0$$ 的特征方程 $P(z)=a_kz^k+\\cdots+a_0=0$ 的 $r_j$ 重特征根，试证明 $$\\xi_j^m,\\quad m\\xi_j^m,\\quad\\ldots,\\quad m^{r_j-1}\\xi_j^m$$ 为上述差分方程的 $r_j$ 个线性无关的解。",
+  "hints": [
+   "用位移算子 $E$ 将差分方程写成 $P(E)y_m=0$。",
+   "利用重根条件 $P(\\xi_j)=P'(\\xi_j)=\\cdots=P^{(r_j-1)}(\\xi_j)=0$。"
+  ],
+  "steps": [
+   {
+    "text": "记 $(Ey)_m=y_{m+1}$，则差分方程为 $P(E)y_m=0$。",
+    "points": 5
+   },
+   {
+    "text": "对 $0\\le s\\le r_j-1$，Taylor 展开得 $$P(E)(m^s\\xi_j^m)=\\xi_j^m\\sum_{\\ell=0}^{s}\\binom{s}{\\ell}m^{s-\\ell}\\left.\\left(z\\frac d{dz}\\right)^\\ell P(z)\\right|_{z=\\xi_j}=0,$$ 因 $\\xi_j$ 为 $r_j$ 重根。",
+    "points": 10
+   },
+   {
+    "text": "若 $\\sum_{s=0}^{r_j-1}c_sm^s\\xi_j^m\\equiv0$，由 $\\xi_j\\ne0$ 得 $\\sum c_sm^s\\equiv0$，故所有 $c_s=0$，线性无关。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：令 $P(z)=a_kz^k+\\cdots+a_0$，差分方程为 $P(E)y_m=0$。对任意 $s\\ge0$，有 $$P(E)(m^s\\xi_j^m)=\\xi_j^m\\sum_{\\ell=0}^{s}\\binom{s}{\\ell}m^{s-\\ell}\\left.\\left(z\\frac d{dz}\\right)^\\ell P(z)\\right|_{z=\\xi_j}.$$ 当 $0\\le s\\le r_j-1$ 时，$\\ell\\le r_j-1$，而 $\\left(z\\frac d{dz}\\right)^\\ell P(\\xi_j)$ 是 $P(\\xi_j),P'(\\xi_j),\\ldots,P^{(\\ell)}(\\xi_j)$ 的线性组合，均为零，故 $\\xi_j^m,m\\xi_j^m,\\ldots,m^{r_j-1}\\xi_j^m$ 都是解。若 $$\\sum_{s=0}^{r_j-1}c_sm^s\\xi_j^m\\equiv0,$$ 因 $\\xi_j\\ne0$，多项式 $\\sum c_sm^s$ 有无穷多个零点，只能恒为零，故 $c_s=0$，这些解线性无关。"
+ },
+ {
+  "num": "7.4",
+  "sec": "习题7",
+  "difficulty": 2,
+  "question": "构造形如下面的三阶格式：$$y_{m+1}=a_0y_m+a_1y_{m-1}+a_2y_{m-2}+h(b_0y_m'+b_1y_{m-1}'+b_2y_{m-2}').$$",
+  "hints": [
+   "将各项在 $x_m$ 处作 Taylor 展开，比较到 $h^3$ 项。",
+   "六个系数只有四个阶条件，可取一组简单参数。"
+  ],
+  "steps": [
+   {
+    "text": "比较局部截断误差中 $h^0$ 至 $h^3$ 项，得 $$1-a_0-a_1-a_2=0,\\quad 1+a_1+2a_2=b_0+b_1+b_2,$$ $$\\frac12-\\frac{a_1}{2}-2a_2=-b_1-2b_2,\\quad \\frac16+\\frac{a_1}{6}+\\frac{4a_2}{3}=\\frac{b_1}{2}+2b_2.$$",
+    "points": 10
+   },
+   {
+    "text": "取最简单的显式 Adams-Bashforth 型参数 $a_0=1,\\ a_1=a_2=0$。",
+    "points": 4
+   },
+   {
+    "text": "代入解得 $b_0=\\frac{23}{12},\\ b_1=-\\frac43,\\ b_2=\\frac5{12}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：例如取 $a_0=1,\\ a_1=a_2=0$，得三阶格式 $$y_{m+1}=y_m+\\frac h{12}\\left(23y_m'-16y_{m-1}'+5y_{m-2}'\\right)+O(h^4).$$ 一般地，由四个阶条件可得含两个自由参数的格式族，上述为其中常用的显式三阶 Adams-Bashforth 格式。"
+ },
+ {
+  "num": "7.5",
+  "sec": "习题7",
+  "difficulty": 3,
+  "question": "求具有最高阶的三步方法的系数。",
+  "hints": [
+   "一般三步线性多步法可包含 $y'_{m+1}$ 项。",
+   "按 Taylor 展开令 $h^0,h^1,\\ldots$ 项尽量高次相消。"
+  ],
+  "steps": [
+   {
+    "text": "设一般三步法为 $$y_{m+1}=a_0y_m+a_1y_{m-1}+a_2y_{m-2}+h(b_{-1}y'_{m+1}+b_0y'_m+b_1y'_{m-1}+b_2y'_{m-2}).$$",
+    "points": 5
+   },
+   {
+    "text": "作 Taylor 展开并令 $h^0$ 至 $h^6$ 项系数相等，得到最高可能的六阶条件。",
+    "points": 5
+   },
+   {
+    "text": "解线性方程组得 $a_0=-\\frac{27}{11},\\ a_1=\\frac{27}{11},\\ a_2=1,\\ b_{-1}=b_2=\\frac3{11},\\ b_0=b_1=\\frac{27}{11}$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：按一般（允许隐式）三步法，最高可达到六阶，系数为 $$a_0=-\\frac{27}{11},\\quad a_1=\\frac{27}{11},\\quad a_2=1,\\quad b_{-1}=b_2=\\frac3{11},\\quad b_0=b_1=\\frac{27}{11}.$$ 即 $$y_{m+1}=-\\frac{27}{11}y_m+\\frac{27}{11}y_{m-1}+y_{m-2}+\\frac h{11}\\left(3y'_{m+1}+27y'_m+27y'_{m-1}+3y'_{m-2}\\right).$$ 若限定为习题 7.4 中不含 $y'_{m+1}$ 的显式三步格式，则最高为五阶，系数为 $$a_0=-18,\\ a_1=9,\\ a_2=10,\\ b_0=9,\\ b_1=18,\\ b_2=3,$$ 即 $$y_{m+1}=-18y_m+9y_{m-1}+10y_{m-2}+h(9y'_m+18y'_{m-1}+3y'_{m-2}).$$"
+ },
+ {
+  "num": "7.6",
+  "sec": "习题7",
+  "difficulty": 3,
+  "question": "考察形如 $$\\left\\{\\begin{array}{l}y_{m+1}=y_m+h(\\lambda k_1+\\mu k_2),\\\\ k_1=f(x_m,y_m),\\\\ k_2=f(x_m+ph,y_m+qhk_1)\\end{array}\\right.$$ 的差分格式，证明：(1) 这类格式不可能具有三阶精度；(2) 具有二阶精度的必为二阶 Runge-Kutta 格式。",
+  "hints": [
+   "将 $k_1,k_2$ 按 $h$ 展开，并与精确解的 Taylor 展开比较。",
+   "先得到二阶条件，再检查三阶条件是否矛盾。"
+  ],
+  "steps": [
+   {
+    "text": "二阶精度要求 $$\\lambda+\\mu=1,\\quad \\mu p=\\frac12,\\quad \\mu q=\\frac12.$$",
+    "points": 8
+   },
+   {
+    "text": "三阶精度还要求 $$\\mu p^2=\\frac13,\\quad \\mu pq=\\frac16.$$ 由二阶条件得 $p=q=\\frac1{2\\mu}$，第一个三阶条件给出 $p=\\frac23$，第二个给出 $p=\\frac13$，矛盾。",
+    "points": 8
+   },
+   {
+    "text": "满足 $\\lambda+\\mu=1,\\ \\mu p=\\mu q=\\frac12$ 的两级显式格式正是二阶 Runge-Kutta 格式。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：对精确解作 Taylor 展开可得，二阶精度需满足 $$\\lambda+\\mu=1,\\quad \\mu p=\\frac12,\\quad \\mu q=\\frac12.$$ 若三阶精度成立，则还必须有 $$\\mu p^2=\\frac13,\\quad \\mu pq=\\frac16.$$ 由 $\\mu p=\\frac12$ 与 $\\mu p^2=\\frac13$ 得 $p=\\frac23$；由 $\\mu q=\\frac12$ 与 $\\mu pq=\\frac16$ 得 $p=\\frac13$，矛盾，故不可能有三阶精度。反之，满足上述三个二阶条件的格式正是标准二阶 Runge-Kutta 格式，因此具二阶精度者必为二阶 Runge-Kutta 格式。"
+ },
+ {
+  "num": "7.7",
+  "sec": "习题7",
+  "difficulty": 2,
+  "question": "选取参数 $p,q$，使求积公式 $$y_{m+1}=y_m+hk_1,\\quad k_1=f(x_m+ph,y_m+qhk_1)$$ 具有二阶精度。",
+  "hints": [
+   "将 $k_1$ 按 $h$ 展开，与精确解 $y(x_m+h)$ 的 Taylor 展开比较。",
+   "只须使 $h^2$ 项系数一致。"
+  ],
+  "steps": [
+   {
+    "text": "设 $k_1=f+hA+O(h^2)$，代入 $k_1=f(x_m+ph,y_m+qhk_1)$ 得 $A=pf_x+qf_yf$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $y_{m+1}=y_m+hf+h^2(pf_x+qf_yf)+O(h^3)$。",
+    "points": 6
+   },
+   {
+    "text": "精确解为 $y(x_m+h)=y_m+hf+\\frac{h^2}{2}(f_x+f_yf)+O(h^3)$，比较得 $p=q=\\frac12$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：比较 $h^2$ 项得 $$p=\\frac12,\\quad q=\\frac12.$$ 此时格式为隐式中点公式 $$k_1=f\\left(x_m+\\frac h2,y_m+\\frac h2k_1\\right),\\quad y_{m+1}=y_m+hk_1,$$ 具有二阶精度。"
+ },
+ {
+  "num": "7.8",
+  "sec": "习题7",
+  "difficulty": 3,
+  "question": "证明二级二阶方法 $$y_{m+1}=y_m+\\frac h2(k_1+k_2),\\quad k_1=f(x_m,y_m),\\quad k_2=f\\left(x_m+h,y_m+\\frac h2k_1+\\frac h2k_2\\right)$$ 是 A 稳定的。",
+  "hints": [
+   "在试验方程 $y'=\\lambda y$ 上求增长因子 $R(h\\lambda)$。",
+   "A 稳定性要求当 $\\operatorname{Re}\\lambda<0$ 时 $|R(h\\lambda)|\\le1$。"
+  ],
+  "steps": [
+   {
+    "text": "对 $y'=\\lambda y$，有 $k_1=\\lambda y_m$，且 $k_2=\\lambda(y_m+\\frac h2k_1+\\frac h2k_2)$，解得 $k_2=\\frac{\\lambda y_m(1+\\frac z2)}{1-\\frac z2}$，其中 $z=h\\lambda$。",
+    "points": 8
+   },
+   {
+    "text": "代入得 $y_{m+1}=\\frac{1+\\frac z2}{1-\\frac z2}y_m$，故 $R(z)=\\frac{1+z/2}{1-z/2}$。",
+    "points": 6
+   },
+   {
+    "text": "当 $\\operatorname{Re}z<0$ 时，$|1-z/2|^2-|1+z/2|^2=-2\\operatorname{Re}z>0$，故 $|R(z)|<1$，所以方法 A 稳定。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：对试验方程 $y'=\\lambda y$，令 $z=h\\lambda$，可得 $$R(z)=\\frac{y_{m+1}}{y_m}=\\frac{1+\\frac z2}{1-\\frac z2}.$$ 若 $\\operatorname{Re}z<0$，则 $$\\left|1-\\frac z2\\right|^2-\\left|1+\\frac z2\\right|^2=-2\\operatorname{Re}z>0,$$ 因此 $|R(z)|<1$。故该二级二阶方法绝对稳定，即 A 稳定。"
+ },
+ {
+  "num": "7.9",
+  "sec": "习题7",
+  "difficulty": 2,
+  "question": "试列出解初值问题 $$y_1'=a_{11}y_1+a_{12}y_2,\\quad y_1(0)=y_1^0,$$ $$y_2'=a_{21}y_1+a_{22}y_2,\\quad y_2(0)=y_2^0$$ 的改进 Euler 格式。",
+  "hints": [
+   "先写成矩阵形式 $\\mathbf y'=A\\mathbf y$。",
+   "对向量初值问题直接套用改进 Euler 法的预测-校正公式。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\mathbf y_m=(y_{1m},y_{2m})^T$，$A=\\begin{pmatrix}a_{11}&a_{12}\\\\a_{21}&a_{22}\\end{pmatrix}$。",
+    "points": 4
+   },
+   {
+    "text": "预测：$\\bar{\\mathbf y}_{m+1}=\\mathbf y_m+hA\\mathbf y_m$。",
+    "points": 6
+   },
+   {
+    "text": "校正：$\\mathbf y_{m+1}=\\mathbf y_m+\\frac h2(A\\mathbf y_m+A\\bar{\\mathbf y}_{m+1})$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：写成向量形式 $\\mathbf y'=A\\mathbf y$，$\\mathbf y_0=(y_1^0,y_2^0)^T$。改进 Euler 格式为 $$\\bar{\\mathbf y}_{m+1}=\\mathbf y_m+hA\\mathbf y_m,$$ $$\\mathbf y_{m+1}=\\mathbf y_m+\\frac h2\\left(A\\mathbf y_m+A\\bar{\\mathbf y}_{m+1}\\right).$$ 分量形式为 $$\\bar y_{1,m+1}=y_{1m}+h(a_{11}y_{1m}+a_{12}y_{2m}),\\quad \\bar y_{2,m+1}=y_{2m}+h(a_{21}y_{1m}+a_{22}y_{2m}),$$ $$y_{1,m+1}=y_{1m}+\\frac h2\\left[a_{11}y_{1m}+a_{12}y_{2m}+a_{11}\\bar y_{1,m+1}+a_{12}\\bar y_{2,m+1}\\right],$$ $$y_{2,m+1}=y_{2m}+\\frac h2\\left[a_{21}y_{1m}+a_{22}y_{2m}+a_{21}\\bar y_{1,m+1}+a_{22}\\bar y_{2,m+1}\\right].$$"
+ },
+ {
+  "num": "7.10",
+  "sec": "习题7",
+  "difficulty": 3,
+  "question": "用习题 7.9 的计算格式解初值问题 $$y_1'=3y_1+2y_2,\\quad y_1(0)=0,$$ $$y_2'=4y_1+y_2,\\quad y_2(0)=1.$$ 试取 $h=0.1$ 算到 $x=1$，并与精确解 $$y_1=\\frac{\\mathrm e^{5x}-\\mathrm e^{-x}}{3},\\quad y_2=\\frac{\\mathrm e^{5x}+2\\mathrm e^{-x}}{3}$$ 相比较。",
+  "hints": [
+   "将方程组写成 $\\mathbf y'=A\\mathbf y$，利用改进 Euler 的矩阵形式一步推进。",
+   "由题给 $A$ 可先算出迭代矩阵 $I+hA+\\frac{h^2}{2}A^2$。"
+  ],
+  "steps": [
+   {
+    "text": "此时 $A=\\begin{pmatrix}3&2\\\\4&1\\end{pmatrix}$，$\\mathbf y_0=(0,1)^T$。",
+    "points": 4
+   },
+   {
+    "text": "改进 Euler 法给出 $\\mathbf y_{m+1}=(I+0.1A+0.005A^2)\\mathbf y_m$，且 $$I+0.1A+0.005A^2=\\begin{pmatrix}1.385&0.24\\\\0.48&1.145\\end{pmatrix}.$$",
+    "points": 8
+   },
+   {
+    "text": "逐步迭代到 $m=10$，得 $\\mathbf y_{10}\\approx(42.6741,43.0426)^T$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：改进 Euler 法的矩阵形式为 $$\\mathbf y_{m+1}=\\left(I+hA+\\frac{h^2}{2}A^2\\right)\\mathbf y_m.$$ 取 $h=0.1$，迭代十次得 $$y_1(1)\\approx42.6741,\\quad y_2(1)\\approx43.0426.$$ 精确值为 $$y_1(1)=\\frac{\\mathrm e^5-\\mathrm e^{-1}}3\\approx49.3484,\\quad y_2(1)=\\frac{\\mathrm e^5+2\\mathrm e^{-1}}3\\approx49.7163.$$ 误差约为 $$e_1\\approx-6.6744,\\quad e_2\\approx-6.6737.$$"
+ },
+ {
+  "num": "7.11",
+  "sec": "习题7",
+  "difficulty": 2,
+  "question": "找出线性差分方程 $$u_{n+1}=u_n+\\frac{u_{n-1}-u_{n-2}}4,\\quad n\\ge2$$ 的一般解。当 $u_0=4,\\ u_1=\\frac32,\\ u_2=\\frac74$ 时，解是什么？以及 $u_{1000}$ 是什么？",
+  "hints": [
+   "写出特征方程并因式分解。",
+   "三个互异特征根对应三个指数型特解。"
+  ],
+  "steps": [
+   {
+    "text": "特征方程为 $4r^3-4r^2-r+1=0$，因式分解得 $(r-1)(2r-1)(2r+1)=0$。",
+    "points": 6
+   },
+   {
+    "text": "故一般解为 $u_n=C_1+C_2\\left(\\frac12\\right)^n+C_3\\left(-\\frac12\\right)^n$。",
+    "points": 6
+   },
+   {
+    "text": "代入 $u_0=4,u_1=\\frac32,u_2=\\frac74$ 得 $C_1=1,C_2=2,C_3=1$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：特征根为 $1,\\frac12,-\\frac12$，故 $$u_n=C_1+C_2\\left(\\frac12\\right)^n+C_3\\left(-\\frac12\\right)^n.$$ 由初值解得 $C_1=1,C_2=2,C_3=1$，因此 $$u_n=1+2\\left(\\frac12\\right)^n+\\left(-\\frac12\\right)^n.$$ 特别地，$$u_{1000}=1+2\\cdot2^{-1000}+2^{-1000}=1+\\frac3{2^{1000}}.$$"
+ },
+ {
+  "num": "7.12",
+  "sec": "习题7",
+  "difficulty": 2,
+  "question": "求常数 $a,b,c,d$，使得线性多步方法 $$y_{m+1}=ay_{m-1}+h(by_{m+1}'+cy_m'+dy_{m-1}')$$ 的局部截断误差的阶较高。",
+  "hints": [
+   "对 $y(x\\pm h)$ 和 $y'(x\\pm h)$ 作 Taylor 展开。",
+   "逐项比较 $h^0,h^1,h^2,h^3$ 项。"
+  ],
+  "steps": [
+   {
+    "text": "比较 $h^0,h^1,h^2,h^3$ 项得 $$a=1,\\quad b=d,\\quad b+c+d=2,\\quad \\frac{1+a}{6}=\\frac{b+d}{2}.$$",
+    "points": 10
+   },
+   {
+    "text": "解得 $a=1,\\ b=d=\\frac13,\\ c=\\frac43$。",
+    "points": 6
+   },
+   {
+    "text": "此时 $h^4$ 项自动相消而 $h^5$ 项一般不为零，故局部截断误差为 $O(h^5)$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：取 $$a=1,\\quad b=d=\\frac13,\\quad c=\\frac43.$$ 得 Simpson 型公式 $$y_{m+1}=y_{m-1}+\\frac h3\\left(y_{m+1}'+4y_m'+y_{m-1}'\\right).$$ 其局部截断误差为 $O(h^5)$，即方法为四阶。"
+ },
+ {
+  "num": "7.13",
+  "sec": "习题7",
+  "difficulty": 3,
+  "question": "试推导求解初值问题 $y'=f(xy),\\ y(x_0)=y_0$ 的如下数值计算格式：$$y_{n+1}=y_n+hf(x_ny_n)+\\frac{h^2}{2}f'(x_ny_n)\\left[y_n+x_nf(x_ny_n)\\right],$$ 并说明它是多少阶的格式。",
+  "hints": [
+   "令 $u=xy$，对 $y'=f(u)$ 求导得到 $y''$。",
+   "在 $x_n$ 处作二阶 Taylor 展开。"
+  ],
+  "steps": [
+   {
+    "text": "令 $u=xy$，则 $y''=f'(u)(y+xy')=f'(xy)\\left[y+xf(xy)\\right]$。",
+    "points": 8
+   },
+   {
+    "text": "在 $x_n$ 处展开 $$y(x_n+h)=y_n+hf(x_ny_n)+\\frac{h^2}{2}f'(x_ny_n)\\left[y_n+x_nf(x_ny_n)\\right]+O(h^3).$$",
+    "points": 8
+   },
+   {
+    "text": "截去 $O(h^3)$ 并用 $y_{n+1}$ 代替 $y(x_n+h)$ 即得所给格式，因此为二阶格式。",
+    "points": 4
+   }
+  ],
+  "answer": "解：由 $y'=f(xy)$ 得 $$y''=f'(xy)(y+xy')=f'(xy)\\left[y+xf(xy)\\right].$$ 因此 $$y(x_n+h)=y_n+hf(x_ny_n)+\\frac{h^2}{2}f'(x_ny_n)\\left[y_n+x_nf(x_ny_n)\\right]+O(h^3).$$ 去掉截断误差项即得题中格式，故该格式具有二阶精度，局部截断误差为 $O(h^3)$。"
+ },
+ {
+  "num": "7.14",
+  "sec": "习题7",
+  "difficulty": 2,
+  "question": "讨论求解初值问题 $y'=-\\lambda y,\\ y(0)=a$ 的二阶中点公式 $$y_{n+1}=y_n+hf\\left(x_n+\\frac h2,y_n+\\frac h2f(x_n,y_n)\\right)$$ 的数值稳定性（$\\lambda>0$ 为实数）。",
+  "hints": [
+   "在试验方程 $y'=-\\lambda y$ 上求放大因子 $R(h\\lambda)$。",
+   "解不等式 $|R(h\\lambda)|<1$。"
+  ],
+  "steps": [
+   {
+    "text": "对 $f(x,y)=-\\lambda y$，有 $y_{n+1}=y_n+h\\left[-\\lambda\\left(y_n+\\frac h2(-\\lambda y_n)\\right)\\right]$。",
+    "points": 6
+   },
+   {
+    "text": "记 $s=h\\lambda$，则 $y_{n+1}=R(s)y_n$，其中 $R(s)=1-s+\\frac12s^2$。",
+    "points": 8
+   },
+   {
+    "text": "稳定要求 $|R(s)|<1$，解得 $0<s<2$；当 $s=2$ 时 $|R(s)|=1$，为临界中性。",
+    "points": 6
+   }
+  ],
+  "answer": "解：将 $y'=-\\lambda y$ 代入得 $$R(s)=1-s+\\frac12s^2,\\quad s=h\\lambda>0.$$ 数值稳定条件为 $$|1-s+\\frac12s^2|<1.$$ 因 $R(s)<1$ 等价于 $0<s<2$，而 $R(s)>-1$ 对一切 $s>0$ 成立，故稳定条件为 $$0<h\\lambda<2.$$ 当 $h\\lambda\\ge2$ 时误差将不衰减，其中 $h\\lambda=2$ 时 $|R|=1$ 为临界情形。"
+ },
+ {
+  "num": "7.15",
+  "sec": "习题7",
+  "difficulty": 3,
+  "question": "试用差分法，对于 $h=0.1$ 解边值问题 $$y''-xy'+y=1,\\quad y(0)=y(2)=0.$$",
+  "hints": [
+   "用中心差商代替 $y''$ 与 $y'$，得到三对角线性方程组。",
+   "边界条件直接给出 $y_0=y_{20}=0$，内部 19 个未知量可用追赶法求解。"
+  ],
+  "steps": [
+   {
+    "text": "取 $x_i=0.1i\\ (i=0,\\ldots,20)$，$y_i\\approx y(x_i)$，则 $y_0=y_{20}=0$。",
+    "points": 4
+   },
+   {
+    "text": "对 $i=1,\\ldots,19$ 得 $$(100+0.5i)y_{i-1}-199y_i+(100-0.5i)y_{i+1}=1.$$",
+    "points": 8
+   },
+   {
+    "text": "用追赶法求解该三对角方程组，得到内部节点近似值。",
+    "points": 8
+   }
+  ],
+  "answer": "解：差分方程组为 $$(100+0.5i)y_{i-1}-199y_i+(100-0.5i)y_{i+1}=1,\\quad i=1,2,\\ldots,19,$$ 且 $y_0=y_{20}=0$。用追赶法求得对应 $x=0.1,0.2,\\ldots,1.9$ 的近似解依次为 $$-0.14845,\\ -0.28685,\\ -0.41504,\\ -0.53278,\\ -0.63968,\\ -0.73524,\\ -0.81883,\\ -0.88963,\\ -0.94665,\\ -0.98866,\\ -1.01415,\\ -1.02131,\\ -1.00787,\\ -0.97108,\\ -0.90757,\\ -0.81313,\\ -0.68256,\\ -0.50935,\\ -0.28531.$$ 其中在 $x=1.0$ 附近达到最小（约 $-1.0213$），解整体为负值，满足两端边界条件。"
+ }
+]

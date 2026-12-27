@@ -1,0 +1,314 @@
+[
+ {
+  "num": "15（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 \\(D\\) 是复平面上的一个区域（不一定有界），\\(f(z)\\) 在 \\(D\\) 内解析。设存在 \\(M>0\\)，使得对任意 \\(a\\in \\partial_\\infty D\\)，有 \\(\\lim_{z\\to a,z\\in D}|f(z)|\\leqslant M\\)。证明：对任意 \\(z\\in D\\)，\\(|f(z)|\\leqslant M\\)。其中当 \\(D\\) 有界时 \\(\\partial_\\infty D=\\partial D\\)；当 \\(D\\) 无界时 \\(\\partial_\\infty D=\\partial D\\cup\\{\\infty\\}\\)。",
+  "hints": [
+   "利用最大模原理；用边界条件把较大圆盘内部的函数值控制住，再令辅助参数趋于零。"
+  ],
+  "steps": [
+   {
+    "text": "任取 \\(z_0\\in D\\) 及 \\(\\varepsilon>0\\)。由边界（无界时含 \\(\\infty\\)）的极限条件，可取充分大的 \\(R>|z_0|\\)，使得在 \\(D_R=D\\cap\\{|z|<R\\}\\) 的边界上（包括 \\(|z|=R\\) 部分）有 \\(|f(z)|<M+\\varepsilon\\)。",
+    "points": 7
+   },
+   {
+    "text": "在 \\(D_R\\) 的含 \\(z_0\\) 的连通分支上应用最大模原理，得 \\(|f(z_0)|\\leqslant M+\\varepsilon\\)。",
+    "points": 7
+   },
+   {
+    "text": "由 \\(\\varepsilon>0\\) 任意，得 \\(|f(z_0)|\\leqslant M\\)；又 \\(z_0\\in D\\) 任意，结论成立。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：任取 \\(z_0\\in D\\)。若结论不真，设 \\(|f(z_0)|>M\\)，令 \\(\\varepsilon=(|f(z_0)|-M)/3\\)。由边界（无界时含 \\(\\infty\\)）的极限条件，存在 \\(R>|z_0|\\)，使得在 \\(D_R=D\\cap\\{|z|<R\\}\\) 的边界上，除可能有 \\(|z|=R\\) 的部分外有 \\(|f(z)|<M+\\varepsilon\\)，而在 \\(|z|=R,z\\in D\\) 上由充分大的 \\(R\\) 亦可使 \\(|f(z)|<M+\\varepsilon\\)。对 \\(D_R\\) 中含 \\(z_0\\) 的连通分支应用最大模原理，得 \\(|f(z_0)|\\leqslant M+\\varepsilon\\)，与 \\(|f(z_0)|>M+3\\varepsilon\\) 矛盾。故 \\(|f(z_0)|\\leqslant M\\)。由 \\(z_0\\) 任意，结论成立。"
+ },
+ {
+  "num": "1（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试分析复函数项级数 \\(\\displaystyle \\sum_{n=1}^{\\infty}\\frac1{n^z}\\) 的收敛性。",
+  "hints": [
+   "写成 \\(\\sum n^{-\\sigma}\\mathrm{e}^{-\\mathrm{i}t\\ln n}\\)（\\(z=\\sigma+\\mathrm{i}t\\)），先判断绝对收敛与发散；注意这是 Dirichlet 级数。"
+  ],
+  "steps": [
+   {
+    "text": "令 \\(z=\\sigma+\\mathrm{i}t\\)，则 \\(|n^{-z}|=n^{-\\sigma}\\)，故当 \\(\\sigma>1\\) 时绝对收敛，且在 \\(\\sigma\\geqslant1+\\delta\\) 上一致收敛。",
+    "points": 7
+   },
+   {
+    "text": "当 \\(\\sigma<1\\) 时部分和按欧拉求和有增长项 \\(N^{1-z}/(1-z)\\)，不收敛；当 \\(\\sigma=1\\) 时 \\(t=0\\) 为调和级数，\\(t\\neq0\\) 时 \\(N^{-\\mathrm{i}t}\\) 项无极限，故均发散。",
+    "points": 7
+   },
+   {
+    "text": "当 \\(\\sigma\\leqslant0\\) 时通项模至少为 1，不趋于 0，也发散。",
+    "points": 6
+   }
+  ],
+  "answer": "设 \\(z=\\sigma+\\mathrm{i}t\\)，其中 \\(\\sigma=\\operatorname{Re}z\\)。当 \\(\\sigma>1\\) 时，\\(\\sum |n^{-z}|=\\sum n^{-\\sigma}\\) 收敛，故原级数绝对收敛，且在 \\(\\sigma\\geqslant1+\\delta\\) 上一致收敛。当 \\(\\sigma\\leqslant0\\) 时，通项模 \\(n^{-\\sigma}\\geqslant1\\)，不趋于 0，级数发散。当 \\(0<\\sigma\\leqslant1\\) 时，由欧拉求和（或对部分和作积分估计）有增长项 \\(N^{1-z}/(1-z)\\)：若 \\(\\sigma<1\\)，其模为 \\(N^{1-\\sigma}\\) 无界；若 \\(\\sigma=1,t\\neq0\\)，该项为 \\(N^{-\\mathrm{i}t}/(-\\mathrm{i}t)\\) 振荡无极限，\\(t=0\\) 时即调和级数发散。故收敛域为 \\(\\operatorname{Re}z>1\\)。"
+ },
+ {
+  "num": "2（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证在单位圆 \\(|z|<1\\) 内，级数 \\[ z+(z^2-z)+\\cdots+(z^n-z^{n-1})+\\cdots \\] 收敛于函数 \\(f(z)\\equiv0\\)，但它并非一致收敛的。",
+  "hints": [
+   "先求部分和；非一致收敛可考察上确界 \\(\\sup_{|z|<1}|S_n(z)-0|\\)。"
+  ],
+  "steps": [
+   {
+    "text": "第 \\(n\\) 个部分和 \\(S_n(z)=z+(z^2-z)+\\cdots+(z^n-z^{n-1})=z^n\\)。",
+    "points": 8
+   },
+   {
+    "text": "当 \\(|z|<1\\) 时 \\(z^n\\to0\\)，故在单位圆内逐点收敛于 \\(0\\)。",
+    "points": 6
+   },
+   {
+    "text": "但 \\(\\sup_{|z|<1}|S_n(z)|=\\sup_{|z|<1}|z|^n=1\\not\\to0\\)，故不一致收敛。",
+    "points": 6
+   }
+  ],
+  "answer": "设部分和为 \\(S_n(z)=z+(z^2-z)+\\cdots+(z^n-z^{n-1})=z^n\\)。若 \\(|z|<1\\)，则 \\(S_n(z)\\to0\\)，故级数在单位圆内收敛于 \\(0\\)。若一致收敛，则应有 \\(\\sup_{|z|<1}|S_n(z)-0|\\to0\\)；但 \\(\\sup_{|z|<1}|z|^n=1\\)，不趋于 0，故不一致收敛。"
+ },
+ {
+  "num": "3（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证：\\n(1) 如果 \\(\\sum_{n=1}^{\\infty}v_n=\\delta\\) 绝对收敛，则 \\[ |\\delta|\\leqslant |v_1|+|v_2|+\\cdots+|v_n|+\\cdots; \\] \\n(2) 对任一复数 \\(z\\)，\\[ |\\mathrm{e}^z-1|\\leqslant \\mathrm{e}^{|z|}-1\\leqslant |z|\\mathrm{e}^{|z|}; \\] \\n(3) 当 \\(0<|z|<1\\) 时，\\[ \\frac14|z|<|\\mathrm{e}^z-1|<\\frac74|z|. \\]",
+  "hints": [
+   "反复使用三角不等式与绝对收敛级数的可加性；指数函数用其幂级数展开估界。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 对部分和用三角不等式：\\(|s_N|\\leqslant\\sum_{n=1}^N|v_n|\\)，再令 \\(N\\to\\infty\\)。",
+    "points": 5
+   },
+   {
+    "text": "(2) 由 \\(\\mathrm{e}^z-1=\\sum_{n=1}^\\infty z^n/n!\\) 得 \\(|\\mathrm{e}^z-1|\\leqslant \\mathrm{e}^{|z|}-1\\)，再用 \\(\\mathrm{e}^r-1=\\int_0^r\\mathrm{e}^t\\,dt\\leqslant r\\mathrm{e}^r\\)。",
+    "points": 5
+   },
+   {
+    "text": "(3) 令 \\(r=|z|\\in(0,1)\\)。上界用 \\(\\mathrm{e}^r-1<(\\mathrm{e}-1)r<\\frac74r\\)；下界用反向三角不等式估计 \\(\\sum_{n=2}^\\infty z^n/n!\\)。",
+    "points": 10
+   }
+  ],
+  "answer": "(1) 设部分和 \\(s_N=\\sum_{n=1}^N v_n\\)，则 \\(|s_N|\\leqslant\\sum_{n=1}^N|v_n|\\)。令 \\(N\\to\\infty\\)，得 \\(|\\delta|\\leqslant\\sum_{n=1}^\\infty |v_n|\\)。\\n(2) \\(\\mathrm{e}^z-1=\\sum_{n=1}^\\infty z^n/n!\\)，由 (1) 得 \\(|\\mathrm{e}^z-1|\\leqslant\\sum_{n=1}^\\infty |z|^n/n!=\\mathrm{e}^{|z|}-1\\)；又 \\(\\mathrm{e}^r-1=\\int_0^r\\mathrm{e}^t\\,dt\\leqslant r\\mathrm{e}^r\\)（\\(r=|z|\\)），故第二个不等式成立。\\n(3) 令 \\(r=|z|\\in(0,1)\\)。上界：\\(|\\mathrm{e}^z-1|\\leqslant \\mathrm{e}^r-1=r\\sum_{k=1}^\\infty r^{k-1}/k!<(\\mathrm{e}-1)r<\\frac74r\\)。下界：由反向三角不等式，\\(|\\mathrm{e}^z-1|\\geqslant r-\\sum_{n=2}^\\infty r^n/n!\\geqslant r-(\\mathrm{e}-2)r^2>r-(\\mathrm{e}-2)r=(3-\\mathrm{e})r>\\frac14r\\)。故 \\(\\frac14|z|<|\\mathrm{e}^z-1|<\\frac74|z|\\)。"
+ },
+ {
+  "num": "4（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 \\(f(z)=\\sum_{n=0}^{\\infty}a_nz^n\\)（\\(a_0\\neq0\\)）的收敛半径 \\(R>0\\)，且 \\[ M=\\max_{|z|\\leqslant\\rho}|f(z)|\\quad(\\rho<R). \\] 试证在圆 \\[ |z|<\\frac{|a_0|}{|a_0|+M}\\rho \\] 内 \\(f(z)\\) 无零点。",
+  "hints": [
+   "用柯西不等式估计 \\(|a_n|\\)，把 \\(f-a_0\\) 在较小圆内控制住。"
+  ],
+  "steps": [
+   {
+    "text": "由柯西不等式 \\(|a_n|\\leqslant M/\\rho^n\\)（\\(n\\geqslant1\\)）。",
+    "points": 6
+   },
+   {
+    "text": "对 \\(|z|<\\rho\\)，\\(|f(z)-a_0|\\leqslant\\sum_{n=1}^\\infty |a_n||z|^n\\leqslant M\\frac{|z|}{\\rho-|z|}\\)。",
+    "points": 8
+   },
+   {
+    "text": "若 \\(|z|<\\frac{|a_0|}{|a_0|+M}\\rho\\)，则 \\(M|z|/(\\rho-|z|)<|a_0|\\)，故 \\(|f(z)|\\geqslant |a_0|-|f(z)-a_0|>0\\)。",
+    "points": 6
+   }
+  ],
+  "answer": "由柯西不等式，\\(|a_n|\\leqslant M/\\rho^n\\)（\\(n\\geqslant1\\)）。于是对 \\(|z|<\\rho\\)，有 \\(|f(z)-a_0|\\leqslant\\sum_{n=1}^\\infty |a_n||z|^n\\leqslant M\\sum_{n=1}^\\infty(|z|/\\rho)^n=M\\frac{|z|}{\\rho-|z|}\\)。若 \\(|z|<\\frac{|a_0|}{|a_0|+M}\\rho\\)，令 \\(r=|z|\\)，则该条件等价于 \\(M r/(\\rho-r)<|a_0|\\)。因此 \\(|f(z)|\\geqslant |a_0|-|f(z)-a_0|>0\\)，即 \\(f(z)\\neq0\\)。"
+ },
+ {
+  "num": "5（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设在 \\(|z|<R\\) 内解析的函数 \\(f(z)\\) 有泰勒展式 \\[ f(z)=a_0+a_1z+a_2z^2+\\cdots+a_nz^n+\\cdots, \\] 试证当 \\(0\\leqslant r<R\\) 时，\\[ \\frac1{2\\pi}\\int_0^{2\\pi}|f(r\\mathrm{e}^{\\mathrm{i}\\theta})|^2\\mathrm{d}\\theta=\\sum_{n=0}^{\\infty}|a_n|^2r^{2n}. \\]",
+  "hints": [
+   "在圆 \\(|z|=r\\) 上把 \\(f(z)\\overline{f(z)}\\) 写成二重级数，并利用 \\(\\int_0^{2\\pi}\\mathrm{e}^{\\mathrm{i}(n-m)\\theta}\\mathrm{d}\\theta=2\\pi\\delta_{nm}\\)。"
+  ],
+  "steps": [
+   {
+    "text": "在 \\(|z|=r\\) 上，\\(f(r\\mathrm{e}^{\\mathrm{i}\\theta})=\\sum a_n r^n\\mathrm{e}^{\\mathrm{i}n\\theta}\\)，\\(\\overline{f}=\\sum \\overline{a_m}r^m\\mathrm{e}^{-\\mathrm{i}m\\theta}\\)。",
+    "points": 7
+   },
+   {
+    "text": "乘积在 \\(0\\leqslant r<R\\) 上一致收敛，可逐项积分：\\(|f|^2=\\sum_{n,m}a_n\\overline{a_m}r^{n+m}\\mathrm{e}^{\\mathrm{i}(n-m)\\theta}\\)。",
+    "points": 7
+   },
+   {
+    "text": "由正交性只剩 \\(n=m\\)，积分得 \\(2\\pi\\sum |a_n|^2r^{2n}\\)，除以 \\(2\\pi\\) 得证。",
+    "points": 6
+   }
+  ],
+  "answer": "在 \\(|z|=r\\) 上，\\(f(r\\mathrm{e}^{\\mathrm{i}\\theta})=\\sum_{n=0}^\\infty a_n r^n\\mathrm{e}^{\\mathrm{i}n\\theta}\\)。于是 \\(|f|^2=f(z)\\overline{f(z)}=\\sum_{n,m}a_n\\overline{a_m}r^{n+m}\\mathrm{e}^{\\mathrm{i}(n-m)\\theta}\\)。因 \\(0\\leqslant r<R\\)，级数一致收敛，可逐项积分。由 \\(\\int_0^{2\\pi}\\mathrm{e}^{\\mathrm{i}(n-m)\\theta}\\mathrm{d}\\theta=2\\pi\\delta_{nm}\\)，得 \\(\\frac1{2\\pi}\\int_0^{2\\pi}|f(r\\mathrm{e}^{\\mathrm{i}\\theta})|^2\\mathrm{d}\\theta=\\sum_{n=0}^\\infty |a_n|^2r^{2n}\\)。"
+ },
+ {
+  "num": "6（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 \\(f(z)\\) 是一个整函数，且假定存在着一个非负整数 \\(n\\)，以及两个正数 \\(R\\) 与 \\(M\\)，使当 \\(|z|\\geqslant R\\) 时，\\(|f(z)|\\leqslant M|z|^n\\)。试证 \\(f(z)\\) 是一个至多 \\(n\\) 次的多项式或一常数。",
+  "hints": [
+   "对泰勒系数 \\(a_m\\) 在圆周 \\(|z|=\\rho\\) 上用柯西不等式，再令 \\(\\rho\\to\\infty\\)。"
+  ],
+  "steps": [
+   {
+    "text": "设 \\(f(z)=\\sum_{m=0}^\\infty a_m z^m\\) 为整函数。",
+    "points": 5
+   },
+   {
+    "text": "对 \\(\\rho>R\\)，由 \\(|f|\\leqslant M|z|^n\\) 得 \\(|a_m|\\leqslant \\frac{M\\rho^n}{\\rho^m}=M\\rho^{n-m}\\)。",
+    "points": 8
+   },
+   {
+    "text": "当 \\(m>n\\)，令 \\(\\rho\\to\\infty\\)，得 \\(a_m=0\\)，故 \\(f\\) 为次数不超过 \\(n\\) 的多项式（\\(n=0\\) 时为常数）。",
+    "points": 7
+   }
+  ],
+  "answer": "设 \\(f(z)=\\sum_{m=0}^\\infty a_m z^m\\)。对任意 \\(\\rho>R\\)，在 \\(|z|=\\rho\\) 上 \\(|f(z)|\\leqslant M\\rho^n\\)，故 \\(|a_m|\\leqslant M\\rho^n/\\rho^m=M\\rho^{n-m}\\)。若 \\(m>n\\)，令 \\(\\rho\\to\\infty\\)，得 \\(a_m=0\\)。因此 \\(f(z)=a_0+a_1z+\\cdots+a_nz^n\\)，即次数不超过 \\(n\\) 的多项式；当 \\(n=0\\) 时为常数。"
+ },
+ {
+  "num": "7（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证黎曼函数 \\[ \\zeta(z)=\\sum_{n=1}^{\\infty}\\frac1{n^z}=\\sum_{n=1}^{\\infty}\\mathrm{e}^{-z\\ln n}\\quad(\\ln n>0) \\] 在点 \\(z=2\\) 的邻域内可展开为泰勒级数，并求收敛半径。",
+  "hints": [
+   "在 \\(\\operatorname{Re}z>1\\) 内逐项求导并利用优级数；半径由最近的奇点 \\(z=1\\) 决定。"
+  ],
+  "steps": [
+   {
+    "text": "在任意紧集 \\(\\operatorname{Re}z\\geqslant1+\\delta\\) 上，\\(\\sum n^{-z}\\) 及其逐项导数一致收敛，故 \\(\\zeta\\) 在 \\(\\operatorname{Re}z>1\\) 解析。",
+    "points": 7
+   },
+   {
+    "text": "在 \\(z=2\\) 处 \\(\\zeta^{(k)}(2)=\\sum_{n=1}^\\infty(-\\ln n)^k/n^2\\)，故 \\(\\zeta(z)=\\sum_{k=0}^\\infty \\frac{\\zeta^{(k)}(2)}{k!}(z-2)^k\\)。",
+    "points": 7
+   },
+   {
+    "text": "最近的奇点为 \\(z=1\\)（到 2 的距离为 1），且 \\(z=1\\) 为极点，故收敛半径 \\(R=1\\)。",
+    "points": 6
+   }
+  ],
+  "answer": "在 \\(\\operatorname{Re}z>1\\) 的任意紧子域内，\\(\\sum n^{-z}\\) 及其逐项导数均一致收敛，故 \\(\\zeta\\) 在此半平面解析并可在 \\(z=2\\) 展开。设 \\(z=2+\\eta\\)，则 \\(\\zeta(z)=\\sum_{n=1}^\\infty n^{-2}\\mathrm{e}^{-\\eta\\ln n}\\)。当 \\(|\\eta|<1\\) 时可逐项展开并交换求和，得 \\(\\zeta(z)=\\sum_{k=0}^\\infty\\frac{\\zeta^{(k)}(2)}{k!}\\eta^k\\)，其中 \\(\\zeta^{(k)}(2)=\\sum_{n=1}^\\infty\\frac{(-\\ln n)^k}{n^2}\\)。最近的奇点为 \\(z=1\\)，距 2 为 1，且 \\(z=1\\) 是极点，故泰勒级数的收敛半径 \\(R=1\\)。"
+ },
+ {
+  "num": "8（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "斐波那契（Fibonacci）数列 \\(\\{c_n\\}\\) 定义为：\\(c_0=0,\\ c_1=1,\\ c_2=1,\\ \\cdots,\\ c_n=c_{n-1}+c_{n-2}\\ (n=2,3,\\cdots)\\)。证明 \\(c_n\\) 是一有理函数的泰勒级数的系数，并确定 \\(c_n\\) 的表达式。",
+  "hints": [
+   "构造生成函数 \\(F(z)=\\sum c_n z^n\\)，由递推关系得到 \\(F(z)=\\frac{z}{1-z-z^2}\\)。"
+  ],
+  "steps": [
+   {
+    "text": "由递推得 \\(F(z)=z+z(F(z)-c_0)+z^2F(z)\\)，故 \\(F(z)=\\frac z{1-z-z^2}\\)。",
+    "points": 7
+   },
+   {
+    "text": "将其在 0 点展开成幂级数，其系数即 \\(c_n\\)，故 \\(c_n\\) 是某有理函数的泰勒系数。",
+    "points": 6
+   },
+   {
+    "text": "分解 \\(F(z)=\\frac1{\\sqrt5}\\left(\\frac1{1-\\varphi z}-\\frac1{1-\\psi z}\\right)\\)，得 \\(c_n=\\frac{\\varphi^n-\\psi^n}{\\sqrt5}\\)，其中 \\(\\varphi=\\frac{1+\\sqrt5}{2},\\psi=\\frac{1-\\sqrt5}{2}\\)。",
+    "points": 7
+   }
+  ],
+  "answer": "令生成函数 \\(F(z)=\\sum_{n=0}^\\infty c_n z^n\\)。由递推式及 \\(c_0=0,c_1=1\\)，有 \\(F(z)=z+\\sum_{n=2}^\\infty(c_{n-1}+c_{n-2})z^n=z+zF(z)+z^2F(z)\\)，故 \\(F(z)=\\frac{z}{1-z-z^2}\\)。所以 \\(c_n\\) 正是有理函数 \\(\\frac{z}{1-z-z^2}\\) 在 \\(0\\) 点泰勒展开的系数。又 \\(1-z-z^2=(1-\\varphi z)(1-\\psi z)\\)，其中 \\(\\varphi=\\frac{1+\\sqrt5}{2},\\ \\psi=\\frac{1-\\sqrt5}{2}\\)，且 \\(\\frac{z}{(1-\\varphi z)(1-\\psi z)}=\\frac1{\\sqrt5}\\left(\\frac1{1-\\varphi z}-\\frac1{1-\\psi z}\\right)\\)。因此 \\(c_n=\\frac{\\varphi^n-\\psi^n}{\\sqrt5}=\\frac1{\\sqrt5}\\left[\\left(\\frac{1+\\sqrt5}{2}\\right)^n-\\left(\\frac{1-\\sqrt5}{2}\\right)^n\\right]\\)。"
+ },
+ {
+  "num": "9（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 (1) 函数 \\(f(z)\\) 在区域 \\(D\\) 内解析，\\(f(z)\\not\\equiv\\) 常数；(2) \\(C\\) 为 \\(D\\) 内任一条周线，只要 \\(\\overline{I(C)}\\) 全含于 \\(D\\)；(3) \\(A\\) 为任一复数。试证 \\(f(z)=A\\) 在 \\(C\\) 的内部 \\(I(C)\\) 只有有限个根。",
+  "hints": [
+   "若有无穷多个根，由紧性取收敛子列，利用解析函数的零点的孤立性/恒等定理导出 \\(f\\equiv A\\)。"
+  ],
+  "steps": [
+   {
+    "text": "反设 \\(f(z)=A\\) 在 \\(I(C)\\) 中有无穷多个根，取其中互异点列 \\(z_k\\)。",
+    "points": 6
+   },
+   {
+    "text": "因 \\(\\overline{I(C)}\\) 紧且含于 \\(D\\)，存在子列 \\(z_{k_j}\\to z_0\\in\\overline{I(C)}\\subset D\\)。",
+    "points": 7
+   },
+   {
+    "text": "令 \\(g=f-A\\)，则 \\(g(z_0)=0\\) 且 \\(z_0\\) 是零点的聚点。由解析函数零点的孤立性（或恒等定理），\\(g\\equiv0\\)，即 \\(f\\equiv A\\)，与 \\(f\\) 非常数矛盾。故根只有有限个。",
+    "points": 7
+   }
+  ],
+  "answer": "反设 \\(f(z)=A\\) 在 \\(I(C)\\) 中有无限多个根，取其中互异点列 \\(z_k\\)。由于 \\(\\overline{I(C)}\\) 为紧集且含于 \\(D\\)，存在子列 \\(z_{k_j}\\to z_0\\in\\overline{I(C)}\\subset D\\)。令 \\(g(z)=f(z)-A\\)，则 \\(g(z_{k_j})=0\\)，故 \\(z_0\\) 是 \\(g\\) 的零点的聚点。解析函数的非零零点孤立，故只能有 \\(g\\equiv0\\)，即 \\(f\\equiv A\\)，这与 \\(f\\) 不是常数矛盾。因此根只有有限个。"
+ },
+ {
+  "num": "10（二）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "问 \\(|\\mathrm{e}^z|\\) 在闭圆 \\(|z-z_0|\\leqslant1\\) 上的何处达到最大？并求出最大值。",
+  "hints": [
+   "利用 \\(|\\mathrm{e}^z|=\\mathrm{e}^{\\operatorname{Re}z}\\)，只需在闭圆上最大化 \\(\\operatorname{Re}z\\)。"
+  ],
+  "steps": [
+   {
+    "text": "\\(|\\mathrm{e}^z|=\\mathrm{e}^{\\operatorname{Re}z}\\)。",
+    "points": 6
+   },
+   {
+    "text": "令 \\(z=z_0+w,\\ |w|\\leqslant1\\)，则 \\(\\operatorname{Re}z=\\operatorname{Re}z_0+\\operatorname{Re}w\\leqslant \\operatorname{Re}z_0+1\\)。",
+    "points": 8
+   },
+   {
+    "text": "等号当且仅当 \\(w=1\\)，即 \\(z=z_0+1\\)；最大值为 \\(\\mathrm{e}^{\\operatorname{Re}z_0+1}=\\mathrm{e}|\\mathrm{e}^{z_0}|\\)。",
+    "points": 6
+   }
+  ],
+  "answer": "因为 \\(|\\mathrm{e}^z|=\\mathrm{e}^{\\operatorname{Re}z}\\)，只需最大化 \\(\\operatorname{Re}z\\)。令 \\(z=z_0+w,\\ |w|\\leqslant1\\)，则 \\(\\operatorname{Re}z=\\operatorname{Re}z_0+\\operatorname{Re}w\\leqslant\\operatorname{Re}z_0+1\\)。等号当且仅当 \\(w=1\\)，即 \\(z=z_0+1\\)。故最大值在 \\(z=z_0+1\\) 处取得，最大值为 \\(\\mathrm{e}^{\\operatorname{Re}z_0+1}=\\mathrm{e}|\\mathrm{e}^{z_0}|\\)。"
+ },
+ {
+  "num": "11（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设函数 \\(f(z)\\) 在 \\(|z|<R\\) 内解析，令 \\[ M(r)=\\max_{|z|=r}|f(z)|\\quad(0\\leqslant r<R). \\] 试证 \\(M(r)\\) 在区间 \\([0,R)\\) 上是一个单调递增函数，且若存在 \\(0\\leqslant r_1<r_2<R\\)，使得 \\(M(r_1)=M(r_2)\\)，则 \\(f(z)\\equiv\\) 常数。",
+  "hints": [
+   "由最大模原理，\\(M(r)\\) 随半径不减；若在内部达到最大值则函数为常数。"
+  ],
+  "steps": [
+   {
+    "text": "对 \\(0\\leqslant r_1<r_2<R\\)，在圆盘 \\(|z|\\leqslant r_2\\) 上用最大模原理：\\(\\max_{|z|\\leqslant r_1}|f(z)|\\leqslant \\max_{|z|\\leqslant r_2}|f(z)|=M(r_2)\\)，故 \\(M(r_1)\\leqslant M(r_2)\\)。",
+    "points": 7
+   },
+   {
+    "text": "若 \\(M(r_1)=M(r_2)\\)，取 \\(|z_0|=r_1\\) 使 \\(|f(z_0)|=M(r_1)\\)。则 \\(|f(z_0)|=M(r_2)\\) 是圆盘 \\(|z|\\leqslant r_2\\) 上的最大值。",
+    "points": 7
+   },
+   {
+    "text": "由于 \\(z_0\\) 在圆盘内部（\\(r_1<r_2\\)），最大模原理推出 \\(f\\) 在 \\(|z|<r_2\\) 内为常数，再由唯一性延拓到 \\(|z|<R\\) 内为常数。",
+    "points": 6
+   }
+  ],
+  "answer": "由最大模原理，对 \\(0\\leqslant r_1<r_2<R\\)，有 \\(M(r_1)\\leqslant M(r_2)\\)，故 \\(M(r)\\) 单调不减。若 \\(M(r_1)=M(r_2)\\)，取 \\(|z_0|=r_1\\) 使 \\(|f(z_0)|=M(r_1)\\)。由于 \\(r_1<r_2\\)，\\(z_0\\) 在圆盘 \\(|z|<r_2\\) 内；而 \\(|f(z_0)|=M(r_2)\\) 是圆盘 \\(|z|\\leqslant r_2\\) 上的最大模。由最大模原理，\\(f\\) 在 \\(|z|<r_2\\) 内为常数，再由解析函数的唯一性延拓，\\(f\\) 在 \\(|z|<R\\) 内恒为常数。若 \\(r_1=r_2\\)，等式平凡，不导出结论；通常题意取 \\(r_1<r_2\\)。"
+ },
+ {
+  "num": "12（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "简述：\\n(1) 阿贝尔定理的意义是什么？\\n(2) 有了柯西法，为什么还要柯西-阿达马法？并举例说明。\\n(3) 函数 \\(\\frac1{1+x^2}\\)，当 \\(x\\) 为任何实数时都有确定的值，但它的泰勒展式 \\(\\frac1{1+x^2}=1-x^2+x^4-\\cdots\\) 却只当 \\(|x|<1\\) 时才成立。这是为什么？",
+  "hints": [
+   "围绕幂级数收敛半径、系数判别法和复奇点对实泰勒级数的影响作答。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 阿贝尔定理说明幂级数存在收敛半径，圆内绝对内闭一致收敛、圆外发散，并保证和函数在收敛圆内解析。",
+    "points": 6
+   },
+   {
+    "text": "(2) 柯西比值法要求 \\(\\lim |a_{n+1}/a_n|\\) 存在；柯西-阿达马法用上极限，适用范围更广。例如 \\(a_{2k}=2^{2k}, a_{2k+1}=1\\) 时比值无极限，但 \\(\\limsup\\sqrt[n]{|a_n|}=2\\)，故 \\(R=1/2\\)。",
+    "points": 8
+   },
+   {
+    "text": "(3) 作为复函数 \\(\\frac1{1+z^2}\\) 在 \\(z=\\pm\\mathrm{i}\\) 有奇点；以 0 为中心的幂级数半径等于到 \\(\\pm\\mathrm{i}\\) 的距离 1。实数轴上 \\(|x|>1\\) 时该级数发散，不能用该泰勒级数表示函数。",
+    "points": 6
+   }
+  ],
+  "answer": "(1) 阿贝尔定理说明幂级数的收敛范围以原点为中心、由收敛半径决定：在 \\(|z|<R\\) 内绝对且内闭一致收敛，和函数解析；在 \\(|z|>R\\) 发散。若在边界点 \\(z_0\\) 收敛，则还有沿一定路径趋向该点时和函数的连续性（阿贝尔第二定理）。它是幂级数展开与解析函数理论的基础。\\n(2) 柯西比值法（或柯西根值法）通常要求相应的极限存在；柯西-阿达马法用上极限，适用范围更广，且总给出收敛半径 \\(R=1/\\limsup_{n\\to\\infty}\\sqrt[n]{|a_n|}\\)。例如令 \\(a_{2k}=2^{2k},a_{2k+1}=1\\)，则 \\(\\lim |a_{n+1}/a_n|\\) 和 \\(\\lim\\sqrt[n]{|a_n|}\\) 均不存在，但 \\(\\limsup\\sqrt[n]{|a_n|}=2\\)，故 \\(R=1/2\\)。\\n(3) 这是实函数与复函数的差别。函数 \\(1/(1+x^2)\\) 的泰勒级数实际上是复函数 \\(1/(1+z^2)=\\sum_{n=0}^\\infty(-1)^nz^{2n}\\) 在 \\(z=0\\) 的展开；该函数在 \\(z=\\pm\\mathrm{i}\\) 有奇点，距 0 的距离为 1，故幂级数收敛半径为 1。因而只在 \\(|x|<1\\) 时收敛并等于原函数；\\(|x|>1\\) 时级数发散，尽管实函数本身在实数轴上处处有定义。"
+ }
+]

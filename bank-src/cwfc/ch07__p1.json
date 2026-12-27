@@ -1,0 +1,401 @@
+[
+ {
+  "num": "1",
+  "sec": "习题7.1",
+  "difficulty": 1,
+  "question": "(1) 设 $f(u)$ 是 $u$ 的任意可微函数，试由 $z=f(x^2-y^2)$ 中消去 $f$，用偏微分方程表示该关系式；\n(2) 试由关系式 $(x-a)^2-(y-b)^2+z=1$ 中消去参数 $a,b$，化为偏微分方程。",
+  "hints": [
+   "对 $x,y$ 求偏导，把任意函数的导数或参数消去。",
+   "第(2)问先由偏导解出 $a,b$，再代回原关系式。"
+  ],
+  "steps": [
+   {
+    "text": "对 $z=f(x^2-y^2)$ 求偏导：$z_x=2xf'(x^2-y^2)$，$z_y=-2yf'(x^2-y^2)$，故 $y z_x+x z_y=0$。",
+    "points": 10
+   },
+   {
+    "text": "由 $(x-a)^2-(y-b)^2+z=1$ 得 $z_x=-2(x-a)$，$z_y=2(y-b)$，从而 $x-a=-\\frac{z_x}{2}$，$y-b=\\frac{z_y}{2}$。",
+    "points": 5
+   },
+   {
+    "text": "代回原式得 $\\frac{z_x^2}{4}-\\frac{z_y^2}{4}+z=1$，即 $z_x^2-z_y^2+4z-4=0$。",
+    "points": 5
+   }
+  ],
+  "answer": "(1) 解：$z_x=2xf'(x^2-y^2),\\ z_y=-2yf'(x^2-y^2)$，消去 $f'$ 得 $y z_x+x z_y=0$。\n(2) 解：$x-a=-\\frac{z_x}{2},\\ y-b=\\frac{z_y}{2}$，代入原式得 $\\frac{z_x^2}{4}-\\frac{z_y^2}{4}+z=1$，即 $z_x^2-z_y^2+4(z-1)=0$。"
+ },
+ {
+  "num": "2",
+  "sec": "习题7.1",
+  "difficulty": 2,
+  "question": "试判断下列偏微分方程的类型，并写出其对应的特征方程：\n(1) $x u_x+y u_y+xy u_z=0$；\n(2) $y u_x-x u_y=x-y$；\n(3) $y z_x+z z_y=\\frac{y}{x}$；\n(4) $x z_x=x+y+2z$。",
+  "hints": [
+   "先看方程关于未知函数及其偏导是否为线性或拟线性。",
+   "一阶方程的特征方程由各偏导系数作分母、自由项作分子写出。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 关于 $u$ 及其偏导均为一次且齐次，是线性齐次方程；特征方程为 $\\frac{dx}{x}=\\frac{dy}{y}=\\frac{dz}{xy}$（$du=0$）。",
+    "points": 5
+   },
+   {
+    "text": "(2) 关于 $u$ 及其偏导线性但右端非零，是线性非齐次方程；特征方程为 $\\frac{dx}{y}=\\frac{dy}{-x}=\\frac{du}{x-y}$。",
+    "points": 5
+   },
+   {
+    "text": "(3) 最高阶偏导系数含未知函数 $z$，是拟线性方程；特征方程为 $\\frac{dx}{y}=\\frac{dy}{z}=\\frac{dz}{y/x}$。",
+    "points": 5
+   },
+   {
+    "text": "(4) 关于 $z$ 及其偏导线性，右端含 $z$ 的一次项，是线性非齐次方程；特征方程为 $\\frac{dx}{x}=\\frac{dy}{0}=\\frac{dz}{x+y+2z}$。",
+    "points": 5
+   }
+  ],
+  "answer": "(1) 线性齐次方程，特征方程 $\\frac{dx}{x}=\\frac{dy}{y}=\\frac{dz}{xy},\\ du=0$。\n(2) 线性非齐次方程，特征方程 $\\frac{dx}{y}=\\frac{dy}{-x}=\\frac{du}{x-y}$。\n(3) 拟线性方程，特征方程 $\\frac{dx}{y}=\\frac{dy}{z}=\\frac{dz}{y/x}$。\n(4) 线性非齐次方程，特征方程 $\\frac{dx}{x}=\\frac{dy}{0}=\\frac{dz}{x+y+2z}$。"
+ },
+ {
+  "num": "3",
+  "sec": "习题7.1",
+  "difficulty": 1,
+  "question": "试求解下列偏微分方程：\n(1) $z_x=1+x^2y$；\n(2) $z_{xt}=\\sin t+x$；\n(3) $z_{xx}=6xy+12x$。",
+  "hints": [
+   "对相应变量逐次积分，积分常数应换成另一变量的任意函数。",
+   "第(2)问先后对 $t$ 与 $x$ 积分，注意同时出现两个任意函数。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 对 $x$ 积分得 $z=x+\\frac{x^3}{3}y+\\varphi(y)$。",
+    "points": 6
+   },
+   {
+    "text": "(2) 先对 $t$ 积分得 $z_x=-\\cos t+xt+\\varphi(x)$，再对 $x$ 积分得 $z=-x\\cos t+\\frac{x^2t}{2}+\\psi(x)+\\chi(t)$。",
+    "points": 7
+   },
+   {
+    "text": "(3) 对 $x$ 积分一次得 $z_x=3x^2y+6x^2+\\varphi(y)$，再积分一次得 $z=x^3y+2x^3+x\\varphi(y)+\\psi(y)$。",
+    "points": 7
+   }
+  ],
+  "answer": "(1) $z=x+\\frac{x^3y}{3}+\\varphi(y)$，$\\varphi$ 为任意可微函数。\n(2) $z=-x\\cos t+\\frac{x^2t}{2}+\\psi(x)+\\chi(t)$，$\\psi,\\chi$ 为任意可微函数。\n(3) $z=x^3y+2x^3+x\\varphi(y)+\\psi(y)$，$\\varphi,\\psi$ 为任意可微函数。"
+ },
+ {
+  "num": "4",
+  "sec": "习题7.1",
+  "difficulty": 2,
+  "question": "试求下列一阶微分方程组的首次积分：\n(1) $\\frac{\\mathrm{d}x}{z}=\\frac{\\mathrm{d}y}{xz}=\\frac{\\mathrm{d}z}{y}$；\n(2) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{z}{x},\\quad \\frac{\\mathrm{d}z}{\\mathrm{d}x}=\\frac{z(y+2z-1)}{x(y-1)}$。",
+  "hints": [
+   "利用比例式的交叉相乘寻找可直接积分的组合。",
+   "第(2)问先消去 $x$，把 $z$ 看成 $y$ 的函数求一个首次积分。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 由 $\\frac{dx}{z}=\\frac{dy}{xz}$ 得 $dy=x\\,dx$，故 $y-\\frac{x^2}{2}=C_1$。",
+    "points": 10
+   },
+   {
+    "text": "(1) 再用 $\\frac{dx}{z}=\\frac{dz}{y}$ 与 $y-\\frac{x^2}{2}=C_1$ 得 $z\\,dz=(C_1+\\frac{x^2}{2})dx$，积分得 $z^2-2xy+\\frac{2}{3}x^3=C_2$。",
+    "points": 5
+   },
+   {
+    "text": "(2) 由两式相除得 $\\frac{dz}{dy}=\\frac{y+2z-1}{y-1}=1+\\frac{2z}{y-1}$，解得 $\\frac{y+z-1}{(y-1)^2}=C_1$。",
+    "points": 3
+   },
+   {
+    "text": "(2) 再由 $\\frac{dx}{x}=\\frac{dy}{z}$ 积分可得 $\\frac{x(y-1)^2}{z}=C_2$。",
+    "points": 2
+   }
+  ],
+  "answer": "(1) 首次积分可取 $y-\\frac{x^2}{2}=C_1$，$z^2-2xy+\\frac{2}{3}x^3=C_2$。\n(2) 首次积分可取 $\\frac{y+z-1}{(y-1)^2}=C_1$，$\\frac{x(y-1)^2}{z}=C_2$。"
+ },
+ {
+  "num": "5",
+  "sec": "习题7.1",
+  "difficulty": 2,
+  "question": "试用可积组合法求解下列齐次微分方程组：\n(1) $\\begin{cases}x'=2x+4y,\\\\ y'=-x-2y;\\end{cases}$\n(2) $\\begin{cases}x_1'=x_2-x_3,\\\\ x_2'=x_1+x_2,\\\\ x_3'=x_1+x_3;\\end{cases}$\n(3) $\\begin{cases}x_1'=3x_1+x_2-x_3,\\\\ x_2'=x_1+3x_2-x_3,\\\\ x_3'=3x_1+3x_2-x_3.\\end{cases}$",
+  "hints": [
+   "寻找使组合的导数只含该组合本身的线性组合。",
+   "先找常数组合，再找形如 $e^{\\lambda t}$ 的解或广义特征向量。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 由 $x'+2y'=0$ 得 $x+2y=C_1$，于是 $x'=2C_1$，积分得 $x=2C_1t+C_2$，$y=\\frac{C_1-x}{2}$。",
+    "points": 6
+   },
+   {
+    "text": "(2) 由 $x_1'-x_2'+x_3'=0$ 得 $x_1-x_2+x_3=C_1$；再令 $u=x_2+x_3$，得 $u'=2x_1+u$，结合特征根 $0,1,1$ 可得通解。",
+    "points": 7
+   },
+   {
+    "text": "(3) 由 $(x_1-x_2)'=2(x_1-x_2)$ 得 $x_1-x_2=C_1e^{2t}$；再令 $s=x_1+x_2$，则 $s'=4s-2x_3,\\ x_3'=3s-x_3$，解出 $s,x_3$ 后合并。",
+    "points": 7
+   }
+  ],
+  "answer": "(1) $x=2C_1t+C_2,\\quad y=-C_1t+\\frac{C_1-C_2}{2}$。\n(2) $x_1=C_1+C_3e^t,\\quad x_2=-C_1+C_2e^t+C_3e^t(1+t),\\quad x_3=-C_1+C_2e^t+C_3te^t$。\n(3) $x_1=C_1e^t+C_2e^{2t},\\quad x_2=C_1e^t+C_3e^{2t},\\quad x_3=3C_1e^t+(C_2+C_3)e^{2t}$。"
+ },
+ {
+  "num": "1",
+  "sec": "习题7.2",
+  "difficulty": 2,
+  "question": "具体求出习题7.1第2题的线性偏微分方程的解。",
+  "hints": [
+   "线性方程只需求出特征方程的两个独立首次积分，再用任意函数组合。",
+   "习题7.1第2题中(1)(2)(4)为线性方程，(3)为拟线性方程。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 特征方程为 $\\frac{dx}{x}=\\frac{dy}{y}=\\frac{dz}{xy}$，首次积分可取 $\\frac{y}{x}$ 与 $z-\\frac{xy}{2}$，故 $u=\\Phi\\left(\\frac{y}{x},z-\\frac{xy}{2}\\right)$。",
+    "points": 6
+   },
+   {
+    "text": "(2) 特征方程为 $\\frac{dx}{y}=\\frac{dy}{-x}=\\frac{du}{x-y}$，得 $x^2+y^2=C_1$，$u+x+y=C_2$，故 $u=-x-y+\\Phi(x^2+y^2)$。",
+    "points": 7
+   },
+   {
+    "text": "(4) 特征方程为 $\\frac{dx}{x}=\\frac{dy}{0}=\\frac{dz}{x+y+2z}$，得 $y=C_1$，$\\frac{z+x+y/2}{x^2}=C_2$，故 $z=x^2\\Phi(y)-x-\\frac y2$。",
+    "points": 7
+   }
+  ],
+  "answer": "第2题中的线性方程(1)(2)(4)的解分别为：\n(1) $u=\\Phi\\left(\\frac{y}{x},z-\\frac{xy}{2}\\right)$；\n(2) $u=-x-y+\\Phi(x^2+y^2)$；\n(4) $z=x^2\\Phi(y)-x-\\frac y2$。\n其中 $\\Phi$ 为相应变量的任意可微函数。"
+ },
+ {
+  "num": "2",
+  "sec": "习题7.2",
+  "difficulty": 2,
+  "question": "求解下列线性偏微分方程：\n(1) $(y-z)u_x+(z-x)u_y+(x-y)u_z=0$；\n(2) $yz u_x+zx u_y+xy u_z=xyz$；\n(3) $zx z_x+yz z_y=x^2+y^2+z^2$。",
+  "hints": [
+   "写出特征方程，寻找两个独立的首次积分。",
+   "第(3)问可令 $w=z^2$ 化为关于 $w$ 的线性方程。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 特征方程为 $\\frac{dx}{y-z}=\\frac{dy}{z-x}=\\frac{dz}{x-y}$，由 $d(x+y+z)=0$ 和 $d(x^2+y^2+z^2)=0$ 得首次积分 $x+y+z$、$x^2+y^2+z^2$。",
+    "points": 6
+   },
+   {
+    "text": "(2) 方程除以 $xyz$ 得 $\\frac{u_x}{x}+\\frac{u_y}{y}+\\frac{u_z}{z}=1$，特征方程给出 $x\\,dx=y\\,dy=z\\,dz=du$，首次积分可取 $x^2-y^2$、$y^2-z^2$、$u-\\frac{x^2}{2}$。",
+    "points": 7
+   },
+   {
+    "text": "(3) 令 $w=z^2$，则 $z z_x=\\frac12 w_x,\\ z z_y=\\frac12 w_y$，原方程化为 $xw_x+yw_y=2(x^2+y^2+w)$，特征方程给出 $\\frac{y}{x}$ 及 $\\frac{w-2(x^2+y^2)\\ln|x|}{x^2}$。",
+    "points": 7
+   }
+  ],
+  "answer": "(1) $u=\\Phi(x+y+z,\\,x^2+y^2+z^2)$（也可用 $xy+yz+zx$ 作第二变量）。\n(2) $u=\\frac{x^2}{2}+\\Phi(x^2-y^2,\\,y^2-z^2)$。\n(3) 令 $w=z^2$，通解为 $w=2(x^2+y^2)\\ln|x|+x^2\\Phi\\left(\\frac{y}{x}\\right)$，即 $z^2=2(x^2+y^2)\\ln|x|+x^2\\Phi\\left(\\frac{y}{x}\\right)$（$x\\ne0$）。"
+ },
+ {
+  "num": "1",
+  "sec": "习题7.3",
+  "difficulty": 3,
+  "question": "求解下列满足给定条件的偏微分方程（柯西问题）：\n(1) $(2xy+xz)z_x+(yz+3x^2y)z_y=3x^2z-2yz,\\quad y^2=z,\\ x=3$；\n(2) $y^2z_x+yzz_y+z^2=0,\\quad x-y=0,\\ x-yz=1$。",
+  "hints": [
+   "先求特征方程的两个首次积分，再把初始曲线参数化代入。",
+   "初始曲线通常由两个曲面交线给出，可用其中一个坐标作参数。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 特征方程化为 $\\frac{dx}{x(2y+z)}=\\frac{dy}{y(z+3x^2)}=\\frac{dz}{z(3x^2-2y)}$，可验证首次积分 $\\frac{y}{xz}=C_1$，$z+2y-\\frac32x^2=C_2$。",
+    "points": 10
+   },
+   {
+    "text": "(1) 初始曲线 $x=3,z=y^2$ 上令 $y=s$，则 $C_1=\\frac{1}{3s}$，$C_2=s^2+2s-\\frac{27}{2}$，消去 $s$ 得解。",
+    "points": 4
+   },
+   {
+    "text": "(2) 特征方程 $\\frac{dx}{y^2}=\\frac{dy}{yz}=\\frac{dz}{-z^2}$，得首次积分 $yz=C_1$，$x-\\frac{y^2}{3z}=C_2$。",
+    "points": 3
+   },
+   {
+    "text": "(2) 初始曲线 $x=y,\\ x-yz=1$ 上令 $y=s$，则 $z=\\frac{s-1}{s}$，得 $C_1=s-1$，$C_2=-(s^2+\\frac1s)/3$，消去 $s$ 得三次隐式关系。",
+    "points": 3
+   }
+  ],
+  "answer": "(1) 解：首次积分可取 $u=\\frac{y}{xz}$，$v=z+2y-\\frac32x^2$。初始曲线上令 $y=s,\\ x=3,\\ z=s^2$，则 $u=\\frac1{3s}$，$v=s^2+2s-\\frac{27}{2}$。故解满足\n$$z+2y-\\frac32x^2=\\frac{1}{9u^2}+\\frac{2}{3u}-\\frac{27}{2},\\qquad u=\\frac{y}{xz},$$\n即\n$$z+2y-\\frac32x^2=\\frac{x^2z^2}{9y^2}+\\frac{2xz}{3y}-\\frac{27}{2}.$$\n(2) 解：首次积分为 $yz=C_1$，$x-\\frac{y^2}{3z}=C_2$。初始曲线令 $y=s$，则 $x=s,\\ z=\\frac{s-1}{s}$，于是 $C_1=s-1$，$C_2=-\\frac{s^2}{3}-\\frac{1}{3s}$。消去 $s=C_1+1$ 得\n$$(yz)^3+3x(yz)-y^3+1=0.$$"
+ },
+ {
+  "num": "2",
+  "sec": "习题7.3",
+  "difficulty": 3,
+  "question": "试求下列满足给定条件的偏微分方程（柯西问题）的解：\n(1) $x u_x+y u_y+\\frac z2 u_z=0,\\quad x=1,\\ u=y+z^2$；\n(2) $2yz z_x-xz z_y+xy=0,\\quad x^2+y^2=ay,\\ z=0$；\n(3) $z z_x+(z^2-x^2)z_y+x=0,\\quad y=x^2,\\ z=2x$。",
+  "hints": [
+   "先求特征方程的首次积分，再把初始曲线或初始曲面代入确定任意函数。",
+   "第(2)问初始曲线是圆，需注意 $y$ 的符号分支。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 特征方程给出首次积分 $\\frac{y}{x}$、$\\frac{z^2}{x}$，且 $u$ 沿特征线不变；在 $x=1$ 上 $u=y+z^2$，故 $u=\\frac{y+z^2}{x}$。",
+    "points": 6
+   },
+   {
+    "text": "(2) 特征方程 $\\frac{dx}{2yz}=\\frac{dy}{-xz}=\\frac{dz}{-xy}$，得首次积分 $x^2+2y^2=C_1$，$y^2-z^2=C_2$。",
+    "points": 7
+   },
+   {
+    "text": "(2) 初始圆 $x^2+y^2=ay,\\ z=0$ 上 $C_2=y^2$，$C_1=y^2+ay=C_2+a\\sqrt{C_2}$（取 $a>0$ 时 $y\\ge0$ 的支），故 $x^2+y^2+z^2=a\\sqrt{y^2-z^2}$。",
+    "points": 4
+   },
+   {
+    "text": "(3) 特征方程 $\\frac{dx}{z}=\\frac{dy}{z^2-x^2}=\\frac{dz}{-x}$，得首次积分 $x^2+z^2=C_1$，$y-xz=C_2$；初始 $y=x^2,z=2x$ 上 $C_1=5x^2,\\ C_2=-x^2$，故 $C_1=-5C_2$。",
+    "points": 3
+   }
+  ],
+  "answer": "(1) $u=\\frac{y+z^2}{x}$。\n(2) 首次积分为 $x^2+2y^2=C_1$，$y^2-z^2=C_2$。在初始圆上（取 $a>0$ 时 $y\\ge0$ 的支）$C_1=C_2+a\\sqrt{C_2}$，故解为\n$$x^2+y^2+z^2=a\\sqrt{y^2-z^2},$$\n等价地 $(x^2+y^2+z^2)^2=a^2(y^2-z^2)$ 并取过初始圆的支。\n(3) 由 $x^2+z^2=C_1,\\ y-xz=C_2$ 及初始曲线得 $x^2+z^2=-5(y-xz)$，即\n$$x^2+z^2-5xz+5y=0,$$\n取过 $y=x^2,\\ z=2x$ 的支。"
+ },
+ {
+  "num": "3",
+  "sec": "习题7.3",
+  "difficulty": 3,
+  "question": "求解下列线性偏微分方程的柯西问题：\n(1) $x z_x+(xz+y)z_y=z,\\quad x+y=2z,\\ xz=1$；\n(2) $x^2z_x+y^2z_y=z^2,\\quad x=5y=2z$；\n(3) $x^2z_x+y^2z_y+z^2=0,\\quad xy=x+y,\\ z=1$。",
+  "hints": [
+   "三题均可先求特征方程的两个首次积分，再用初始曲线建立二者关系。",
+   "第(1)问初始曲线可令初始 $z=s$ 参数化。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 特征方程 $\\frac{dx}{x}=\\frac{dy}{xz+y}=\\frac{dz}{z}$，得首次积分 $C_1=\\frac zx$，$C_2=\\frac yx-z$。",
+    "points": 6
+   },
+   {
+    "text": "(1) 初始曲线上令 $z=s$，则 $x=\\frac1s,\\ y=2s-\\frac1s$，故 $C_1=s^2,\\ C_2=2s^2-s-1$，从而参数解 $z=s^2x,\\ y=s^2x^2+(2s^2-s-1)x$。",
+    "points": 4
+   },
+   {
+    "text": "(2) 特征方程 $\\frac{dx}{x^2}=\\frac{dy}{y^2}=\\frac{dz}{z^2}$，得首次积分 $\\frac1x-\\frac1y=C_1$，$\\frac1x-\\frac1z=C_2$。初始 $x=5y=2z$ 上 $C_1=4C_2$，故 $\\frac1x-\\frac1y=4(\\frac1x-\\frac1z)$。",
+    "points": 5
+   },
+   {
+    "text": "(3) 特征方程 $\\frac{dx}{x^2}=\\frac{dy}{y^2}=\\frac{dz}{-z^2}$，得首次积分 $\\frac1x-\\frac1y=C_1$，$\\frac1x+\\frac1z=C_2$。初始 $xy=x+y,\\ z=1$ 上令 $x=t$，则 $y=\\frac t{t-1}$，得 $2C_2=C_1+3$。",
+    "points": 5
+   }
+  ],
+  "answer": "(1) 首次积分 $C_1=\\frac zx,\\ C_2=\\frac yx-z$。初始曲线令 $z=s$，则 $C_1=s^2,\\ C_2=2s^2-s-1$。故参数解为\n$$z=s^2x,\\qquad y=s^2x^2+(2s^2-s-1)x,$$\n其中 $s^2=\\frac zx$ 并按初始曲线取支；等价隐式为 $(xz+2z-x-y)^2=xz$ 且取过初始曲线的支。\n(2) 由 $\\frac1x-\\frac1y=4\\left(\\frac1x-\\frac1z\\right)$ 解得\n$$z=\\frac{4xy}{x+3y}.$$\n(3) 由 $2\\left(\\frac1x+\\frac1z\\right)=\\left(\\frac1x-\\frac1y\\right)+3$ 整理得\n$$\\frac1x+\\frac1y+\\frac2z=3,\\qquad z=\\frac{2xy}{3xy-x-y}.$$"
+ },
+ {
+  "num": "1",
+  "sec": "习题7.4",
+  "difficulty": 2,
+  "question": "求下列变换群的无穷小变换、生成元和李方程组：\n(1) 仿射变换群 $\\bar x=ax,\\ \\bar y=y,\\ a\\in(0,+\\infty)$；\n(2) $\\bar x=ax,\\ \\bar y=a^2y,\\ a\\in(0,+\\infty)$；\n(3) $\\bar x=x+yt,\\ \\bar y=y,\\ t\\in(-\\infty,+\\infty)$；\n(4) $\\bar x=\\frac{x}{1-tx},\\ \\bar y=\\frac{y}{1-tx},\\ -\\infty<t<+\\infty$。",
+  "hints": [
+   "将乘法参数写成 $a=e^t$，在单位元处对参数求导得无穷小变换。",
+   "生成元为 $X=\\xi\\partial_x+\\eta\\partial_y$，李方程组为 $\\frac{d\\bar x}{dt}=\\xi(\\bar x,\\bar y),\\frac{d\\bar y}{dt}=\\eta(\\bar x,\\bar y)$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 取 $a=e^t$，则 $\\bar x=xe^t,\\bar y=y$，故 $\\delta x=x\\varepsilon,\\delta y=0$，$X=x\\partial_x$，李方程 $\\frac{d\\bar x}{dt}=\\bar x,\\frac{d\\bar y}{dt}=0$。",
+    "points": 5
+   },
+   {
+    "text": "(2) 取 $a=e^t$，则 $\\bar x=xe^t,\\bar y=ye^{2t}$，故 $\\delta x=x\\varepsilon,\\delta y=2y\\varepsilon$，$X=x\\partial_x+2y\\partial_y$，李方程 $\\frac{d\\bar x}{dt}=\\bar x,\\frac{d\\bar y}{dt}=2\\bar y$。",
+    "points": 5
+   },
+   {
+    "text": "(3) 对 $t$ 在 $0$ 处求导得 $\\delta x=y\\varepsilon,\\delta y=0$，$X=y\\partial_x$，李方程 $\\frac{d\\bar x}{dt}=\\bar y,\\frac{d\\bar y}{dt}=0$。",
+    "points": 5
+   },
+   {
+    "text": "(4) 对 $t$ 在 $0$ 处求导得 $\\delta x=x^2\\varepsilon,\\delta y=xy\\varepsilon$，$X=x^2\\partial_x+xy\\partial_y$，李方程 $\\frac{d\\bar x}{dt}=\\bar x^2,\\frac{d\\bar y}{dt}=\\bar x\\bar y$。",
+    "points": 5
+   }
+  ],
+  "answer": "(1) $\\delta x=x\\varepsilon,\\ \\delta y=0$；$X=x\\partial_x$；李方程 $\\frac{d\\bar x}{dt}=\\bar x,\\ \\frac{d\\bar y}{dt}=0$（取 $a=e^t$）。\n(2) $\\delta x=x\\varepsilon,\\ \\delta y=2y\\varepsilon$；$X=x\\partial_x+2y\\partial_y$；李方程 $\\frac{d\\bar x}{dt}=\\bar x,\\ \\frac{d\\bar y}{dt}=2\\bar y$（取 $a=e^t$）。\n(3) $\\delta x=y\\varepsilon,\\ \\delta y=0$；$X=y\\partial_x$；李方程 $\\frac{d\\bar x}{dt}=\\bar y,\\ \\frac{d\\bar y}{dt}=0$。\n(4) $\\delta x=x^2\\varepsilon,\\ \\delta y=xy\\varepsilon$；$X=x^2\\partial_x+xy\\partial_y$；李方程 $\\frac{d\\bar x}{dt}=\\bar x^2,\\ \\frac{d\\bar y}{dt}=\\bar x\\bar y$。"
+ },
+ {
+  "num": "2",
+  "sec": "习题7.4",
+  "difficulty": 1,
+  "question": "求下列生成元的不变函数：\n(1) $X=\\frac{\\partial}{\\partial y}$；\n(2) $X=y\\frac{\\partial}{\\partial x}$；\n(3) $X=x^2\\frac{\\partial}{\\partial x}+xy\\frac{\\partial}{\\partial y}$。",
+  "hints": [
+   "不变函数 $u(x,y)$ 满足 $Xu=0$。",
+   "解一阶特征方程 $\\frac{dx}{\\xi}=\\frac{dy}{\\eta}$ 得到一个基本不变量。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $Xu=u_y=0$，故 $u$ 与 $y$ 无关，基本不变量为 $x$。",
+    "points": 6
+   },
+   {
+    "text": "(2) $Xu=y u_x=0$，在 $y\\ne0$ 时 $u_x=0$，基本不变量为 $y$。",
+    "points": 6
+   },
+   {
+    "text": "(3) 特征方程 $\\frac{dx}{x^2}=\\frac{dy}{xy}$，即 $\\frac{dy}{y}=\\frac{dx}{x}$，得 $\\frac yx=C$，基本不变量为 $\\frac yx$。",
+    "points": 8
+   }
+  ],
+  "answer": "(1) 不变函数为 $u=\\Phi(x)$，基本不变量可取 $x$。\n(2) 不变函数为 $u=\\Phi(y)$，基本不变量可取 $y$。\n(3) 不变函数为 $u=\\Phi\\left(\\frac yx\\right)$，基本不变量可取 $\\frac yx$。"
+ },
+ {
+  "num": "3",
+  "sec": "习题7.4",
+  "difficulty": 1,
+  "question": "计算生成元为 $X=x\\frac{\\partial}{\\partial x}+y\\frac{\\partial}{\\partial y}$ 的典型变量。",
+  "hints": [
+   "典型变量 $(r,s)$ 应满足 $Xr=0$，$Xs=1$。",
+   "先求不变量 $r$，再取对数型变量使 $Xs=1$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $Xr=xr_x+yr_y=0$ 得特征方程 $\\frac{dx}{x}=\\frac{dy}{y}$，故可取不变量 $r=\\frac yx$。",
+    "points": 10
+   },
+   {
+    "text": "取 $s=\\ln|x|$，则 $Xs=x\\cdot\\frac1x=1$，于是 $X=\\frac{\\partial}{\\partial s}$。",
+    "points": 10
+   }
+  ],
+  "answer": "可取典型变量 $r=\\frac yx,\\quad s=\\ln|x|$（也可取 $s=\\ln|y|$）。此时 $Xr=0,\\ Xs=1$，即在新变量下 $X=\\frac{\\partial}{\\partial s}$。"
+ },
+ {
+  "num": "4",
+  "sec": "习题7.4",
+  "difficulty": 2,
+  "question": "求下列方程的对称：\n(1) $y'=F(y)$；\n(2) $y'=F\\left(\\frac yx\\right)$；\n(3) $xy'=y+F(x)$。",
+  "hints": [
+   "利用一阶方程对称的延拓判定条件。",
+   "从方程对平移、伸缩或叠加齐次解的不变性寻找生成元。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 方程不显含 $x$，故 $X_1=\\partial_x$ 是对称；又 $X_2=F(y)\\partial_y$ 也满足判定条件（$F$ 为任意函数时非平凡对称通常取这两个）。",
+    "points": 7
+   },
+   {
+    "text": "(2) 方程只依赖 $y/x$，在伸缩变换 $(x,y)\\mapsto(\\lambda x,\\lambda y)$ 下不变，故 $X=x\\partial_x+y\\partial_y$。",
+    "points": 6
+   },
+   {
+    "text": "(3) 方程为线性方程 $y'-\\frac yx=\\frac{F(x)}x$，齐次解为 $Cx$，故变换 $\\bar y=y+ax$ 保持解集不变，生成元 $X=x\\partial_y$。",
+    "points": 7
+   }
+  ],
+  "answer": "(1) 对称可取 $X_1=\\partial_x$，$X_2=F(y)\\partial_y$（以及它们的线性组合；$\\partial_x+F(y)\\partial_y$ 为沿解曲线的平凡对称）。\n(2) 对称可取 $X=x\\partial_x+y\\partial_y$。\n(3) 对称可取 $X=x\\partial_y$。"
+ },
+ {
+  "num": "5",
+  "sec": "习题7.4",
+  "difficulty": 2,
+  "question": "计算下列容许算子产生的一阶方程：\n(1) $X=l\\frac{\\partial}{\\partial x}-k\\frac{\\partial}{\\partial y}$；\n(2) $X=y\\frac{\\partial}{\\partial x}$；\n(3) $X=x\\frac{\\partial}{\\partial x}+\\frac{\\partial}{\\partial y}$；\n(4) $X=xy\\frac{\\partial}{\\partial x}+y^2\\frac{\\partial}{\\partial y}$。",
+  "hints": [
+   "生成元 $X=\\xi\\partial_x+\\eta\\partial_y$ 产生的特征轨道满足 $\\frac{dx}{\\xi}=\\frac{dy}{\\eta}$。",
+   "把轨道方程化为 $y'=f(x,y)$ 或 $\\xi y'-\\eta=0$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $\\frac{dx}{l}=\\frac{dy}{-k}$，即 $l\\,dy+k\\,dx=0$，故一阶方程为 $l y'+k=0$。",
+    "points": 5
+   },
+   {
+    "text": "(2) $\\frac{dx}{y}=\\frac{dy}{0}$，得 $dy=0$，即 $y'=0$。",
+    "points": 5
+   },
+   {
+    "text": "(3) $\\frac{dx}{x}=\\frac{dy}{1}$，得 $\\frac{dy}{dx}=\\frac1x$，即 $x y'=1$。",
+    "points": 5
+   },
+   {
+    "text": "(4) $\\frac{dx}{xy}=\\frac{dy}{y^2}$，得 $\\frac{dy}{dx}=\\frac yx$，即 $x y'=y$。",
+    "points": 5
+   }
+  ],
+  "answer": "(1) $l y'+k=0$（即 $l\\,dy+k\\,dx=0$）。\n(2) $y'=0$（即 $dy=0$）。\n(3) $x y'=1$。\n(4) $x y'=y$（即 $y'=\\frac yx$）。"
+ }
+]

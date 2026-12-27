@@ -1,0 +1,338 @@
+[
+ {
+  "num": "1",
+  "sec": "习题8.1",
+  "difficulty": 2,
+  "question": "试讨论下列微分方程边值问题的可解性并求解：\n(1) $y''=0, y(0)+y'(0)=y(1), y'(0)=y'(1)$；\n(2) $y''=x, y(0)-y(1)=1, y'(0)+y'(1)=0$。",
+  "hints": [
+   "先写出通解并逐一代入边界条件；若两个条件恒等则有无穷多解，若推出矛盾则无解。"
+  ],
+  "steps": [
+   {
+    "text": "由 $y''=0$ 得 $y=C_1x+C_2$，代入(1)的两个边界条件均成为恒等式",
+    "points": 7
+   },
+   {
+    "text": "故(1)对任意 $C_1,C_2$ 均可解，解为 $y=C_1x+C_2$",
+    "points": 6
+   },
+   {
+    "text": "由 $y''=x$ 得 $y=\\frac{x^3}{6}+C_1x+C_2$；由(2)第一式得 $C_1=-\\frac76$，第二式得 $C_1=-\\frac14$，二者矛盾",
+    "points": 7
+   }
+  ],
+  "answer": "解：\n(1) $y=C_1x+C_2$。两个边界条件分别为 $C_2+C_1=C_1+C_2$ 和 $C_1=C_1$，恒成立，故有无穷多解 $y=C_1x+C_2$（$C_1,C_2$ 任意）。\n(2) $y=\\frac{x^3}{6}+C_1x+C_2$。由 $y(0)-y(1)=1$ 得 $-\\frac16-C_1=1$，即 $C_1=-\\frac76$；由 $y'(0)+y'(1)=0$ 得 $C_1+(\\frac12+C_1)=0$，即 $C_1=-\\frac14$。矛盾，故(2)无解。"
+ },
+ {
+  "num": "2",
+  "sec": "习题8.1",
+  "difficulty": 2,
+  "question": "试判断下列边值问题的可解性并求解：\n$$y''-y'=0,\\quad y(0)=-1,\\quad y'(1)-y(1)=2.$$",
+  "hints": [
+   "先解二阶常系数齐次方程，再代入两个边界条件判断是否唯一。"
+  ],
+  "steps": [
+   {
+    "text": "特征方程为 $r(r-1)=0$，故 $y=C_1+C_2e^x$，且 $y'=C_2e^x$",
+    "points": 7
+   },
+   {
+    "text": "由 $y(0)=-1$ 得 $C_1+C_2=-1$；由 $y'(1)-y(1)=2$ 得 $-C_1=2$",
+    "points": 7
+   },
+   {
+    "text": "解得 $C_1=-2,\\ C_2=1$，故边值问题有唯一解 $y=e^x-2$",
+    "points": 6
+   }
+  ],
+  "answer": "解：$y=C_1+C_2e^x$。由 $y(0)=-1$ 得 $C_1+C_2=-1$；又 $y'(1)-y(1)=C_2e-(C_1+C_2e)=-C_1=2$，故 $C_1=-2$，$C_2=1$。所以该边值问题可解且解唯一，$y(x)=e^x-2$。"
+ },
+ {
+  "num": "3",
+  "sec": "习题8.1",
+  "difficulty": 2,
+  "question": "试用待定系数法求解边值问题：$y''-y'-2y=0,\\ y(0)=2,\\ y(+\\infty)=0$。",
+  "hints": [
+   "写出特征根，并利用 $x\\to+\\infty$ 时有界且趋于零的条件消去发散项。"
+  ],
+  "steps": [
+   {
+    "text": "特征方程为 $r^2-r-2=(r-2)(r+1)=0$，故 $y=C_1e^{2x}+C_2e^{-x}$",
+    "points": 6
+   },
+   {
+    "text": "由 $y(+\\infty)=0$ 知发散项 $e^{2x}$ 的系数必须为零，即 $C_1=0$",
+    "points": 7
+   },
+   {
+    "text": "由 $y(0)=2$ 得 $C_2=2$，所以 $y=2e^{-x}$",
+    "points": 7
+   }
+  ],
+  "answer": "解：通解为 $y=C_1e^{2x}+C_2e^{-x}$。因 $x\\to+\\infty$ 时 $e^{2x}\\to\\infty$，而 $e^{-x}\\to0$，故 $C_1=0$。再由 $y(0)=C_2=2$，得 $y(x)=2e^{-x}$。"
+ },
+ {
+  "num": "4",
+  "sec": "习题8.1",
+  "difficulty": 2,
+  "question": "求解边值问题：$y''+y=2x-\\pi,\\ y(0)=0,\\ y(\\pi)=0$。",
+  "hints": [
+   "先求齐次方程通解，再对右端一次式设一个特解；两个边界条件可能只确定一个常数。"
+  ],
+  "steps": [
+   {
+    "text": "齐次方程通解为 $A\\cos x+B\\sin x$，非齐次方程的一个特解为 $2x-\\pi$",
+    "points": 7
+   },
+   {
+    "text": "由 $y(0)=0$ 得 $A=\\pi$；代入 $y(\\pi)=0$ 后条件自动满足，$B$ 保持任意",
+    "points": 7
+   },
+   {
+    "text": "故全部解为 $y=\\pi\\cos x+B\\sin x+2x-\\pi$（$B$ 任意）",
+    "points": 6
+   }
+  ],
+  "answer": "解：$y=A\\cos x+B\\sin x+2x-\\pi$。由 $y(0)=A-\\pi=0$ 得 $A=\\pi$。又 $y(\\pi)=-A+\\pi=0$ 自动成立，故 $B$ 任意。因此边值问题有无穷多解：$$y(x)=\\pi\\cos x+B\\sin x+2x-\\pi,\\quad B\\in\\mathbb R.$$"
+ },
+ {
+  "num": "5",
+  "sec": "习题8.1",
+  "difficulty": 3,
+  "question": "对怎样的 $a$，边值问题 $y''+ay=1,\\ y(0)=0,\\ y(1)=0$ 没有解？",
+  "hints": [
+   "先找齐次 Dirichlet 问题何时有非零解，再用非齐次项与零本征函数正交的可解性条件。"
+  ],
+  "steps": [
+   {
+    "text": "齐次问题 $y''+ay=0,\\ y(0)=y(1)=0$ 有非零解当且仅当 $a=n^2\\pi^2$，零本征函数为 $\\sin n\\pi x$",
+    "points": 8
+   },
+   {
+    "text": "在这些 $a$ 下原问题可解要求 $\\int_0^1 1\\cdot\\sin n\\pi x\\,dx=0$，即 $1-\\cos n\\pi=0$，故 $n$ 必须为偶数",
+    "points": 7
+   },
+   {
+    "text": "所以无解当且仅当 $a=(2m+1)^2\\pi^2$，$m=0,1,2,\\dots$",
+    "points": 5
+   }
+  ],
+  "answer": "解：齐次问题在 $a=n^2\\pi^2$ 时有非零解 $\\sin n\\pi x$。此时非齐次问题可解的条件为 $\\int_0^1\\sin n\\pi x\\,dx=0$，即 $\\frac{1-\\cos n\\pi}{n\\pi}=0$，故 $n$ 为偶数。若 $n$ 为奇数，则无解。因此当 $$a=(2m+1)^2\\pi^2\\quad(m=0,1,2,\\dots)$$ 时边值问题没有解。"
+ },
+ {
+  "num": "1",
+  "sec": "习题8.2",
+  "difficulty": 2,
+  "question": "求边值问题 $y''=f(x),\\ y(0)=0$，当 $x\\to+\\infty$ 时有界的格林函数。",
+  "hints": [
+   "在 $x\\ne\\xi$ 时 $G''=0$；用 $G(0,\\xi)=0$、$x\\to+\\infty$ 有界以及 $x=\\xi$ 处的连续和跳跃条件确定分段表达式。"
+  ],
+  "steps": [
+   {
+    "text": "当 $x<\\xi$ 时由 $G(0,\\xi)=0$ 设 $G=Ax$；当 $x>\\xi$ 时有界性给出 $G=B$",
+    "points": 7
+   },
+   {
+    "text": "连续性给 $B=A\\xi$；导数跳跃条件 $G'_+(\\xi)-G'_-(\\xi)=1$ 给 $0-A=1$",
+    "points": 7
+   },
+   {
+    "text": "解得 $A=-1,\\ B=-\\xi$，故 $G(x,\\xi)=-x$（$0\\leqslant x\\leqslant\\xi$），$G(x,\\xi)=-\\xi$（$x\\geqslant\\xi$）",
+    "points": 6
+   }
+  ],
+  "answer": "解：格林函数满足 $G''=\\delta(x-\\xi)$，$G(0,\\xi)=0$，且对固定 $\\xi$ 关于 $x$ 有界。于是 $$G(x,\\xi)=\\begin{cases}-x,&0\\leqslant x\\leqslant\\xi,\\\\-\\xi,&x\\geqslant\\xi.\\end{cases}$$ 即 $G(x,\\xi)=-\\min(x,\\xi)$，并有 $y(x)=\\int_0^{+\\infty}G(x,\\xi)f(\\xi)\\,d\\xi$。"
+ },
+ {
+  "num": "2",
+  "sec": "习题8.2",
+  "difficulty": 3,
+  "question": "求边值问题 $y''+y=f(x),\\ y(0)=0,\\ y'(1)=0$ 的格林函数。",
+  "hints": [
+   "分别取满足左端 $G(0,\\xi)=0$ 的 $\\sin x$ 和满足右端 $G_x(1,\\xi)=0$ 的 $\\cos(1-x)$，用连续性及跳跃条件组合。"
+  ],
+  "steps": [
+   {
+    "text": "设 $G=a\\sin x$（$x<\\xi$），$G=b\\cos(1-x)$（$x>\\xi$）",
+    "points": 6
+   },
+   {
+    "text": "连续性给 $a\\sin\\xi=b\\cos(1-\\xi)$，导数跳跃给 $b\\sin(1-\\xi)-a\\cos\\xi=1$",
+    "points": 8
+   },
+   {
+    "text": "解得 $a=-\\frac{\\cos(1-\\xi)}{\\cos1}$，$b=-\\frac{\\sin\\xi}{\\cos1}$，代入即得分段表达式",
+    "points": 6
+   }
+  ],
+  "answer": "解：取左端解 $\\sin x$ 与右端解 $\\cos(1-x)$。由连续性与跳跃条件得 $$G(x,\\xi)=\\begin{cases}-\\dfrac{\\sin x\\,\\cos(1-\\xi)}{\\cos1},&0\\leqslant x\\leqslant\\xi,\\\\[4pt]-\\dfrac{\\sin\\xi\\,\\cos(1-x)}{\\cos1},&\\xi\\leqslant x\\leqslant1.\\end{cases}$$ 于是 $y(x)=\\int_0^1G(x,\\xi)f(\\xi)\\,d\\xi$。"
+ },
+ {
+  "num": "3",
+  "sec": "习题8.2",
+  "difficulty": 3,
+  "question": "求边值问题 $x^2y''+2xy'=f(x),\\ y(1)=0,\\ y'(3)=0$ 的格林函数。",
+  "hints": [
+   "先化为 $(x^2G')'=\\delta(x-\\xi)$；除源点外 $(x^2G')'=0$，再按左右边界条件分段。"
+  ],
+  "steps": [
+   {
+    "text": "方程写成 $(x^2y')'=f(x)$；当 $x\\ne\\xi$ 时 $(x^2G')'=0$，故 $G'=C/x^2$",
+    "points": 6
+   },
+   {
+    "text": "由 $G(1,\\xi)=0$ 得 $x<\\xi$ 时 $G=A(1-1/x)$；由 $G_x(3,\\xi)=0$ 得 $x>\\xi$ 时 $G=B$",
+    "points": 7
+   },
+   {
+    "text": "连续性给 $B=A(1-1/\\xi)$，跳跃条件 $\\xi^2(G'_+-G'_-)=1$ 给 $A=-1$",
+    "points": 7
+   }
+  ],
+  "answer": "解：格林函数满足 $(x^2G')'=\\delta(x-\\xi)$，$G(1,\\xi)=0$，$G_x(3,\\xi)=0$。解得 $$G(x,\\xi)=\\begin{cases}\\dfrac1x-1,&1\\leqslant x\\leqslant\\xi,\\\\[4pt]\\dfrac1\\xi-1,&\\xi\\leqslant x\\leqslant3.\\end{cases}$$ 并有 $y(x)=\\int_1^3G(x,\\xi)f(\\xi)\\,d\\xi$。"
+ },
+ {
+  "num": "4",
+  "sec": "习题8.2",
+  "difficulty": 3,
+  "question": "求边值问题 $y''+k^2y=f(x),\\ y(0)=0,\\ y'(1)=0$ 的格林函数。",
+  "hints": [
+   "若 $\\cos k\\ne0$，取左端解 $\\sin kx$ 和右端解 $\\cos k(1-x)$；由连续性及导数跳跃确定系数，注意 $k=0$ 与共振情形。"
+  ],
+  "steps": [
+   {
+    "text": "齐次解 $u=\\sin kx$ 满足 $u(0)=0$，$v=\\cos k(1-x)$ 满足 $v'(1)=0$；且 $W=uv'-u'v=-k\\cos k$",
+    "points": 7
+   },
+   {
+    "text": "当 $\\cos k\\ne0$ 时，由连续性和跳跃条件得 $G=\\frac{u(x)v(\\xi)}W$（$x\\leqslant\\xi$），$G=\\frac{u(\\xi)v(x)}W$（$x\\geqslant\\xi$）",
+    "points": 7
+   },
+   {
+    "text": "代入得 $G=-\\frac{\\sin kx\\,\\cos k(1-\\xi)}{k\\cos k}$（$x\\leqslant\\xi$），另一支为 $-\\frac{\\sin k\\xi\\,\\cos k(1-x)}{k\\cos k}$（$x\\geqslant\\xi$）；$k=0$ 时取极限 $G=-x$（$x\\leqslant\\xi$），$G=-\\xi$（$x\\geqslant\\xi$）",
+    "points": 6
+   }
+  ],
+  "answer": "解：当 $k\\ne0$ 且 $\\cos k\\ne0$ 时，$$G(x,\\xi)=\\begin{cases}-\\dfrac{\\sin kx\\,\\cos k(1-\\xi)}{k\\cos k},&0\\leqslant x\\leqslant\\xi,\\\\[4pt]-\\dfrac{\\sin k\\xi\\,\\cos k(1-x)}{k\\cos k},&\\xi\\leqslant x\\leqslant1.\\end{cases}$$ 当 $k=0$ 时由极限得 $$G(x,\\xi)=\\begin{cases}-x,&0\\leqslant x\\leqslant\\xi,\\\\-\\xi,&\\xi\\leqslant x\\leqslant1.\\end{cases}$$ 若 $\\cos k=0$，齐次边值问题有非零解，一般不存在格林函数。"
+ },
+ {
+  "num": "5",
+  "sec": "习题8.2",
+  "difficulty": 2,
+  "question": "对怎样的 $a$，存在边值问题 $y''+ay=f(x),\\ y(0)=0,\\ y(1)=0$ 的格林函数？",
+  "hints": [
+   "格林函数存在当且仅当相应齐次边值问题只有零解。"
+  ],
+  "steps": [
+   {
+    "text": "齐次问题 $y''+ay=0,\\ y(0)=y(1)=0$ 有非零解当且仅当 $a=n^2\\pi^2$，此时非零解为 $\\sin n\\pi x$",
+    "points": 10
+   },
+   {
+    "text": "当 $a\\ne n^2\\pi^2$ 时齐次问题只有零解，可用常数变易法构造格林函数",
+    "points": 5
+   },
+   {
+    "text": "故存在格林函数当且仅当 $a\\ne n^2\\pi^2$，$n=1,2,\\dots$",
+    "points": 5
+   }
+  ],
+  "answer": "解：格林函数存在当且仅当齐次边值问题 $y''+ay=0,\\ y(0)=y(1)=0$ 只有零解。该齐次问题在 $a=n^2\\pi^2$ 时有非零解 $\\sin n\\pi x$，故所求条件为 $$a\\ne n^2\\pi^2\\quad(n=1,2,3,\\dots).$$"
+ },
+ {
+  "num": "1",
+  "sec": "习题8.3",
+  "difficulty": 2,
+  "question": "试证明例4中边值问题(8.49)，(8.50)的解为 $y(x)=y_1(x)+y_2(x)$。",
+  "hints": [
+   "把边值问题写成线性算子形式，分别验证微分方程与边界条件，利用叠加原理。"
+  ],
+  "steps": [
+   {
+    "text": "将(8.49),(8.50)记为 $L[y]=f(x)$、$U_i[y]=g_i$，其中 $L,U_i$ 均为线性",
+    "points": 6
+   },
+   {
+    "text": "按例4的分解，$y_1$ 满足齐次方程及非齐次边界条件，$y_2$ 满足非齐次方程及齐次边界条件，即 $L[y_1]=0,U_i[y_1]=g_i$，$L[y_2]=f,U_i[y_2]=0$",
+    "points": 7
+   },
+   {
+    "text": "于是 $L[y_1+y_2]=f$，$U_i[y_1+y_2]=g_i$，故 $y=y_1+y_2$ 是原边值问题的解；唯一性成立时即为该解",
+    "points": 7
+   }
+  ],
+  "answer": "证明：把例4中的边值问题写成线性形式 $L[y]=f(x)$，$U_i[y]=g_i$（$i=1,2$）。由例4中 $y_1,y_2$ 的构造，$y_1$ 用于满足齐次方程与非齐次边界条件，$y_2$ 用于满足非齐次方程与齐次边界条件，即 $L[y_1]=0,\\ U_i[y_1]=g_i$，$L[y_2]=f,\\ U_i[y_2]=0$。由 $L$ 与 $U_i$ 的线性性，$$L[y_1+y_2]=L[y_1]+L[y_2]=f,$$ $$U_i[y_1+y_2]=U_i[y_1]+U_i[y_2]=g_i.$$ 因此 $y=y_1+y_2$ 满足原边值问题；若该边值问题解唯一，则它就是其解。"
+ },
+ {
+  "num": "2",
+  "sec": "习题8.3",
+  "difficulty": 2,
+  "question": "求边值问题 $y''-\\lambda y=0,\\ y'(0)=0,\\ y'(l)=0$ 的本征值和本征函数。",
+  "hints": [
+   "分 $\\lambda<0,\\lambda=0,\\lambda>0$ 讨论，利用 $y'(0)=y'(l)=0$。"
+  ],
+  "steps": [
+   {
+    "text": "$\\lambda=0$ 时 $y=C$，故 $\\lambda_0=0$，本征函数 $y_0=1$",
+    "points": 5
+   },
+   {
+    "text": "令 $\\lambda=-\\mu^2<0$，则 $y=C\\cos\\mu x$，由 $y'(l)=0$ 得 $\\sin\\mu l=0$，即 $\\mu=n\\pi/l$（$n=1,2,\\dots$）",
+    "points": 10
+   },
+   {
+    "text": "$\\lambda>0$ 时只给零解；故 $\\lambda_n=-(n\\pi/l)^2$，$y_n=\\cos(n\\pi x/l)$，$n=0,1,2,\\dots$",
+    "points": 5
+   }
+  ],
+  "answer": "解：\n(1) 当 $\\lambda=0$ 时，$y=C_1x+C_2$。由 $y'(0)=y'(l)=0$ 得 $C_1=0$，故 $\\lambda_0=0$，$y_0=1$。\n(2) 当 $\\lambda=-\\mu^2<0$ 时，$y=C_1\\cos\\mu x+C_2\\sin\\mu x$。由 $y'(0)=0$ 得 $C_2=0$，由 $y'(l)=0$ 得 $\\sin\\mu l=0$，故 $\\mu=n\\pi/l$，$n=1,2,\\dots$。\n(3) 当 $\\lambda>0$ 时仅有零解。\n因此本征值为 $$\\lambda_n=-\\left(\\frac{n\\pi}{l}\\right)^2,\\quad n=0,1,2,\\dots,$$ 对应本征函数为 $$y_n(x)=\\cos\\frac{n\\pi x}{l},\\quad n=0,1,2,\\dots.$$"
+ },
+ {
+  "num": "3",
+  "sec": "习题8.3",
+  "difficulty": 2,
+  "question": "求边值问题 $y''-\\lambda y=0,\\ y(0)=0,\\ y'(l)=0$ 的本征值和本征函数。",
+  "hints": [
+   "分 $\\lambda<0,\\lambda=0,\\lambda>0$ 讨论；非零解由 $\\cos\\mu l=0$ 产生。"
+  ],
+  "steps": [
+   {
+    "text": "$\\lambda=0$ 时由 $y(0)=0,\\ y'(l)=0$ 只得到零解",
+    "points": 4
+   },
+   {
+    "text": "令 $\\lambda=-\\mu^2<0$，则 $y=C\\sin\\mu x$，由 $y'(l)=0$ 得 $\\cos\\mu l=0$",
+    "points": 9
+   },
+   {
+    "text": "故 $\\mu=(2n+1)\\pi/(2l)$，$\\lambda_n=-\\left(\\frac{(2n+1)\\pi}{2l}\\right)^2$，$y_n=\\sin\\frac{(2n+1)\\pi x}{2l}$，$n=0,1,2,\\dots$；$\\lambda>0$ 无零解",
+    "points": 7
+   }
+  ],
+  "answer": "解：$\\lambda=0$ 时仅有零解。令 $\\lambda=-\\mu^2<0$，则 $y=C_1\\cos\\mu x+C_2\\sin\\mu x$。由 $y(0)=0$ 得 $C_1=0$，故 $y=C_2\\sin\\mu x$。再由 $y'(l)=C_2\\mu\\cos\\mu l=0$ 得 $\\cos\\mu l=0$，即 $$\\mu_n=\\frac{(2n+1)\\pi}{2l},\\quad n=0,1,2,\\dots.$$ 当 $\\lambda>0$ 时无非零解。因此 $$\\lambda_n=-\\left(\\frac{(2n+1)\\pi}{2l}\\right)^2,\\quad y_n(x)=\\sin\\frac{(2n+1)\\pi x}{2l},\\quad n=0,1,2,\\dots.$$"
+ },
+ {
+  "num": "4",
+  "sec": "习题8.3",
+  "difficulty": 3,
+  "question": "求边值问题 $x^2y''-\\lambda y=0,\\ y(1)=0,\\ y(a)=0\\ (a>1)$ 的本征值和本征函数。",
+  "hints": [
+   "令 $x=e^t$ 化为常系数方程；再消去一阶导数项化为 Dirichlet 本征值问题。"
+  ],
+  "steps": [
+   {
+    "text": "令 $x=e^t$，$Y(t)=y(e^t)$，则 $x^2y''=Y''-Y'$，方程化为 $Y''-Y'-\\lambda Y=0$，边界为 $Y(0)=Y(\\ln a)=0$",
+    "points": 6
+   },
+   {
+    "text": "令 $Y=e^{t/2}Z$，得 $Z''-(\\lambda+\\frac14)Z=0$，且 $Z(0)=Z(\\ln a)=0$",
+    "points": 7
+   },
+   {
+    "text": "非零解要求 $\\lambda+\\frac14=-\\left(\\frac{n\\pi}{\\ln a}\\right)^2$，$Z=\\sin\\frac{n\\pi t}{\\ln a}$，还原得 $\\lambda_n=-\\frac14-\\left(\\frac{n\\pi}{\\ln a}\\right)^2$，$y_n=\\sqrt{x}\\sin\\frac{n\\pi\\ln x}{\\ln a}$",
+    "points": 7
+   }
+  ],
+  "answer": "解：令 $x=e^t$，$Y(t)=y(e^t)$，则 $x^2y''=Y''-Y'$，原方程化为 $$Y''-Y'-\\lambda Y=0,\\quad Y(0)=Y(\\ln a)=0.$$ 再令 $Y=e^{t/2}Z$，得 $$Z''-\\left(\\lambda+\\frac14\\right)Z=0,\\quad Z(0)=Z(\\ln a)=0.$$ 非零解要求 $\\lambda+\\frac14=-\\left(\\frac{n\\pi}{\\ln a}\\right)^2$，且 $Z_n(t)=\\sin\\frac{n\\pi t}{\\ln a}$，$n=1,2,\\dots$。因此 $$\\lambda_n=-\\frac14-\\left(\\frac{n\\pi}{\\ln a}\\right)^2,$$ $$y_n(x)=\\sqrt{x}\\,\\sin\\left(\\frac{n\\pi\\ln x}{\\ln a}\\right),\\quad n=1,2,3,\\dots.$$"
+ }
+]

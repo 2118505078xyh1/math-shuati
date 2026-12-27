@@ -6,14 +6,14 @@
 
 ## 功能
 
-- 按科目刷题：随机 / 顺序 / 到期复习 / 错题重练 / 收藏重练；可按「全部题型 / 大题（证明·计算）/ 选择填空」筛选
+- 按科目 + 教材章节刷题：随机 / 顺序 / 到期复习 / 错题重练 / 收藏重练；可按「全部题型 / 大题（证明·计算）/ 选择填空」筛选，选中科目后可按章进一步筛选
 - 题型：单选、多选、判断、填空（自动判分）、解答/证明
 - 大题流程（重心）：看题 → 草稿纸动笔（App 内草稿自动保存）→ 逐条看思路提示 → 查看参考解答（关键步骤/评分点 + 完整推导）→ 三档自评「会了 / 半会 / 不会」
 - 间隔复习：自评后自动排期。会了 → 按 1 / 3 / 7 / 15 天升级；半会 → 降一级、1 天后重练；不会 → 重置为 1 天后并收入错题本。首页显示「今日待复习」，一键开始
 - 错题本：答错 / 自评「不会」自动收录，答对或自评「会了」自动移出；列表里显示下次复习日期
 - 收藏、答题统计（含待复习 / 已排期 / 已稳固掌握）、各科进度、最近 7 天打卡
 - 学习记录存本机 `localStorage`，支持导出 / 导入 JSON 备份
-- 题库：共 153 道——`questions.js` 60 道基础题（选择/填空/判断 + 6 道早期大题），`essay-bank.js` 93 道按官方教材章节组织的证明/计算大题（6 科全覆盖）；可在页面导入 JSON 或直接编辑题库文件
+- 题库：共 1334 道——`questions.js` 60 道基础题（选择/填空/判断 + 6 道早期大题），`essay-bank.js` 93 道按官方教材章节组织的精讲大题，`textbook-bank.js` 1181 道按 6 本官方教材章节导入的课后习题（每章连续编号、标注教材出处，含思路提示、关键步骤/评分点与参考答案）；可在页面导入 JSON 或直接编辑题库文件
 - PWA：手机「添加到主屏幕」后全屏运行、离线可用
 - 键盘快捷键：`1-4` / `A-D` 选项，`Enter` 提交 / 下一题
 
@@ -25,14 +25,18 @@ math-shuati/
 ├─ style.css             样式（移动端优先）
 ├─ app.js                全部逻辑（练习、自评、间隔复习、统计、题库管理）
 ├─ questions.js          题库：60 道概念题 + 格式说明
-├─ essay-bank.js         教材大题题库（按 6 本官方教材章节组织，含提示/评分点/参考解答）
+├─ essay-bank.js         精讲大题题库（93 道，按 6 本官方教材章节组织，含提示/评分点/参考解答）
+├─ textbook-bank.js      教材习题题库（1181 道，自动生成，按 6 本教材章节连续编号）
+├─ bank-src/             教材习题源 JSON（按书/章/批次拆分）+ manifest.json
 ├─ manifest.json         PWA 清单
 ├─ sw.js                 Service Worker（离线缓存）
 ├─ icon.svg / icons/     图标
 ├─ vendor/katex/         本地 KaTeX（公式渲染，离线可用）
 ├─ books/                官方教材 PDF（OCR 底稿，不参与网页发布）
 └─ tools/
-   ├─ check-bank.mjs     题库格式校验（同时校验 questions.js 与 essay-bank.js）
+   ├─ build-textbook-bank.mjs  由 bank-src/ 生成 textbook-bank.js
+   ├─ check-bank.mjs     题库格式校验（questions.js / essay-bank.js / textbook-bank.js）
+   ├─ check-katex.mjs    Node 下用 KaTeX 逐条校验题库公式
    └─ make-icons.ps1     重新生成 PNG 图标
 ```
 
@@ -76,7 +80,8 @@ python -m http.server 8765
 ### 方式二：直接编辑题库文件
 
 - 选择/填空/概念题：往 `questions.js` 的 `window.QUESTION_BANK` 数组里追加对象。
-- 证明/计算大题：往 `essay-bank.js` 的 `list` 数组里追加对象（按科目分块），保存后刷新页面生效。
+- 精讲大题：往 `essay-bank.js` 的 `list` 数组里追加对象（按科目分块），保存后刷新页面生效。
+- 教材习题：修改 `bank-src/<书>/<章>__p<批次>.json`（题号 `num` 需保持原书序号），再运行 `node tools/build-textbook-bank.mjs` 重新生成 `textbook-bank.js`。不要手改 `textbook-bank.js`。
 
 大题（`type: "essay"`）格式：
 
@@ -106,10 +111,12 @@ python -m http.server 8765
 - 改完运行校验：
 
 ```bash
-node tools/check-bank.mjs
+node tools/build-textbook-bank.mjs   # 改了 bank-src/ 后重建教材习题
+node tools/check-bank.mjs            # 题库格式校验
+node tools/check-katex.mjs           # 全量 KaTeX 公式校验（--new 只查教材习题）
 ```
 
-> `questions.js` 的 60 题是按常见考点整理的基础题；`essay-bank.js` 的 93 道大题按官方教材章节整理，题干多取自教材习题或标准题型，提示、评分点与解答为重新编写。`source` 已按 6 本官方教材的 OCR 目录与正文核对到章/节（部分找不到精确对应者仍标为「标准题型」）。运行 `node tools/check-bank.mjs` 可查看当前各科题量并校验格式。
+> `questions.js` 的 60 题是按常见考点整理的基础题；`essay-bank.js` 的 93 道大题按官方教材章节整理，题干多取自教材习题或标准题型，提示、评分点与解答为重新编写；`textbook-bank.js` 的 1181 道按 6 本教材实际章节导入（复变函数 253、微分几何 147、近世代数 137、常微分方程 136、计算方法 174、概率论与数理统计 334）。教材习题的提示、步骤与参考答案为批量整理，供练习核对，个别题目（尤其依赖教材配图的题）可能需要对照原书补充。运行 `node tools/check-bank.mjs` 可查看当前各科题量并校验格式。
 
 ## 数据说明
 

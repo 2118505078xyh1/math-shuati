@@ -1,0 +1,426 @@
+[
+ {
+  "num": "7",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $R$ 是有单位元的环，$I$ 是 $R$ 的理想。\n1) 证明：$M_n(I)$ 是 $M_n(R)$ 的一个理想；\n2) 证明：$M_n(R)$ 中的每个理想都具有形式 $M_n(I)$，其中 $I$ 是 $R$ 的一个理想。",
+  "hints": [
+   "按矩阵逐项运算验证理想条件。",
+   "对任意理想 $J\\subseteq M_n(R)$，用矩阵单位 $E_{ij}$ 提取其中出现的元素来构造 $I$。"
+  ],
+  "steps": [
+   {
+    "text": "1) 对 $A,B\\in M_n(I)$，其和、差仍在 $M_n(I)$；对任意 $X\\in M_n(R)$，乘积 $XA$、$AX$ 的每一项都是 $I$ 中元素的和，故仍在 $I$ 中，所以 $M_n(I)$ 是理想。",
+    "points": 8
+   },
+   {
+    "text": "2) 设 $J$ 是 $M_n(R)$ 的理想，令 $I=\\{a\\in R\\mid aE_{11}\\in J\\}$。由 $E_{11}$ 与对角矩阵的乘法可验证 $I$ 是 $R$ 的理想。",
+    "points": 6
+   },
+   {
+    "text": "若 $A=(a_{ij})\\in J$，则 $a_{ij}E_{11}=E_{1i}AE_{j1}\\in J$，故 $a_{ij}\\in I$，即 $J\\subseteq M_n(I)$；反之，若 $a\\in I$，则 $aE_{ij}=E_{i1}(aE_{11})E_{1j}\\in J$，故 $M_n(I)\\subseteq J$。所以 $J=M_n(I)$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：1) 设 $A,B\\in M_n(I)$，则 $A\\pm B$ 的每一项仍在 $I$ 中。对 $X=(x_{ij})\\in M_n(R)$，$(XA)_{ij}=\\sum_k x_{ik}a_{kj}\\in I$，$(AX)_{ij}=\\sum_k a_{ik}x_{kj}\\in I$，故 $M_n(I)$ 是 $M_n(R)$ 的理想。\n\n2) 设 $J$ 是 $M_n(R)$ 的理想，令 $I=\\{a\\in R\\mid aE_{11}\\in J\\}$。若 $a,b\\in I$，则 $(a-b)E_{11}\\in J$；对 $r\\in R$，由 $\\operatorname{diag}(r,1,\\cdots,1)(aE_{11})=raE_{11}$ 及 $(aE_{11})\\operatorname{diag}(r,1,\\cdots,1)=arE_{11}$ 知 $ra,ar\\in I$，故 $I$ 是理想。若 $A=(a_{ij})\\in J$，则 $a_{ij}E_{11}=E_{1i}AE_{j1}\\in J$，故 $a_{ij}\\in I$，于是 $J\\subseteq M_n(I)$。反之，若 $a\\in I$，则 $aE_{ij}=E_{i1}(aE_{11})E_{1j}\\in J$，故 $M_n(I)\\subseteq J$。因此 $J=M_n(I)$。"
+ },
+ {
+  "num": "8",
+  "sec": "本章习题",
+  "difficulty": 1,
+  "question": "设 $R$ 是环，$I$ 是 $R$ 的理想，证明：\n$$M_n(R)/M_n(I)\\cong M_n(R/I).$$",
+  "hints": [
+   "考虑逐项取模的自然映射。",
+   "验证它是满同态并求核。"
+  ],
+  "steps": [
+   {
+    "text": "定义 $\\varphi:M_n(R)\\to M_n(R/I)$，令 $\\varphi((a_{ij}))=(a_{ij}+I)$。",
+    "points": 8
+   },
+   {
+    "text": "按矩阵加法和乘法验证 $\\varphi$ 是环同态；对任意 $(\\bar a_{ij})\\in M_n(R/I)$，任取代表元即得原像，故满射。",
+    "points": 6
+   },
+   {
+    "text": "核为所有元素均属于 $I$ 的矩阵，即 $\\ker\\varphi=M_n(I)$，由环同态基本定理得同构。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：定义逐项取模映射\n$$\\varphi:M_n(R)\\to M_n(R/I),\\qquad (a_{ij})\\mapsto(a_{ij}+I).$$\n它保持矩阵加法和乘法，因而是环同态。显然 $\\varphi$ 是满射，且\n$$\\ker\\varphi=\\{(a_{ij})\\mid a_{ij}\\in I\\}=M_n(I).$$\n由环同态基本定理，$M_n(R)/M_n(I)\\cong M_n(R/I)$。"
+ },
+ {
+  "num": "9",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "（中国剩余定理）设 $A_1,\\cdots,A_n$ 是环 $R$ 的理想，并且对任意 $i,1\\leqslant i\\leqslant n$，有 $R^2+A_i=R$；对任意 $1\\leqslant i\\neq j\\leqslant n$，有 $A_i+A_j=R$。\n1) 证明：对任意 $k,1\\leqslant k\\leqslant n$，有 $R=A_k+\\bigcap_{i\\ne k}A_i$；\n2) 对任意给定的 $b_1,\\cdots,b_n\\in R$，存在 $b\\in R$，使得对任意 $i,1\\leqslant i\\leqslant n$，有 $b-b_i\\in A_i$；\n3) 对 2) 中 $b_1,\\cdots,b_n\\in R$，若存在 $c\\in R$，$c\\neq b$，且对任意 $i,1\\leqslant i\\leqslant n$，有 $c-b_i\\in A_i$，则 $b-c\\in\\bigcap_{i=1}^n A_i$。",
+  "hints": [
+   "在商环 $R/J$ 中利用 $A_i+A_k=R$ 与 $R^2+A_k=R$。",
+   "先由 1) 把每个 $b_i$ 分解成 $A_i$ 与交集部分，再把交集部分相加。"
+  ],
+  "steps": [
+   {
+    "text": "1) 令 $J=A_k+\\bigcap_{i\\ne k}A_i$。在商环 $S=R/J$ 中，$A_k$ 的像为 $0$；由 $A_i+A_k=R$ 知每个 $i\\ne k$ 的 $A_i$ 的像为 $S$。又由 $R^2+A_k=R$ 得 $S^2=S$。",
+    "points": 6
+   },
+   {
+    "text": "因 $\\prod_{i\\ne k}A_i\\subseteq\\bigcap_{i\\ne k}A_i\\subseteq J$，在 $S$ 中其像为 $0$；而各因子的像均为 $S$，故 $S^{n-1}=0$。当 $n\\ge2$ 时由 $S^2=S$ 得 $S=0$，故 $R=J$；$n=1$ 时显然。",
+    "points": 5
+   },
+   {
+    "text": "2) 由 1)，对每个 $i$ 写 $b_i=a_i+e_i$，其中 $a_i\\in A_i$，$e_i\\in\\bigcap_{j\\ne i}A_j$。令 $b=\\sum_{i=1}^n e_i$，则对任意 $k$，$b-b_k=\\sum_{i\\ne k}e_i-a_k\\in A_k$。",
+    "points": 5
+   },
+   {
+    "text": "3) 若 $b,c$ 均满足条件，则对每个 $i$，$b-c=(b-b_i)-(c-b_i)\\in A_i$，故 $b-c\\in\\bigcap_{i=1}^n A_i$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：1) 令 $J=A_k+\\bigcap_{i\\ne k}A_i$。当 $n=1$ 时显然。设 $n\\ge2$，在商环 $S=R/J$ 中，$A_k$ 的像为 $0$。由 $A_i+A_k=R$ 知每个 $i\\ne k$ 的 $A_i$ 的像都是 $S$；由 $R^2+A_k=R$ 知 $S^2=S$。另一方面，\n$$\\prod_{i\\ne k}A_i\\subseteq\\bigcap_{i\\ne k}A_i\\subseteq J,$$\n故在 $S$ 中 $S^{n-1}=0$。由 $S^2=S$ 可归纳得 $S^{n-1}=S$，于是 $S=0$，即 $J=R$，所以 $R=A_k+\\bigcap_{i\\ne k}A_i$。\n\n2) 由 1)，对每个 $i$ 有 $R=A_i+\\bigcap_{j\\ne i}A_j$，故可写\n$$b_i=a_i+e_i,\\qquad a_i\\in A_i,\\quad e_i\\in\\bigcap_{j\\ne i}A_j.$$\n令 $b=\\sum_{i=1}^n e_i$。对任意 $k$，当 $i\\ne k$ 时 $e_i\\in A_k$，故\n$$b-b_k=e_k+\\sum_{i\\ne k}e_i-b_k=(b_k-a_k)+\\sum_{i\\ne k}e_i-b_k=-a_k+\\sum_{i\\ne k}e_i\\in A_k.$$\n因此 $b-b_i\\in A_i$ 对所有 $i$ 成立。\n\n3) 若 $b,c$ 均满足条件，则对每个 $i$，\n$$b-c=(b-b_i)-(c-b_i)\\in A_i,$$\n故 $b-c\\in\\bigcap_{i=1}^n A_i$。"
+ },
+ {
+  "num": "10",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $m_1,\\cdots,m_n$ 是正整数，且对任意 $1\\leqslant i\\neq j\\leqslant n$，有 $(m_i,m_j)=1$。证明：如果 $b_1,\\cdots,b_n\\in\\mathbb Z$，则同余方程\n$$x\\equiv b_i\\pmod{m_i},\\qquad 1\\leqslant i\\leqslant n$$\n有整数解，并且解由模 $m=m_1\\cdots m_n$ 唯一确定。",
+  "hints": [
+   "把同余方程看作 $\\mathbb Z$ 中理想 $(m_i)$ 的中国剩余定理。",
+   "唯一性用两解之差被每个 $m_i$ 整除及两两互素。"
+  ],
+  "steps": [
+   {
+    "text": "在 $R=\\mathbb Z$ 中取 $A_i=(m_i)$。因 $(m_i,m_j)=1$，有 $A_i+A_j=\\mathbb Z$；且 $\\mathbb Z^2+(m_i)=\\mathbb Z$，满足题 9 的条件。",
+    "points": 6
+   },
+   {
+    "text": "由题 9 的 2)，存在 $x\\in\\mathbb Z$ 使 $x-b_i\\in(m_i)$，即 $x\\equiv b_i\\pmod{m_i}$。",
+    "points": 7
+   },
+   {
+    "text": "若 $x,y$ 都是解，则 $m_i\\mid x-y$ 对每个 $i$ 成立。因 $m_i$ 两两互素，$m_1\\cdots m_n\\mid x-y$，故解模 $m$ 唯一。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：在环 $\\mathbb Z$ 中取理想 $A_i=(m_i)$。由 $(m_i,m_j)=1$ 得 $A_i+A_j=\\mathbb Z$，且 $\\mathbb Z^2+(m_i)=\\mathbb Z$。由题 9 的中国剩余定理，存在 $x\\in\\mathbb Z$ 使\n$$x-b_i\\in(m_i),\\qquad i=1,\\cdots,n,$$\n即 $x\\equiv b_i\\pmod{m_i}$。若 $x,y$ 均为解，则对每个 $i$，$m_i\\mid x-y$。由于 $m_1,\\cdots,m_n$ 两两互素，故 $m_1\\cdots m_n\\mid x-y$，即解由模 $m=m_1\\cdots m_n$ 唯一确定。"
+ },
+ {
+  "num": "11",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "证明：不存在只含 $6$ 个元素的无零因子环。",
+  "hints": [
+   "加法群是 $6$ 阶交换群，必为循环群。",
+   "取加法生成元 $a$，考察非零元素 $2a,3a$ 的乘积。"
+  ],
+  "steps": [
+   {
+    "text": "设 $R$ 是 $6$ 元无零因子环。其加法群是 $6$ 阶交换群，故为循环群，取生成元 $a$，则 $a$ 的加法阶为 $6$。",
+    "points": 7
+   },
+   {
+    "text": "$2a\\neq0$、$3a\\neq0$，但 $(2a)(3a)=6a^2=(6a)a=0$。",
+    "points": 7
+   },
+   {
+    "text": "这与无零因子环中两个非零元之积非零矛盾，故不存在这样的环。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $R$ 是含 $6$ 个元素的无零因子环。其加法群是 $6$ 阶交换群，故为循环群，取加法生成元 $a$，则 $a$ 的加法阶为 $6$。于是 $2a\\neq0$，$3a\\neq0$。但\n$$(2a)(3a)=6a^2=(6a)a=0,$$\n与无零因子环中两个非零元之积非零矛盾。因此不存在只含 $6$ 个元素的无零因子环。"
+ },
+ {
+  "num": "12",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $R$ 是交换环，$M$ 为 $R$ 的极大理想，$R/M$ 不为域。证明：$(R/M)^2=0$。",
+  "hints": [
+   "商环 $S=R/M$ 是单纯交换环。",
+   "证明：若 $S^2\\neq0$，则 $S$ 有单位元且每个非零元可逆，从而是域。"
+  ],
+  "steps": [
+   {
+    "text": "记 $S=R/M$。极大理想 $M$ 使 $S$ 没有非平凡理想，即 $S$ 是单纯交换环；且 $S^2$ 是 $S$ 的理想。",
+    "points": 6
+   },
+   {
+    "text": "若 $S^2\\neq0$，则 $S^2=S$，故存在 $a\\in S$ 使 $aS\\neq0$，于是 $aS=S$。取 $e\\in S$ 使 $ae=a$，则对任意 $x=as\\in S$，有 $ex=e(as)=(ea)s=as=x$，故 $e$ 是单位元；进而每个非零 $a$ 满足 $aS=S$，故可逆，$S$ 为域。",
+    "points": 8
+   },
+   {
+    "text": "这与 $R/M$ 不为域矛盾，因此只能有 $S^2=0$，即 $(R/M)^2=0$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：记 $S=R/M$。由于 $M$ 极大，$S$ 是单纯交换环。若 $S^2\\neq0$，因 $S^2$ 是 $S$ 的理想，必有 $S^2=S$。于是存在 $a\\in S$ 使 $aS\\neq0$，从而 $aS=S$。取 $e\\in S$ 使 $ae=a$。对任意 $x\\in S$，写 $x=as$，则\n$$ex=e(as)=(ea)s=(ae)s=as=x,$$\n故 $e$ 是 $S$ 的单位元。又对任意非零 $a\\in S$，由 $aS=S$ 知存在 $b\\in S$ 使 $ab=e$，所以 $a$ 可逆。因此 $S$ 是域，与题设矛盾。故 $S^2=0$，即 $(R/M)^2=0$。"
+ },
+ {
+  "num": "13",
+  "sec": "本章习题",
+  "difficulty": 1,
+  "question": "设 $A,B$ 是环 $R$ 的理想，$P$ 是 $R$ 的素理想，$A\\cap B\\subseteq P$，证明：$A\\subseteq P$ 或 $B\\subseteq P$。",
+  "hints": [
+   "利用理想乘积 $AB$ 与素理想的定义。"
+  ],
+  "steps": [
+   {
+    "text": "由 $AB\\subseteq A\\cap B$，得 $AB\\subseteq P$。",
+    "points": 10
+   },
+   {
+    "text": "素理想 $P$ 满足：若 $AB\\subseteq P$，则 $A\\subseteq P$ 或 $B\\subseteq P$，故结论成立。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：因为 $A,B$ 都是理想，所以 $AB\\subseteq A\\cap B$。由 $A\\cap B\\subseteq P$ 得 $AB\\subseteq P$。由素理想的定义，若两个理想的乘积包含于素理想，则其中至少一个理想包含于该素理想，故 $A\\subseteq P$ 或 $B\\subseteq P$。"
+ },
+ {
+  "num": "14",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $R$ 是交换环。\n1) $P$ 是 $R$ 的素理想，$A$ 是 $R$ 的理想，$A\\cap P\\neq A$，求证：$A\\cap P$ 是 $A$ 的素理想；\n2) $P_1,\\cdots,P_r$ 是 $R$ 的素理想，$A$ 是 $R$ 的理想，且 $A\\subseteq P_1\\cup\\cdots\\cup P_r$，证明：存在 $i,1\\leqslant i\\leqslant r$，使得 $A\\subseteq P_i$。",
+  "hints": [
+   "1) 利用同构 $A/(A\\cap P)\\cong (A+P)/P$ 嵌入 $R/P$。",
+   "2) 对 $r$ 归纳，取极小反例并用素理想性质。"
+  ],
+  "steps": [
+   {
+    "text": "1) 考虑自然映射 $A\\to R/P$，其核为 $A\\cap P$，故 $A/(A\\cap P)$ 同构于 $(A+P)/P$，它是整环 $R/P$ 的子环。因此 $A/(A\\cap P)$ 无零因子；又 $A\\cap P\\neq A$，故 $A\\cap P$ 是 $A$ 的素理想。",
+    "points": 10
+   },
+   {
+    "text": "2) 对 $r$ 归纳。若 $A\\subseteq P_1\\cup\\cdots\\cup P_r$ 且不包含于任一 $P_i$，取极小 $r$，则对每个 $i$ 存在 $x_i\\in A$，使 $x_i\\in P_i$ 而 $x_i\\notin P_j\\ (j\\ne i)$。",
+    "points": 5
+   },
+   {
+    "text": "令 $x=x_1+x_2\\cdots x_r$。因 $P_1$ 素且各 $x_j\\notin P_1\\ (j\\ge2)$，故乘积 $x_2\\cdots x_r\\notin P_1$，从而 $x\\notin P_1$；对 $i\\ge2$，乘积 $\\in P_i$ 而 $x_1\\notin P_i$，故 $x\\notin P_i$。于是 $x\\in A$ 但不在任一 $P_i$，矛盾。",
+    "points": 5
+   }
+  ],
+  "answer": "解：1) 自然映射 $A\\to R/P$ 的核为 $A\\cap P$，故\n$$A/(A\\cap P)\\cong (A+P)/P\\subseteq R/P.$$\n由于 $P$ 是素理想，$R/P$ 是整环，其子环无零因子，所以 $A/(A\\cap P)$ 无零因子。又 $A\\cap P\\neq A$，故 $A\\cap P$ 是 $A$ 的素理想。\n\n2) 对 $r$ 归纳。$r=1$ 显然。若结论对 $r-1$ 成立，而 $A\\subseteq\\bigcup_{i=1}^rP_i$ 且 $A$ 不包含于任一 $P_i$，可取极小反例。于是对每个 $i$，存在\n$$x_i\\in A\\setminus\\bigcup_{j\\ne i}P_j,$$\n由 $A\\subseteq\\bigcup_{j=1}^rP_j$ 得 $x_i\\in P_i$。令\n$$x=x_1+x_2\\cdots x_r.$$\n因 $P_1$ 素且 $x_2,\\cdots,x_r\\notin P_1$，故 $x_2\\cdots x_r\\notin P_1$，而 $x_1\\in P_1$，所以 $x\\notin P_1$。对 $i\\ge2$，$x_2\\cdots x_r\\in P_i$ 且 $x_1\\notin P_i$，所以 $x\\notin P_i$。于是 $x\\in A$ 但 $x\\notin\\bigcup_{i=1}^rP_i$，矛盾。故存在 $i$ 使 $A\\subseteq P_i$。"
+ },
+ {
+  "num": "15",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "在整环 $\\mathbb Z[\\sqrt{-5}]=\\{a+b\\sqrt{-5}\\mid a,b\\in\\mathbb Z\\}$ 中，证明：$2+\\sqrt{-5}$ 是既约元，但不是素元。",
+  "hints": [
+   "用范数 $N(a+b\\sqrt{-5})=a^2+5b^2$ 判定既约性。",
+   "考察 $(2+\\sqrt{-5})(2-\\sqrt{-5})=9=3\\cdot3$ 说明它不满足素元条件。"
+  ],
+  "steps": [
+   {
+    "text": "记 $\\alpha=2+\\sqrt{-5}$，范数 $N(x+y\\sqrt{-5})=x^2+5y^2$ 可乘且取正整数值，$N(\\alpha)=9$。",
+    "points": 5
+   },
+   {
+    "text": "若 $\\alpha=\\beta\\gamma$ 且 $\\beta,\\gamma$ 均非单位，则 $N(\\beta)N(\\gamma)=9$，故 $N(\\beta)=N(\\gamma)=3$；但 $x^2+5y^2=3$ 无整数解，所以 $\\alpha$ 既约。",
+    "points": 8
+   },
+   {
+    "text": "$\\alpha(2-\\sqrt{-5})=9=3\\cdot3$，故 $\\alpha\\mid3\\cdot3$；若 $\\alpha\\mid3$，取范数得 $9=9N(x+y\\sqrt{-5})$，所以商为 $\\pm1$，但 $3\\ne\\pm\\alpha$。故 $\\alpha\\nmid3$，$\\alpha$ 不是素元。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：记 $\\alpha=2+\\sqrt{-5}$，定义范数\n$$N(a+b\\sqrt{-5})=a^2+5b^2.$$\n则 $N(xy)=N(x)N(y)$，且 $N(\\alpha)=4+5=9$。若 $\\alpha=\\beta\\gamma$ 且 $\\beta,\\gamma$ 均非单位，则 $N(\\beta),N(\\gamma)>1$ 且 $N(\\beta)N(\\gamma)=9$，故 $N(\\beta)=N(\\gamma)=3$。但方程 $x^2+5y^2=3$ 无整数解，所以 $\\alpha$ 是既约元。\n\n另一方面，\n$$\\alpha(2-\\sqrt{-5})=9=3\\cdot3,$$\n故 $\\alpha\\mid3\\cdot3$。若 $\\alpha\\mid3$，设 $3=\\alpha(x+y\\sqrt{-5})$，取范数得\n$$9=9N(x+y\\sqrt{-5}),$$\n所以 $N(x+y\\sqrt{-5})=1$，该商只能是 $\\pm1$，从而 $3=\\pm\\alpha$，矛盾。因此 $\\alpha\\nmid3$，故 $\\alpha$ 不是素元。"
+ },
+ {
+  "num": "16",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "在 $R=\\mathbb Z[\\sqrt{10}]=\\{a+b\\sqrt{10}\\mid a,b\\in\\mathbb Z\\}$ 中：\n1) 映射 $\\phi:R\\to\\mathbb Z,\\ a+b\\sqrt{10}\\mapsto (a+b\\sqrt{10})(a-b\\sqrt{10})=a^2-10b^2$，满足 $\\phi(xy)=\\phi(x)\\phi(y)$，且 $\\phi(x)=0$ 当且仅当 $x=0$；\n2) $x$ 是 $R$ 中可逆元的充要条件是 $\\phi(x)=\\pm1$；\n3) $2,4+\\sqrt{10}$ 是 $R$ 中既约元；\n4) $2,4+\\sqrt{10}$ 不是 $R$ 中素元；\n5) $R$ 中每个非零非单位的元素都可以分解成为既约元的乘积，但分解未必唯一。",
+  "hints": [
+   "利用乘法性范数 $|\\phi(x)|$ 判定单位和既约元；模 $5$ 排除 $\\phi(x)=\\pm2,\\pm3$。",
+   "非唯一分解可由 $6=2\\cdot3=(4+\\sqrt{10})(4-\\sqrt{10})$ 得到。"
+  ],
+  "steps": [
+   {
+    "text": "1) 展开乘积验证 $\\phi(xy)=\\phi(x)\\phi(y)$；$\\phi(a+b\\sqrt{10})=0$ 推出 $a^2=10b^2$，由 $\\sqrt{10}$ 无理得 $a=b=0$。2) 若 $x$ 为单位，则 $\\phi(x)\\phi(x^{-1})=1$，故 $\\phi(x)=\\pm1$；反之 $\\phi(x)=\\pm1$ 时 $x^{-1}=\\pm(a-b\\sqrt{10})\\in R$。",
+    "points": 8
+   },
+   {
+    "text": "3) 对 $x=a+b\\sqrt{10}$，$a^2\\equiv\\phi(x)\\pmod5$，而平方剩余为 $0,1,4$，故不存在 $\\phi(x)=\\pm2$ 或 $\\pm3$ 的元素。因 $\\phi(2)=4$、$\\phi(4+\\sqrt{10})=6$，它们的非单位因子分解都必须出现 $\\phi=\\pm2$ 或 $\\pm3$，故二者既约。",
+    "points": 6
+   },
+   {
+    "text": "4) $2\\mid(4+\\sqrt{10})(4-\\sqrt{10})=6$，但由范数知 $2\\nmid4\\pm\\sqrt{10}$，故 $2$ 非素元；$4+\\sqrt{10}\\mid2\\cdot3$，而 $\\phi(4+\\sqrt{10})=6$ 不整除 $\\phi(2)=4$ 或 $\\phi(3)=9$，故它不整除 $2,3$，从而非素元。",
+    "points": 3
+   },
+   {
+    "text": "5) 对 $|\\phi(x)|$ 作强归纳：若 $x$ 非既约，则 $x=yz$，$y,z$ 非单位，$|\\phi(y)|,|\\phi(z)|<|\\phi(x)|$，归纳即可分解为既约元乘积。又 $6=2\\cdot3=(4+\\sqrt{10})(4-\\sqrt{10})$，其中 $3$ 与 $4-\\sqrt{10}$ 由同样的模 $5$ 论证也是既约元，且两组因子范数不同，故分解不唯一。",
+    "points": 3
+   }
+  ],
+  "answer": "解：1) 直接展开：若 $x=a+b\\sqrt{10}$，$y=c+d\\sqrt{10}$，则\n$$\\phi(xy)=(ac+10bd)^2-10(ad+bc)^2=(a^2-10b^2)(c^2-10d^2)=\\phi(x)\\phi(y).$$\n若 $\\phi(x)=a^2-10b^2=0$，则 $a^2=10b^2$。当 $b\\ne0$ 时得 $\\sqrt{10}=|a/b|\\in\\mathbb Q$，矛盾，故 $b=0$，进而 $a=0$，即 $x=0$。\n\n2) 若 $x$ 可逆，则 $xy=1$，取 $\\phi$ 得 $\\phi(x)\\phi(y)=1$，故 $\\phi(x)=\\pm1$。反之，若 $\\phi(x)=\\pm1$，设 $x=a+b\\sqrt{10}$，则\n$$x\\cdot(\\pm(a-b\\sqrt{10}))=\\pm\\phi(x)=1,$$\n故 $x$ 可逆。\n\n3) 注意 $\\phi(a+b\\sqrt{10})=a^2-10b^2\\equiv a^2\\pmod5$，而模 $5$ 的平方剩余为 $0,1,4$，所以不存在 $\\phi(x)=\\pm2,\\pm3$ 的元素。若 $2=xy$ 且 $x,y$ 均非单位，则 $\\phi(x),\\phi(y)\\ne\\pm1$ 且 $\\phi(x)\\phi(y)=4$，只能有 $\\phi(x)=\\phi(y)=\\pm2$，不可能；故 $2$ 既约。若 $4+\\sqrt{10}=xy$ 且 $x,y$ 均非单位，则 $\\phi(x)\\phi(y)=6$，只能出现因子 $\\pm2,\\pm3$，也不可能；故 $4+\\sqrt{10}$ 既约。\n\n4) 因为\n$$(4+\\sqrt{10})(4-\\sqrt{10})=6=2\\cdot3,$$\n且 $\\phi(2)=4$ 不整除 $\\phi(4+\\sqrt{10})=6$，故 $2\\nmid4+\\sqrt{10}$，同理 $2\\nmid4-\\sqrt{10}$，所以 $2$ 不是素元。又 $\\phi(4+\\sqrt{10})=6$ 不整除 $\\phi(2)=4$ 或 $\\phi(3)=9$，故 $4+\\sqrt{10}$ 不整除 $2,3$，但它整除 $2\\cdot3$，所以也不是素元。\n\n5) 对 $|\\phi(x)|$ 作强归纳。若 $x$ 既约，结论已成立；若 $x$ 可约，写 $x=yz$，其中 $y,z$ 均为非零非单位，则 $|\\phi(y)|,|\\phi(z)|\\ge2$ 且\n$$|\\phi(y)|\\,|\\phi(z)|=|\\phi(x)|,$$\n故二者均小于 $|\\phi(x)|$，由归纳假设可分解为既约元乘积，从而 $x$ 也可。分解不唯一：由 3)、4) 的同样论证，$3$ 与 $4-\\sqrt{10}$ 也是既约元，于是\n$$6=2\\cdot3=(4+\\sqrt{10})(4-\\sqrt{10})$$\n给出两种不同的既约元分解。"
+ },
+ {
+  "num": "17",
+  "sec": "本章习题",
+  "difficulty": 1,
+  "question": "设 $n$ 为正整数，记 $M_n(K)$ 为域 $K$ 上的 $n$ 阶方阵环。求 $M_n(K)$ 的所有理想。",
+  "hints": [
+   "由第 7 题，$M_n(K)$ 的理想都形如 $M_n(I)$，其中 $I$ 是 $K$ 的理想。",
+   "域只有两个理想。"
+  ],
+  "steps": [
+   {
+    "text": "由第 7 题(2)，$M_n(K)$ 的每个理想均为 $M_n(I)$，其中 $I$ 是 $K$ 的理想。",
+    "points": 10
+   },
+   {
+    "text": "域 $K$ 的理想只有 $(0)$ 和 $K$，故 $M_n(I)$ 只有 $M_n((0))=\\{0\\}$ 与 $M_n(K)$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：由第 7 题(2)，$M_n(K)$ 的每个理想都形如 $M_n(I)$，其中 $I$ 是 $K$ 的理想。域 $K$ 只有理想 $(0)$ 和 $K$，故 $M_n(K)$ 的全部理想为\n$$\\{0\\},\\qquad M_n(K).$$\n因此 $M_n(K)$ 是单纯环。"
+ },
+ {
+  "num": "18",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "写出环 $\\mathbb Z/(15)$ 的所有自同态，并确定出其自同构群。",
+  "hints": [
+   "自同态由 $1$ 的像 $a$ 决定，且需满足 $a^2=a\\pmod{15}$。",
+   "解同余方程 $a^2\\equiv a\\pmod{15}$，再用中国剩余定理。"
+  ],
+  "steps": [
+   {
+    "text": "设 $f$ 是环自同态，令 $a=f(1)\\in\\mathbb Z/(15)$。因加法群由 $1$ 生成，$f(k)=ka$；乘法性等价于 $a^2=a$。",
+    "points": 8
+   },
+   {
+    "text": "解 $a^2\\equiv a\\pmod{15}$：模 $3$ 与模 $5$ 分别有 $a\\equiv0,1$，组合得 $a\\equiv0,1,6,10\\pmod{15}$。",
+    "points": 7
+   },
+   {
+    "text": "四个自同态为 $k\\mapsto0$、$k\\mapsto k$、$k\\mapsto6k$、$k\\mapsto10k$；其中仅 $k\\mapsto k$ 是双射，故自同构群为平凡群。",
+    "points": 5
+   }
+  ],
+  "answer": "解：设 $f$ 为 $\\mathbb Z/(15)$ 的环自同态，记 $a=f(1)$。由于加法群由 $1$ 生成，必有\n$$f(k)=ka.$$\n乘法性要求 $f(1)=f(1)^2$，即 $a^2\\equiv a\\pmod{15}$。分别模 $3$、模 $5$ 求解得 $a\\equiv0,1\\pmod3$，$a\\equiv0,1\\pmod5$，由中国剩余定理得\n$$a\\equiv0,1,6,10\\pmod{15}.$$\n故全部自同态为\n$$f_0(k)=0,\\quad f_1(k)=k,\\quad f_6(k)=6k,\\quad f_{10}(k)=10k.$$\n其中只有 $f_1$ 是双射，所以\n$$\\operatorname{Aut}(\\mathbb Z/(15))=\\{\\operatorname{id}\\},$$\n自同构群为平凡群。"
+ },
+ {
+  "num": "19",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "求高斯整环的商环 $\\mathbb Z[\\mathrm i]/(1+3\\mathrm i)$ 的所有理想。",
+  "hints": [
+   "先确定商环的结构：在商环中 $\\mathrm i=3$ 且 $10=0$。",
+   "化为 $\\mathbb Z/(10)$ 后，用对应定理列出理想。"
+  ],
+  "steps": [
+   {
+    "text": "在 $\\mathbb Z[\\mathrm i]/(1+3\\mathrm i)$ 中，由 $(1+3\\mathrm i)\\mathrm i=\\mathrm i-3$ 得 $\\mathrm i=3$，进而 $1+3\\mathrm i=10=0$。",
+    "points": 7
+   },
+   {
+    "text": "映射 $\\mathbb Z[\\mathrm i]\\to\\mathbb Z/(10),\\ a+b\\mathrm i\\mapsto a+3b\\pmod{10}$ 是满同态，核包含 $(1+3\\mathrm i)$；两者指数均为 $10$，故核等于 $(1+3\\mathrm i)$，于是商环 $\\cong\\mathbb Z/(10)$。",
+    "points": 7
+   },
+   {
+    "text": "$\\mathbb Z/(10)$ 的理想对应于 $\\mathbb Z$ 中满足 $(10)\\subseteq J$ 的理想 $J$，即 $J=(1),(2),(5),(10)$，故商环共有四个理想。",
+    "points": 6
+   }
+  ],
+  "answer": "解：在商环中，$1+3\\mathrm i=0$，且 $(1+3\\mathrm i)\\mathrm i=\\mathrm i-3=0$，故 $\\mathrm i=3$；于是 $1+3\\mathrm i=1+9=10=0$。映射\n$$\\mathbb Z[\\mathrm i]\\to\\mathbb Z/(10),\\qquad a+b\\mathrm i\\mapsto a+3b\\pmod{10}$$\n是满同态，其核包含 $(1+3\\mathrm i)$。又 $(1+3\\mathrm i)$ 在 $\\mathbb Z[\\mathrm i]$ 中的指数为 $N(1+3\\mathrm i)=10$，而上述映射的核指数也为 $10$，故核恰为 $(1+3\\mathrm i)$。因此\n$$\\mathbb Z[\\mathrm i]/(1+3\\mathrm i)\\cong\\mathbb Z/(10).$$\n$\\mathbb Z/(10)$ 的全部理想为\n$$(0),\\quad(2),\\quad(5),\\quad(1),$$\n即分别为\n$$\\{0\\},\\quad \\{0,2,4,6,8\\},\\quad \\{0,5\\},\\quad \\mathbb Z/(10).$$\n所以原商环共有这四个理想。"
+ },
+ {
+  "num": "20",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $R$ 是整环，但非域。记 $R[x]$ 为 $R$ 上的一元多项式环。证明 $R[x]$ 不是主理想整环。",
+  "hints": [
+   "取 $R$ 中非零非单位元 $a$，考虑理想 $(a,x)$。",
+   "若它为主理想，则生成元必须同时整除 $a$ 和 $x$，导出矛盾。"
+  ],
+  "steps": [
+   {
+    "text": "因 $R$ 非域且是整环，存在非零非单位元 $a\\in R$。考虑 $I=(a,x)$。",
+    "points": 6
+   },
+   {
+    "text": "若 $I=(f)$，由 $f\\mid a$ 且 $R[x]$ 为整环，$f$ 必为非零常数 $r\\in R$。",
+    "points": 7
+   },
+   {
+    "text": "又 $r=f\\in(a,x)$ 的常数项属于 $(a)$，故 $r\\in(a)$ 非单位；但 $f\\mid x$ 要求 $r$ 整除 $1$，即 $r$ 为单位，矛盾。因此 $(a,x)$ 不是主理想。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：因 $R$ 是整环但非域，存在非零非单位元 $a\\in R$。考虑理想\n$$I=(a,x)\\subseteq R[x].$$\n它是真理想：若 $1=au(x)+xv(x)$，比较常数项得 $1=au(0)$，与 $a$ 非单位矛盾。假设 $I=(f)$。由 $f\\mid a$ 及 $R[x]$ 为整环，$f$ 只能是非零常数 $r\\in R$。又 $r=f\\in I$，比较常数项知 $r\\in(a)$，故 $r$ 不是单位。另一方面，$f\\mid x$，即 $x=rg(x)$，比较 $x$ 的系数得 $r$ 整除 $1$，故 $r$ 是单位，矛盾。因此 $I=(a,x)$ 不是主理想，$R[x]$ 不是主理想整环。"
+ },
+ {
+  "num": "21",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $\\mathbb Z[x]$ 为整系数一元多项式环。求环 $\\mathbb Z[x]$ 的自同构群。",
+  "hints": [
+   "自同构必固定整数，且把 $x$ 送到一次多项式 $\\pm x+b$。",
+   "比较次数验证所有 $x\\mapsto\\pm x+b$ 都是自同构。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\sigma\\in\\operatorname{Aut}(\\mathbb Z[x])$。因 $\\sigma$ 是满射，$\\sigma(1)$ 为 $\\mathbb Z[x]$ 的乘法单位元，故 $\\sigma(1)=1$，从而 $\\sigma(n)=n$。",
+    "points": 6
+   },
+   {
+    "text": "令 $\\sigma(x)=f(x)$，其逆把 $x$ 送到 $g(x)$。由次数公式 $\\deg(g(f(x)))=\\deg g\\deg f=1$，故 $f,g$ 均为一次多项式。",
+    "points": 7
+   },
+   {
+    "text": "写 $f(x)=u x+b$，$u,b\\in\\mathbb Z$。逆仍为整系数一次多项式迫使 $u=\\pm1$；反之每个 $x\\mapsto\\pm x+b\\ (b\\in\\mathbb Z)$ 都给出自同构。故 $\\operatorname{Aut}(\\mathbb Z[x])\\cong\\mathbb Z\\rtimes C_2$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：设 $\\sigma$ 是 $\\mathbb Z[x]$ 的自同构。由于 $\\sigma$ 是满射，$\\sigma(1)$ 必为 $\\mathbb Z[x]$ 的单位且充当单位元，故 $\\sigma(1)=1$，于是 $\\sigma(n)=n$ 对所有 $n\\in\\mathbb Z$ 成立。设\n$$\\sigma(x)=f(x),\\qquad \\sigma^{-1}(x)=g(x).$$\n则 $g(f(x))=x$。比较次数得\n$$\\deg g\\cdot\\deg f=1,$$\n故 $f,g$ 都是一次多项式。写 $f(x)=ux+b$，其中 $u,b\\in\\mathbb Z$，$u\\ne0$。其逆仍须为整系数一次多项式，故 $u=\\pm1$。反过来，对任意 $b\\in\\mathbb Z$，映射\n$$x\\mapsto x+b\\quad\\text{或}\\quad x\\mapsto -x+b$$\n都给出 $\\mathbb Z[x]$ 的自同构。因此\n$$\\operatorname{Aut}(\\mathbb Z[x])=\\{x\\mapsto \\pm x+b\\mid b\\in\\mathbb Z\\}\\cong\\mathbb Z\\rtimes C_2,$$\n即无限二面体群。"
+ },
+ {
+  "num": "22",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $\\mathbb R[x]$ 为实系数一元多项式环，求证此环的极大理想之集合与上半平面 $\\{(x,y)\\mid x,y\\in\\mathbb R,\\ y\\geqslant0\\}$ 的点集之间存在一个一一对应。",
+  "hints": [
+   "$\\mathbb R[x]$ 是主理想整环，极大理想由不可约多项式生成。",
+   "实系数不可约多项式只有一次式和判别式小于零的二次式。"
+  ],
+  "steps": [
+   {
+    "text": "因 $\\mathbb R[x]$ 是主理想整环，极大理想均由不可约多项式生成（取首一生成元）。",
+    "points": 6
+   },
+   {
+    "text": "实系数不可约多项式只有两类：一次式 $x-a$；以及判别式小于 $0$ 的二次式 $x^2+px+q$，可唯一写成 $(x-a)^2+b^2$，其中 $a,b\\in\\mathbb R,b>0$。",
+    "points": 8
+   },
+   {
+    "text": "对应 $(a,0)\\mapsto(x-a)$，$(a,b)\\ (b>0)\\mapsto((x-a)^2+b^2)$，得到与上半平面的双射。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：$\\mathbb R[x]$ 是主理想整环，故其极大理想由首一不可约多项式生成。实系数不可约多项式只有两类：\n1. 一次式 $x-a$，对应上半平面的点 $(a,0)$；\n2. 判别式小于零的二次式，可唯一写成\n$$(x-a)^2+b^2,\\qquad a\\in\\mathbb R,\\ b>0,$$\n对应上半平面的点 $(a,b)$。\n\n反之，每个点 $(a,b)$（$b\\geqslant0$）按上述方式给出极大理想；由于 $\\mathbb R[x]$ 的唯一分解性，不同点给出不同首一不可约多项式，因而是不同极大理想。故\n$$(a,b)\\longmapsto\n\\begin{cases}\n(x-a),&b=0,\\\\[2mm]\n((x-a)^2+b^2),&b>0\n\\end{cases}$$\n给出上半平面与 $\\mathbb R[x]$ 的极大理想集合之间的一一对应。"
+ },
+ {
+  "num": "23",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $R$ 是整环，$F$ 是其商域。设 $P$ 是 $R$ 的一个素理想，定义 $R_P=\\{a/d\\mid a,d\\in R,\\ d\\notin P\\}$。\n1) 证明 $R_P$ 是 $F$ 的子环；\n2) 求 $R_P$ 的所有极大理想。",
+  "hints": [
+   "利用素理想补集对乘法封闭验证封闭性。",
+   "在 $R_P$ 中，不属于 $P R_P$ 的元素都可逆。"
+  ],
+  "steps": [
+   {
+    "text": "1) 若 $d,e\\notin P$，由 $P$ 素知 $de\\notin P$；于是 $\\frac ad+\\frac be=\\frac{ae+bd}{de}$、$\\frac ad\\cdot\\frac be=\\frac{ab}{de}$ 仍属于 $R_P$，且 $0,1\\in R_P$，故 $R_P$ 是 $F$ 的子环。",
+    "points": 8
+   },
+   {
+    "text": "2) 令 $M=P R_P=\\{a/d\\mid a\\in P,\\ d\\notin P\\}$。它是 $R_P$ 的真理想。",
+    "points": 6
+   },
+   {
+    "text": "若 $a/d\\notin M$，则 $a\\notin P$，于是 $d/a\\in R_P$，即 $a/d$ 可逆。因此 $M$ 包含所有非单位，是唯一极大理想。",
+    "points": 6
+   }
+  ],
+  "answer": "解：1) 若 $d,e\\notin P$，由于 $P$ 是素理想，$de\\notin P$。对任意 $a/d,b/e\\in R_P$，有\n$$\\frac ad+\\frac be=\\frac{ae+bd}{de}\\in R_P,\\qquad \\frac ad\\cdot\\frac be=\\frac{ab}{de}\\in R_P,$$\n差与负元同理。又 $0=0/1$，$1=1/1$，且 $1\\notin P$，故 $R_P$ 是 $F$ 的子环。\n\n2) 令\n$$M=P R_P=\\left\\{\\frac ad\\mid a\\in P,\\ d\\notin P\\right\\}.$$\n它是 $R_P$ 的理想。若 $1\\in M$，则存在 $a\\in P,d\\notin P$ 使 $a/d=1$，即 $a=d$，与 $a\\in P,d\\notin P$ 矛盾，故 $M$ 是真理想。若 $a/d\\notin M$，则 $a\\notin P$，从而 $d/a\\in R_P$，所以\n$$\\frac ad\\cdot\\frac da=1,$$\n即 $a/d$ 是单位。因此 $M$ 之外的元都可逆，$M$ 是 $R_P$ 的唯一极大理想。"
+ }
+]

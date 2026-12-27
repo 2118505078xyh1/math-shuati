@@ -1,0 +1,474 @@
+[
+ {
+  "num": "1（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "计算积分 $\\int_{C}(x-y+\\mathrm{i}x^{2})\\,\\mathrm{d}z$，其中积分路径 $C$ 是连接 $0$ 到 $1+\\mathrm{i}$ 的直线段。",
+  "hints": [
+   "把直线段参数化为 $z(t)=t+\\mathrm{i}t$（$0\\leqslant t\\leqslant 1$），再代入被积函数。"
+  ],
+  "steps": [
+   {
+    "text": "令 $z(t)=t+\\mathrm{i}t$，则 $x=y=t$，$\\mathrm{d}z=(1+\\mathrm{i})\\,\\mathrm{d}t$。",
+    "points": 6
+   },
+   {
+    "text": "被积函数化为 $(x-y+\\mathrm{i}x^{2})\\,\\mathrm{d}z=\\mathrm{i}t^{2}(1+\\mathrm{i})\\,\\mathrm{d}t=(-1+\\mathrm{i})t^{2}\\,\\mathrm{d}t$。",
+    "points": 8
+   },
+   {
+    "text": "积分得 $(-1+\\mathrm{i})\\int_{0}^{1}t^{2}\\,\\mathrm{d}t=\\frac{-1+\\mathrm{i}}{3}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：沿直线段 $z=t+\\mathrm{i}t$（$0\\leqslant t\\leqslant 1$），有 $x=y=t$，$\\mathrm{d}z=(1+\\mathrm{i})\\,\\mathrm{d}t$。于是 $$\\int_{C}(x-y+\\mathrm{i}x^{2})\\,\\mathrm{d}z=\\int_{0}^{1}\\mathrm{i}t^{2}(1+\\mathrm{i})\\,\\mathrm{d}t=(-1+\\mathrm{i})\\int_{0}^{1}t^{2}\\,\\mathrm{d}t=\\frac{-1+\\mathrm{i}}{3}.$$"
+ },
+ {
+  "num": "2（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "计算积分 $\\int_{-1}^{1}|z|\\,\\mathrm{d}z$，积分路径分别是：(1) 直线段；(2) 上半单位圆周；(3) 下半单位圆周。",
+  "hints": [
+   "分别把路径参数化，注意在单位圆周上 $|z|=1$。"
+  ],
+  "steps": [
+   {
+    "text": "直线段上 $z=x$，$|z|=|x|$，故 $\\int_{-1}^{1}|x|\\,\\mathrm{d}x=2\\int_{0}^{1}x\\,\\mathrm{d}x=1$。",
+    "points": 7
+   },
+   {
+    "text": "上半单位圆周上 $|z|=1$，且积分 $\\int_C\\mathrm{d}z$ 只与端点有关，故积分 $=1-(-1)=2$。",
+    "points": 7
+   },
+   {
+    "text": "下半单位圆周同样 $|z|=1$，积分仍为 $2$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) 沿实轴线段，$z=x$，$|z|=|x|$，$$\\int_{-1}^{1}|z|\\,\\mathrm{d}z=\\int_{-1}^{1}|x|\\,\\mathrm{d}x=1.$$ (2) 沿上半单位圆周，$|z|=1$，故 $$\\int_{-1}^{1}|z|\\,\\mathrm{d}z=\\int_{-1}^{1}\\mathrm{d}z=1-(-1)=2.$$ (3) 沿下半单位圆周，$|z|=1$，同理积分 $=2$。"
+ },
+ {
+  "num": "3（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "利用积分估值，证明：\n(1) $\\left|\\int_{C}(x^{2}+\\mathrm{i}y^{2})\\,\\mathrm{d}z\\right|\\leqslant 2$，其中 $C$ 是连接 $-\\mathrm{i}$ 到 $\\mathrm{i}$ 的直线段；\n(2) $\\left|\\int_{C}(x^{2}+\\mathrm{i}y^{2})\\,\\mathrm{d}z\\right|\\leqslant\\pi$，其中 $C$ 是连接 $-\\mathrm{i}$ 到 $\\mathrm{i}$ 的右半圆周。",
+  "hints": [
+   "用估值不等式 $\\left|\\int_C f\\,\\mathrm{d}z\\right|\\leqslant ML$，分别估计 $|f|$ 的最大值与路径长度 $L$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 线段上 $x=0$，$-1\\leqslant y\\leqslant 1$，故 $|x^{2}+\\mathrm{i}y^{2}|=y^{2}\\leqslant 1$，路径长 $L=2$。",
+    "points": 7
+   },
+   {
+    "text": "由 $ML$ 估值得 $\\left|\\int_{C}(x^{2}+\\mathrm{i}y^{2})\\,\\mathrm{d}z\\right|\\leqslant 1\\cdot 2=2$。",
+    "points": 3
+   },
+   {
+    "text": "(2) 右半单位圆周上 $x^{2}+y^{2}=1$，$|x^{2}+\\mathrm{i}y^{2}|\\leqslant x^{2}+y^{2}=1$，弧长 $L=\\pi$。",
+    "points": 7
+   },
+   {
+    "text": "故相应积分模不超过 $1\\cdot\\pi=\\pi$。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：(1) 在连接 $-\\mathrm{i}$ 到 $\\mathrm{i}$ 的线段上，$x=0$，$-1\\leqslant y\\leqslant 1$，于是 $$|x^{2}+\\mathrm{i}y^{2}|=y^{2}\\leqslant 1,$$ 路径长为 $2$。由积分估值不等式，$$\\left|\\int_{C}(x^{2}+\\mathrm{i}y^{2})\\,\\mathrm{d}z\\right|\\leqslant \\max_{C}|x^{2}+\\mathrm{i}y^{2}|\\cdot L\\leqslant 1\\cdot 2=2.$$ (2) 在右半单位圆周上，$x^{2}+y^{2}=1$，故 $$|x^{2}+\\mathrm{i}y^{2}|\\leqslant x^{2}+y^{2}=1,$$ 而半圆弧长为 $\\pi$，所以 $$\\left|\\int_{C}(x^{2}+\\mathrm{i}y^{2})\\,\\mathrm{d}z\\right|\\leqslant 1\\cdot\\pi=\\pi.$$"
+ },
+ {
+  "num": "4（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "不用计算，验证下列积分之值为零，其中 $C$ 均为单位圆周 $|z|=1$：\n(1) $\\int_{C}\\frac{\\mathrm{d}z}{\\cos z}$；\n(2) $\\int_{C}\\frac{\\mathrm{d}z}{z^{2}+2z+2}$；\n(3) $\\int_{C}\\frac{\\mathrm{e}^{z}\\,\\mathrm{d}z}{z^{2}+5z+6}$；\n(4) $\\int_{C}z\\cos z^{2}\\,\\mathrm{d}z$。",
+  "hints": [
+   "检查被积函数在 $|z|\\leqslant 1$ 上是否解析，或判断被积表达式是否为某个解析函数的导数。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $\\cos z$ 的零点为 $\\frac{\\pi}{2}+k\\pi$，均不在 $|z|\\leqslant 1$ 内，被积函数解析。",
+    "points": 5
+   },
+   {
+    "text": "(2)(3) 分母零点分别为 $-1\\pm\\mathrm{i}$ 与 $-2,-3$，模均大于 $1$，故在 $|z|\\leqslant 1$ 上解析。",
+    "points": 8
+   },
+   {
+    "text": "(4) $z\\cos z^{2}=\\frac{\\mathrm{d}}{\\mathrm{d}z}\\left(\\frac{1}{2}\\sin z^{2}\\right)$，原函数为整函数。",
+    "points": 4
+   },
+   {
+    "text": "由柯西积分定理，沿闭曲线 $C$ 的积分均为零。",
+    "points": 3
+   }
+  ],
+  "answer": "解：(1) $\\cos z$ 的零点为 $z=\\frac{\\pi}{2}+k\\pi$（$k\\in\\mathbb Z$），其模均大于 $1$，所以 $\\frac{1}{\\cos z}$ 在 $|z|\\leqslant 1$ 内解析，积分为零。\n(2) $z^{2}+2z+2=(z+1)^{2}+1$ 的零点为 $-1\\pm\\mathrm{i}$，模为 $\\sqrt2>1$，被积函数在 $|z|\\leqslant 1$ 内解析，积分为零。\n(3) $z^{2}+5z+6=(z+2)(z+3)$ 的零点为 $-2,-3$，均在单位圆外，被积函数在 $|z|\\leqslant 1$ 内解析，积分为零。\n(4) $z\\cos z^{2}$ 是整函数（且为 $\\frac{1}{2}\\sin z^{2}$ 的导数），由柯西积分定理，积分为零。"
+ },
+ {
+  "num": "5（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "计算：\n(1) $\\int_{-2}^{-2+\\mathrm{i}}(z+2)^{2}\\,\\mathrm{d}z$；\n(2) $\\int_{0}^{\\pi+2\\mathrm{i}}\\cos\\frac{z}{2}\\,\\mathrm{d}z$。",
+  "hints": [
+   "被积函数都是整函数，可直接用牛顿-莱布尼茨公式取原函数。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $(z+2)^{2}$ 的原函数为 $\\frac{1}{3}(z+2)^{3}$。",
+    "points": 5
+   },
+   {
+    "text": "代入上下限得 $\\frac{1}{3}[(\\mathrm{i})^{3}-0]=-\\frac{\\mathrm{i}}{3}$。",
+    "points": 5
+   },
+   {
+    "text": "(2) $\\cos\\frac{z}{2}$ 的原函数为 $2\\sin\\frac{z}{2}$。",
+    "points": 5
+   },
+   {
+    "text": "代入得 $2\\sin\\left(\\frac{\\pi}{2}+\\mathrm{i}\\right)=2\\cos\\mathrm{i}=2\\cosh 1=\\mathrm{e}+\\mathrm{e}^{-1}$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) $$\\int_{-2}^{-2+\\mathrm{i}}(z+2)^{2}\\,\\mathrm{d}z=\\left.\\frac{(z+2)^{3}}{3}\\right|_{-2}^{-2+\\mathrm{i}}=\\frac{\\mathrm{i}^{3}}{3}=-\\frac{\\mathrm{i}}{3}.$$ (2) $$\\int_{0}^{\\pi+2\\mathrm{i}}\\cos\\frac{z}{2}\\,\\mathrm{d}z=\\left.2\\sin\\frac{z}{2}\\right|_{0}^{\\pi+2\\mathrm{i}}=2\\sin\\left(\\frac{\\pi}{2}+\\mathrm{i}\\right)=2\\cos\\mathrm{i}=2\\cosh 1=\\mathrm{e}+\\mathrm{e}^{-1}.$$"
+ },
+ {
+  "num": "6（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求积分 $\\int_{0}^{2\\pi a}(2z^{2}+8z+1)\\,\\mathrm{d}z$ 之值，其中积分路径是连接 $0$ 到 $2\\pi a$ 的摆线 $$x=a(\\theta-\\sin\\theta),\\quad y=a(1-\\cos\\theta)\\quad(0\\leqslant\\theta\\leqslant2\\pi).$$",
+  "hints": [
+   "被积函数是多项式，为整函数，积分与路径无关，只取决于起点和终点。"
+  ],
+  "steps": [
+   {
+    "text": "被积函数 $2z^{2}+8z+1$ 为整函数，原函数 $F(z)=\\frac{2}{3}z^{3}+4z^{2}+z$。",
+    "points": 8
+   },
+   {
+    "text": "摆线起点 $z(0)=0$，终点 $z(2\\pi)=2\\pi a$，故积分等于 $F(2\\pi a)-F(0)$。",
+    "points": 6
+   },
+   {
+    "text": "计算得 $F(2\\pi a)=\\frac{16}{3}\\pi^{3}a^{3}+16\\pi^{2}a^{2}+2\\pi a$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：被积函数 $2z^{2}+8z+1$ 是整函数，积分与路径无关。取原函数 $$F(z)=\\frac{2}{3}z^{3}+4z^{2}+z.$$ 摆线的起点为 $z(0)=0$，终点为 $z(2\\pi)=2\\pi a$，所以 $$\\int_{0}^{2\\pi a}(2z^{2}+8z+1)\\,\\mathrm{d}z=F(2\\pi a)-F(0)=\\frac{16}{3}\\pi^{3}a^{3}+16\\pi^{2}a^{2}+2\\pi a.$$"
+ },
+ {
+  "num": "7（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "（分部积分法）设函数 $f(z),g(z)$ 在单连通区域 $D$ 内解析，$\\alpha,\\beta$ 是 $D$ 内两点。试证 $$\\int_{\\alpha}^{\\beta}f(z)g'(z)\\,\\mathrm{d}z=f(z)g(z)\\bigg|_{\\alpha}^{\\beta}-\\int_{\\alpha}^{\\beta}g(z)f'(z)\\,\\mathrm{d}z.$$",
+  "hints": [
+   "考虑乘积 $f(z)g(z)$ 的导数，并利用单连通区域内解析函数积分与路径无关。"
+  ],
+  "steps": [
+   {
+    "text": "$(fg)'=f'g+fg'$，且 $f,g$ 解析，故 $fg$ 在 $D$ 内解析。",
+    "points": 6
+   },
+   {
+    "text": "由积分与路径无关及牛顿-莱布尼茨公式，$\\int_{\\alpha}^{\\beta}(fg)'\\,\\mathrm{d}z=(fg)|_{\\alpha}^{\\beta}$。",
+    "points": 8
+   },
+   {
+    "text": "拆分并移项即得 $\\int_{\\alpha}^{\\beta}fg'\\,\\mathrm{d}z=(fg)|_{\\alpha}^{\\beta}-\\int_{\\alpha}^{\\beta}gf'\\,\\mathrm{d}z$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由于 $f,g$ 在单连通区域 $D$ 内解析，$fg$ 也在 $D$ 内解析，且 $(fg)'=f'g+fg'$。解析函数在单连通区域内的积分与路径无关，故沿 $D$ 内从 $\\alpha$ 到 $\\beta$ 的任一曲线有 $$\\int_{\\alpha}^{\\beta}(fg)'\\,\\mathrm{d}z=f(\\beta)g(\\beta)-f(\\alpha)g(\\alpha)=f(z)g(z)\\bigg|_{\\alpha}^{\\beta}.$$ 即 $$\\int_{\\alpha}^{\\beta}g(z)f'(z)\\,\\mathrm{d}z+\\int_{\\alpha}^{\\beta}f(z)g'(z)\\,\\mathrm{d}z=f(z)g(z)\\bigg|_{\\alpha}^{\\beta},$$ 移项即得所证。"
+ },
+ {
+  "num": "8（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "由积分 $\\int_{C}\\frac{\\mathrm{d}z}{z+2}$ 之值证明 $$\\int_{0}^{\\pi}\\frac{1+2\\cos\\theta}{5+4\\cos\\theta}\\,\\mathrm{d}\\theta=0,$$ 其中 $C$ 取单位圆周 $|z|=1$。",
+  "hints": [
+   "先由柯西积分定理求出 $\\int_C\\frac{\\mathrm{d}z}{z+2}=0$，再令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$ 比较所得积分的虚部。"
+  ],
+  "steps": [
+   {
+    "text": "$z=-2$ 在单位圆外，$\\frac{1}{z+2}$ 在 $|z|\\leqslant 1$ 上解析，由柯西积分定理得 $\\int_{C}\\frac{\\mathrm{d}z}{z+2}=0$。",
+    "points": 6
+   },
+   {
+    "text": "令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$（$0\\leqslant\\theta\\leqslant2\\pi$），则 $\\frac{\\mathrm{d}z}{z+2}=\\frac{-2\\sin\\theta+\\mathrm{i}(1+2\\cos\\theta)}{5+4\\cos\\theta}\\,\\mathrm{d}\\theta$。",
+    "points": 7
+   },
+   {
+    "text": "取虚部得 $\\int_{0}^{2\\pi}\\frac{1+2\\cos\\theta}{5+4\\cos\\theta}\\,\\mathrm{d}\\theta=0$；被积函数满足 $f(2\\pi-\\theta)=f(\\theta)$，故在 $[0,\\pi]$ 上的积分为总积分的一半，即为 $0$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：因为 $z=-2$ 不在 $C:|z|=1$ 内，且 $\\frac{1}{z+2}$ 在 $|z|\\leqslant 1$ 上解析，所以 $$\\int_C\\frac{\\mathrm{d}z}{z+2}=0.$$ 令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$（$0\\leqslant\\theta\\leqslant2\\pi$），则 $$\\frac{\\mathrm{d}z}{z+2}=\\frac{\\mathrm{i}\\mathrm{e}^{\\mathrm{i}\\theta}}{\\mathrm{e}^{\\mathrm{i}\\theta}+2}\\,\\mathrm{d}\\theta=\\frac{-2\\sin\\theta+\\mathrm{i}(1+2\\cos\\theta)}{5+4\\cos\\theta}\\,\\mathrm{d}\\theta.$$ 取虚部得 $$\\int_0^{2\\pi}\\frac{1+2\\cos\\theta}{5+4\\cos\\theta}\\,\\mathrm{d}\\theta=0.$$ 又该被积函数满足 $f(2\\pi-\\theta)=f(\\theta)$，故其在 $[0,\\pi]$ 与 $[\\pi,2\\pi]$ 上积分相等，从而 $$\\int_0^\\pi\\frac{1+2\\cos\\theta}{5+4\\cos\\theta}\\,\\mathrm{d}\\theta=0.$$"
+ },
+ {
+  "num": "9（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "计算（$C:|z|=2$）：\n(1) $\\int_{C}\\frac{2z^{2}-z+1}{z-1}\\,\\mathrm{d}z$；\n(2) $\\int_{C}\\frac{2z^{2}-z+1}{(z-1)^{2}}\\,\\mathrm{d}z$。",
+  "hints": [
+   "利用柯西积分公式（或留数定理），注意 $z=1$ 在圆周 $|z|=2$ 内。"
+  ],
+  "steps": [
+   {
+    "text": "将被积函数在 $z=1$ 处展开：$2z^{2}-z+1=(z-1)(2z+1)+2$。",
+    "points": 5
+   },
+   {
+    "text": "(1) $\\frac{2z^{2}-z+1}{z-1}=2z+1+\\frac{2}{z-1}$，一次多项式项积分为零，故原积分 $=2\\cdot2\\pi\\mathrm{i}=4\\pi\\mathrm{i}$。",
+    "points": 5
+   },
+   {
+    "text": "(2) 由推广的柯西积分公式，$\\int_C\\frac{\\varphi(z)}{(z-1)^2}\\,\\mathrm{d}z=2\\pi\\mathrm{i}\\varphi'(1)$，其中 $\\varphi(z)=2z^2-z+1$。",
+    "points": 5
+   },
+   {
+    "text": "$\\varphi'(z)=4z-1$，$\\varphi'(1)=3$，故积分 $=6\\pi\\mathrm{i}$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) 因 $2z^{2}-z+1=(z-1)(2z+1)+2$，所以 $$\\int_{C}\\frac{2z^{2}-z+1}{z-1}\\,\\mathrm{d}z=\\int_C\\left(2z+1+\\frac{2}{z-1}\\right)\\mathrm{d}z.$$ 由 $\\int_C z\\,\\mathrm{d}z=\\int_C1\\,\\mathrm{d}z=0$ 及柯西积分公式，得原积分 $=2\\cdot2\\pi\\mathrm{i}=4\\pi\\mathrm{i}$。\n(2) 设 $\\varphi(z)=2z^{2}-z+1$，则 $\\varphi$ 在 $C$ 内部及边界解析，由高阶柯西积分公式 $$\\int_{C}\\frac{\\varphi(z)}{(z-1)^{2}}\\,\\mathrm{d}z=2\\pi\\mathrm{i}\\,\\varphi'(1).$$ 因 $\\varphi'(z)=4z-1$，$\\varphi'(1)=3$，故积分为 $6\\pi\\mathrm{i}$。"
+ },
+ {
+  "num": "10（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "计算积分 $$\\int_{C_j}\\frac{\\sin\\frac{\\pi}{4}z}{z^{2}-1}\\,\\mathrm{d}z\\quad(j=1,2,3),$$ 其中 (1) $C_1:|z+1|=\\frac{1}{2}$；(2) $C_2:|z-1|=\\frac{1}{2}$；(3) $C_3:|z|=2$。",
+  "hints": [
+   "分母 $z^2-1=(z-1)(z+1)$，分别判断各圆周包围哪个奇点，再用柯西积分公式或留数定理。"
+  ],
+  "steps": [
+   {
+    "text": "被积函数在 $z=\\pm1$ 有简单极点。",
+    "points": 4
+   },
+   {
+    "text": "对 $C_1$ 只包围 $z=-1$，$\\operatorname{Res}_{z=-1}=\\frac{\\sin(-\\pi/4)}{-2}=\\frac{\\sqrt2}{4}$。",
+    "points": 6
+   },
+   {
+    "text": "对 $C_2$ 只包围 $z=1$，$\\operatorname{Res}_{z=1}=\\frac{\\sin(\\pi/4)}{2}=\\frac{\\sqrt2}{4}$。",
+    "points": 5
+   },
+   {
+    "text": "$C_3$ 同时包围两极点，故积分为前两者之和：$2\\pi\\mathrm{i}\\cdot\\frac{\\sqrt2}{2}=\\sqrt2\\pi\\mathrm{i}$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：$z^{2}-1=(z-1)(z+1)$。\n(1) $C_1$ 内只有极点 $z=-1$，$$\\int_{C_1}\\frac{\\sin(\\frac{\\pi}{4}z)}{z^{2}-1}\\,\\mathrm{d}z=2\\pi\\mathrm{i}\\left.\\frac{\\sin(\\frac{\\pi}{4}z)}{z-1}\\right|_{z=-1}=2\\pi\\mathrm{i}\\cdot\\frac{\\sin(-\\frac\\pi4)}{-2}=\\frac{\\sqrt2\\pi\\mathrm{i}}{2}.$$ (2) $C_2$ 内只有极点 $z=1$，$$\\int_{C_2}\\frac{\\sin(\\frac{\\pi}{4}z)}{z^{2}-1}\\,\\mathrm{d}z=2\\pi\\mathrm{i}\\left.\\frac{\\sin(\\frac{\\pi}{4}z)}{z+1}\\right|_{z=1}=2\\pi\\mathrm{i}\\cdot\\frac{\\sin\\frac\\pi4}{2}=\\frac{\\sqrt2\\pi\\mathrm{i}}{2}.$$ (3) $C_3$ 同时包围 $z=\\pm1$，故 $$\\int_{C_3}\\frac{\\sin(\\frac{\\pi}{4}z)}{z^{2}-1}\\,\\mathrm{d}z=\\frac{\\sqrt2\\pi\\mathrm{i}}{2}+\\frac{\\sqrt2\\pi\\mathrm{i}}{2}=\\sqrt2\\pi\\mathrm{i}.$$"
+ },
+ {
+  "num": "11（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求积分 $$\\int_{C}\\frac{\\mathrm{e}^{z}}{z}\\,\\mathrm{d}z\\quad(C:|z|=1),$$ 从而证明 $$\\int_{0}^{\\pi}\\mathrm{e}^{\\cos\\theta}\\cos(\\sin\\theta)\\,\\mathrm{d}\\theta=\\pi.$$",
+  "hints": [
+   "先用柯西积分公式算出原积分为 $2\\pi\\mathrm{i}$，再令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$ 比较虚部，并利用对称性。"
+  ],
+  "steps": [
+   {
+    "text": "$e^z/z$ 在单位圆内仅 $z=0$ 为简单极点，留数为 $e^0=1$，故积分 $=2\\pi\\mathrm{i}$。",
+    "points": 6
+   },
+   {
+    "text": "令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$（$0\\leqslant\\theta\\leqslant2\\pi$），则 $\\frac{\\mathrm{e}^{z}}{z}\\mathrm{d}z=\\mathrm{i}\\mathrm{e}^{\\cos\\theta}\\mathrm{e}^{\\mathrm{i}\\sin\\theta}\\mathrm{d}\\theta$，其虚部为 $\\mathrm{e}^{\\cos\\theta}\\cos(\\sin\\theta)$。",
+    "points": 7
+   },
+   {
+    "text": "比较虚部得 $\\int_0^{2\\pi}\\mathrm{e}^{\\cos\\theta}\\cos(\\sin\\theta)\\,\\mathrm{d}\\theta=2\\pi$。",
+    "points": 4
+   },
+   {
+    "text": "被积函数关于 $\\theta\\mapsto2\\pi-\\theta$ 对称，故 $\\int_0^{\\pi}=\\frac{1}{2}\\int_0^{2\\pi}=\\pi$。",
+    "points": 3
+   }
+  ],
+  "answer": "解：由柯西积分公式，$$\\int_{C}\\frac{\\mathrm{e}^{z}}{z}\\,\\mathrm{d}z=2\\pi\\mathrm{i}.$$ 令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$（$0\\leqslant\\theta\\leqslant2\\pi$），则 $$\\frac{\\mathrm{e}^{z}}{z}\\,\\mathrm{d}z=\\mathrm{i}\\,\\mathrm{e}^{\\cos\\theta}\\mathrm{e}^{\\mathrm{i}\\sin\\theta}\\,\\mathrm{d}\\theta=\\left[-\\mathrm{e}^{\\cos\\theta}\\sin(\\sin\\theta)+\\mathrm{i}\\,\\mathrm{e}^{\\cos\\theta}\\cos(\\sin\\theta)\\right]\\mathrm{d}\\theta.$$ 比较两边的虚部，得 $$\\int_0^{2\\pi}\\mathrm{e}^{\\cos\\theta}\\cos(\\sin\\theta)\\,\\mathrm{d}\\theta=2\\pi.$$ 又 $\\mathrm{e}^{\\cos(2\\pi-\\theta)}\\cos(\\sin(2\\pi-\\theta))=\\mathrm{e}^{\\cos\\theta}\\cos(\\sin\\theta)$，故在 $[\\pi,2\\pi]$ 上的积分等于在 $[0,\\pi]$ 上的积分，于是 $$\\int_0^{\\pi}\\mathrm{e}^{\\cos\\theta}\\cos(\\sin\\theta)\\,\\mathrm{d}\\theta=\\pi.$$"
+ },
+ {
+  "num": "12（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $C$ 表示圆周 $x^{2}+y^{2}=3$，$f(z)=\\int_{C}\\frac{3\\zeta^{2}+7\\zeta+1}{\\zeta-z}\\,\\mathrm{d}\\zeta$，求 $f'(1+\\mathrm{i})$。",
+  "hints": [
+   "先判断点 $1+\\mathrm{i}$ 是否在 $C$ 内，再用柯西积分公式及其导数形式（或对积分号下求导）。"
+  ],
+  "steps": [
+   {
+    "text": "$|1+\\mathrm{i}|=\\sqrt2<\\sqrt3$，故 $1+\\mathrm{i}$ 位于 $C$ 内。",
+    "points": 4
+   },
+   {
+    "text": "令 $\\varphi(\\zeta)=3\\zeta^2+7\\zeta+1$，由柯西积分公式 $f(z)=2\\pi\\mathrm{i}\\varphi(z)$（$z$ 在 $C$ 内）。",
+    "points": 7
+   },
+   {
+    "text": "求导得 $f'(z)=2\\pi\\mathrm{i}\\varphi'(z)=2\\pi\\mathrm{i}(6z+7)$。",
+    "points": 5
+   },
+   {
+    "text": "代入 $z=1+\\mathrm{i}$ 得 $f'(1+\\mathrm{i})=2\\pi\\mathrm{i}(13+6\\mathrm{i})=-12\\pi+26\\pi\\mathrm{i}$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：因为 $|1+\\mathrm{i}|=\\sqrt2<\\sqrt3$，点 $1+\\mathrm{i}$ 在圆周 $C$ 内。令 $\\varphi(\\zeta)=3\\zeta^{2}+7\\zeta+1$，由柯西积分公式，在 $C$ 内有 $$f(z)=2\\pi\\mathrm{i}\\,\\varphi(z)=2\\pi\\mathrm{i}(3z^{2}+7z+1).$$ 于是 $$f'(z)=2\\pi\\mathrm{i}(6z+7),$$ 从而 $$f'(1+\\mathrm{i})=2\\pi\\mathrm{i}(6+6\\mathrm{i}+7)=2\\pi\\mathrm{i}(13+6\\mathrm{i})=-12\\pi+26\\pi\\mathrm{i}.$$"
+ },
+ {
+  "num": "13（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $C:z=z(t)$（$\\alpha\\leqslant t\\leqslant\\beta$）为区域 $D$ 内的光滑曲线，$f(z)$ 在 $D$ 内单叶解析且 $f'(z)\\neq0$，$w=f(z)$ 将 $C$ 映成曲线 $\\Gamma$。求证 $\\Gamma$ 亦为光滑曲线。",
+  "hints": [
+   "按光滑曲线的判定条件：验证 $\\Gamma$ 是若尔当曲线且其参数导数连续且不为零。"
+  ],
+  "steps": [
+   {
+    "text": "单叶解析函数在 $D$ 内为一一映射，故 $C$ 的像 $\\Gamma$ 仍为若尔当曲线。",
+    "points": 6
+   },
+   {
+    "text": "令 $w(t)=f[z(t)]$，由链式法则 $w'(t)=f'(z(t))z'(t)$。",
+    "points": 8
+   },
+   {
+    "text": "因 $z'(t)$ 与 $f'(z(t))$ 均连续且不为零，故 $w'(t)$ 连续且 $w'(t)\\neq0$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：$C$ 为光滑曲线，因而是若尔当曲线，且 $z'(t)$ 在 $[\\alpha,\\beta]$ 上连续、$z'(t)\\neq0$。由于 $f$ 在 $D$ 内单叶解析，$f$ 在 $D$ 上是一一的连续映射，故 $\\Gamma:w=f[z(t)]$ 仍为若尔当曲线。令 $w(t)=f[z(t)]$，由链式法则 $$w'(t)=f'(z(t))z'(t).$$ 因为 $f'$ 在 $D$ 内解析从而连续，且题设 $f'(z)\\neq0$，所以 $f'(z(t))$ 连续且不为零；又 $z'(t)$ 连续且不为零，故 $w'(t)$ 在 $[\\alpha,\\beta]$ 上连续且不为零。因此 $\\Gamma$ 满足光滑曲线的定义，即为光滑曲线。"
+ },
+ {
+  "num": "14（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "在与第13题相同的假设下，证明积分换元公式 $$\\int_{\\Gamma}\\Phi(w)\\,\\mathrm{d}w=\\int_{C}\\Phi[f(z)]f'(z)\\,\\mathrm{d}z,$$ 其中 $\\Phi(w)$ 沿 $\\Gamma$ 连续。",
+  "hints": [
+   "把 $C$ 与 $\\Gamma$ 分别用参数 $t$ 表示，直接按曲线积分的定义计算。"
+  ],
+  "steps": [
+   {
+    "text": "设 $C:z=z(t)$，则 $\\Gamma:w=w(t)=f[z(t)]$，$\\alpha\\leqslant t\\leqslant\\beta$。",
+    "points": 5
+   },
+   {
+    "text": "由 $w'(t)=f'(z(t))z'(t)$，按定义 $\\int_\\Gamma\\Phi(w)\\,\\mathrm{d}w=\\int_\\alpha^\\beta\\Phi(w(t))w'(t)\\,\\mathrm{d}t$。",
+    "points": 7
+   },
+   {
+    "text": "代入 $w(t)$ 和 $w'(t)$，即得 $\\int_\\alpha^\\beta\\Phi[f(z(t))]f'(z(t))z'(t)\\,\\mathrm{d}t=\\int_C\\Phi[f(z)]f'(z)\\,\\mathrm{d}z$。",
+    "points": 8
+   }
+  ],
+  "answer": "证明：设 $C$ 的参数方程为 $z=z(t)$（$\\alpha\\leqslant t\\leqslant\\beta$），则 $\\Gamma$ 的参数方程为 $w=w(t)=f[z(t)]$。由链式法则 $$w'(t)=f'(z(t))z'(t).$$ 按第二型曲线积分的定义，$$\\int_{\\Gamma}\\Phi(w)\\,\\mathrm{d}w=\\int_{\\alpha}^{\\beta}\\Phi[w(t)]w'(t)\\,\\mathrm{d}t=\\int_{\\alpha}^{\\beta}\\Phi[f(z(t))]f'(z(t))z'(t)\\,\\mathrm{d}t=\\int_{C}\\Phi[f(z)]f'(z)\\,\\mathrm{d}z.$$ 故换元公式成立。"
+ },
+ {
+  "num": "15（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "试证下述定理（无界区域的柯西积分公式）：设 $C$ 为一简单闭曲线，$D$ 为 $C$ 之外部区域，$f(z)$ 在 $D$ 内解析，在 $D\\cup C$ 上连续，又 $\\lim_{z\\to\\infty}f(z)=A$（$A\\neq\\infty$），则 $$\\frac{1}{2\\pi\\mathrm{i}}\\int_{C^{-}}\\frac{f(\\xi)}{\\xi-z}\\,\\mathrm{d}\\xi=\\begin{cases}-A,&z\\text{ 在 }C\\text{ 的内部},\\\\ f(z)-A,&\\text{其他}.\n\\end{cases}$$ 这里 $C^{-}$ 的方向为顺时针方向，对区域 $D$ 来说是正方向。",
+  "hints": [
+   "作以原点为中心、足够大的圆周 $\\Gamma_R$ 包围 $C$，在 $C$ 与 $\\Gamma_R$ 之间的区域对 $f(\\xi)/(\\xi-z)$ 应用柯西积分公式，再令 $R\\to\\infty$ 利用 $f(\\xi)\\to A$。"
+  ],
+  "steps": [
+   {
+    "text": "取大圆周 $\\Gamma_R:|\\xi|=R$ 包围 $C$，在 $C$ 与 $\\Gamma_R$ 所围区域内对 $\\frac{f(\\xi)}{\\xi-z}$ 用柯西公式。",
+    "points": 7
+   },
+   {
+    "text": "当 $z$ 在 $C$ 外（$z\\in D$）时，由边界定向得 $f(z)=\\frac{1}{2\\pi\\mathrm{i}}\\int_{C^-}+\\frac{1}{2\\pi\\mathrm{i}}\\int_{\\Gamma_R}$。",
+    "points": 6
+   },
+   {
+    "text": "当 $R\\to\\infty$ 时，$\\int_{\\Gamma_R}\\frac{f(\\xi)}{\\xi-z}\\,\\mathrm{d}\\xi\\to2\\pi\\mathrm{i}A$，从而得 $z\\in D$ 情形 $f(z)-A$。",
+    "points": 4
+   },
+   {
+    "text": "当 $z$ 在 $C$ 内时，被积函数在环形域内解析，$C^-$ 与 $\\Gamma_R$ 上积分之和为 $0$，故 $\\int_{C^-}\\to-2\\pi\\mathrm{i}A$，即左边为 $-A$。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：取 $R$ 足够大，使圆周 $\\Gamma_R:|\\xi|=R$ 包围 $C$ 及所给点 $z$。记 $I_R=\\int_{\\Gamma_R}\\frac{f(\\xi)}{\\xi-z}\\,\\mathrm{d}\\xi$。由于 $\\lim_{\\xi\\to\\infty}f(\\xi)=A$，当 $R\\to\\infty$ 时 $f(\\xi)-A$ 在 $\\Gamma_R$ 上一致趋于 $0$，且 $$I_R-A\\int_{\\Gamma_R}\\frac{\\mathrm{d}\\xi}{\\xi-z}=\\int_{\\Gamma_R}\\frac{f(\\xi)-A}{\\xi-z}\\,\\mathrm{d}\\xi\\to0,$$ 而 $\\int_{\\Gamma_R}\\frac{\\mathrm{d}\\xi}{\\xi-z}=2\\pi\\mathrm{i}$（$z$ 在 $\\Gamma_R$ 内），故 $I_R\\to2\\pi\\mathrm{i}A$。\n若 $z\\in D$（即 $z$ 在 $C$ 外），在 $C$ 与 $\\Gamma_R$ 之间的区域内对 $f(\\xi)/(\\xi-z)$ 应用柯西积分公式，边界为 $C^-$ 和 $\\Gamma_R$，得 $$f(z)=\\frac{1}{2\\pi\\mathrm{i}}\\left(\\int_{C^-}\\frac{f(\\xi)}{\\xi-z}\\,\\mathrm{d}\\xi+I_R\\right).$$ 令 $R\\to\\infty$，即得 $\\frac{1}{2\\pi\\mathrm{i}}\\int_{C^-}\\frac{f(\\xi)}{\\xi-z}\\,\\mathrm{d}\\xi=f(z)-A$。\n若 $z$ 在 $C$ 内部，则 $f(\\xi)/(\\xi-z)$ 在 $C$ 与 $\\Gamma_R$ 之间解析，由柯西积分定理 $$\\int_{C^-}\\frac{f(\\xi)}{\\xi-z}\\,\\mathrm{d}\\xi+I_R=0.$$ 令 $R\\to\\infty$ 得 $\\int_{C^-}\\frac{f(\\xi)}{\\xi-z}\\,\\mathrm{d}\\xi=-2\\pi\\mathrm{i}A$，除以 $2\\pi\\mathrm{i}$ 即得 $-A$。定理得证。"
+ },
+ {
+  "num": "16（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "分别由下列条件求解析函数 $f(z)=u+\\mathrm{i}v$：\n(1) $u=x^{2}+xy-y^{2}$，$f(\\mathrm{i})=-1+\\mathrm{i}$；\n(2) $u=\\mathrm{e}^{x}(x\\cos y-y\\sin y)$，$f(0)=0$；\n(3) $v=\\frac{y}{x^{2}+y^{2}}$，$f(2)=0$。",
+  "hints": [
+   "利用柯西-黎曼方程由已知实部（或虚部）求另一部分，再用给定点值确定常数；也可识别常用解析函数。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 由柯西-黎曼方程，$v_y=u_x=2x+y$，$v_x=-u_y=-x+2y$，积分得 $v=2xy+\\frac{y^{2}-x^{2}}{2}+C$。",
+    "points": 6
+   },
+   {
+    "text": "由 $f(\\mathrm{i})=-1+\\mathrm{i}$ 得 $C=\\frac{1}{2}$，故 $f(z)=\\left(1-\\frac{\\mathrm{i}}{2}\\right)z^{2}+\\frac{\\mathrm{i}}{2}$。",
+    "points": 4
+   },
+   {
+    "text": "(2) 注意 $u=\\operatorname{Re}(z\\mathrm{e}^{z})$，且 $f(0)=0$，故 $f(z)=z\\mathrm{e}^{z}$。",
+    "points": 5
+   },
+   {
+    "text": "(3) $v=\\operatorname{Im}(-1/z)$，故 $f(z)=-1/z+C$；由 $f(2)=0$ 得 $C=\\frac{1}{2}$，即 $f(z)=\\frac{1}{2}-\\frac{1}{z}$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) 由柯西-黎曼方程，$v_y=u_x=2x+y$，$v_x=-u_y=-x+2y$。积分得 $$v=2xy+\\frac{y^{2}-x^{2}}{2}+C.$$ 故 $$f(z)=x^{2}+xy-y^{2}+\\mathrm{i}\\left(2xy+\\frac{y^{2}-x^{2}}{2}+C\\right)=\\left(1-\\frac{\\mathrm{i}}{2}\\right)z^{2}+\\mathrm{i}C.$$ 由 $f(\\mathrm{i})=-1+\\mathrm{i}$ 得 $C=\\frac{1}{2}$，所以 $$f(z)=\\left(1-\\frac{\\mathrm{i}}{2}\\right)z^{2}+\\frac{\\mathrm{i}}{2}.$$ \n(2) 因 $$z\\mathrm{e}^{z}=(x+\\mathrm{i}y)\\mathrm{e}^{x}(\\cos y+\\mathrm{i}\\sin y),$$ 其实部为 $\\mathrm{e}^{x}(x\\cos y-y\\sin y)=u$，故 $f(z)=z\\mathrm{e}^{z}+C$，$C$ 为纯虚常数；由 $f(0)=0$ 得 $C=0$，即 $f(z)=z\\mathrm{e}^{z}$。\n(3) 因 $$-\\frac{1}{z}=\\frac{-x+\\mathrm{i}y}{x^{2}+y^{2}},$$ 其虚部为 $\\frac{y}{x^{2}+y^{2}}=v$，故 $f(z)=-\\frac{1}{z}+C$，$C$ 为实常数。由 $f(2)=0$ 得 $-\\frac{1}{2}+C=0$，$C=\\frac{1}{2}$，所以 $$f(z)=\\frac{1}{2}-\\frac{1}{z}.$$"
+ },
+ {
+  "num": "17（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设函数 $f(z)$ 在区域 $D$ 内解析，试证：\n(1) $\\left(\\frac{\\partial^{2}}{\\partial x^{2}}+\\frac{\\partial^{2}}{\\partial y^{2}}\\right)f(z)=4\\frac{\\partial^{2}f(z)}{\\partial z\\,\\partial\\overline{z}}$；\n(2) $\\left(\\frac{\\partial^{2}}{\\partial x^{2}}+\\frac{\\partial^{2}}{\\partial y^{2}}\\right)|f(z)|^{2}=4|f'(z)|^{2}$。",
+  "hints": [
+   "用 Wirtinger 算子 $\\partial_z=\\frac{1}{2}(\\partial_x-\\mathrm{i}\\partial_y)$、$\\partial_{\\bar z}=\\frac{1}{2}(\\partial_x+\\mathrm{i}\\partial_y)$；第二问可写 $f=u+\\mathrm{i}v$ 用柯西-黎曼方程。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\partial_z=\\frac{1}{2}(\\partial_x-\\mathrm{i}\\partial_y)$、$\\partial_{\\bar z}=\\frac{1}{2}(\\partial_x+\\mathrm{i}\\partial_y)$，得 $\\partial_z\\partial_{\\bar z}=\\frac{1}{4}(\\partial_x^2+\\partial_y^2)$。",
+    "points": 6
+   },
+   {
+    "text": "故 $\\Delta f=4\\partial_z\\partial_{\\bar z}f$；又 $f$ 解析时 $\\partial_{\\bar z}f=0$，两边均为零，证得 (1)。",
+    "points": 4
+   },
+   {
+    "text": "设 $f=u+\\mathrm{i}v$，则 $|f|^2=u^2+v^2$；由 $u,v$ 调和及柯西-黎曼方程，$\\Delta(u^2+v^2)=2(|\\nabla u|^2+|\\nabla v|^2)$。",
+    "points": 6
+   },
+   {
+    "text": "而 $|\\nabla u|^2=|\\nabla v|^2=|f'|^2$，故 $\\Delta|f|^2=4|f'|^2$。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：(1) 记 $\\partial_z=\\frac{1}{2}(\\partial_x-\\mathrm{i}\\partial_y)$，$\\partial_{\\bar z}=\\frac{1}{2}(\\partial_x+\\mathrm{i}\\partial_y)$，则 $$\\partial_z\\partial_{\\bar z}=\\frac{1}{4}(\\partial_x^2+\\partial_y^2),$$ 所以 $$\\left(\\frac{\\partial^2}{\\partial x^2}+\\frac{\\partial^2}{\\partial y^2}\\right)f(z)=4\\frac{\\partial^2f(z)}{\\partial z\\,\\partial\\overline z}.$$ 这也符合解析函数的性质：$\\partial_{\\bar z}f=0$，两边均为零。\n(2) 令 $f=u+\\mathrm{i}v$，则 $u,v$ 调和，且由柯西-黎曼方程 $u_x=v_y,\\ u_y=-v_x$。于是 $$\\Delta(u^2+v^2)=2(|\\nabla u|^2+|\\nabla v|^2).$$ 又 $$|\\nabla u|^2=u_x^2+u_y^2=u_x^2+v_x^2=|f'|^2,$$ 同理 $|\\nabla v|^2=v_x^2+v_y^2=u_x^2+u_y^2=|f'|^2$。故 $$\\left(\\frac{\\partial^2}{\\partial x^2}+\\frac{\\partial^2}{\\partial y^2}\\right)|f(z)|^2=4|f'(z)|^2.$$"
+ },
+ {
+  "num": "18（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设函数 $f(z)$ 在区域 $D$ 内解析，且 $f'(z)\\neq0$，试证 $\\ln|f'(z)|$ 为区域 $D$ 内的调和函数。",
+  "hints": [
+   "令 $g(z)=f'(z)$，则 $g$ 解析且处处不为零，在每点局部可取解析对数分支 $\\log g$；$\\ln|g|=\\operatorname{Re}\\log g$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $f$ 解析得 $f'$ 在 $D$ 内解析，记 $g(z)=f'(z)$，则 $g(z)\\neq0$。",
+    "points": 5
+   },
+   {
+    "text": "对任意 $z_0\\in D$，由 $g(z_0)\\neq0$，在 $z_0$ 的某邻域内存在解析分支 $\\log g(z)$。",
+    "points": 8
+   },
+   {
+    "text": "在该邻域内 $\\ln|g(z)|=\\operatorname{Re}\\log g(z)$，而解析函数的实部是调和函数。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：令 $g(z)=f'(z)$。由于 $f$ 在 $D$ 内解析，$g$ 也在 $D$ 内解析，且题设 $g(z)\\neq0$。任取 $z_0\\in D$，因 $g(z_0)\\neq0$，在 $z_0$ 的充分小邻域内存在解析的单值分支 $\\log g(z)$（各分支相差常数 $2k\\pi\\mathrm{i}$）。于是 $$\\ln|g(z)|=\\operatorname{Re}\\log g(z).$$ 解析函数的实部是调和函数，故 $\\ln|f'(z)|=\\ln|g(z)|$ 在 $z_0$ 的邻域内调和。由 $z_0$ 的任意性，$\\ln|f'(z)|$ 在整个区域 $D$ 内调和。"
+ }
+]

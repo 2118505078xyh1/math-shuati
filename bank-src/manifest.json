@@ -1,0 +1,341 @@
+{
+ "books": {
+  "fbf": {
+   "code": "cv",
+   "subject": "复变函数",
+   "bookname": "钟玉泉《复变函数论》第五版",
+   "chapters": [
+    {
+     "key": "ch01",
+     "title": "第一章 复数与复变函数",
+     "count": 32,
+     "parts": 2
+    },
+    {
+     "key": "ch02",
+     "title": "第二章 解析函数",
+     "count": 36,
+     "parts": 2
+    },
+    {
+     "key": "ch03",
+     "title": "第三章 复变函数的积分",
+     "count": 36,
+     "parts": 2
+    },
+    {
+     "key": "ch04",
+     "title": "第四章 解析函数的幂级数表示法",
+     "count": 27,
+     "parts": 2
+    },
+    {
+     "key": "ch05",
+     "title": "第五章 洛朗展式与孤立奇点",
+     "count": 27,
+     "parts": 2
+    },
+    {
+     "key": "ch06",
+     "title": "第六章 留数理论及其应用",
+     "count": 32,
+     "parts": 2
+    },
+    {
+     "key": "ch07",
+     "title": "第七章 共形映射",
+     "count": 34,
+     "parts": 2
+    },
+    {
+     "key": "ch08",
+     "title": "第八章 解析延拓",
+     "count": 20,
+     "parts": 1
+    },
+    {
+     "key": "ch09",
+     "title": "第九章 调和函数",
+     "count": 9,
+     "parts": 1
+    }
+   ]
+  },
+  "cwfc": {
+   "code": "ode",
+   "subject": "常微分方程",
+   "bookname": "王高雄等《常微分方程》第四版",
+   "chapters": [
+    {
+     "key": "ch01",
+     "title": "第一章 绪论",
+     "count": 8,
+     "parts": 1
+    },
+    {
+     "key": "ch02",
+     "title": "第二章 一阶微分方程的初等解法",
+     "count": 32,
+     "parts": 2
+    },
+    {
+     "key": "ch03",
+     "title": "第三章 一阶微分方程的解的存在定理",
+     "count": 20,
+     "parts": 1
+    },
+    {
+     "key": "ch04",
+     "title": "第四章 高阶微分方程",
+     "count": 13,
+     "parts": 1
+    },
+    {
+     "key": "ch05",
+     "title": "第五章 线性微分方程组",
+     "count": 16,
+     "parts": 1
+    },
+    {
+     "key": "ch06",
+     "title": "第六章 非线性微分方程",
+     "count": 18,
+     "parts": 1
+    },
+    {
+     "key": "ch07",
+     "title": "第七章 一阶线性偏微分方程",
+     "count": 15,
+     "parts": 1
+    },
+    {
+     "key": "ch08",
+     "title": "第八章 边值问题",
+     "count": 14,
+     "parts": 1
+    }
+   ]
+  },
+  "wjhh": {
+   "code": "dg",
+   "subject": "微分几何",
+   "bookname": "梅向明、黄敬之《微分几何》第五版",
+   "chapters": [
+    {
+     "key": "ch01",
+     "title": "第一章 曲线论",
+     "count": 38,
+     "parts": 2
+    },
+    {
+     "key": "ch02",
+     "title": "第二章 曲面论",
+     "count": 82,
+     "parts": 4
+    },
+    {
+     "key": "ch03",
+     "title": "第三章 外微分形式和活动标架",
+     "count": 12,
+     "parts": 1
+    },
+    {
+     "key": "ch04",
+     "title": "第四章 整体微分几何初步",
+     "count": 15,
+     "parts": 1
+    }
+   ]
+  },
+  "jsds": {
+   "code": "alg",
+   "subject": "近世代数",
+   "bookname": "刘绍学《近世代数基础》第二版",
+   "chapters": [
+    {
+     "key": "ch01",
+     "title": "第一章 对称与群",
+     "count": 3,
+     "parts": 1
+    },
+    {
+     "key": "ch02",
+     "title": "第二章 群",
+     "count": 51,
+     "parts": 3
+    },
+    {
+     "key": "ch03",
+     "title": "第三章 环与域",
+     "count": 34,
+     "parts": 2
+    },
+    {
+     "key": "ch04",
+     "title": "第四章 多项式的分裂域",
+     "count": 36,
+     "parts": 2
+    },
+    {
+     "key": "ch05",
+     "title": "第五章 群论",
+     "count": 7,
+     "parts": 1
+    },
+    {
+     "key": "ch06",
+     "title": "第六章 环论与模论",
+     "count": 2,
+     "parts": 1
+    },
+    {
+     "key": "ch07",
+     "title": "第七章 域论",
+     "count": 4,
+     "parts": 1
+    },
+    {
+     "key": "ch08",
+     "title": "第八章 多元多项式环（代数几何初步）",
+     "count": 0,
+     "parts": 1
+    }
+   ]
+  },
+  "szjs": {
+   "code": "num",
+   "subject": "计算方法",
+   "bookname": "黄云清等《数值计算方法》第二版",
+   "chapters": [
+    {
+     "key": "ch01",
+     "title": "第1章 引论",
+     "count": 9,
+     "parts": 1
+    },
+    {
+     "key": "ch02",
+     "title": "第2章 函数基本逼近（一）——插值逼近",
+     "count": 32,
+     "parts": 2
+    },
+    {
+     "key": "ch03",
+     "title": "第3章 函数基本逼近（二）——最佳逼近",
+     "count": 32,
+     "parts": 2
+    },
+    {
+     "key": "ch04",
+     "title": "第4章 线性代数方程组求解",
+     "count": 32,
+     "parts": 2
+    },
+    {
+     "key": "ch05",
+     "title": "第5章 非线性方程的数值解法",
+     "count": 18,
+     "parts": 1
+    },
+    {
+     "key": "ch06",
+     "title": "第6章 矩阵特征值问题的解法",
+     "count": 20,
+     "parts": 1
+    },
+    {
+     "key": "ch07",
+     "title": "第7章 常微分方程数值解法",
+     "count": 15,
+     "parts": 1
+    },
+    {
+     "key": "ch08",
+     "title": "第8章 Monte Carlo 方法简介",
+     "count": 7,
+     "parts": 1
+    },
+    {
+     "key": "ch09",
+     "title": "第9章 最优化方法",
+     "count": 9,
+     "parts": 1
+    }
+   ]
+  },
+  "gltj_1": {
+   "code": "prob",
+   "subject": "概率论与数理统计",
+   "bookname": "邓集贤等《概率论及数理统计》第四版（上册）",
+   "chapters": [
+    {
+     "key": "ch01",
+     "title": "上册 第一章 随机事件和概率",
+     "count": 67,
+     "parts": 4
+    },
+    {
+     "key": "ch02",
+     "title": "上册 第二章 随机变量及其分布函数",
+     "count": 51,
+     "parts": 3
+    },
+    {
+     "key": "ch03",
+     "title": "上册 第三章 随机变量的数字特征",
+     "count": 61,
+     "parts": 3
+    },
+    {
+     "key": "ch04",
+     "title": "上册 第四章 特征函数与母函数",
+     "count": 45,
+     "parts": 3
+    },
+    {
+     "key": "ch05",
+     "title": "上册 第五章 极限定理",
+     "count": 23,
+     "parts": 2
+    }
+   ]
+  },
+  "gltj_2": {
+   "code": "prob",
+   "subject": "概率论与数理统计",
+   "bookname": "邓集贤等《概率论及数理统计》第四版（下册）",
+   "chapters": [
+    {
+     "key": "ch06",
+     "title": "下册 第六章 数理统计的基本概念",
+     "count": 16,
+     "parts": 1
+    },
+    {
+     "key": "ch07",
+     "title": "下册 第七章 参数估计",
+     "count": 20,
+     "parts": 1
+    },
+    {
+     "key": "ch08",
+     "title": "下册 第八章 假设检验",
+     "count": 18,
+     "parts": 1
+    },
+    {
+     "key": "ch09",
+     "title": "下册 第九章 回归分析与方差分析",
+     "count": 15,
+     "parts": 1
+    },
+    {
+     "key": "ch10",
+     "title": "下册 第十章 统计决策及贝叶斯统计",
+     "count": 18,
+     "parts": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,458 @@
+[
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明：球面 $\\boldsymbol r=(a\\cos u\\cos v,\\ a\\cos u\\sin v,\\ a\\sin u)$ 上曲线的测地曲率 $k_g=\\frac{\\mathrm{d}\\theta}{\\mathrm{d}s}-\\sin u\\frac{\\mathrm{d}v}{\\mathrm{d}s}$，其中 $\\theta$ 表示曲线与经线的交角。",
+  "hints": [
+   "写出球面的第一基本形式，取沿经线和纬线方向的单位正交标架，再用正交坐标下的测地曲率公式。"
+  ],
+  "steps": [
+   {
+    "text": "球面的第一基本形式为 $\\mathrm{d}s^2=a^2\\mathrm{d}u^2+a^2\\cos^2u\\,\\mathrm{d}v^2$。令 $e_1=\\boldsymbol r_u/a$，$e_2=\\boldsymbol r_v/(a\\cos u)$，则 $\\cos\\theta=a\\frac{\\mathrm{d}u}{\\mathrm{d}s}$，$\\sin\\theta=a\\cos u\\frac{\\mathrm{d}v}{\\mathrm{d}s}$。",
+    "points": 6
+   },
+   {
+    "text": "对正交标架计算联络系数，得 $\\langle\\nabla_{e_2}e_1,e_2\\rangle=\\frac{G_u}{2\\sqrt E\\,G}=-\\frac{\\sin u}{a\\cos u}$，而 $\\langle\\nabla_{e_1}e_1,e_2\\rangle=0$。",
+    "points": 7
+   },
+   {
+    "text": "由 $T=\\cos\\theta e_1+\\sin\\theta e_2$ 得 $k_g=\\frac{\\mathrm{d}\\theta}{\\mathrm{d}s}+\\langle\\nabla_{e_2}e_1,e_2\\rangle\\sin\\theta$，代入 $\\sin\\theta=a\\cos u\\frac{\\mathrm{d}v}{\\mathrm{d}s}$ 即得结论。",
+    "points": 7
+   }
+  ],
+  "answer": "解：球面的第一基本形式为 $\\mathrm{d}s^2=a^2\\mathrm{d}u^2+a^2\\cos^2u\\,\\mathrm{d}v^2$。经线为 $v=$ 常数，故取单位正交标架 $e_1=\\boldsymbol r_u/a$，$e_2=\\boldsymbol r_v/(a\\cos u)$。设曲线切向量为 $T=\\cos\\theta e_1+\\sin\\theta e_2$，其中 $\\theta$ 为曲线与经线的交角，于是 $\\cos\\theta=a\\frac{\\mathrm{d}u}{\\mathrm{d}s}$，$\\sin\\theta=a\\cos u\\frac{\\mathrm{d}v}{\\mathrm{d}s}$。在正交标架下计算得 $\\langle\\nabla_{e_2}e_1,e_2\\rangle=\\frac{G_u}{2\\sqrt E\\,G}=-\\frac{\\sin u}{a\\cos u}$，且 $\\langle\\nabla_{e_1}e_1,e_2\\rangle=0$。因此 $k_g=\\frac{\\mathrm{d}\\theta}{\\mathrm{d}s}+\\langle\\nabla_{e_2}e_1,e_2\\rangle\\sin\\theta=\\frac{\\mathrm{d}\\theta}{\\mathrm{d}s}-\\sin u\\frac{\\mathrm{d}v}{\\mathrm{d}s}$。"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求位于半径为 $R$ 的球面上半径为 $a$ 的圆的测地曲率。",
+  "hints": [
+   "把该圆看作球面上的纬圆，利用球面上曲线的测地曲率公式。"
+  ],
+  "steps": [
+   {
+    "text": "设该圆所在纬线的纬度为 $u$，则其作为空间圆的半径为 $a=R\\cos u$，故 $\\sin u=\\frac{\\sqrt{R^2-a^2}}{R}$。",
+    "points": 7
+   },
+   {
+    "text": "纬线 $u=$ 常数上 $\\theta=\\frac{\\pi}{2}$，且 $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}s}=0$，$\\frac{\\mathrm{d}v}{\\mathrm{d}s}=\\frac{1}{R\\cos u}$。",
+    "points": 7
+   },
+   {
+    "text": "代入球面公式得 $k_g=-\\frac{\\sin u}{R\\cos u}$，故其绝对值为 $|k_g|=\\frac{\\sqrt{R^2-a^2}}{Ra}$；当 $a=R$ 时为 0。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设该圆是球面上纬度 $u$ 的纬圆，则其空间半径为 $a=R\\cos u$，从而 $\\sin u=\\frac{\\sqrt{R^2-a^2}}{R}$。纬圆与经线交角恒为 $\\frac{\\pi}{2}$，由球面测地曲率公式 $k_g=\\frac{\\mathrm{d}\\theta}{\\mathrm{d}s}-\\sin u\\frac{\\mathrm{d}v}{\\mathrm{d}s}$ 得 $k_g=-\\frac{\\sin u}{R\\cos u}$（符号随定向而变）。因此 $|k_g|=\\frac{\\sqrt{R^2-a^2}}{Ra}$。特别地，当 $a=R$ 时为大圆，$k_g=0$。"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求位于正螺面 $x=u\\cos v,\\ y=u\\sin v,\\ z=av$ 上的圆柱螺线 $x=u_0\\cos v,\\ y=u_0\\sin v,\\ z=av$（$u_0$ 为常数）的测地曲率。",
+  "hints": [
+   "先求正螺面的第一基本形式，该螺线是 $u=u_0$ 的坐标曲线，可用正交坐标的测地曲率公式。"
+  ],
+  "steps": [
+   {
+    "text": "正螺面的参数为 $\\boldsymbol r(u,v)=(u\\cos v,u\\sin v,av)$，第一基本形式为 $\\mathrm{d}s^2=\\mathrm{d}u^2+(u^2+a^2)\\mathrm{d}v^2$，故 $E=1,F=0,G=u^2+a^2$。",
+    "points": 5
+   },
+   {
+    "text": "所给螺线为 $u=u_0$，其切向量沿 $v$-曲线方向，与 $u$-曲线正交，故 $\\theta=\\frac{\\pi}{2}$，$\\frac{\\mathrm{d}\\theta}{\\mathrm{d}s}=0$。",
+    "points": 7
+   },
+   {
+    "text": "代入公式 $k_g=\\frac{\\mathrm{d}\\theta}{\\mathrm{d}s}+\\frac{G_u}{2\\sqrt E\\,G}\\sin\\theta$，得 $k_g=\\frac{u_0}{u_0^2+a^2}$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：正螺面 $\\boldsymbol r(u,v)=(u\\cos v,u\\sin v,av)$ 的第一基本形式为 $\\mathrm{d}s^2=\\mathrm{d}u^2+(u^2+a^2)\\mathrm{d}v^2$。曲线 $u=u_0$ 是 $v$-曲线，与 $u$-曲线正交，故 $\\theta=\\frac{\\pi}{2}$，$\\frac{\\mathrm{d}\\theta}{\\mathrm{d}s}=0$。于是 $k_g=\\frac{G_u}{2\\sqrt E\\,G}\\sin\\theta=\\frac{2u_0}{2(u_0^2+a^2)}=\\frac{u_0}{u_0^2+a^2}$。因此该圆柱螺线的测地曲率绝对值为 $\\frac{|u_0|}{u_0^2+a^2}$，符号随曲线定向和曲面法向选取而变。"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设曲面 $S$ 上曲率线 $(C)$，$(C)$ 上的点 $P$ 不是 $S$ 的抛物点。证明：$(C)$ 在点 $P$ 的测地曲率的绝对值等于在 $S$ 的球面映射下 $(C)$ 的像在对应点的测地曲率与 $(C)$ 在点 $P$ 的法曲率之积的绝对值。",
+  "hints": [
+   "沿曲率线取主方向，比较原曲线与高斯映射像的弧长参数及曲率向量。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\alpha(s)$ 为沿曲率线的单位速度参数化，主曲率即法曲率 $k_n=k_1\\neq0$。由 Weingarten 公式 $N'(s)=-k_1T$，球面映射像 $\\beta=N$ 的弧长参数满足 $\\mathrm{d}s^*=|k_1|\\mathrm{d}s$。",
+    "points": 7
+   },
+   {
+    "text": "像曲线的单位切向量为 $T^*=-\\operatorname{sgn}(k_1)T$，故 $\\frac{\\mathrm{d}T^*}{\\mathrm{d}s^*}=-\\frac1{k_1}T'$。",
+    "points": 6
+   },
+   {
+    "text": "像在单位球面上的测地曲率向量是 $\\frac{\\mathrm{d}T^*}{\\mathrm{d}s^*}$ 关于球面法向 $N$ 的切向分量，即 $-\\frac1{k_1}(T'-\\langle T',N\\rangle N)$，其模为 $|k_g|/|k_1|$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：沿曲率线 $(C)$ 取单位速度参数 $s$，设对应主曲率为 $k_1=k_n\\neq0$（$P$ 非抛物点）。球面映射像为 $\\beta(s)=N(s)$，由 Weingarten 公式 $N'(s)=-k_1T$，故像曲线的弧长为 $\\mathrm{d}s^*=|k_1|\\mathrm{d}s$，单位切向量 $T^*=-\\operatorname{sgn}(k_1)T$。于是 $\\frac{\\mathrm{d}T^*}{\\mathrm{d}s^*}=-\\frac1{k_1}T'$。像曲线在单位球面上的测地曲率向量等于该向量去掉沿球面法向 $N$ 的分量，即 $-\\frac1{k_1}(T'-\\langle T',N\\rangle N)$。而 $\\langle T',N\\rangle=k_n=k_1$，且 $T'-\\langle T',N\\rangle N$ 的模就是原曲线的测地曲率绝对值 $|k_g|$。故像曲线的测地曲率绝对值为 $\\frac{|k_g|}{|k_n|}$，即 $|k_g|=|k_n|\\cdot|k_g^*|$。"
+ },
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 3,
+  "question": "若曲面 $S:\\boldsymbol r=\\boldsymbol r(u,v)$ 上曲线 $(C):u=u(t),v=v(t)$，$t$ 为曲线 $(C)$ 上任意参数，试导出测地曲率 $k_g$ 的计算公式。",
+  "hints": [
+   "将曲线关于 $t$ 的加速度分解为切向与法向，去掉法向分量后与 $N\\times T$ 作内积。"
+  ],
+  "steps": [
+   {
+    "text": "记 $W=\\sqrt{EG-F^2}$，$\\sigma=\\sqrt{E\\dot u^2+2F\\dot u\\dot v+G\\dot v^2}$，$T=\\boldsymbol r_t/\\sigma$，$N=(\\boldsymbol r_u\\times\\boldsymbol r_v)/W$。按定向 $k_g=\\langle\\mathrm{d}T/\\mathrm{d}s,N\\times T\\rangle$。",
+    "points": 6
+   },
+   {
+    "text": "由 $\\mathrm{d}T/\\mathrm{d}s=\\boldsymbol r_{tt}/\\sigma^2-\\boldsymbol r_t\\sigma_t/\\sigma^3$，且 $\\boldsymbol r_t\\perp N\\times T$，得 $k_g=\\langle\\boldsymbol r_{tt},N\\times(\\boldsymbol r_u\\dot u+\\boldsymbol r_v\\dot v)\\rangle/\\sigma^3$。",
+    "points": 7
+   },
+   {
+    "text": "写 $\\boldsymbol r_{ij}=\\Gamma^k_{ij}\\boldsymbol r_k+h_{ij}N$，令 $A^1=\\ddot u+\\Gamma^1_{11}\\dot u^2+2\\Gamma^1_{12}\\dot u\\dot v+\\Gamma^1_{22}\\dot v^2$，$A^2=\\ddot v+\\Gamma^2_{11}\\dot u^2+2\\Gamma^2_{12}\\dot u\\dot v+\\Gamma^2_{22}\\dot v^2$，计算三重积得 $k_g=\\frac{W(\\dot uA^2-\\dot vA^1)}{\\sigma^3}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：记 $W=\\sqrt{EG-F^2}$，$\\sigma=\\sqrt{E\\dot u^2+2F\\dot u\\dot v+G\\dot v^2}$，并取 $N=\\frac{\\boldsymbol r_u\\times\\boldsymbol r_v}{W}$。按 $k_g=\\langle\\mathrm{d}T/\\mathrm{d}s,N\\times T\\rangle$，由 $\\mathrm{d}T/\\mathrm{d}s=\\frac{\\boldsymbol r_{tt}}{\\sigma^2}-\\frac{\\boldsymbol r_t\\sigma_t}{\\sigma^3}$ 得 $k_g=\\frac{\\langle\\boldsymbol r_{tt},N\\times(\\boldsymbol r_u\\dot u+\\boldsymbol r_v\\dot v)\\rangle}{\\sigma^3}$。将 $\\boldsymbol r_{tt}$ 按 Christoffel 符号分解，记 $A^1=\\ddot u+\\Gamma^1_{11}\\dot u^2+2\\Gamma^1_{12}\\dot u\\dot v+\\Gamma^1_{22}\\dot v^2$，$A^2=\\ddot v+\\Gamma^2_{11}\\dot u^2+2\\Gamma^2_{12}\\dot u\\dot v+\\Gamma^2_{22}\\dot v^2$，则 $k_g=\\frac{\\sqrt{EG-F^2}\\,(\\dot uA^2-\\dot vA^1)}{(E\\dot u^2+2F\\dot u\\dot v+G\\dot v^2)^{3/2}}$。若取相反法向或相反定向，符号相应改变。"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求证：旋转面的子午线是测地线，而平行圆仅当子午线的切线平行于旋转轴时才是测地线。",
+  "hints": [
+   "写出旋转面的正交第一基本形式，用测地曲率公式分别判断子午线与平行圆。"
+  ],
+  "steps": [
+   {
+    "text": "取旋转面参数 $\\boldsymbol r(u,v)=(f(u)\\cos v,f(u)\\sin v,g(u))$，$f>0$，则第一基本形式为 $\\mathrm{d}s^2=(f'^2+g'^2)\\mathrm{d}u^2+f^2\\mathrm{d}v^2$，是正交坐标。",
+    "points": 6
+   },
+   {
+    "text": "子午线为 $v=$ 常数，沿 $u$-曲线，$\\theta=0$ 为常数；因 $E$ 与 $v$ 无关，正交标架联络系数 $\\langle\\nabla_{e_1}e_1,e_2\\rangle=0$，故 $k_g=0$。",
+    "points": 7
+   },
+   {
+    "text": "平行圆 $u=$ 常数为 $v$-曲线，$\\theta=\\frac{\\pi}{2}$，代入公式得 $k_g=\\frac{G_u}{2\\sqrt E\\,G}=\\frac{f'}{f\\sqrt{f'^2+g'^2}}$；故 $k_g=0$ 当且仅当 $f'=0$，即子午线切向量 $(f'\\cos v,f'\\sin v,g')$ 平行旋转轴。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：旋转面可参数化为 $\\boldsymbol r(u,v)=(f(u)\\cos v,f(u)\\sin v,g(u))$，$f>0$，其第一基本形式为 $\\mathrm{d}s^2=(f'^2+g'^2)\\mathrm{d}u^2+f^2\\mathrm{d}v^2$。子午线 $v=$ 常数与 $u$-曲线重合，$\\theta=0$，且 $E$ 不依赖 $v$，故其测地曲率 $k_g=0$，子午线是测地线。平行圆 $u=$ 常数上 $\\theta=\\frac{\\pi}{2}$，测地曲率为 $k_g=\\frac{f'}{f\\sqrt{f'^2+g'^2}}$（符号随定向而变）。因此平行圆为测地线的充要条件是 $f'=0$，此时子午线切线 $(f'\\cos v,f'\\sin v,g')=(0,0,g')$ 平行于旋转轴。"
+ },
+ {
+  "num": "8",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求证：(1) 如果测地线同时为渐近线，则它是一直线；(2) 如果测地线同时为曲率线，则它是一平面曲线。",
+  "hints": [
+   "测地线满足 $k_g=0$，渐近线满足 $k_n=0$；曲率线说明切方向是形状算子的主方向。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 对单位速度曲线，$T'=\\boldsymbol k_g+k_nN$。若同时为测地线和渐近线，则 $k_g=0$，$k_n=0$，故 $T'=0$，曲线为直线。",
+    "points": 7
+   },
+   {
+    "text": "(2) 若为测地线，则 $T'=k_nN$；若又为曲率线，则 $T$ 是主方向，由 Weingarten 公式 $N'=-k_nT$。令 $B=T\\times N$，则 $B'=T'\\times N+T\\times N'=0$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $B$ 为常向量；当 $k_n\\neq0$ 时曲线位于与 $B$ 垂直的固定平面内，当 $k_n=0$ 时曲线为直线，也是平面曲线。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：(1) 取弧长参数 $s$，曲线的曲率向量分解为 $T'=\\boldsymbol k_g+k_nN$。若曲线既是测地线又是渐近线，则 $k_g=0$ 且 $k_n=0$，所以 $T'=0$，即曲线为直线。(2) 若曲线既是测地线又是曲率线，则 $T'=k_nN$，且 $T$ 是主方向，故 $N'=-k_nT$。令 $B=T\\times N$，则 $B'=T'\\times N+T\\times N'=0$，所以 $B$ 为常向量。当 $k_n\\neq0$ 时，曲线在垂直于 $B$ 的固定平面内；当 $k_n=0$ 时曲线为直线。故它必为平面曲线。"
+ },
+ {
+  "num": "9",
+  "sec": "",
+  "difficulty": 2,
+  "question": "已知曲面的第一基本形式 $\\mathrm I=v(\\mathrm{d}u^2+\\mathrm{d}v^2)$，证明它上面的测地线是 $uv$ 平面上的抛物线。",
+  "hints": [
+   "取弧长参数，利用 $u$ 为循环坐标得 $v\\dot u$ 为常数，再消去参数积分。"
+  ],
+  "steps": [
+   {
+    "text": "第一基本形式为 $\\mathrm{d}s^2=v(\\mathrm{d}u^2+\\mathrm{d}v^2)$。取弧长参数 $s$，有 $v(\\dot u^2+\\dot v^2)=1$；因 $u$ 为循环坐标，$\\frac{\\partial L}{\\partial\\dot u}=v\\dot u=c$ 为常数。",
+    "points": 7
+   },
+   {
+    "text": "由 $v\\dot u=c$ 与 $v(\\dot u^2+\\dot v^2)=1$ 得 $\\dot v^2=\\frac{v-c^2}{v^2}$，从而 $\\frac{\\mathrm{d}u}{\\mathrm{d}v}=\\pm\\frac{c}{\\sqrt{v-c^2}}$。",
+    "points": 6
+   },
+   {
+    "text": "积分得 $u-C=\\pm2c\\sqrt{v-c^2}$，即 $(u-C)^2=4c^2(v-c^2)$，亦即 $v=\\frac{(u-C)^2}{4c^2}+c^2$，为 $uv$ 平面上的抛物线；$c=0$ 时为 $u=$ 常数的退化情形。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设测地线以弧长为参数，则 $v(\\dot u^2+\\dot v^2)=1$。由于度量不显含 $u$，由测地线方程的第一积分得 $v\\dot u=c$（常数）。于是 $\\dot v^2=\\frac1v-\\frac{c^2}{v^2}=\\frac{v-c^2}{v^2}$，故 $\\frac{\\mathrm{d}u}{\\mathrm{d}v}=\\pm\\frac{c}{\\sqrt{v-c^2}}$。积分得 $(u-C)^2=4c^2(v-c^2)$，即 $v=\\frac{(u-C)^2}{4c^2}+c^2$，这是 $uv$ 平面上的抛物线。$c=0$ 时为直线 $u=C$，可看作退化情形。"
+ },
+ {
+  "num": "10",
+  "sec": "",
+  "difficulty": 3,
+  "question": "求正螺面 $\\boldsymbol r=(u\\cos v,u\\sin v,av)$ 上的测地线。",
+  "hints": [
+   "先求第一基本形式，$v$ 是循环坐标；用测地线第一积分与弧长条件得到可分离的求积公式。"
+  ],
+  "steps": [
+   {
+    "text": "正螺面的第一基本形式为 $\\mathrm{d}s^2=\\mathrm{d}u^2+(u^2+a^2)\\mathrm{d}v^2$。取弧长参数 $s$，有 $\\dot u^2+(u^2+a^2)\\dot v^2=1$；由 $v$ 为循环坐标得 $(u^2+a^2)\\dot v=h$（常数）。",
+    "points": 7
+   },
+   {
+    "text": "于是 $\\dot u^2=1-\\frac{h^2}{u^2+a^2}=\\frac{u^2+a^2-h^2}{u^2+a^2}$，并且 $\\frac{\\mathrm{d}v}{\\mathrm{d}u}=\\pm\\frac{h}{\\sqrt{u^2+a^2}\\sqrt{u^2+a^2-h^2}}$。",
+    "points": 7
+   },
+   {
+    "text": "积分得测地线族 $v-v_0=\\pm\\int_{u_0}^{u}\\frac{h\\,\\mathrm{d}u}{\\sqrt{(u^2+a^2)(u^2+a^2-h^2)}}$。$h=0$ 时 $v=$ 常数，即直母线，是测地线；$u=0$ 的旋转轴也是直线测地线。",
+    "points": 6
+   }
+  ],
+  "answer": "解：正螺面的第一基本形式为 $\\mathrm{d}s^2=\\mathrm{d}u^2+(u^2+a^2)\\mathrm{d}v^2$。以弧长 $s$ 为参数，测地线满足 $\\dot u^2+(u^2+a^2)\\dot v^2=1$，且由 $v$ 为循环坐标得 $(u^2+a^2)\\dot v=h$（常数）。消去 $s$ 得 $\\frac{\\mathrm{d}v}{\\mathrm{d}u}=\\pm\\frac{h}{\\sqrt{(u^2+a^2)(u^2+a^2-h^2)}}$，故一般测地线为 $v-v_0=\\pm\\int_{u_0}^{u}\\frac{h\\,\\mathrm{d}u}{\\sqrt{(u^2+a^2)(u^2+a^2-h^2)}}$（积分区间上根式取实值）。$h=0$ 时得 $v=v_0$，即各条水平直母线，都是测地线；$u=0$ 的轴也是直线测地线。其余情形一般需用椭圆积分表示。"
+ },
+ {
+  "num": "11",
+  "sec": "",
+  "difficulty": 2,
+  "question": "利用刘维尔公式证明：(1) 平面上的测地线为直线；(2) 圆柱面上的测地线为圆柱螺线。",
+  "hints": [
+   "刘维尔公式：$k_g\\mathrm{d}s=\\mathrm{d}\\alpha+(\\partial\\sqrt G/\\partial u)\\mathrm{d}v$。平面取极坐标，圆柱面取柱面坐标。"
+  ],
+  "steps": [
+   {
+    "text": "对正交度量 $\\mathrm{d}s^2=\\mathrm{d}u^2+G\\mathrm{d}v^2$，刘维尔公式为 $k_g\\mathrm{d}s=\\mathrm{d}\\alpha+(\\partial\\sqrt G/\\partial u)\\mathrm{d}v$，其中 $\\alpha$ 为曲线与 $u$-曲线的交角。",
+    "points": 4
+   },
+   {
+    "text": "平面取极坐标 $u=r,v=\\theta,G=r^2$，则 $\\sqrt G=r$，$\\partial\\sqrt G/\\partial u=1$。测地线 $k_g=0$ 给出 $\\mathrm{d}\\alpha+\\mathrm{d}\\theta=0$，即 $\\alpha+\\theta=$ 常数，切线的方向角固定，故曲线为直线。",
+    "points": 8
+   },
+   {
+    "text": "圆柱面取 $u$ 为轴向坐标、$v$ 为转角，$\\mathrm{d}s^2=\\mathrm{d}u^2+R^2\\mathrm{d}v^2$，$G=R^2$ 为常数。测地线 $k_g=0$ 给出 $\\mathrm{d}\\alpha=0$，即曲线与直母线的交角恒定；于是 $\\frac{R\\mathrm{d}v}{\\mathrm{d}u}=\\tan\\alpha=$ 常数，积分得 $u=cv+u_0$，即圆柱螺线。",
+    "points": 8
+   }
+  ],
+  "answer": "证明：刘维尔公式为 $k_g\\mathrm{d}s=\\mathrm{d}\\alpha+(\\partial\\sqrt G/\\partial u)\\mathrm{d}v$。(1) 平面上取极坐标，度量 $\\mathrm{d}s^2=\\mathrm{d}r^2+r^2\\mathrm{d}\\theta^2$，即 $u=r,v=\\theta,G=r^2$，$\\partial\\sqrt G/\\partial u=1$。测地线 $k_g=0$ 给出 $\\mathrm{d}\\alpha+\\mathrm{d}\\theta=0$，故 $\\alpha+\\theta=$ 常数。由于切线方向角为 $\\theta+\\alpha$，它保持不变，所以曲线是直线。(2) 圆柱面取坐标 $u$ 沿直母线、$v$ 为转角，$\\mathrm{d}s^2=\\mathrm{d}u^2+R^2\\mathrm{d}v^2$，$G=R^2$ 与 $u$ 无关。于是 $k_g=0$ 给出 $\\mathrm{d}\\alpha=0$，即曲线与直母线的交角恒定，$R\\frac{\\mathrm{d}v}{\\mathrm{d}u}=\\tan\\alpha=$ 常数，积分得 $u=Rv\\cot\\alpha+u_0$，这是圆柱螺线（包括直母线和纬圆）。"
+ },
+ {
+  "num": "12",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明：若曲面上非直线的所有测地线均为平面曲线，则它必为曲率线。",
+  "hints": [
+   "对一条非直线的平面测地线，其曲率向量沿曲面法向，而平面曲线的副法向量恒定。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\gamma$ 为一条非直线的平面测地线，取弧长参数 $s$。测地线满足 $T'=k_nN$，故曲率向量沿曲面法向 $N$。",
+    "points": 6
+   },
+   {
+    "text": "因 $\\gamma$ 是平面曲线，其副法向量 $B$ 恒定，且 $B\\perp T,N$。于是 $N$ 与平面曲线的 Frenet 主法向量重合（至多差符号），且 $N_s$ 平行于 $T$。",
+    "points": 8
+   },
+   {
+    "text": "由 Weingarten 公式 $N_s=-S(T)$，故 $S(T)$ 平行于 $T$，即 $T$ 为形状算子的特征向量，是主方向；因此该测地线是曲率线。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $\\gamma$ 为曲面上任一条非直线的平面测地线，以弧长 $s$ 为参数。测地线条件给出 $T'=k_nN$，即曲率向量沿曲面法向量 $N$。又因 $\\gamma$ 为平面曲线，其副法向量 $B$ 为常向量，$B\\perp T$ 且 $B\\perp N$，所以 $N$ 位于该曲线的 Frenet 主法向量方向（至多差符号）。平面曲线挠率为零，故 $N_s$ 平行于 $T$。由 Weingarten 公式 $N_s=-S(T)$，得 $S(T)$ 与 $T$ 平行，故 $T$ 为形状算子的主方向。于是该测地线为曲率线。"
+ },
+ {
+  "num": "13",
+  "sec": "",
+  "difficulty": 2,
+  "question": "如果在曲面上引进半测地坐标网：$$\\mathrm{d}s^2=\\mathrm{d}u^2+G\\,\\mathrm{d}v^2.$$ 求证：$$k_g\\mathrm{d}s=\\mathrm{d}\\left[\\arctan\\left(\\sqrt G\\frac{\\mathrm{d}v}{\\mathrm{d}u}\\right)\\right]+\\frac{\\partial\\sqrt G}{\\partial u}\\mathrm{d}v.$$",
+  "hints": [
+   "令 $\\alpha$ 为曲线与 $u$-曲线的交角，则 $\\tan\\alpha=\\sqrt G\\,\\mathrm{d}v/\\mathrm{d}u$，再用正交标架的联络系数。"
+  ],
+  "steps": [
+   {
+    "text": "因 $E=1$，取单位正交标架 $e_1=\\boldsymbol r_u$，$e_2=\\boldsymbol r_v/\\sqrt G$。设曲线切向量 $T=\\cos\\alpha e_1+\\sin\\alpha e_2$，则 $\\tan\\alpha=\\sqrt G\\frac{\\mathrm{d}v}{\\mathrm{d}u}$。",
+    "points": 6
+   },
+   {
+    "text": "计算联络系数得 $\\langle\\nabla_{e_2}e_1,e_2\\rangle=\\frac{G_u}{2G}=\\frac{(\\sqrt G)_u}{\\sqrt G}$，且 $\\langle\\nabla_{e_1}e_1,e_2\\rangle=0$。于是 $k_g=\\frac{\\mathrm{d}\\alpha}{\\mathrm{d}s}+\\frac{(\\sqrt G)_u}{\\sqrt G}\\sin\\alpha$。",
+    "points": 7
+   },
+   {
+    "text": "由 $\\sin\\alpha=\\sqrt G\\frac{\\mathrm{d}v}{\\mathrm{d}s}$ 得 $k_g\\mathrm{d}s=\\mathrm{d}\\alpha+(\\sqrt G)_u\\mathrm{d}v$，又 $\\alpha=\\arctan(\\sqrt G\\frac{\\mathrm{d}v}{\\mathrm{d}u})$，即得所证公式。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：在度量 $\\mathrm{d}s^2=\\mathrm{d}u^2+G\\mathrm{d}v^2$ 下取单位正交标架 $e_1=\\boldsymbol r_u$，$e_2=\\boldsymbol r_v/\\sqrt G$。设曲线切向量为 $T=\\cos\\alpha e_1+\\sin\\alpha e_2$，则 $\\tan\\alpha=\\sqrt G\\frac{\\mathrm{d}v}{\\mathrm{d}u}$，且 $\\sin\\alpha=\\sqrt G\\frac{\\mathrm{d}v}{\\mathrm{d}s}$。计算联络系数得 $\\langle\\nabla_{e_2}e_1,e_2\\rangle=\\frac{G_u}{2G}=\\frac{(\\sqrt G)_u}{\\sqrt G}$，故 $k_g=\\frac{\\mathrm{d}\\alpha}{\\mathrm{d}s}+\\frac{(\\sqrt G)_u}{\\sqrt G}\\sin\\alpha$。乘以 $\\mathrm{d}s$ 得 $k_g\\mathrm{d}s=\\mathrm{d}\\alpha+(\\sqrt G)_u\\mathrm{d}v$。由 $\\alpha=\\arctan(\\sqrt G\\frac{\\mathrm{d}v}{\\mathrm{d}u})$ 即得所证。"
+ },
+ {
+  "num": "14",
+  "sec": "",
+  "difficulty": 2,
+  "question": "给出曲面的第一基本形式是 $$\\mathrm{d}s^2=\\mathrm{d}u^2+G(u,v)\\mathrm{d}v^2,$$ 如果此曲面上的测地线与 $u$-曲线的夹角为 $\\alpha$，求证：$$\\frac{\\mathrm{d}\\alpha}{\\mathrm{d}v}=-\\frac{\\partial\\sqrt G}{\\partial u}.$$",
+  "hints": [
+   "直接应用半测地坐标下的刘维尔公式，并令测地曲率为零。"
+  ],
+  "steps": [
+   {
+    "text": "由刘维尔公式 $k_g\\mathrm{d}s=\\mathrm{d}\\alpha+(\\partial\\sqrt G/\\partial u)\\mathrm{d}v$。",
+    "points": 8
+   },
+   {
+    "text": "沿测地线 $k_g=0$，故 $\\mathrm{d}\\alpha+(\\partial\\sqrt G/\\partial u)\\mathrm{d}v=0$。",
+    "points": 7
+   },
+   {
+    "text": "在 $\\mathrm{d}v\\neq0$ 的弧段上两边除以 $\\mathrm{d}v$，即得 $\\frac{\\mathrm{d}\\alpha}{\\mathrm{d}v}=-\\frac{\\partial\\sqrt G}{\\partial u}$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：由半测地坐标下的刘维尔公式，$k_g\\mathrm{d}s=\\mathrm{d}\\alpha+\\frac{\\partial\\sqrt G}{\\partial u}\\mathrm{d}v$。沿测地线 $k_g=0$，故 $\\mathrm{d}\\alpha+\\frac{\\partial\\sqrt G}{\\partial u}\\mathrm{d}v=0$。两边除以 $\\mathrm{d}v$ 得 $\\frac{\\mathrm{d}\\alpha}{\\mathrm{d}v}=-\\frac{\\partial\\sqrt G}{\\partial u}$。"
+ },
+ {
+  "num": "15",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明：若曲面上有两族测地线的夹角为定角，则曲面是可展曲面。",
+  "hints": [
+   "把第一族测地线取作 $u$-曲线并配以正交轨线，化成半测地坐标，再对第二族测地线用刘维尔公式。"
+  ],
+  "steps": [
+   {
+    "text": "取第一族测地线为 $u$-曲线，$u$ 为弧长参数；由 Gauss 引理可取正交轨线为 $v$-曲线，使第一基本形式化为 $\\mathrm{d}s^2=\\mathrm{d}u^2+G(u,v)\\mathrm{d}v^2$。",
+    "points": 6
+   },
+   {
+    "text": "第二族也是测地线，且与 $u$-曲线交角 $\\alpha$ 为常数。刘维尔公式给出 $0=k_g\\mathrm{d}s=\\mathrm{d}\\alpha+(\\sqrt G)_u\\mathrm{d}v=(\\sqrt G)_u\\mathrm{d}v$。因两族横截，沿第二族 $\\mathrm{d}v\\neq0$，故 $(\\sqrt G)_u=0$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $\\sqrt G$ 只依赖 $v$。令 $w=\\int\\sqrt G(v)\\mathrm{d}v$，则度量化为 $\\mathrm{d}s^2=\\mathrm{d}u^2+\\mathrm{d}w^2$，高斯曲率 $K=0$，故曲面为可展曲面。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：取第一族测地线为 $u$-曲线，并以弧长为 $u$ 参数；取其正交轨线为 $v$-曲线，则第一基本形式为 $\\mathrm{d}s^2=\\mathrm{d}u^2+G(u,v)\\mathrm{d}v^2$。第二族测地线与 $u$-曲线的交角 $\\alpha$ 为定角。由刘维尔公式，沿第二族测地线有 $0=k_g\\mathrm{d}s=\\mathrm{d}\\alpha+(\\sqrt G)_u\\mathrm{d}v$。因 $\\mathrm{d}\\alpha=0$，且两族横截时 $\\mathrm{d}v\\neq0$，故 $(\\sqrt G)_u=0$，即 $\\sqrt G$ 只依赖于 $v$。令 $w=\\int\\sqrt G(v)\\mathrm{d}v$，则 $\\mathrm{d}s^2=\\mathrm{d}u^2+\\mathrm{d}w^2$，其高斯曲率 $K=0$。因此该曲面是可展曲面。"
+ },
+ {
+  "num": "16",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求半径为 $R$ 的球面上测地三角形三内角之和。",
+  "hints": [
+   "对测地三角形区域用高斯-波涅公式，注意三边测地曲率为零、球面高斯曲率为 $1/R^2$。"
+  ],
+  "steps": [
+   {
+    "text": "设测地三角形三内角为 $A,B,C$，面积为 $S$，其边界由三段测地线组成，故 $k_g=0$。",
+    "points": 6
+   },
+   {
+    "text": "高斯-波涅公式给出 $\\iint_D K\\mathrm{d}A+\\sum(\\pi-A,\\pi-B,\\pi-C)=2\\pi$。因 $K=\\frac1{R^2}$，有 $\\iint_D K\\mathrm{d}A=\\frac{S}{R^2}$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $\\frac{S}{R^2}+3\\pi-(A+B+C)=2\\pi$，所以 $A+B+C=\\pi+\\frac{S}{R^2}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设球面测地三角形的三内角为 $A,B,C$，所围区域面积为 $S$。由于三边都是测地线，边界测地曲率为零；球面高斯曲率 $K=\\frac1{R^2}$。由高斯-波涅公式 $\\frac{S}{R^2}+[\\pi-A+\\pi-B+\\pi-C]=2\\pi$，得 $A+B+C=\\pi+\\frac{S}{R^2}$。即三内角之和等于 $\\pi$ 加上球面角盈 $S/R^2$。"
+ },
+ {
+  "num": "17",
+  "sec": "",
+  "difficulty": 3,
+  "question": "利用高斯-波涅公式证明：若曲面 $S$ 上存在两族夹角为定角的测地线，则它的高斯曲率处处为零。",
+  "hints": [
+   "用两族测地线围成任意小四边形，其四内角交替为定角及其补角，再对四边形使用高斯-波涅公式并令其收缩。"
+  ],
+  "steps": [
+   {
+    "text": "在任一点附近，由两族测地线各取两条围成小四边形 $D$。设两族交角为 $\\alpha$，则四个内角交替为 $\\alpha$ 与 $\\pi-\\alpha$，其和为 $2\\pi$。",
+    "points": 7
+   },
+   {
+    "text": "四边形四边均为测地线，故边界测地曲率积分为零；四个外角之和为 $4\\pi-2\\pi=2\\pi$。高斯-波涅公式给出 $\\iint_D K\\mathrm{d}A+0+2\\pi=2\\pi$，即 $\\iint_D K\\mathrm{d}A=0$。",
+    "points": 8
+   },
+   {
+    "text": "令四边形收缩到给定点 $P$，由 $K$ 的连续性得 $K(P)=0$。$P$ 任意，故曲面高斯曲率处处为零。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：在曲面上任取一点 $P$，用两族测地线各取两条，围成含 $P$ 的任意小测地四边形 $D$。设两族测地线的定角为 $\\alpha$，则四边形的四个内角交替为 $\\alpha$ 和 $\\pi-\\alpha$，内角和为 $2\\pi$，外角和为 $2\\pi$。由于四边都是测地线，边界测地曲率积分为零。对 $D$ 用高斯-波涅公式得 $\\iint_D K\\mathrm{d}A+2\\pi=2\\pi$，即 $\\iint_D K\\mathrm{d}A=0$。令 $D$ 收缩到 $P$，由高斯曲率的连续性知 $K(P)=0$。由 $P$ 的任意性，$K\\equiv0$。"
+ },
+ {
+  "num": "18",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明：若曲面 $S$ 的高斯曲率处处小于零，则曲面 $S$ 上不存在围成单连通区域的光滑的闭测地线。",
+  "hints": [
+   "反设存在，对它围成的单连通区域用高斯-波涅公式；闭测地线的测地曲率为零。"
+  ],
+  "steps": [
+   {
+    "text": "反设存在一条光滑闭测地线 $C$，它围成单连通区域 $D$。因 $C$ 为测地线，故沿 $C$ 有 $k_g=0$。",
+    "points": 6
+   },
+   {
+    "text": "对单连通区域 $D$ 用高斯-波涅公式：$\\iint_D K\\mathrm{d}A+\\oint_C k_g\\mathrm{d}s=2\\pi$，于是 $\\iint_D K\\mathrm{d}A=2\\pi$。",
+    "points": 8
+   },
+   {
+    "text": "但 $K<0$ 且 $D$ 的面积大于零，故 $\\iint_D K\\mathrm{d}A<0$，与 $2\\pi>0$ 矛盾。因此这样的闭测地线不存在。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：反设存在光滑闭测地线 $C$ 围成单连通区域 $D$。由于 $C$ 是测地线，沿 $C$ 的测地曲率 $k_g=0$。对 $D$ 应用高斯-波涅公式，有 $\\iint_D K\\mathrm{d}A+\\oint_C k_g\\mathrm{d}s=2\\pi$，从而 $\\iint_D K\\mathrm{d}A=2\\pi$。但已知 $K<0$，而 $D$ 的面积为正，故 $\\iint_D K\\mathrm{d}A<0$，矛盾。因此曲面上不存在围成单连通区域的光滑闭测地线。"
+ },
+ {
+  "num": "19",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\boldsymbol a,\\boldsymbol b$ 是沿曲面上曲线 $(C)$ 的向量场，$f$ 是定义在 $(C)$ 上的数量函数，证明下列绝对微分的运算性质：(1) $\\mathrm D(\\boldsymbol a+\\boldsymbol b)=\\mathrm D\\boldsymbol a+\\mathrm D\\boldsymbol b$；(2) $\\mathrm D(f\\boldsymbol a)=\\mathrm df\\,\\boldsymbol a+f\\mathrm D\\boldsymbol a$；(3) $\\mathrm d(\\boldsymbol a\\cdot\\boldsymbol b)=\\mathrm D\\boldsymbol a\\cdot\\boldsymbol b+\\boldsymbol a\\cdot\\mathrm D\\boldsymbol b$。",
+  "hints": [
+   "在局部坐标基下写出绝对微分 $\\mathrm D\\boldsymbol X=(\\mathrm dX^k+\\Gamma^k_{ij}X^i\\mathrm du^j)\\boldsymbol r_k$，再用线性与度量相容性。"
+  ],
+  "steps": [
+   {
+    "text": "沿曲线取局部坐标基 $\\boldsymbol r_1=\\boldsymbol r_u,\\boldsymbol r_2=\\boldsymbol r_v$，向量场 $\\boldsymbol X=X^k\\boldsymbol r_k$ 的绝对微分为 $\\mathrm D\\boldsymbol X=(\\mathrm dX^k+\\Gamma^k_{ij}X^i\\mathrm du^j)\\boldsymbol r_k$。由定义中的线性运算立即得 (1)。",
+    "points": 6
+   },
+   {
+    "text": "对 $f\\boldsymbol X$，利用 $\\mathrm d(fX^k)=X^k\\mathrm df+f\\mathrm dX^k$，代入定义得 $\\mathrm D(f\\boldsymbol X)=\\mathrm df\\,\\boldsymbol X+f\\mathrm D\\boldsymbol X$，即 (2)。",
+    "points": 7
+   },
+   {
+    "text": "由度量相容性 $\\partial_l g_{ij}=\\Gamma^m_{li}g_{mj}+\\Gamma^m_{lj}g_{im}$，展开 $\\mathrm d(\\boldsymbol a\\cdot\\boldsymbol b)=\\mathrm d(g_{ij}a^ib^j)$，消去含 $\\Gamma$ 的项即得 $\\mathrm d(\\boldsymbol a\\cdot\\boldsymbol b)=\\mathrm D\\boldsymbol a\\cdot\\boldsymbol b+\\boldsymbol a\\cdot\\mathrm D\\boldsymbol b$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：沿曲线 $(C)$ 取局部坐标基 $\\boldsymbol r_i$，设 $\\boldsymbol a=a^i\\boldsymbol r_i$，$\\boldsymbol b=b^i\\boldsymbol r_i$。绝对微分定义为 $\\mathrm D\\boldsymbol X=(\\mathrm dX^k+\\Gamma^k_{ij}X^i\\mathrm du^j)\\boldsymbol r_k$。它是线性的，故 (1) $\\mathrm D(\\boldsymbol a+\\boldsymbol b)=\\mathrm D\\boldsymbol a+\\mathrm D\\boldsymbol b$。又 $\\mathrm d(fa^k)=a^k\\mathrm df+f\\mathrm da^k$，故 (2) $\\mathrm D(f\\boldsymbol a)=\\mathrm df\\,\\boldsymbol a+f\\mathrm D\\boldsymbol a$。最后，$\\boldsymbol a\\cdot\\boldsymbol b=g_{ij}a^ib^j$，利用度量相容性 $\\partial_l g_{ij}=\\Gamma^m_{li}g_{mj}+\\Gamma^m_{lj}g_{im}$，展开 $\\mathrm d(g_{ij}a^ib^j)$ 得 $\\mathrm d(\\boldsymbol a\\cdot\\boldsymbol b)=\\mathrm D\\boldsymbol a\\cdot\\boldsymbol b+\\boldsymbol a\\cdot\\mathrm D\\boldsymbol b$。"
+ },
+ {
+  "num": "20",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\boldsymbol a(s),\\boldsymbol b(s)$ 是沿曲面上曲线 $(C):\\boldsymbol r=\\boldsymbol r(s)$ 的两个平行向量场，证明 $\\boldsymbol a\\cdot\\boldsymbol b=$ 常数。并由此证明当曲面上一点处二向量沿曲面上曲线作列维-奇维塔平行移动时，它们的长度和夹角不变。",
+  "hints": [
+   "平行向量场满足绝对微分为零，用上题性质 $\\mathrm d(\\boldsymbol a\\cdot\\boldsymbol b)=\\mathrm D\\boldsymbol a\\cdot\\boldsymbol b+\\boldsymbol a\\cdot\\mathrm D\\boldsymbol b$。"
+  ],
+  "steps": [
+   {
+    "text": "因 $\\boldsymbol a,\\boldsymbol b$ 沿 $(C)$ 平行，故 $\\mathrm D\\boldsymbol a=0$，$\\mathrm D\\boldsymbol b=0$。由绝对微分的乘积公式 $\\mathrm d(\\boldsymbol a\\cdot\\boldsymbol b)=\\mathrm D\\boldsymbol a\\cdot\\boldsymbol b+\\boldsymbol a\\cdot\\mathrm D\\boldsymbol b=0$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $\\boldsymbol a\\cdot\\boldsymbol b=$ 常数，特别取 $\\boldsymbol b=\\boldsymbol a$ 得 $|\\boldsymbol a|^2=$ 常数，即平行移动保持向量长度。",
+    "points": 6
+   },
+   {
+    "text": "平行移动保持内积，故 $\\cos\\theta=\\frac{\\boldsymbol a\\cdot\\boldsymbol b}{|\\boldsymbol a||\\boldsymbol b|}$ 不变，从而两向量夹角不变。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由 $\\boldsymbol a(s),\\boldsymbol b(s)$ 沿 $(C)$ 平行，知 $\\mathrm D\\boldsymbol a=0$，$\\mathrm D\\boldsymbol b=0$。由绝对微分的乘积公式得 $\\mathrm d(\\boldsymbol a\\cdot\\boldsymbol b)=\\mathrm D\\boldsymbol a\\cdot\\boldsymbol b+\\boldsymbol a\\cdot\\mathrm D\\boldsymbol b=0$，故 $\\boldsymbol a\\cdot\\boldsymbol b$ 为常数。取 $\\boldsymbol b=\\boldsymbol a$ 得 $|\\boldsymbol a|^2$ 为常数，同理 $|\\boldsymbol b|$ 为常数，即平行移动保持长度。又 $\\cos\\theta=\\frac{\\boldsymbol a\\cdot\\boldsymbol b}{|\\boldsymbol a||\\boldsymbol b|}$ 的分子与分母都不变，故两向量的夹角也不变。"
+ }
+]

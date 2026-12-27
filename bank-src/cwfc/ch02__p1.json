@@ -1,0 +1,418 @@
+[
+ {
+  "num": "1",
+  "sec": "习题2.1",
+  "difficulty": 2,
+  "question": "求下列方程的解：\n(1) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=2xy$，并求满足初值条件 $x=0,y=1$ 的特解；\n(2) $y^2\\mathrm{d}x+(x+1)\\mathrm{d}y=0$，并求满足初值条件 $x=0,y=1$ 的特解；\n(3) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{1+y^2}{xy+x^3y}$；\n(4) $(1+x)y\\mathrm{d}x+(1-y)x\\mathrm{d}y=0$；\n(5) $(y+x)\\mathrm{d}y+(x-y)\\mathrm{d}x=0$；\n(6) $x\\frac{\\mathrm{d}y}{\\mathrm{d}x}-y+\\sqrt{x^2-y^2}=0$；\n(7) $\\tan y\\,\\mathrm{d}x-\\cot x\\,\\mathrm{d}y=0$；\n(8) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}+\\frac{\\mathrm{e}^{y^2+3x}}{y}=0$；\n(9) $x(\\ln x-\\ln y)\\mathrm{d}y-y\\mathrm{d}x=0$；\n(10) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{e}^{x-y}$。",
+  "hints": [
+   "先按可分离变量、齐次方程等类型识别；第(6)题为齐次方程，令 $y=ux$。",
+   "含 $\\ln(x/y)$ 的第(9)题也令 $y=ux$，其余多为分离变量。"
+  ],
+  "steps": [
+   {
+    "text": "分离变量并积分，得到各题含任意常数的通解。",
+    "points": 5
+   },
+   {
+    "text": "对第(5)(6)(9)题作齐次代换 $y=ux$，化为可分离变量方程。",
+    "points": 6
+   },
+   {
+    "text": "用初值条件确定第(1)(2)题中的常数。",
+    "points": 4
+   },
+   {
+    "text": "检查 $y=0$、$x=0$ 等特殊解并写出最终形式。",
+    "points": 5
+   }
+  ],
+  "answer": "解：\n(1) $y=Ce^{x^2}$；由 $y(0)=1$ 得 $y=e^{x^2}$。\n(2) 分离变量得 $y=\\frac{1}{C+\\ln|x+1|}$；由 $y(0)=1$ 得 $C=1$，故 $y=\\frac{1}{1+\\ln|x+1|}$（另有解 $y=0$）。\n(3) $\\frac{y}{1+y^2}\\mathrm{d}y=\\frac{\\mathrm{d}x}{x(1+x^2)}$，积分得 $(1+x^2)(1+y^2)=Cx^2$。\n(4) 分离变量得 $\\ln|xy|+x-y=C$。\n(5) 令 $y=ux$，得 $\\frac12\\ln(x^2+y^2)+\\arctan\\frac{y}{x}=C$。\n(6) 令 $y=ux$，按 $x$ 的正负分支积分，得 $\\arcsin\\frac{y}{|x|}+\\ln|x|=C$（其中 $|y|\\leqslant |x|$）。\n(7) 分离变量并积分得 $\\sin y\\cos x=C$。\n(8) 分离变量得 $y\\mathrm{e}^{-y^2}\\mathrm{d}y=-\\mathrm{e}^{3x}\\mathrm{d}x$，故 $2\\mathrm{e}^{3x}-3\\mathrm{e}^{-y^2}=C$。\n(9) 令 $y=ux$，得 $\\ln|y|+1-\\ln|\\ln(y/x)+1|=C$，即 $y=C\\bigl(\\ln\\frac{y}{x}+1\\bigr)$。\n(10) $\\mathrm{e}^y\\mathrm{d}y=\\mathrm{e}^x\\mathrm{d}x$，故 $\\mathrm{e}^y=\\mathrm{e}^x+C$，即 $y=\\ln(\\mathrm{e}^x+C)$。"
+ },
+ {
+  "num": "2",
+  "sec": "习题2.1",
+  "difficulty": 3,
+  "question": "作适当的变量变换求解下列方程：\n(1) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{1}{(x+y)^2}$；\n(2) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{2x-y+1}{x-2y+1}$；\n(3) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{x-y+5}{x-y-2}$；\n(4) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=(x+1)^2+(4y+1)^2+8xy+1$；\n(5) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{y^6-2x^2}{2xy^5+x^2y^2}$；\n(6) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{2x^3+3xy^2+x}{3x^2y+2y^3-y}$。",
+  "hints": [
+   "观察方程结构，分别令 $u=x+y$、$u=x-y$、$u=x+4y$，或先平移再作齐次代换；第(5)(6)题先令 $z=y^3$、$u=x^2,v=y^2$。",
+   "变量变换后代入原方程，化为可分离变量或齐次方程。"
+  ],
+  "steps": [
+   {
+    "text": "第(1)(3)(4)题分别用 $u=x+y$、$u=x-y$、$u=x+4y$ 化为一元可分离方程。",
+    "points": 5
+   },
+   {
+    "text": "第(2)题先平移消去常数项，再令 $v=tu$ 化为齐次方程。",
+    "points": 5
+   },
+   {
+    "text": "第(5)题令 $z=y^3$，第(6)题令 $u=x^2,v=y^2$，再化为齐次方程。",
+    "points": 5
+   },
+   {
+    "text": "分离变量积分并回代原变量。",
+    "points": 5
+   }
+  ],
+  "answer": "解：\n(1) 令 $u=x+y$，得 $u'=1+\\frac1{u^2}$，积分得 $u-\\arctan u=x+C$，故 $y-\\arctan(x+y)=C$。\n(2) 解直线交点得平移 $X=x+\\frac13,\\ Y=y-\\frac13$，方程化为齐次方程 $\\frac{\\mathrm{d}Y}{\\mathrm{d}X}=\\frac{2X-Y}{X-2Y}$。令 $Y=uX$，积分得 $X^2-XY+Y^2=C$，回代得 $x^2-xy+y^2+x-y=C$。\n(3) 令 $u=x-y$，则 $u'=1-y'=-\\frac7{u-2}$，积分得 $(u-2)^2+14x=C$，即 $(x-y-2)^2+14x=C$。\n(4) 右端化为 $(x+4y)^2+2(x+4y)+3$。令 $u=x+4y$，得 $u'=4(u+1)^2+9$，积分得 $\\frac16\\arctan\\frac{2(u+1)}3=x+C$，即 $\\frac{2(x+4y+1)}3=\\tan(6x+C)$。\n(5) 令 $z=y^3$，则 $z'=3\\frac{z^2-2x^2}{x(2z+x)}$。再令 $z=ux$，得 $x u'=\\frac{u^2-u-6}{2u+1}$，积分得 $7\\ln|u-3|+3\\ln|u+2|=5\\ln|x|+C$，回代得 $(y^3-3x)^7(y^3+2x)^3=Cx^{15}$。\n(6) 令 $u=x^2,\\ v=y^2$，则 $\\frac{\\mathrm{d}v}{\\mathrm{d}u}=\\frac{2u+3v+1}{3u+2v-1}$。平移 $U=u-1,\\ V=v+1$ 后令 $V=tU$，积分得 $U+V=C(U-V)^5$，回代得 $x^2+y^2=C(x^2-y^2-2)^5$；另有特殊解 $x^2-y^2=2$。"
+ },
+ {
+  "num": "3",
+  "sec": "习题2.1",
+  "difficulty": 2,
+  "question": "证明方程 $\\frac{x}{y}\\frac{\\mathrm{d}y}{\\mathrm{d}x}=f(xy)$ 经变换 $xy=u$ 可化为变量分离方程，并由此求解下列方程：\n(1) $y(1+x^2y^2)\\mathrm{d}x=x\\mathrm{d}y$；\n(2) $\\frac{x}{y}\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{2+x^2y^2}{2-x^2y^2}$。",
+  "hints": [
+   "令 $u=xy$，把 $\\frac{x}{y}\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ 用 $u'$ 表示。",
+   "化得 $\\frac{\\mathrm{d}u}{u[1+f(u)]}=\\frac{\\mathrm{d}x}{x}$，再分别代入两个 $f(u)$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $u=xy$，则 $y=\\frac{u}{x}$，$\\frac{x}{y}y'=\\frac{xu'}{u}-1$。",
+    "points": 6
+   },
+   {
+    "text": "代入原方程得 $\\frac{\\mathrm{d}u}{u[1+f(u)]}=\\frac{\\mathrm{d}x}{x}$，故可分离变量。",
+    "points": 6
+   },
+   {
+    "text": "分别取 $f(u)=1+u^2$ 与 $f(u)=\\frac{2+u^2}{2-u^2}$ 积分并回代 $u=xy$。",
+    "points": 8
+   }
+  ],
+  "answer": "证明：令 $u=xy$，则 $y=u/x$，$y'=\\frac{xu'-u}{x^2}$，从而\n$\\frac{x}{y}y'=\\frac{x}{u/x}\\cdot\\frac{xu'-u}{x^2}=\\frac{xu'}{u}-1$。\n原方程化为 $\\frac{xu'}{u}-1=f(u)$，即\n$\\frac{\\mathrm{d}u}{u[1+f(u)]}=\\frac{\\mathrm{d}x}{x}$，故可分离变量。\n(1) $f(u)=1+u^2$，积分 $\\int\\frac{\\mathrm{d}u}{u(2+u^2)}=\\int\\frac{\\mathrm{d}x}{x}$，得 $\\frac{u^2}{2+u^2}=Cx^4$，即 $y^2=\\frac{2Cx^2}{1-Cx^4}$（$y=0$ 为特解）。\n(2) $f(u)=\\frac{2+u^2}{2-u^2}$，则 $1+f(u)=\\frac4{2-u^2}$，积分得 $4\\ln|u|-u^2=8\\ln|x|+C$，即 $\\frac{y^4}{x^4}\\mathrm{e}^{-x^2y^2}=C$，或 $y^4\\mathrm{e}^{-x^2y^2}=Cx^4$。"
+ },
+ {
+  "num": "4",
+  "sec": "习题2.1",
+  "difficulty": 2,
+  "question": "已知 $f(x)\\int_0^x f(t)\\,\\mathrm{d}t=1\\ (x\\neq0)$，试求函数 $f(x)$ 的一般表达式。",
+  "hints": [
+   "记 $F(x)=\\int_0^x f(t)\\mathrm{d}t$，则 $F'=f$，方程变为 $FF'=1$。",
+   "注意 $F(0)=0$，并讨论 $x$ 的允许范围与符号。"
+  ],
+  "steps": [
+   {
+    "text": "令 $F(x)=\\int_0^x f(t)\\mathrm{d}t$，则 $F'=f$ 且 $F(0)=0$。",
+    "points": 6
+   },
+   {
+    "text": "由 $FF'=1$ 得 $(F^2)'=2$，故 $F^2=2x+C$，再由 $F(0)=0$ 得 $C=0$。",
+    "points": 8
+   },
+   {
+    "text": "实数情形要求 $x>0$，$F=\\pm\\sqrt{2x}$，于是 $f=F'=\\pm\\frac1{\\sqrt{2x}}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $F(x)=\\int_0^x f(t)\\mathrm{d}t$，则 $F'=f$，且 $F(0)=0$。原方程化为 $F F'=1$，即 $(F^2)'=2$，积分得 $F^2=2x+C$。由 $F(0)=0$ 得 $C=0$，故 $F^2=2x$。实数情形下 $x>0$，$F=\\pm\\sqrt{2x}$，所以\n$$f(x)=F'(x)=\\pm\\frac1{\\sqrt{2x}}\\quad(x>0),$$\n正负号在定义区间内固定。"
+ },
+ {
+  "num": "5",
+  "sec": "习题2.1",
+  "difficulty": 2,
+  "question": "求具有性质\n$$x(t+s)=\\frac{x(t)+x(s)}{1-x(t)x(s)}$$\n的函数 $x(t)$，已知 $x'(0)$ 存在。",
+  "hints": [
+   "先令 $s=0$ 求 $x(0)$，再对 $s$ 在 $s=0$ 处求导建立微分方程。",
+   "注意这是正切加法公式的结构。"
+  ],
+  "steps": [
+   {
+    "text": "令 $s=0$，得 $x(0)=0$。",
+    "points": 6
+   },
+   {
+    "text": "对 $s$ 求导后令 $s=0$，得 $x'(t)=x'(0)[1+x(t)^2]$。",
+    "points": 8
+   },
+   {
+    "text": "分离变量积分并用 $x(0)=0$ 定常数，得 $x(t)=\\tan(x'(0)t)$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $s=0$，得 $x(t)=\\frac{x(t)+x(0)}{1-x(t)x(0)}$，整理得 $x(0)[1+x(t)^2]=0$，故 $x(0)=0$。设 $a=x'(0)$，对原式关于 $s$ 求导并令 $s=0$，得\n$$x'(t)=a[1+x(t)^2].$$\n分离变量积分得 $\\arctan x(t)=at+C$，由 $x(0)=0$ 得 $C=0$，故\n$$x(t)=\\tan(at),$$\n其中 $a=x'(0)$ 为任意常数（$a=0$ 时为 $x\\equiv0$），并在使等式两边有意义的区间内成立。"
+ },
+ {
+  "num": "6",
+  "sec": "习题2.1",
+  "difficulty": 2,
+  "question": "求一曲线，使它的切线介于坐标轴间的部分被切点分成相等的两段。",
+  "hints": [
+   "写出点 $(x,y)$ 处切线在两坐标轴上的截距，再用中点为切点列方程。",
+   "所得方程是可分离变量方程。"
+  ],
+  "steps": [
+   {
+    "text": "设切线斜率为 $y'$，切线在两轴上的截距分别为 $X=x-\\frac{y}{y'}$、$Y=y-xy'$。",
+    "points": 6
+   },
+   {
+    "text": "切点为截线段中点，故 $X=2x,\\ Y=2y$，均化为 $y'=-\\frac{y}{x}$。",
+    "points": 8
+   },
+   {
+    "text": "分离变量积分得 $xy=C$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设曲线上点为 $(x,y)$，切线方程为 $Y-y=y'(X-x)$。切线与 $x$ 轴、$y$ 轴的交点分别为\n$$\\left(x-\\frac{y}{y'},0\\right),\\qquad (0,y-xy').$$\n由切点平分截线段，得\n$$x-\\frac{y}{y'}=2x,\\qquad y-xy'=2y.$$\n两式都化为 $y'=-\\frac{y}{x}$，即 $\\frac{\\mathrm{d}y}{y}=-\\frac{\\mathrm{d}x}{x}$。积分得 $\\ln|xy|=C$，故曲线族为\n$$xy=C,$$\n即等轴双曲线族（第一象限取 $C>0$）。"
+ },
+ {
+  "num": "7",
+  "sec": "习题2.1",
+  "difficulty": 2,
+  "question": "在图(2.1)所示的 $RC$ 电路中，设 $E=10\\,\\mathrm{V}$，$R=100\\,\\Omega$，$C=0.01\\,\\mathrm{F}$，而开始时电容 $C$ 上没有电荷。\n(1) 当开关 $S$ 合上“1”后，问经过多长时间电容 $C$ 上的电压 $u_c=5\\,\\mathrm{V}$？\n(2) 当开关 $S$ 合上“1”后，经过相当长的时间（如 $1$ 分钟后）开关 $S$ 从“1”突然转至“2”，试求 $u_c$ 的变化规律，并问经过多长时间 $u_c=5\\,\\mathrm{V}$？",
+  "hints": [
+   "充电时方程为 $RC\\frac{\\mathrm{d}u_c}{\\mathrm{d}t}+u_c=E$，放电时右端为 $0$。",
+   "时间常数 $RC=100\\times0.01=1\\,\\mathrm{s}$。"
+  ],
+  "steps": [
+   {
+    "text": "充电方程 $RC u_c'+u_c=E$，初值 $u_c(0)=0$，解得 $u_c=10(1-\\mathrm{e}^{-t})$。",
+    "points": 7
+   },
+   {
+    "text": "令 $10(1-\\mathrm{e}^{-t})=5$，得 $t=\\ln2\\,\\mathrm{s}$。",
+    "points": 6
+   },
+   {
+    "text": "切换后放电方程 $RC u_c'+u_c=0$，由切换瞬间电压作初值积分。",
+    "points": 7
+   }
+  ],
+  "answer": "解：$RC=100\\times0.01=1\\,\\mathrm{s}$。\n(1) 充电时\n$$u_c(t)=10(1-\\mathrm{e}^{-t})\\,\\mathrm{V}.$$\n由 $10(1-\\mathrm{e}^{-t})=5$ 得 $t=\\ln2\\,\\mathrm{s}\\approx0.693\\,\\mathrm{s}$。\n(2) 合上“1”约 $1$ 分钟后可认为已充满，$u_c(0^+)=10\\,\\mathrm{V}$。转至“2”后电容经电阻放电，方程为 $RC u_c'+u_c=0$，故\n$$u_c(t)=10\\mathrm{e}^{-t}\\,\\mathrm{V}.$$\n令 $10\\mathrm{e}^{-t}=5$，得 $t=\\ln2\\,\\mathrm{s}$。若严格按 $60\\,\\mathrm{s}$ 计算，切换前电压为 $10(1-\\mathrm{e}^{-60})\\,\\mathrm{V}$，则放电规律为 $u_c=10(1-\\mathrm{e}^{-60})\\mathrm{e}^{-t}$，达到 $5\\,\\mathrm{V}$ 所需时间为 $t=\\ln[2(1-\\mathrm{e}^{-60})]\\,\\mathrm{s}\\approx\\ln2\\,\\mathrm{s}$。"
+ },
+ {
+  "num": "8",
+  "sec": "习题2.1",
+  "difficulty": 2,
+  "question": "求出习题 1.2 第 8 题(1)所确定的曲线，其中 $\\alpha=\\frac{\\pi}{4}$。",
+  "hints": [
+   "按教材条件，曲线任一点处切线与向径的夹角为 $\\alpha$。",
+   "改用极坐标 $r=r(\\theta)$，利用切线与向径夹角公式建立可分离变量方程。"
+  ],
+  "steps": [
+   {
+    "text": "在极坐标下，切线与向径夹角 $\\alpha$ 满足 $\\tan\\alpha=\\frac{r}{\\mathrm{d}r/\\mathrm{d}\\theta}$。",
+    "points": 7
+   },
+   {
+    "text": "故 $\\frac{\\mathrm{d}r}{\\mathrm{d}\\theta}=r\\cot\\alpha$；当 $\\alpha=\\frac{\\pi}{4}$ 时为 $\\frac{\\mathrm{d}r}{\\mathrm{d}\\theta}=r$。",
+    "points": 7
+   },
+   {
+    "text": "积分得 $r=C\\mathrm{e}^{\\theta}$，即对数螺线。",
+    "points": 6
+   }
+  ],
+  "answer": "解：由教材习题1.2第8题(1)的条件，曲线任一点处切线与向径的夹角为 $\\alpha$。在极坐标 $r=r(\\theta)$ 下，切线与向径的夹角满足\n$$\\tan\\alpha=\\frac{r}{\\mathrm{d}r/\\mathrm{d}\\theta},$$\n故 $\\frac{\\mathrm{d}r}{\\mathrm{d}\\theta}=r\\cot\\alpha$。当 $\\alpha=\\frac{\\pi}{4}$ 时，$\\frac{\\mathrm{d}r}{\\mathrm{d}\\theta}=r$，积分得\n$$r=C\\mathrm{e}^{\\theta},$$\n即所求曲线为对数螺线族（$C$ 为任意常数）；在直角坐标下可写成 $\\sqrt{x^2+y^2}=C\\mathrm{e}^{\\arctan(y/x)}$（按分支理解）。"
+ },
+ {
+  "num": "9",
+  "sec": "习题2.1",
+  "difficulty": 2,
+  "question": "证明满足习题 1.2 第 8 题 (7) 所给条件的曲线是抛物线族。",
+  "hints": [
+   "按教材条件，曲线任一点处的次法线长为常数，即 $y y'=a$。",
+   "分离变量积分后观察所得二次曲线类型。"
+  ],
+  "steps": [
+   {
+    "text": "由次法线长为常数 $a$，得微分方程 $y\\frac{\\mathrm{d}y}{\\mathrm{d}x}=a$。",
+    "points": 7
+   },
+   {
+    "text": "分离变量积分得 $y^2=2ax+C$。",
+    "points": 7
+   },
+   {
+    "text": "当 $a\\neq0$ 时这是轴平行于 $x$ 轴的抛物线族；$a=0$ 时为退化情形。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由教材习题1.2第8题(7)的条件，曲线上任一点处的次法线长为常数，记为 $a$。次法线长为 $y y'$，故\n$$y\\frac{\\mathrm{d}y}{\\mathrm{d}x}=a.$$\n分离变量积分得\n$$\\frac12y^2=ax+C_1,\\qquad y^2=2ax+C.$$\n当 $a\\neq0$ 时，这是顶点在 $x$ 轴上、对称轴平行于 $x$ 轴的抛物线族；当 $a=0$ 时为退化情形 $y^2=C$（两条平行直线或空集）。因此满足条件的曲线是抛物线族。"
+ },
+ {
+  "num": "1",
+  "sec": "习题2.2",
+  "difficulty": 2,
+  "question": "求下列方程的解：\n(1) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=y+\\sin x$；\n(2) $\\frac{\\mathrm{d}x}{\\mathrm{d}t}+3x=\\mathrm{e}^{2t}$；\n(3) $\\frac{\\mathrm{d}s}{\\mathrm{d}t}=-s\\cos t+\\frac12\\sin2t$；\n(4) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{n}{x}y=\\mathrm{e}^x x^n$（$n$ 为常数）；\n(5) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}+\\frac{1-2x}{x^2}y-1=0$；\n(6) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{x^4+y^3}{xy^2}$；\n(7) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{2y}{x+1}=(x+1)^3$；\n(8) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{y}{x+y^3}$；\n(9) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{ay}{x}+\\frac{x+1}{x}$（$a$ 为常数）；\n(10) $x\\frac{\\mathrm{d}y}{\\mathrm{d}x}+y=x^3$；\n(11) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}+xy=x^3y^3$；\n(12) $(y\\ln x-2)y\\mathrm{d}x=x\\mathrm{d}y$；\n(13) $2xy\\mathrm{d}y=(2y^2-x)\\mathrm{d}x$；\n(14) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{\\mathrm{e}^y+3x}{x^2}$；\n(15) $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{1}{xy+x^3y^3}$；\n(16) $y=\\mathrm{e}^x+\\int_0^x y(t)\\,\\mathrm{d}t$。",
+  "hints": [
+   "先识别一阶线性方程，用积分因子 $\\mu=\\mathrm{e}^{\\int P(x)\\mathrm{d}x}$；对 Bernoulli 方程作 $z=y^{1-n}$ 或反解 $x(y)$。",
+   "第(16)题先求导并注意由原式确定初值 $y(0)=1$。"
+  ],
+  "steps": [
+   {
+    "text": "将各方程化为标准线性形式 $y'+P(x)y=Q(x)$，或通过变量代换化为线性方程。",
+    "points": 5
+   },
+   {
+    "text": "求积分因子并积分，得到含任意常数的通解。",
+    "points": 5
+   },
+   {
+    "text": "对 Bernoulli 方程使用 $z=y^{1-n}$，对第(8)(15)题反解 $x$ 为 $y$ 的函数。",
+    "points": 5
+   },
+   {
+    "text": "第(16)题求导化为线性方程，并用 $y(0)=1$ 定常数。",
+    "points": 5
+   }
+  ],
+  "answer": "解：\n(1) $y'-y=\\sin x$，积分因子 $\\mathrm{e}^{-x}$，得 $y=C\\mathrm{e}^x-\\frac12(\\sin x+\\cos x)$。\n(2) $x'+3x=\\mathrm{e}^{2t}$，积分因子 $\\mathrm{e}^{3t}$，得 $x=\\frac15\\mathrm{e}^{2t}+C\\mathrm{e}^{-3t}$。\n(3) $s'+s\\cos t=\\sin t\\cos t$，积分因子 $\\mathrm{e}^{\\sin t}$，得 $s=\\sin t-1+C\\mathrm{e}^{-\\sin t}$。\n(4) 积分因子 $x^{-n}$，得 $y=x^n(\\mathrm{e}^x+C)$。\n(5) $y'+\\frac{1-2x}{x^2}y=1$，积分因子 $\\frac{\\mathrm{e}^{-1/x}}{x^2}$，得 $y=x^2+Cx^2\\mathrm{e}^{1/x}$。\n(6) 令 $z=y^3$，得 $z'-\\frac3xz=3x^3$，故 $y^3=3x^4+Cx^3$，即 $y=x\\sqrt[3]{3x+C}$。\n(7) 积分因子 $(x+1)^{-2}$，得 $y=\\frac12(x+1)^4+C(x+1)^2$。\n(8) 反解 $x$：$\\frac{\\mathrm{d}x}{\\mathrm{d}y}-\\frac{x}{y}=y^2$，积分因子 $1/y$，得 $x=\\frac12y^3+Cy$。\n(9) $y'-\\frac{a}{x}y=1+\\frac1x$。当 $a\\neq0,1$ 时，$y=\\frac{x}{1-a}-\\frac1a+Cx^a$；当 $a=0$ 时，$y=x+\\ln|x|+C$；当 $a=1$ 时，$y=x\\ln|x|-1+Cx$。\n(10) $y'+\\frac1xy=x^2$，积分因子 $x$，得 $y=\\frac{x^3}{4}+\\frac{C}{x}$。\n(11) 令 $z=y^{-2}$，得 $z'-2xz=-2x^3$，故 $\\frac1{y^2}=x^2+1+C\\mathrm{e}^{x^2}$；另有解 $y=0$。\n(12) 令 $z=1/y$，得 $z'-\\frac2xz=-\\frac{\\ln x}{x}$，故 $y=\\frac{4}{Cx^2+2\\ln x+1}$（$x>0$）；另有解 $y=0$。\n(13) 令 $z=y^2$，得 $z'-\\frac2xz=-1$，故 $y^2=x+Cx^2$。\n(14) 令 $z=\\mathrm{e}^{-y}$，得 $z'+\\frac3xz=-\\frac1{x^2}$，故 $\\mathrm{e}^{-y}=\\frac{C}{x^3}-\\frac1{2x}$，即 $\\mathrm{e}^y=\\frac{2x^3}{C-x^2}$。\n(15) 反解 $x(y)$，令 $z=x^{-2}$，得 $z'+2yz=-2y^3$，故 $x^{-2}=1-y^2+C\\mathrm{e}^{-y^2}$。\n(16) 求导得 $y'=\\mathrm{e}^x+y$，且 $y(0)=1$；解 $y'-y=\\mathrm{e}^x$ 得 $y=(x+C)\\mathrm{e}^x$，由 $y(0)=1$ 得 $C=1$，故 $y=(x+1)\\mathrm{e}^x$。"
+ },
+ {
+  "num": "2",
+  "sec": "习题2.2",
+  "difficulty": 1,
+  "question": "设函数 $\\varphi(t)$ 于 $-\\infty<t<+\\infty$ 上连续，$\\varphi'(0)$ 存在且满足关系式\n$$\\varphi(t+s)=\\varphi(t)\\varphi(s),$$\n试求此函数。",
+  "hints": [
+   "先令 $t=s=0$ 讨论 $\\varphi(0)$；再对 $s$ 在 $s=0$ 处求导。",
+   "所得方程是 $\\varphi'(t)=\\varphi'(0)\\varphi(t)$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $t=s=0$，得 $\\varphi(0)=0$ 或 $\\varphi(0)=1$。",
+    "points": 6
+   },
+   {
+    "text": "若 $\\varphi(0)=0$，则 $\\varphi\\equiv0$；若 $\\varphi(0)=1$，对 $s$ 求导并令 $s=0$，得 $\\varphi'(t)=a\\varphi(t)$，其中 $a=\\varphi'(0)$。",
+    "points": 8
+   },
+   {
+    "text": "解线性方程得 $\\varphi(t)=\\mathrm{e}^{at}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $t=s=0$，得 $\\varphi(0)=\\varphi(0)^2$，故 $\\varphi(0)=0$ 或 $1$。\n若 $\\varphi(0)=0$，则由 $\\varphi(t)=\\varphi(t+0)=\\varphi(t)\\varphi(0)=0$，得 $\\varphi(t)\\equiv0$。\n若 $\\varphi(0)=1$，设 $a=\\varphi'(0)$。对 $\\varphi(t+s)=\\varphi(t)\\varphi(s)$ 关于 $s$ 求导并令 $s=0$，得\n$$\\varphi'(t)=a\\varphi(t).$$\n积分得 $\\varphi(t)=C\\mathrm{e}^{at}$，由 $\\varphi(0)=1$ 得 $C=1$，故 $\\varphi(t)=\\mathrm{e}^{at}$。\n综上，$\\varphi(t)\\equiv0$ 或 $\\varphi(t)=\\mathrm{e}^{at}$（$a$ 为任意常数，$a=0$ 时为 $\\varphi\\equiv1$）。"
+ },
+ {
+  "num": "3",
+  "sec": "习题2.2",
+  "difficulty": 2,
+  "question": "如图(2.4)所示的 $RL$ 电路（配图见教材）。（1）求当开关 $S_1$ 合上 $10\\,\\mathrm{s}$ 后，电感 $L$ 上的电流；（2）$S_1$ 合上 $10\\,\\mathrm{s}$ 后再将 $S_2$ 合上，求 $S_2$ 合上 $20\\,\\mathrm{s}$ 后，电感 $L$ 上的电流。",
+  "hints": [
+   "$RL$ 电路方程为 $L\\frac{\\mathrm{d}I}{\\mathrm{d}t}+RI=E$，时间常数为 $\\tau=L/R$。",
+   "先求充电电流，再把切换瞬间的电流作为初值求切换后的放电（或新稳态）过程。"
+  ],
+  "steps": [
+   {
+    "text": "由 $LI'+RI=E$ 及 $I(0)=0$，解得 $I(t)=\\frac ER(1-\\mathrm{e}^{-Rt/L})$。",
+    "points": 7
+   },
+   {
+    "text": "代入 $t=10$ 得 $I(10)=\\frac ER(1-\\mathrm{e}^{-10R/L})$。",
+    "points": 7
+   },
+   {
+    "text": "切换后以 $I_0=I(10)$ 为初值，按放电方程 $LI'+RI=0$ 求 $20\\,\\mathrm{s}$ 后的电流。",
+    "points": 6
+   }
+  ],
+  "answer": "解：按教材图(2.4)的参数，设电源电动势为 $E$、电阻为 $R$、电感为 $L$。\n(1) $S_1$ 合上后，$LI'+RI=E$，$I(0)=0$，解得\n$$I(t)=\\frac ER\\left(1-\\mathrm{e}^{-Rt/L}\\right).$$\n故\n$$I(10)=\\frac ER\\left(1-\\mathrm{e}^{-10R/L}\\right).$$\n(2) 切换前电流为 $I_0=\\frac ER(1-\\mathrm{e}^{-10R/L})$。若 $S_2$ 合上后电源被切除、电感经电阻 $R$ 放电，则 $LI'+RI=0$，从而\n$$I(t)=I_0\\mathrm{e}^{-Rt/L},$$\n再经 $20\\,\\mathrm{s}$ 后\n$$I=I_0\\mathrm{e}^{-20R/L}=\\frac ER\\left(1-\\mathrm{e}^{-10R/L}\\right)\\mathrm{e}^{-20R/L}.$$\n若图中 $S_2$ 接入的是另一电阻 $R_2$，则将上式指数中的 $R$ 换成该放电回路的等效电阻。"
+ },
+ {
+  "num": "4",
+  "sec": "习题2.2",
+  "difficulty": 2,
+  "question": "试求图(2.5)所示的 $RL$ 电路中电感 $L$ 上电流 $I(t)$ 的变化规律，并解释其物理意义，设 $t=0$ 时，$I=0$。（配图见教材）",
+  "hints": [
+   "按图(2.5)的交流电源列方程 $LI'+RI=E\\sin\\omega t$。",
+   "通解=非齐次特解（稳态交流电流）+齐次通解（暂态衰减电流）。"
+  ],
+  "steps": [
+   {
+    "text": "列方程 $LI'+RI=E\\sin\\omega t$，$I(0)=0$。",
+    "points": 6
+   },
+   {
+    "text": "求特解 $I_p=\\frac{E}{R^2+\\omega^2L^2}(R\\sin\\omega t-\\omega L\\cos\\omega t)$。",
+    "points": 7
+   },
+   {
+    "text": "加上齐次解 $C\\mathrm{e}^{-Rt/L}$，由 $I(0)=0$ 定常数并说明暂态、稳态的物理意义。",
+    "points": 7
+   }
+  ],
+  "answer": "解：按教材图(2.5)，设电源电动势为 $E\\sin\\omega t$，则\n$$L\\frac{\\mathrm{d}I}{\\mathrm{d}t}+RI=E\\sin\\omega t,\\qquad I(0)=0.$$\n特解为\n$$I_p(t)=\\frac{E}{R^2+\\omega^2L^2}(R\\sin\\omega t-\\omega L\\cos\\omega t).$$\n通解为\n$$I(t)=\\frac{E}{R^2+\\omega^2L^2}(R\\sin\\omega t-\\omega L\\cos\\omega t)+C\\mathrm{e}^{-Rt/L}.$$\n由 $I(0)=0$ 得 $C=\\frac{E\\omega L}{R^2+\\omega^2L^2}$，故\n$$I(t)=\\frac{E}{R^2+\\omega^2L^2}\\left(R\\sin\\omega t-\\omega L\\cos\\omega t+\\omega L\\mathrm{e}^{-Rt/L}\\right).$$\n令 $\\tan\\varphi=\\frac{\\omega L}{R}$，也可写成\n$$I(t)=\\frac{E}{\\sqrt{R^2+\\omega^2L^2}}\\left[\\sin(\\omega t-\\varphi)+\\sin\\varphi\\,\\mathrm{e}^{-Rt/L}\\right].$$\n物理意义：第一项为稳态交流电流，振幅为 $\\frac{E}{\\sqrt{R^2+\\omega^2L^2}}$，相位滞后 $\\varphi=\\arctan\\frac{\\omega L}{R}$；第二项为暂态电流，按时间常数 $L/R$ 衰减，保证 $t=0$ 时电流为零。"
+ },
+ {
+  "num": "5",
+  "sec": "习题2.2",
+  "difficulty": 1,
+  "question": "试证：\n(1) 一阶非齐次线性微分方程(2.23)的任两解之差必为相应的齐次线性微分方程(2.24)之解；\n(2) 若 $y=y(x)$ 是 (2.24) 的非零解，而 $y=\\widetilde{y}(x)$ 是 (2.23) 的解，则方程 (2.23) 的通解可表为 $y=cy(x)+\\widetilde{y}(x)$，其中 $c$ 为任意常数；\n(3) 方程(2.24)任一解的常数倍或任两解之和（或差）仍是方程(2.24)的解。",
+  "hints": [
+   "记线性算子 $L[Y]=Y'+P(x)Y$，则 (2.23) 为 $L[Y]=Q(x)$，(2.24) 为 $L[Y]=0$。",
+   "利用 $L$ 的线性性逐条验证。"
+  ],
+  "steps": [
+   {
+    "text": "记 $L[Y]=Y'+P(x)Y$，验证 $L$ 的线性性。",
+    "points": 6
+   },
+   {
+    "text": "(1) 由 $L[y_1-y_2]=L[y_1]-L[y_2]=Q-Q=0$ 得证。",
+    "points": 6
+   },
+   {
+    "text": "(2) 验证 $L[cy+\\widetilde y]=Q$，并用 $(Y-\\widetilde y)/y$ 为常数证明通解形式。",
+    "points": 5
+   },
+   {
+    "text": "(3) 由 $L[c y]=cL[y]=0$、$L[y_1\\pm y_2]=0$ 得证。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：记 $L[Y]=Y'+P(x)Y$。则 (2.23) 为 $L[Y]=Q(x)$，(2.24) 为 $L[Y]=0$，且 $L$ 是线性算子。\n(1) 设 $y_1,y_2$ 是 (2.23) 的解，则\n$$L[y_1-y_2]=L[y_1]-L[y_2]=Q-Q=0,$$\n故 $y_1-y_2$ 是 (2.24) 的解。\n(2) 若 $y$ 是 (2.24) 的非零解，$\\widetilde y$ 是 (2.23) 的解，则对任意常数 $c$，\n$$L[cy+\\widetilde y]=cL[y]+L[\\widetilde y]=0+Q=Q,$$\n故 $cy+\\widetilde y$ 是 (2.23) 的解。反过来，若 $Y$ 是 (2.23) 的任一解，则 $Y-\\widetilde y$ 是 (2.24) 的解，且\n$$\\left(\\frac{Y-\\widetilde y}{y}\\right)'=\\frac{(Y-\\widetilde y)'y-(Y-\\widetilde y)y'}{y^2}=0,$$\n故 $Y-\\widetilde y=cy$，即 $Y=cy+\\widetilde y$。因此 $y=cy+\\widetilde y$ 是 (2.23) 的通解。\n(3) 若 $y_1,y_2$ 是 (2.24) 的解，则对任意常数 $c$，\n$$L[cy_1]=cL[y_1]=0,\\qquad L[y_1\\pm y_2]=L[y_1]\\pm L[y_2]=0,$$\n故任一解的常数倍或任两解之和（差）仍是 (2.24) 的解。"
+ },
+ {
+  "num": "6",
+  "sec": "习题2.2",
+  "difficulty": 1,
+  "question": "求解习题 1.2 第 8 题 (5) 和 (6)。",
+  "hints": [
+   "按教材条件，这两题分别给出 $y'=x+y$ 与 $y'=x-y$。",
+   "都是一阶常系数线性方程，用积分因子求解。"
+  ],
+  "steps": [
+   {
+    "text": "由几何条件建立方程 $y'-y=x$。",
+    "points": 7
+   },
+   {
+    "text": "由几何条件建立方程 $y'+y=x$。",
+    "points": 7
+   },
+   {
+    "text": "分别用积分因子 $\\mathrm{e}^{-x}$、$\\mathrm{e}^x$ 积分求解。",
+    "points": 6
+   }
+  ],
+  "answer": "解：按教材习题1.2第8题(5)(6)的几何条件，所得方程分别为 $y'=x+y$ 与 $y'=x-y$。\n(5) $y'-y=x$，积分因子 $\\mathrm{e}^{-x}$，得 $(y\\mathrm{e}^{-x})'=x\\mathrm{e}^{-x}$，故\n$$y\\mathrm{e}^{-x}=-(x+1)\\mathrm{e}^{-x}+C,$$\n即 $y=C\\mathrm{e}^x-x-1$。\n(6) $y'+y=x$，积分因子 $\\mathrm{e}^{x}$，得 $(y\\mathrm{e}^{x})'=x\\mathrm{e}^{x}$，故\n$$y\\mathrm{e}^{x}=(x-1)\\mathrm{e}^{x}+C,$$\n即 $y=C\\mathrm{e}^{-x}+x-1$。"
+ },
+ {
+  "num": "7",
+  "sec": "习题2.2",
+  "difficulty": 2,
+  "question": "求解下列方程：\n(1) $(x^2-1)y'-xy+1=0$；\n(2) $x(x^2-1)y'-(2x^2-1)y+x^3=0$；\n(3) $y'\\sin x\\cos x-y-\\sin^3x=0$。",
+  "hints": [
+   "三题均可化为一阶线性方程，注意求积分因子时的绝对值与分段。",
+   "第(3)题积分因子可取 $\\cot x$，因为 $(\\cot x)'/\\cot x=-1/(\\sin x\\cos x)$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 化标准形并取积分因子 $|x^2-1|^{-1/2}$，积分得 $y=x+C\\sqrt{|x^2-1|}$。",
+    "points": 7
+   },
+   {
+    "text": "(2) 化标准形并取积分因子 $\\frac1{|x|\\sqrt{|x^2-1|}}$，积分得 $y=x+Cx\\sqrt{|x^2-1|}$。",
+    "points": 7
+   },
+   {
+    "text": "(3) 化标准形后取积分因子 $\\cot x$，积分得 $y=(C-\\cos x)\\tan x$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：\n(1) 方程化为 $y'-\\frac{x}{x^2-1}y=-\\frac1{x^2-1}$，积分因子为 $|x^2-1|^{-1/2}$。积分得\n$$y=x+C\\sqrt{|x^2-1|},$$\n在 $x=\\pm1$ 分隔的各区间内常数可分别取值。\n(2) 方程化为\n$$y'-\\left(\\frac1x+\\frac{x}{x^2-1}\\right)y=-\\frac{x^2}{x^2-1},$$\n积分因子为 $\\frac1{|x|\\sqrt{|x^2-1|}}$。积分得\n$$y=x+Cx\\sqrt{|x^2-1|}=x\\left(1+C\\sqrt{|x^2-1|}\\right),$$\n在 $x=0,\\pm1$ 分隔的区间内分别成立。\n(3) 当 $\\sin x\\cos x\\neq0$ 时，方程化为\n$$y'-\\frac1{\\sin x\\cos x}y=\\frac{\\sin^2x}{\\cos x}.$$\n取积分因子 $\\cot x$，则 $(y\\cot x)'=\\sin x$，积分得 $y\\cot x=-\\cos x+C$，故\n$$y=(C-\\cos x)\\tan x.$$"
+ }
+]

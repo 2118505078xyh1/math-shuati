@@ -1,0 +1,390 @@
+[
+ {
+  "num": "1",
+  "sec": "习题2.3",
+  "difficulty": 2,
+  "question": "验证下列方程是恰当微分方程，并求出方程的解:\n(1) $(x^2+y)\\mathrm{d}x+(x-2y)\\mathrm{d}y=0$；\n(2) $(y-3x^2)\\mathrm{d}x-(4y-x)\\mathrm{d}y=0$；\n(3) $\\left[\\frac{y^2}{(x-y)^2}-\\frac1x\\right]\\mathrm{d}x+\\left[\\frac1y-\\frac{x^2}{(x-y)^2}\\right]\\mathrm{d}y=0$；\n(4) $2(3xy^2+2x^3)\\mathrm{d}x+3(2x^2y+y^2)\\mathrm{d}y=0$；\n(5) $\\left(\\frac1y\\sin\\frac{x}{y}-\\frac{y}{x^2}\\cos\\frac{y}{x}+1\\right)\\mathrm{d}x+\\left(\\frac1x\\cos\\frac{y}{x}-\\frac{x}{y^2}\\sin\\frac{x}{y}+\\frac1{y^2}\\right)\\mathrm{d}y=0$。",
+  "hints": [
+   "分别计算 $M_y$ 与 $N_x$ 验证恰当性，再求势函数 $U$。",
+   "逐题可先由 $U_x=M$ 积分，再由 $U_y=N$ 定出关于 $y$ 的待定函数。"
+  ],
+  "steps": [
+   {
+    "text": "记 $M\\mathrm{d}x+N\\mathrm{d}y=0$，计算并验证 $M_y=N_x$。",
+    "points": 6
+   },
+   {
+    "text": "由 $U_x=M$ 对 $x$ 积分，再利用 $U_y=N$ 确定待定函数。",
+    "points": 8
+   },
+   {
+    "text": "写出势函数并令 $U(x,y)=C$。",
+    "points": 6
+   }
+  ],
+  "answer": "各题左端均为恰当微分，通解为：\n(1) $\\frac{x^3}{3}+xy-y^2=C$；\n(2) $xy-x^3-2y^2=C$；\n(3) $\\ln\\left|\\frac{y}{x}\\right|-y-\\frac{y^2}{x-y}=C$；\n(4) $x^4+3x^2y^2+y^3=C$；\n(5) $x+\\sin\\frac{y}{x}-\\cos\\frac{x}{y}-\\frac1y=C$。"
+ },
+ {
+  "num": "2",
+  "sec": "习题2.3",
+  "difficulty": 2,
+  "question": "求下列方程的解:\n(1) $2x(y\\mathrm{e}^{x^2}-1)\\mathrm{d}x+\\mathrm{e}^{x^2}\\mathrm{d}y=0$；\n(2) $(\\mathrm{e}^x+3y^2)\\mathrm{d}x+2xy\\mathrm{d}y=0$；\n(3) $2xy\\mathrm{d}x+(x^2+1)\\mathrm{d}y=0$；\n(4) $y\\mathrm{d}x-x\\mathrm{d}y=(x^2+y^2)\\mathrm{d}x$；\n(5) $y\\mathrm{d}x-(x+y^3)\\mathrm{d}y=0$；\n(6) $(y-1-xy)\\mathrm{d}x+x\\mathrm{d}y=0$；\n(7) $(y-x^2)\\mathrm{d}x-x\\mathrm{d}y=0$；\n(8) $(x+2y)\\mathrm{d}x+x\\mathrm{d}y=0$；\n(9) $[x\\cos(x+y)+\\sin(x+y)]\\mathrm{d}x+x\\cos(x+y)\\mathrm{d}y=0$；\n(10) $(y\\cos x-x\\sin x)\\mathrm{d}x+(y\\sin x+x\\cos x)\\mathrm{d}y=0$；\n(11) $x(4y\\mathrm{d}x+2x\\mathrm{d}y)+y^3(3y\\mathrm{d}x+5x\\mathrm{d}y)=0$。",
+  "hints": [
+   "先判断是否恰当；不恰当时可用凑微分或求只依赖于一个变量的积分因子。",
+   "第 (4) 题注意 $y\\mathrm{d}x-x\\mathrm{d}y=-x^2\\mathrm{d}(y/x)$。"
+  ],
+  "steps": [
+   {
+    "text": "对恰当方程直接求势函数；对非恰当方程先找积分因子。",
+    "points": 6
+   },
+   {
+    "text": "利用常见凑微分如 $\\mathrm{d}(xy),\\mathrm{d}(y/x),\\mathrm{d}(x^2+y^2)$ 简化。",
+    "points": 8
+   },
+   {
+    "text": "积分后整理成隐式通解或解出 $y$。",
+    "points": 6
+   }
+  ],
+  "answer": "(1) $y=\\mathrm{e}^{-x^2}(C+x^2)$；\n(2) $x^3y^2+\\mathrm{e}^x(x^2-2x+2)=C$；\n(3) $y=\\frac{C}{x^2+1}$；\n(4) $y=x\\tan(C-x)$；\n(5) $x=\\frac{y^3}{2}+Cy$；\n(6) $xy+1=C\\mathrm{e}^x$，即 $y=\\frac{C\\mathrm{e}^x-1}{x}$；\n(7) $y=Cx-x^2$；\n(8) $y=\\frac{C}{x^2}-\\frac{x}{3}$；\n(9) $x\\sin(x+y)=C$；\n(10) $\\mathrm{e}^y(y\\sin x+x\\cos x-\\sin x)=C$；\n(11) $x^3y^2(x+y^3)=C$。"
+ },
+ {
+  "num": "3",
+  "sec": "习题2.3",
+  "difficulty": 3,
+  "question": "试导出方程 $M(x,y)\\mathrm{d}x+N(x,y)\\mathrm{d}y=0$ 分别具有形为 $\\mu(x+y)$ 和 $\\mu(xy)$ 的积分因子的充要条件。",
+  "hints": [
+   "把 $\\mu$ 看作 $z=x+y$ 或 $z=xy$ 的函数，利用恰当性条件 $(\\mu M)_y=(\\mu N)_x$。",
+   "把含 $\\mu'$ 的项移到一边，得到关于 $\\mu'/\\mu$ 的表达式。"
+  ],
+  "steps": [
+   {
+    "text": "对 $\\mu(x+y)$，由恰当性得 $\\mu'(M-N)=\\mu(N_x-M_y)$。",
+    "points": 8
+   },
+   {
+    "text": "故当且仅当 $\\frac{N_x-M_y}{M-N}$ 只依赖于 $x+y$ 时存在这种积分因子。",
+    "points": 6
+   },
+   {
+    "text": "对 $\\mu(xy)$ 同理得 $\\mu'(xM-yN)=\\mu(N_x-M_y)$，从而得到只依赖于 $xy$ 的条件。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $M,N$ 连续可微且相应分母不为零。\n(1) 方程有形如 $\\mu(x+y)$ 的积分因子的充要条件是\n$$\\frac{N_x-M_y}{M-N}=\\Phi(x+y)$$\n为 $x+y$ 的函数；此时 $\\mu=\\exp\\left(\\int\\Phi(z)\\,\\mathrm{d}z\\right)$，其中 $z=x+y$。\n(2) 方程有形如 $\\mu(xy)$ 的积分因子的充要条件是\n$$\\frac{N_x-M_y}{xM-yN}=\\Psi(xy)$$\n为 $xy$ 的函数；此时 $\\mu=\\exp\\left(\\int\\Psi(z)\\,\\mathrm{d}z\\right)$，其中 $z=xy$。"
+ },
+ {
+  "num": "4",
+  "sec": "习题2.3",
+  "difficulty": 3,
+  "question": "设 $f(x,y)$ 及 $\\frac{\\partial f}{\\partial y}$ 连续，试证方程 $\\mathrm{d}y-f(x,y)\\mathrm{d}x=0$ 为线性微分方程的充要条件是它有仅依赖于 $x$ 的积分因子。",
+  "hints": [
+   "把方程写成 $y'=f(x,y)$，线性方程即 $f(x,y)=P(x)y+Q(x)$。",
+   "积分因子只依赖于 $x$ 时，恰当性条件化为 $f_y$ 与 $y$ 无关。"
+  ],
+  "steps": [
+   {
+    "text": "取 $M=-f,\\ N=1$，若 $\\mu=\\mu(x)$ 为积分因子，则 $(\\mu M)_y=(\\mu N)_x$。",
+    "points": 8
+   },
+   {
+    "text": "化简得 $-\\mu f_y=\\mu'$，故 $f_y=-\\mu'/\\mu$ 只依赖于 $x$。",
+    "points": 6
+   },
+   {
+    "text": "于是 $f=P(x)y+Q(x)$，方程线性；反之线性方程可构造 $\\mu=\\exp(-\\int P\\,\\mathrm{d}x)$。",
+    "points": 6
+   }
+  ],
+  "answer": "方程等价于 $y'=f(x,y)$。若它有仅依赖于 $x$ 的积分因子 $\\mu(x)$，则\n$$\\left(-\\mu f\\right)_y=(\\mu)_x,$$\n即 $-\\mu f_y=\\mu'$，所以 $f_y=-\\mu'/\\mu$ 只与 $x$ 有关。由 $f_y$ 与 $y$ 无关可知 $f(x,y)=P(x)y+Q(x)$，故为线性方程。\n反之，若 $y'+P(x)y=Q(x)$，即 $f=-P(x)y+Q(x)$，取 $\\mu=\\exp(-\\int P\\,\\mathrm{d}x)$，则 $(\\mu M)_y=(\\mu N)_x$，故 $\\mu$ 是仅依赖于 $x$ 的积分因子。"
+ },
+ {
+  "num": "5",
+  "sec": "习题2.3",
+  "difficulty": 3,
+  "question": "试证齐次微分方程 $M(x,y)\\mathrm{d}x+N(x,y)\\mathrm{d}y=0$ 当 $xM+yN\\neq0$ 时有积分因子 $\\mu=\\frac{1}{xM+yN}$。",
+  "hints": [
+   "设 $M,N$ 为同次齐次函数，利用欧拉公式。",
+   "令 $D=xM+yN$，验证 $(M/D)_y=(N/D)_x$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $M,N$ 为 $n$ 次齐次函数，由欧拉公式 $xM_x+yM_y=nM$，$xN_x+yN_y=nN$。",
+    "points": 6
+   },
+   {
+    "text": "计算可得恒等式 $D(M_y-N_x)=M D_y-N D_x$，其中 $D=xM+yN$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $\\left(\\frac{M}{D}\\right)_y=\\left(\\frac{N}{D}\\right)_x$，故 $1/D$ 为积分因子。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $M,N$ 是同次齐次函数，令 $D=xM+yN$。由齐次性和欧拉公式可算得\n$$D(M_y-N_x)=M D_y-N D_x.$$\n因此\n$$\\left(\\frac{M}{D}\\right)_y=\\frac{M_yD-MD_y}{D^2}=\\frac{N_xD-ND_x}{D^2}=\\left(\\frac{N}{D}\\right)_x.$$\n故 $\\mu=1/D=1/(xM+yN)$ 是积分因子。"
+ },
+ {
+  "num": "6",
+  "sec": "习题2.3",
+  "difficulty": 3,
+  "question": "设函数 $f(u),g(u)$ 连续、可微且 $f(u)\\neq g(u)$，试证方程\n$$y f(xy)\\mathrm{d}x+x g(xy)\\mathrm{d}y=0$$\n有积分因子 $\\mu=[xy(f(xy)-g(xy))]^{-1}$。",
+  "hints": [
+   "令 $u=xy$，把 $\\mu$ 看成 $u$ 的函数。",
+   "利用恰当性条件 $(\\mu M)_y=(\\mu N)_x$ 求 $\\mu'/\\mu$。"
+  ],
+  "steps": [
+   {
+    "text": "记 $u=xy$，$M=y f(u)$，$N=xg(u)$，则 $M_y-N_x=(f-g)+u(f'-g')$。",
+    "points": 8
+   },
+   {
+    "text": "令 $h(u)=1/[u(f-g)]$，则 $h' /h=-\\frac1u-\\frac{f'-g'}{f-g}$。",
+    "points": 6
+   },
+   {
+    "text": "代入 $(hM)_y=(hN)_x$，恰可使等式成立。",
+    "points": 6
+   }
+  ],
+  "answer": "令 $u=xy$，$A(u)=f(u)-g(u)$，$h(u)=1/[uA(u)]$。有\n$$M_y-N_x=A+uA'.$$\n又 $h'/h=-1/u-A'/A$，故\n$$h(M_y-N_x)+h'uA=h(A+uA')+\\left(-\\frac1u-\\frac{A'}A\\right)uA h=0.$$\n这正是 $(hM)_y=(hN)_x$ 的等价形式，所以\n$$\\mu=h(xy)=\\frac{1}{xy(f(xy)-g(xy))}$$\n为积分因子。"
+ },
+ {
+  "num": "7",
+  "sec": "习题2.3",
+  "difficulty": 3,
+  "question": "假设方程(2.39)中的函数 $M(x,y),N(x,y)$ 满足关系\n$$\\frac{\\partial M}{\\partial y}-\\frac{\\partial N}{\\partial x}=Nf(x)-Mg(y),$$\n其中 $f(x),g(y)$ 分别为 $x$ 和 $y$ 的连续函数，试证方程(2.39)有积分因子 $\\mu=\\exp\\left(\\int f(x)\\,\\mathrm{d}x+\\int g(y)\\,\\mathrm{d}y\\right)$。",
+  "hints": [
+   "直接验证 $(\\mu M)_y=(\\mu N)_x$。",
+   "注意 $\\mu_x=\\mu f(x)$，$\\mu_y=\\mu g(y)$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\mu=\\exp(\\int f\\,\\mathrm{d}x+\\int g\\,\\mathrm{d}y)$，则 $\\mu_x=\\mu f$，$\\mu_y=\\mu g$。",
+    "points": 8
+   },
+   {
+    "text": "计算 $(\\mu M)_y-(\\mu N)_x=\\mu[M_y-N_x+Mg-Nf]$。",
+    "points": 6
+   },
+   {
+    "text": "由题设括号内为零，故 $\\mu$ 为积分因子。",
+    "points": 6
+   }
+  ],
+  "answer": "令 $\\mu=\\exp(\\int f\\,\\mathrm{d}x+\\int g\\,\\mathrm{d}y)$，则 $\\mu_x=\\mu f(x)$，$\\mu_y=\\mu g(y)$。于是\n$$(\\mu M)_y-(\\mu N)_x=\\mu(M_y-N_x+Mg-Nf).$$\n由题设 $M_y-N_x=Nf-Mg$，上式为零，即 $(\\mu M)_y=(\\mu N)_x$，故 $\\mu$ 是积分因子。"
+ },
+ {
+  "num": "8",
+  "sec": "习题2.3",
+  "difficulty": 2,
+  "question": "求出伯努利微分方程的积分因子。",
+  "hints": [
+   "把标准伯努利方程写成微分形式。",
+   "尝试形如 $y^{-n}E(x)$ 的积分因子。"
+  ],
+  "steps": [
+   {
+    "text": "将 $y'+P(x)y=Q(x)y^n$ 写成 $(Py-Qy^n)\\mathrm{d}x+\\mathrm{d}y=0$。",
+    "points": 8
+   },
+   {
+    "text": "取 $\\mu=y^{-n}\\exp((1-n)\\int P\\,\\mathrm{d}x)$。",
+    "points": 6
+   },
+   {
+    "text": "验证 $(\\mu M)_y=(\\mu N)_x$ 即可。",
+    "points": 6
+   }
+  ],
+  "answer": "对标准伯努利方程\n$$y'+P(x)y=Q(x)y^n\\quad(n\\neq0,1),$$\n写成 $(P y-Q y^n)\\mathrm{d}x+\\mathrm{d}y=0$。其积分因子为\n$$\\mu=y^{-n}\\exp\\left((1-n)\\int P(x)\\,\\mathrm{d}x\\right).$$\n若原方程写成 $a(x)y'+b(x)y=c(x)y^n$，可先化为标准形后同样计算。"
+ },
+ {
+  "num": "9",
+  "sec": "习题2.3",
+  "difficulty": 3,
+  "question": "设 $\\mu(x,y)$ 是方程 (2.39) 的积分因子，从而求得可微函数 $U(x,y)$，使得 $\\mathrm{d}U=\\mu(M\\mathrm{d}x+N\\mathrm{d}y)$。试证 $\\tilde{\\mu}(x,y)$ 也是方程 (2.39) 的积分因子的充要条件是 $\\tilde{\\mu}(x,y)=\\mu\\varphi(U)$，其中 $\\varphi(t)$ 是 $t$ 的可微函数。",
+  "hints": [
+   "令 $r=\\tilde{\\mu}/\\mu$，则 $\\tilde{\\mu}M=rU_x,\\ \\tilde{\\mu}N=rU_y$。",
+   "利用恰当性条件导出 $r$ 与 $U$ 的函数相关。"
+  ],
+  "steps": [
+   {
+    "text": "若 $\\tilde{\\mu}=\\mu\\varphi(U)$，则 $\\tilde{\\mu}(M\\mathrm{d}x+N\\mathrm{d}y)=\\varphi(U)\\mathrm{d}U$ 为全微分。",
+    "points": 8
+   },
+   {
+    "text": "反之，令 $r=\\tilde{\\mu}/\\mu$，恰当性条件给 $r_yU_x=r_xU_y$。",
+    "points": 6
+   },
+   {
+    "text": "故 $r$ 与 $U$ 函数相关，即 $r=\\varphi(U)$。",
+    "points": 6
+   }
+  ],
+  "answer": "若 $\\tilde{\\mu}=\\mu\\varphi(U)$，则\n$$\\tilde{\\mu}(M\\mathrm{d}x+N\\mathrm{d}y)=\\varphi(U)\\mathrm{d}U=\\mathrm{d}\\left(\\int\\varphi(U)\\,\\mathrm{d}U\\right),$$\n故 $\\tilde{\\mu}$ 为积分因子。\n反之，设 $\\tilde{\\mu}$ 也是积分因子，令 $r=\\tilde{\\mu}/\\mu$。由 $\\mathrm{d}U=\\mu(M\\mathrm{d}x+N\\mathrm{d}y)$，有 $\\mu M=U_x,\\ \\mu N=U_y$。于是\n$$\\tilde{\\mu}M=rU_x,\\qquad \\tilde{\\mu}N=rU_y.$$\n恰当性 $(\\tilde{\\mu}M)_y=(\\tilde{\\mu}N)_x$ 化为 $r_yU_x=r_xU_y$，即 $r$ 与 $U$ 函数相关，故 $r=\\varphi(U)$。"
+ },
+ {
+  "num": "10",
+  "sec": "习题2.3",
+  "difficulty": 3,
+  "question": "设 $\\mu_1(x,y),\\mu_2(x,y)$ 是方程 (2.39) 的两个积分因子，且 $\\frac{\\mu_1}{\\mu_2}\\neq$ 常数，求证 $\\frac{\\mu_1}{\\mu_2}=c$ ($c$ 为任意常数) 是方程 (2.39) 的通解。",
+  "hints": [
+   "令 $R=\\mu_1/\\mu_2$，证明 $NR_x-MR_y=0$。",
+   "这说明 $R$ 沿方程的积分曲线为常数。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\mu_i$ 为积分因子得 $N(\\mu_i)_x-M(\\mu_i)_y=\\mu_i(M_y-N_x)$。",
+    "points": 8
+   },
+   {
+    "text": "计算 $NR_x-MR_y$，利用上两式相减得零。",
+    "points": 6
+   },
+   {
+    "text": "故 $R=c$ 为首次积分，含一个任意常数，即为通解。",
+    "points": 6
+   }
+  ],
+  "answer": "令 $R=\\mu_1/\\mu_2$。因 $\\mu_i$ 为积分因子，有\n$$N(\\mu_i)_x-M(\\mu_i)_y=\\mu_i(M_y-N_x),\\quad i=1,2.$$\n计算\n$$N R_x-M R_y=\\frac{\\mu_2[N(\\mu_1)_x-M(\\mu_1)_y]-\\mu_1[N(\\mu_2)_x-M(\\mu_2)_y]}{\\mu_2^2}=0.$$\n因此 $R$ 沿方程的解为常数，即 $\\mu_1/\\mu_2=c$ 是首次积分。由于 $\\mu_1/\\mu_2$ 不恒为常数，它含一个任意常数，故为通解。"
+ },
+ {
+  "num": "11",
+  "sec": "习题2.3",
+  "difficulty": 3,
+  "question": "假设第 5 题中微分方程还是恰当的，试证它的通解可表示为 $xM(x,y)+yN(x,y)=c$ ($c$ 为任意常数)。",
+  "hints": [
+   "设 $M,N$ 为 $n$ 次齐次函数，且方程恰当。",
+   "利用欧拉公式计算 $\\mathrm{d}(xM+yN)$。"
+  ],
+  "steps": [
+   {
+    "text": "由恰当性 $M_y=N_x$，并由齐次性 $xM_x+yM_y=nM$，$xN_x+yN_y=nN$。",
+    "points": 8
+   },
+   {
+    "text": "计算得 $\\mathrm{d}(xM+yN)=(n+1)(M\\mathrm{d}x+N\\mathrm{d}y)$。",
+    "points": 6
+   },
+   {
+    "text": "因 $xM+yN\\neq0$，知 $n\\neq-1$，故沿解 $xM+yN=c$。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $M,N$ 为 $n$ 次齐次函数。由欧拉公式及 $M_y=N_x$，可算得\n$$\\mathrm{d}(xM+yN)=(n+1)(M\\mathrm{d}x+N\\mathrm{d}y).$$\n事实上两个系数分别为 $(n+1)M$ 和 $(n+1)N$。原方程的解满足 $M\\mathrm{d}x+N\\mathrm{d}y=0$，所以 $\\mathrm{d}(xM+yN)=0$，故\n$$xM(x,y)+yN(x,y)=c.$$\n又由 $xM+yN\\neq0$ 知齐次次数 $n\\neq-1$，从而 $xM+yN=c$ 确为通解。"
+ },
+ {
+  "num": "1",
+  "sec": "总练习",
+  "difficulty": 3,
+  "question": "求下列方程的解:\n(1) $y\\sin x+y'\\cos x=1$；\n(2) $y\\mathrm{d}x-x\\mathrm{d}y=x^2y\\mathrm{d}y$；\n(3) $y'=4\\mathrm{e}^{-y}\\sin x-1$；\n(4) $y'=\\frac{y}{x-\\sqrt{xy}}$；\n(5) $(xy\\mathrm{e}^{x/y}+y^2)\\mathrm{d}x-x^2\\mathrm{e}^{x/y}\\mathrm{d}y=0$；\n(6) $(xy+1)y\\mathrm{d}x-x\\mathrm{d}y=0$；\n(7) $(2x+2y-1)\\mathrm{d}x+(x+y-2)\\mathrm{d}y=0$；\n(8) $y'=\\frac{y}{x}+\\frac{y^2}{x^3}$；\n(9) $y'=3y+x-2$；\n(10) $xy'=1+(y')^2$；\n(11) $y'=\\frac{x-y+1}{x+y^2+3}$；\n(12) $\\mathrm{e}^{-y}(y'+1)=x\\mathrm{e}^x$；\n(13) $(x^2+y^2)\\mathrm{d}x-2xy\\mathrm{d}y=0$；\n(14) $y'=x+y+1$；\n(15) $y'=\\mathrm{e}^{y/x}+\\frac{y}{x}$；\n(16) $(x+1)y'+1=2\\mathrm{e}^{-y}$；\n(17) $(x-y^2)\\mathrm{d}x+y(1+x)\\mathrm{d}y=0$；\n(18) $4x^2y^2\\mathrm{d}x+2(x^3y-1)\\mathrm{d}y=0$；\n(19) $x(y')^2-2yy'+4x=0$；\n(20) $y^2[1-(y')^2]=1$；\n(21) $(1+\\mathrm{e}^{x/y})\\mathrm{d}x+\\mathrm{e}^{x/y}(1-x/y)\\mathrm{d}y=0$；\n(22) $\\frac{2x}{y^3}\\mathrm{d}x+\\frac{y^2-3x^2}{y^4}\\mathrm{d}y=0$；\n(23) $y\\mathrm{d}x-(1+x+y^2)\\mathrm{d}y=0$；\n(24) $[y-x(x^2+y^2)]\\mathrm{d}x-x\\mathrm{d}y=0$；\n(25) $(1+\\mathrm{e}^y)y'=x$；\n(26) $\\left(2xy+x^2y+\\frac{y^3}{3}\\right)\\mathrm{d}x+(x^2+y^2)\\mathrm{d}y=0$；\n(27) $y'=\\frac{2x+3y+4}{4x+6y+5}$；\n(28) $xy'-y=2x^2y(y^2-x^2)$；\n(29) $y'+\\frac{y}{x}=\\mathrm{e}^{xy}$；\n(30) $y'=\\frac{4x^3-2xy^3+2x}{3x^2y^2-6y^5+3y^2}$；\n(31) $y^2(x\\mathrm{d}x+y\\mathrm{d}y)+x(y\\mathrm{d}x-x\\mathrm{d}y)=0$；\n(32) $y'+\\frac{1+xy^3}{1+x^3y}=0$。",
+  "hints": [
+   "先辨认类型：分离变量、齐次、线性、恰当、伯努利、积分因子或里卡蒂；多利用凑微分。",
+   "对 (31) 可用极坐标，对 (32) 令 $s=x+y,p=xy$；对隐式解保留任意常数 $C$ 即可。"
+  ],
+  "steps": [
+   {
+    "text": "逐题化为标准形式，选择变量代换或积分因子；恰当方程直接求势函数。",
+    "points": 6
+   },
+   {
+    "text": "对可分离、线性、伯努利方程积分；对特殊题作极坐标或 $s,p$ 变量替换。",
+    "points": 8
+   },
+   {
+    "text": "整理通解并补充可能漏掉的奇解，如 $y=0$、$xy=\\pm1$ 等。",
+    "points": 6
+   }
+  ],
+  "answer": "(1) $y=\\sin x+C\\cos x$；\n(2) $\\frac{y}{x}+\\frac{y^2}{2}=C$；\n(3) $\\mathrm{e}^y=2(\\sin x-\\cos x)+C\\mathrm{e}^{-x}$；\n(4) $2\\sqrt{\\frac{x}{y}}+\\ln|y|=C$；\n(5) $\\ln|x|+\\mathrm{e}^{x/y}=C$；\n(6) $y=\\frac{2x}{C-x^2}$；\n(7) $2x+y-3\\ln|x+y+1|=C$；\n(8) $y=\\frac{x^2}{1+Cx}$；\n(9) $y=-\\frac{x}{3}+\\frac59+C\\mathrm{e}^{3x}$；\n(10) 参数解：$x=p+\\frac1p,\\quad y=\\frac{p^2}{2}-\\ln|p|+C$；\n(11) $\\frac{x^2}{2}-xy+x-\\frac{y^3}{3}-3y=C$；\n(12) $\\mathrm{e}^{-(x+y)}=C-\\frac{x^2}{2}$，即 $y=-x-\\ln\\left(C-\\frac{x^2}{2}\\right)$；\n(13) $x^2-y^2=Cx$；\n(14) $y=C\\mathrm{e}^x-x-2$；\n(15) $\\mathrm{e}^{-y/x}=C-\\ln|x|$；\n(16) $y=\\ln\\left|\\frac{2x+C}{x+1}\\right|$；\n(17) $\\frac{y^2-1-2x}{(1+x)^2}=C$；\n(18) $y(x^3y-3)^2=C$；\n(19) $y=\\frac{C}{2}x^2+\\frac{2}{C}$，另有奇解 $y=2x,\\ y=-2x$；\n(20) $y^2-(x-C)^2=1$；\n(21) $x+y\\mathrm{e}^{x/y}=C$；\n(22) $\\frac{x^2}{y^3}-\\frac1y=C$；\n(23) $x=y^2-1+Cy$；\n(24) $\\arctan\\frac{y}{x}+\\frac{x^2}{2}=C$；\n(25) $y+\\mathrm{e}^y=\\frac{x^2}{2}+C$；\n(26) $\\mathrm{e}^x\\left(x^2y+\\frac{y^3}{3}\\right)=C$；\n(27) $14y-7x-3\\ln|14x+21y+22|=C$；\n(28) $y^2=\\frac{x^2}{1-C\\mathrm{e}^{x^4}}$，另有奇解 $y=0$；\n(29) $\\mathrm{e}^{-xy}=C-\\frac{x^2}{2}$；\n(30) $x^4-x^2y^3+x^2+y^6-y^3=C$；\n(31) $\\sqrt{x^2+y^2}(y+1)=Cy$，另有奇解 $y=0$；\n(32) $(x+y)^2=C(1-x^2y^2)$，另有奇解 $xy=1$ 与 $xy=-1$。"
+ },
+ {
+  "num": "2",
+  "sec": "总练习",
+  "difficulty": 2,
+  "question": "求一曲线，使其切线在纵轴上的截距等于切点的横坐标。",
+  "hints": [
+   "设切点为 $(x,y)$，写出切线方程并求其在 $y$ 轴上的截距。",
+   "由题意建立一阶线性微分方程。"
+  ],
+  "steps": [
+   {
+    "text": "切线方程 $Y-y=y'(X-x)$，在 $X=0$ 处的截距为 $y-xy'$。",
+    "points": 10
+   },
+   {
+    "text": "由 $y-xy'=x$ 得 $y'-\\frac{y}{x}=-1$，积分得通解。",
+    "points": 10
+   }
+  ],
+  "answer": "设所求曲线为 $y=y(x)$。切线在纵轴上的截距为 $y-xy'$，由题意\n$$y-xy'=x,$$\n即 $y'-\\frac{y}{x}=-1$。积分得\n$$\\frac{y}{x}=C-\\ln|x|,$$\n故所求曲线为\n$$y=x(C-\\ln|x|).$$"
+ },
+ {
+  "num": "3",
+  "sec": "总练习",
+  "difficulty": 2,
+  "question": "摩托艇以 $5\\mathrm{m/s}$ 的速度在静水上运动，全速时停止了发动机，过了 $20\\mathrm{s}$ 后，艇的速度减至 $v_1=3\\mathrm{m/s}$。确定发动机停止 $2\\mathrm{min}$ 后艇的速度。假定水的阻力与艇的运动速度成正比。",
+  "hints": [
+   "阻力与速度成正比，故速度满足 $\\dot v=-kv$。",
+   "由两个时刻的速度确定衰减常数。"
+  ],
+  "steps": [
+   {
+    "text": "方程 $\\dot v=-kv$ 的解为 $v=v_0\\mathrm{e}^{-kt}$，其中 $v_0=5$。",
+    "points": 10
+   },
+   {
+    "text": "由 $t=20$ 时 $v=3$ 得 $\\mathrm{e}^{-20k}=\\frac35$，再代入 $t=120$。",
+    "points": 10
+   }
+  ],
+  "answer": "设 $v(0)=5$，则 $v=5\\mathrm{e}^{-kt}$。由 $v(20)=3$ 得\n$$\\mathrm{e}^{-20k}=\\frac35.$$\n当 $t=120\\mathrm{s}$ 时，\n$$v(120)=5\\left(\\mathrm{e}^{-20k}\\right)^6=5\\left(\\frac35\\right)^6=\\frac{729}{3125}\\approx0.233\\mathrm{m/s}.$$"
+ },
+ {
+  "num": "4",
+  "sec": "总练习",
+  "difficulty": 2,
+  "question": "一质量为 $m$ 的质点做直线运动，从速度等于零的时刻起，有一个和时间成正比（比例系数为 $k_1$）的力作用在它上面。此外质点又受到介质的阻力，这阻力和速度成正比（比例系数为 $k_2$）。试求此质点的速度与时间的关系。",
+  "hints": [
+   "取初速为零，列出牛顿方程 $m\\dot v=k_1t-k_2v$。",
+   "这是一阶线性方程，用积分因子求解。"
+  ],
+  "steps": [
+   {
+    "text": "运动方程化为一阶线性方程 $\\dot v+\\frac{k_2}{m}v=\\frac{k_1}{m}t$。",
+    "points": 10
+   },
+   {
+    "text": "用积分因子 $\\exp\\left(\\frac{k_2}{m}t\\right)$，并代入初值 $v(0)=0$。",
+    "points": 10
+   }
+  ],
+  "answer": "由牛顿第二定律\n$$m\\frac{\\mathrm{d}v}{\\mathrm{d}t}=k_1t-k_2v,\\qquad v(0)=0.$$\n解得\n$$v(t)=\\frac{k_1}{k_2}t-\\frac{k_1m}{k_2^2}\\left(1-\\mathrm{e}^{-\\frac{k_2}{m}t}\\right)\n=\\frac{k_1m}{k_2^2}\\left(\\mathrm{e}^{-\\frac{k_2}{m}t}+\\frac{k_2}{m}t-1\\right).$$"
+ },
+ {
+  "num": "5",
+  "sec": "总练习",
+  "difficulty": 3,
+  "question": "证明：如果已知里卡蒂微分方程的一个特解，则可用初等解法求得它的通解。并求解下列方程:\n(1) $y'\\mathrm{e}^{-x}+y^2-2y\\mathrm{e}^x=1-\\mathrm{e}^{2x}$；\n(2) $y'+y^2-2y\\sin x=\\cos x-\\sin^2x$；\n(3) $x^2y'=x^2y^2+xy+1$；\n(4) $4x^2(y'-y^2)=1$；\n(5) $x^2(y'+y^2)=2$；\n(6) $x^2y'+(xy-2)^2=0$；\n(7) $y'=(x-1)y^2+(1-2x)y+x$。",
+  "hints": [
+   "若 $y_1$ 为里卡蒂方程特解，令 $y=y_1+1/z$，可化为关于 $z$ 的一阶线性方程。",
+   "逐题先观察或试探一个特解，再作上述变换。"
+  ],
+  "steps": [
+   {
+    "text": "对 $y'=P(x)y^2+Q(x)y+R(x)$，设特解 $y_1$，令 $y=y_1+1/z$。",
+    "points": 6
+   },
+   {
+    "text": "代入得 $z'+(2Py_1+Q)z+P=0$，这是线性方程，可积分。",
+    "points": 8
+   },
+   {
+    "text": "对具体小题先找特解，再解线性方程并回代。",
+    "points": 6
+   }
+  ],
+  "answer": "若 $y_1$ 是里卡蒂方程 $y'=P(x)y^2+Q(x)y+R(x)$ 的特解，令\n$$y=y_1+\\frac1z,$$\n则 $z$ 满足一阶线性方程\n$$z'+(2P(x)y_1+Q(x))z+P(x)=0.$$\n故可用初等积分法求得通解。\n各小题答案：\n(1) $y=\\mathrm{e}^x+\\frac{1}{\\mathrm{e}^x+C}$；\n(2) $y=\\sin x+\\frac{1}{x+C}$；\n(3) $y=-\\frac1x+\\frac{1}{x(C-\\ln|x|)}$；\n(4) $y=-\\frac{1}{2x}+\\frac{1}{x(C-\\ln|x|)}$；\n(5) $y=-\\frac1x+\\frac{3x^2}{x^3+C}$；\n(6) $y=\\frac1x+\\frac{3x^2}{x^3+C}$；\n(7) $y=1+\\frac{1}{x+C\\mathrm{e}^x}$。"
+ }
+]

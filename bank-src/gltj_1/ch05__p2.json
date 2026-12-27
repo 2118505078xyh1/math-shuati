@@ -1,0 +1,282 @@
+[
+ {
+  "num": "13",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\chi_{(n)}^2$ 服从自由度为 $n$ 的 $\\chi^2$-分布（其定义见定理 2.4.3）。试证当 $n\\to\\infty$ 时，$(\\chi_{(n)}^2-n)/\\sqrt{2n}$ 的极限分布为正态 $N(0,1)$。",
+  "hints": [
+   "把 $\\chi_{(n)}^2$ 写成 $n$ 个独立标准正态变量平方和，再用独立同分布中心极限定理。"
+  ],
+  "steps": [
+   {
+    "text": "$\\chi_{(n)}^2=\\sum_{k=1}^n Z_k^2$，其中 $Z_k$ 独立同服从 $N(0,1)$。",
+    "points": 6
+   },
+   {
+    "text": "$E(Z_k^2)=1$，$D(Z_k^2)=E(Z_k^4)-1=3-1=2$。",
+    "points": 7
+   },
+   {
+    "text": "对独立同分布序列 $\\{Z_k^2\\}$ 应用中心极限定理，标准化和收敛到 $N(0,1)$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：令 $Z_1,\\dots,Z_n$ 独立同服从 $N(0,1)$，则 $\\chi_{(n)}^2=\\sum_{k=1}^n Z_k^2$。由于 $E(Z_k^2)=1$，$D(Z_k^2)=2$，故\n$$\\frac{\\chi_{(n)}^2-n}{\\sqrt{2n}}=\\frac{\\sum_{k=1}^n(Z_k^2-1)}{\\sqrt{2n}}.$$\n由独立同分布中心极限定理，它依分布收敛到 $N(0,1)$。"
+ },
+ {
+  "num": "14",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $t_n$ 为服从自由度为 $n$ 的 $t$-分布（其定义见定理 2.2.4）。试证当 $n\\to\\infty$ 时，$t_n$ 的极限分布为正态 $N(0,1)$。",
+  "hints": [
+   "按 $t$-分布定义写成 $Z/\\sqrt{\\chi_{(n)}^2/n}$，再利用大数定律和 Slutsky 定理。"
+  ],
+  "steps": [
+   {
+    "text": "设 $t_n=Z/\\sqrt{\\chi_{(n)}^2/n}$，其中 $Z\\sim N(0,1)$ 与 $\\chi_{(n)}^2$ 独立。",
+    "points": 6
+   },
+   {
+    "text": "由大数定律，$\\chi_{(n)}^2/n\\to1$（依概率），故 $\\sqrt{\\chi_{(n)}^2/n}\\to1$（依概率）。",
+    "points": 8
+   },
+   {
+    "text": "由 Slutsky 定理，$t_n\\to Z\\sim N(0,1)$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：按定义 $t_n=Z/\\sqrt{\\chi_{(n)}^2/n}$。由大数定律，$\\chi_{(n)}^2/n\\to1$ 依概率，于是 $\\sqrt{\\chi_{(n)}^2/n}\\to1$ 依概率。又 $Z\\sim N(0,1)$，由 Slutsky 定理得 $t_n\\to Z$ 依分布，即极限分布为 $N(0,1)$。"
+ },
+ {
+  "num": "15",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设独立地随机重复投掷均匀硬币 $n=12000$ 次，用 $\\mu_n$ 表示正面出现的次数。\n(1) 求 $P\\{5800\\leqslant \\mu_n\\leqslant 6200\\}$；\n(2) 求满足 $P\\left\\{\\left|\\frac{\\mu_n}{n}-\\frac12\\right|<\\delta\\right\\}\\geqslant0.99$ 的最小 $\\delta$ 值；\n(3) 为使 $P\\left\\{\\left|\\frac{\\mu_n}{n}-\\frac12\\right|<0.005\\right\\}\\geqslant0.99$，需要投掷硬币多少次？",
+  "hints": [
+   "用棣莫弗—拉普拉斯积分定理，将二项分布标准化；分位数取 $z_{0.995}=2.5758$。"
+  ],
+  "steps": [
+   {
+    "text": "$\\mu_n\\sim B(n,1/2)$，故 $E\\mu_n=n/2$，$D\\mu_n=n/4$；当 $n=12000$ 时，$E\\mu_n=6000$，$\\sqrt{D\\mu_n}=\\sqrt{3000}$。",
+    "points": 6
+   },
+   {
+    "text": "将 $\\mu_n$ 标准化，得 (1) 的近似概率为 $2\\Phi\\left(\\frac{200}{\\sqrt{3000}}\\right)-1$。",
+    "points": 7
+   },
+   {
+    "text": "由 $2\\Phi(2\\delta\\sqrt n)-1\\geqslant0.99$ 求 $\\delta$，由 $2\\Phi(0.01\\sqrt n)-1\\geqslant0.99$ 求 $n$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：$\\mu_n\\sim B(n,1/2)$，故 $E\\mu_n=n/2$，$D\\mu_n=n/4$。\n(1) 当 $n=12000$ 时，$E\\mu_n=6000$，$\\sqrt{D\\mu_n}=\\sqrt{3000}$，于是\n$$P\\{5800\\leqslant\\mu_n\\leqslant6200\\}\\approx 2\\Phi\\left(\\frac{200}{\\sqrt{3000}}\\right)-1\\approx0.99974.$$\n用连续性修正时约为 $0.99975$。\n(2) 由\n$$P\\left\\{\\left|\\frac{\\mu_n}{n}-\\frac12\\right|<\\delta\\right\\}\\approx 2\\Phi(2\\delta\\sqrt n)-1,$$\n令其不小于 $0.99$，得 $2\\delta\\sqrt n\\geqslant z_{0.995}=2.5758$，故\n$$\\delta\\geqslant\\frac{2.5758}{2\\sqrt{12000}}\\approx0.01176.$$\n(3) 要求 $2\\Phi(0.01\\sqrt n)-1\\geqslant0.99$，故 $0.01\\sqrt n\\geqslant2.5758$，即 $n\\geqslant66349$（若取 $2.58$，则约需 $66564$ 次）。"
+ },
+ {
+  "num": "16",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明：若独立随机变量序列 $\\{\\xi_n\\}$ 服从中心极限定理，则 $\\{\\xi_n+a_n\\}$（其中 $a_n$ 为常数）也服从中心极限定理。",
+  "hints": [
+   "把新序列的部分和写成原序列部分和加上 $\\sum a_k$，中心化常数相应改变即可。"
+  ],
+  "steps": [
+   {
+    "text": "设 $S_n=\\sum_{k=1}^n\\xi_k$，且存在 $A_n,B_n>0$ 使 $(S_n-A_n)/B_n\\Rightarrow N(0,1)$。",
+    "points": 7
+   },
+   {
+    "text": "令 $T_n=\\sum_{k=1}^n(\\xi_k+a_k)=S_n+\\sum_{k=1}^n a_k$，则 $(T_n-A_n-\\sum_{k=1}^n a_k)/B_n=(S_n-A_n)/B_n$。",
+    "points": 7
+   },
+   {
+    "text": "同一极限仍为 $N(0,1)$，故 $\\{\\xi_n+a_n\\}$ 也服从中心极限定理。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：若 $S_n=\\sum_{k=1}^n\\xi_k$ 满足 $(S_n-A_n)/B_n\\Rightarrow N(0,1)$。令 $T_n=\\sum_{k=1}^n(\\xi_k+a_k)=S_n+\\sum_{k=1}^n a_k$，则\n$$\\frac{T_n-A_n-\\sum_{k=1}^n a_k}{B_n}=\\frac{S_n-A_n}{B_n}\\Rightarrow N(0,1).$$\n因此 $\\{\\xi_n+a_n\\}$ 仍服从中心极限定理。"
+ },
+ {
+  "num": "17",
+  "sec": "",
+  "difficulty": 3,
+  "question": "考虑相互独立随机变量序列 $\\{\\xi_n\\}$，满足\n$$P\\{\\xi_n=\\pm n\\}=\\frac{1}{2n^2},\\qquad P\\{\\xi_n=0\\}=1-\\frac{1}{n^2}\\quad(n=1,2,\\dots).$$\n回答下列问题：\n(1) $\\{\\xi_n\\}$ 是否服从中心极限定理？\n(2) $\\{\\xi_n\\}$ 是否满足林德伯格条件？",
+  "hints": [
+   "先算方差：$D\\xi_k=1$，从而 $B_n^2=n$。检查林德伯格条件时注意非零值大小为 $k$。"
+  ],
+  "steps": [
+   {
+    "text": "由对称性 $E\\xi_k=0$，且 $D\\xi_k=k^2\\cdot\\frac{1}{k^2}=1$，故 $B_n^2=\\sum_{k=1}^nD\\xi_k=n$。",
+    "points": 5
+   },
+   {
+    "text": "对固定 $\\varepsilon>0$，当 $k>\\varepsilon\\sqrt n$ 时 $E[\\xi_k^2I_{\\{|\\xi_k|>\\varepsilon\\sqrt n\\}}]=1$，否则为 $0$。",
+    "points": 5
+   },
+   {
+    "text": "于是 $L_n(\\varepsilon)=\\frac1n\\#\\{k\\leqslant n:k>\\varepsilon\\sqrt n\\}\\to1\\ne0$，故不满足林德伯格条件。",
+    "points": 5
+   },
+   {
+    "text": "其自然标准化和的特征函数趋于 $1$ 而非 $e^{-t^2/2}$，故不服从中心极限定理。",
+    "points": 5
+   }
+  ],
+  "answer": "解：由于分布对称，$E\\xi_k=0$，且\n$$D\\xi_k=k^2P(|\\xi_k|=k)=k^2\\cdot\\frac1{k^2}=1,\\qquad B_n^2=\\sum_{k=1}^nD\\xi_k=n.$$\n对固定 $\\varepsilon>0$，事件 $|\\xi_k|>\\varepsilon B_n=\\varepsilon\\sqrt n$ 等价于 $k>\\varepsilon\\sqrt n$。因此\n$$E[\\xi_k^2I_{\\{|\\xi_k|>\\varepsilon\\sqrt n\\}}]=\\begin{cases}1,&k>\\varepsilon\\sqrt n,\\\\0,&k\\leqslant\\varepsilon\\sqrt n.\\end{cases}$$\n于是\n$$L_n(\\varepsilon)=\\frac1n\\#\\{k\\leqslant n:k>\\varepsilon\\sqrt n\\}\\to1\\ne0,$$\n故不满足林德伯格条件。另一方面，特征函数\n$$\\varphi_{S_n/\\sqrt n}(t)=\\prod_{k=1}^n\\left(1-\\frac{1-\\cos(tk/\\sqrt n)}{k^2}\\right)\\to1,$$\n所以 $S_n/\\sqrt n$ 的极限为退化分布而非 $N(0,1)$，故 $\\{\\xi_n\\}$ 不服从中心极限定理。"
+ },
+ {
+  "num": "18",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设相互独立随机变量序列 $\\{\\xi_n\\}$，对每一 $n$，$\\xi_n$ 服从正态 $N(0,2^{-n})$。证明 $\\{\\xi_n\\}$：\n(1) 成立中心极限定理；\n(2) 不满足费勒条件；\n(3) 不满足林德伯格条件。",
+  "hints": [
+   "先算 $B_n^2=1-2^{-n}$；正态和仍正态，但最大方差项占比不趋于 $0$。"
+  ],
+  "steps": [
+   {
+    "text": "$\\sigma_k^2=2^{-k}$，$B_n^2=\\sum_{k=1}^n2^{-k}=1-2^{-n}\\to1$。",
+    "points": 5
+   },
+   {
+    "text": "$S_n=\\sum_{k=1}^n\\xi_k\\sim N(0,B_n^2)$，故 $S_n/B_n\\sim N(0,1)$ 精确成立。",
+    "points": 7
+   },
+   {
+    "text": "费勒条件中的最大项为 $\\max_{k\\leqslant n}\\sigma_k^2/B_n^2=\\frac{2^{-1}}{1-2^{-n}}\\to\\frac12\\ne0$。",
+    "points": 4
+   },
+   {
+    "text": "林德伯格量不小于 $B_n^{-2}E[\\xi_1^2I_{\\{|\\xi_1|>\\varepsilon B_n\\}}]$，其极限为正，故不趋于 $0$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：(1) 令 $S_n=\\sum_{k=1}^n\\xi_k$，$B_n^2=\\sum_{k=1}^n2^{-k}=1-2^{-n}$，则 $S_n\\sim N(0,B_n^2)$，于是 $S_n/B_n\\sim N(0,1)$ 对每个 $n$ 都成立，故极限分布为 $N(0,1)$，成立中心极限定理。\n(2) 费勒条件要求 $\\max_{1\\leqslant k\\leqslant n}\\sigma_k^2/B_n^2\\to0$。但\n$$\\max_{1\\leqslant k\\leqslant n}\\frac{\\sigma_k^2}{B_n^2}=\\frac{2^{-1}}{1-2^{-n}}\\to\\frac12\\ne0,$$\n故不满足费勒条件。\n(3) 林德伯格量满足\n$$L_n(\\varepsilon)\\geqslant\\frac1{B_n^2}E[\\xi_1^2I_{\\{|\\xi_1|>\\varepsilon B_n\\}}]\\to E[\\xi_1^2I_{\\{|\\xi_1|>\\varepsilon\\}}]>0,$$\n故 $L_n(\\varepsilon)$ 不趋于 $0$，即不满足林德伯格条件。"
+ },
+ {
+  "num": "19",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设相互独立随机变量序列 $\\{\\xi_n\\}$，对每一 $n$，$\\xi_n$ 在 $[-n,n]$ 上服从均匀分布。证明 $\\{\\xi_n\\}$ 服从中心极限定理。",
+  "hints": [
+   "计算 $B_n^2=\\sum k^2/3$，并验证林德伯格条件：$|\\xi_k|\\leqslant k\\leqslant n$，而 $B_n\\sim n^{3/2}/3$。"
+  ],
+  "steps": [
+   {
+    "text": "$\\xi_k$ 在 $[-k,k]$ 上均匀，故 $E\\xi_k=0$，$D\\xi_k=k^2/3$。",
+    "points": 5
+   },
+   {
+    "text": "$B_n^2=\\sum_{k=1}^n\\frac{k^2}{3}=\\frac{n(n+1)(2n+1)}{18}\\sim\\frac{n^3}{9}$。",
+    "points": 7
+   },
+   {
+    "text": "对固定 $\\varepsilon>0$，当 $n$ 充分大时 $\\varepsilon B_n>n\\geqslant|\\xi_k|$，故林德伯格条件中的截尾项全为 $0$，条件成立。",
+    "points": 8
+   }
+  ],
+  "answer": "解：$E\\xi_k=0$，$D\\xi_k=k^2/3$，所以\n$$B_n^2=\\sum_{k=1}^n\\frac{k^2}{3}=\\frac{n(n+1)(2n+1)}{18}\\sim\\frac{n^3}{9}.$$\n由于 $|\\xi_k|\\leqslant k\\leqslant n$，而 $B_n\\sim n^{3/2}/3$，故对任意固定 $\\varepsilon>0$，当 $n$ 充分大时 $\\varepsilon B_n>n$，于是\n$$|\\xi_k|>\\varepsilon B_n$$\n不可能发生。因此林德伯格条件成立，由林德伯格-费勒定理，$\\{\\xi_n\\}$ 服从中心极限定理。"
+ },
+ {
+  "num": "20",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\{\\xi_n\\}$ 为相互独立同分布随机变量序列，且 $E\\xi_n=0$，$D\\xi_n=1$。证明\n$$\\eta_n=\\frac{\\sqrt n\\sum_{k=1}^n\\xi_k}{\\sum_{k=1}^n\\xi_k^2},\\qquad \\zeta_n=\\frac{\\sum_{k=1}^n\\xi_k}{\\sqrt{\\sum_{k=1}^n\\xi_k^2}}$$\n的极限分布都是正态分布 $N(0,1)$。",
+  "hints": [
+   "记 $S_n=\\sum\\xi_k$，$V_n^2=\\sum\\xi_k^2$；用中心极限定理处理 $S_n/\\sqrt n$，用大数定律处理 $V_n^2/n$。"
+  ],
+  "steps": [
+   {
+    "text": "记 $S_n=\\sum_{k=1}^n\\xi_k$，$V_n^2=\\sum_{k=1}^n\\xi_k^2$。由独立同分布中心极限定理，$S_n/\\sqrt n\\Rightarrow N(0,1)$。",
+    "points": 7
+   },
+   {
+    "text": "由大数定律，$V_n^2/n=\\frac1n\\sum_{k=1}^n\\xi_k^2\\to E\\xi_1^2=1$（依概率）。",
+    "points": 7
+   },
+   {
+    "text": "由 Slutsky 定理，$\\eta_n=(S_n/\\sqrt n)/(V_n^2/n)\\Rightarrow N(0,1)$，$\\zeta_n=(S_n/\\sqrt n)/\\sqrt{V_n^2/n}\\Rightarrow N(0,1)$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：记 $S_n=\\sum_{k=1}^n\\xi_k$，$V_n^2=\\sum_{k=1}^n\\xi_k^2$。由独立同分布中心极限定理，\n$$\\frac{S_n}{\\sqrt n}\\Rightarrow N(0,1).$$\n由大数定律，\n$$\\frac{V_n^2}{n}=\\frac1n\\sum_{k=1}^n\\xi_k^2\\to E\\xi_1^2=1\\quad(\\text{依概率}).$$\n于是\n$$\\eta_n=\\frac{\\sqrt n S_n}{V_n^2}=\\frac{S_n/\\sqrt n}{V_n^2/n}\\Rightarrow N(0,1),$$\n$$\\zeta_n=\\frac{S_n}{\\sqrt{V_n^2}}=\\frac{S_n/\\sqrt n}{\\sqrt{V_n^2/n}}\\Rightarrow N(0,1).$$\n故二者的极限分布均为 $N(0,1)$。"
+ },
+ {
+  "num": "21",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明：若林德伯格条件成立，则费勒条件（5.2.7）式成立。",
+  "hints": [
+   "把每个方差分成中心部分和尾部：$\\sigma_k^2\\leqslant\\varepsilon^2B_n^2+\\int_{|x|>\\varepsilon B_n}x^2dF_k(x)$，再取最大。"
+  ],
+  "steps": [
+   {
+    "text": "记 $B_n^2=\\sum_{k=1}^n\\sigma_k^2$。林德伯格条件为 $\\frac1{B_n^2}\\sum_{k=1}^n\\int_{|x|>\\varepsilon B_n}x^2dF_k(x)\\to0$。",
+    "points": 7
+   },
+   {
+    "text": "对每个 $k$，有 $\\sigma_k^2\\leqslant\\varepsilon^2B_n^2+\\int_{|x|>\\varepsilon B_n}x^2dF_k(x)$。",
+    "points": 7
+   },
+   {
+    "text": "除以 $B_n^2$ 并取最大，得 $\\limsup\\max_{k\\leqslant n}\\sigma_k^2/B_n^2\\leqslant\\varepsilon^2$；令 $\\varepsilon\\to0$ 即得费勒条件。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：林德伯格条件为\n$$\\frac1{B_n^2}\\sum_{k=1}^n\\int_{|x|>\\varepsilon B_n}x^2dF_k(x)\\to0.$$\n对每个 $k$，\n$$\\sigma_k^2=\\int x^2dF_k(x)\\leqslant\\varepsilon^2B_n^2+\\int_{|x|>\\varepsilon B_n}x^2dF_k(x).$$\n因此\n$$\\max_{1\\leqslant k\\leqslant n}\\frac{\\sigma_k^2}{B_n^2}\\leqslant\\varepsilon^2+\\frac1{B_n^2}\\sum_{k=1}^n\\int_{|x|>\\varepsilon B_n}x^2dF_k(x).$$\n令 $n\\to\\infty$，得 $\\limsup_{n\\to\\infty}\\max_k\\sigma_k^2/B_n^2\\leqslant\\varepsilon^2$。再令 $\\varepsilon\\to0$，即得费勒条件。"
+ },
+ {
+  "num": "22",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设相互独立随机变量序列 $\\{\\xi_n\\}$ 满足\n$$P\\{\\xi_n=\\pm2^n\\}=2^{-2n-1},\\qquad P\\{\\xi_n=0\\}=1-2^{-2n}\\quad(n=1,2,\\dots).$$\n证明 $\\{\\xi_n\\}$ 不服从中心极限定理。",
+  "hints": [
+   "算出 $D\\xi_k=1$、$B_n^2=n$；再用特征函数证明自然标准化和趋于退化。"
+  ],
+  "steps": [
+   {
+    "text": "由对称性 $E\\xi_k=0$，且 $D\\xi_k=(2^k)^2\\cdot2\\cdot2^{-2k-1}=1$，故 $B_n^2=n$。",
+    "points": 5
+   },
+   {
+    "text": "令 $S_n=\\sum_{k=1}^n\\xi_k$，则 $\\varphi_{S_n/\\sqrt n}(t)=\\prod_{k=1}^n\\left(1-\\frac{1-\\cos(t2^k/\\sqrt n)}{4^k}\\right)$。",
+    "points": 7
+   },
+   {
+    "text": "对固定 $t$，分解 $k\\leqslant\\log_2\\sqrt n$ 与其余项可得 $\\sum_{k=1}^n\\frac{1-\\cos(t2^k/\\sqrt n)}{4^k}\\to0$，故特征函数趋于 $1$。",
+    "points": 4
+   },
+   {
+    "text": "于是 $S_n/\\sqrt n$ 的极限为退化分布而非 $N(0,1)$，故不服从中心极限定理。",
+    "points": 4
+   }
+  ],
+  "answer": "解：由于分布对称，$E\\xi_k=0$，且\n$$D\\xi_k=(2^k)^2\\cdot2\\cdot2^{-2k-1}=1,\\qquad B_n^2=\\sum_{k=1}^nD\\xi_k=n.$$\n令 $S_n=\\sum_{k=1}^n\\xi_k$，则\n$$\\varphi_{S_n/\\sqrt n}(t)=\\prod_{k=1}^n\\left(1-\\frac{1-\\cos(t2^k/\\sqrt n)}{4^k}\\right).$$\n对固定 $t$，取 $m=\\lfloor\\log_2\\sqrt n\\rfloor$。当 $k\\leqslant m$ 时，$1-\\cos(t2^k/\\sqrt n)=O(4^k/n)$，对应贡献总和为 $O(\\log n/n)$；当 $k>m$ 时，贡献不超过 $2\\sum_{k>m}4^{-k}=O(n^{-1})$。因此\n$$\\sum_{k=1}^n\\frac{1-\\cos(t2^k/\\sqrt n)}{4^k}\\to0,$$\n从而 $\\varphi_{S_n/\\sqrt n}(t)\\to1$。故 $S_n/\\sqrt n$ 的极限为退化分布而不是 $N(0,1)$，所以 $\\{\\xi_n\\}$ 不服从中心极限定理。"
+ },
+ {
+  "num": "23",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设相互独立随机变量序列 $\\{\\xi_n\\}$ 满足\n$$P\\{\\xi_n=n^\\lambda\\}=P\\{\\xi_n=-n^\\lambda\\}=\\frac12 n^{-2\\lambda},\\qquad P\\{\\xi_n=0\\}=1-n^{-2\\lambda}\\quad(n=1,2,\\dots).$$\n问 $\\lambda$ 为何值时，$\\{\\xi_n\\}$ 服从中心极限定理？",
+  "hints": [
+   "先求 $D\\xi_k=1$、$B_n^2=n$，再对 $L_n(\\varepsilon)$ 按 $k^\\lambda$ 是否超过 $\\varepsilon\\sqrt n$ 计数。"
+  ],
+  "steps": [
+   {
+    "text": "概率归一要求 $\\lambda\\geqslant0$；且 $D\\xi_k=k^{2\\lambda}\\cdot k^{-2\\lambda}=1$，所以 $B_n^2=n$。",
+    "points": 5
+   },
+   {
+    "text": "林德伯格量为 $L_n(\\varepsilon)=\\frac1n\\#\\{1\\leqslant k\\leqslant n:k^\\lambda>\\varepsilon\\sqrt n\\}$。",
+    "points": 7
+   },
+   {
+    "text": "当 $0\\leqslant\\lambda<\\frac12$ 时，阈值 $(\\varepsilon\\sqrt n)^{1/\\lambda}$ 最终超过 $n$（$\\lambda=0$ 时同样无截尾项），故 $L_n\\to0$。",
+    "points": 4
+   },
+   {
+    "text": "当 $\\lambda\\geqslant\\frac12$ 时，有正比例或全部 $k$ 满足条件，$L_n\\not\\to0$；结合费勒条件成立，可知此时不服从中心极限定理。",
+    "points": 4
+   }
+  ],
+  "answer": "解：由 $P\\{\\xi_n=0\\}=1-n^{-2\\lambda}$ 知非零总概率为 $n^{-2\\lambda}$。因 $E\\xi_k=0$，\n$$D\\xi_k=k^{2\\lambda}\\cdot k^{-2\\lambda}=1,\\qquad B_n^2=\\sum_{k=1}^nD\\xi_k=n.$$\n林德伯格条件中的截尾项满足\n$$E[\\xi_k^2I_{\\{|\\xi_k|>\\varepsilon\\sqrt n\\}}]=\\begin{cases}1,&k^\\lambda>\\varepsilon\\sqrt n,\\\\0,&k^\\lambda\\leqslant\\varepsilon\\sqrt n,\\end{cases}$$\n故\n$$L_n(\\varepsilon)=\\frac1n\\#\\{1\\leqslant k\\leqslant n:k^\\lambda>\\varepsilon\\sqrt n\\}.$$\n当 $0\\leqslant\\lambda<\\frac12$ 时，$k^\\lambda\\leqslant n^\\lambda<n^{1/2}$，对充分大的 $n$ 有 $n^\\lambda<\\varepsilon\\sqrt n$，故 $L_n=0$。林德伯格条件成立，从而 $\\{\\xi_n\\}$ 服从中心极限定理。\n当 $\\lambda\\geqslant\\frac12$ 时，例如 $\\lambda=\\frac12$ 时满足 $k>\\varepsilon^2n$ 的项占正比例，$L_n\\not\\to0$；$\\lambda>\\frac12$ 时更甚。此时费勒条件成立而林德伯格条件不成立，故不服从中心极限定理。\n因此当且仅当 $0\\leqslant\\lambda<\\frac12$ 时成立（若默认 $\\lambda>0$，则 $0<\\lambda<\\frac12$）。"
+ }
+]

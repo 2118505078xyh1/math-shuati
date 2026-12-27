@@ -1,0 +1,327 @@
+[
+ {
+  "num": "1",
+  "sec": "习题4.1",
+  "difficulty": 2,
+  "question": "设 $x(t)$ 和 $y(t)$ 是区间 $[a,b]$ 上的连续函数，证明：如果在区间 $[a,b]$ 上有 $\\frac{x(t)}{y(t)}\\neq$ 常数或 $\\frac{y(t)}{x(t)}\\neq$ 常数，则 $x(t)$ 和 $y(t)$ 在区间 $[a,b]$ 上线性无关。",
+  "hints": [
+   "反设 $x(t)$ 与 $y(t)$ 线性相关，写出 $c_1x(t)+c_2y(t)\\equiv0$，再考察两个函数之比。",
+   "注意讨论 $c_1,c_2$ 是否为零以及某个函数恒为零的情形。"
+  ],
+  "steps": [
+   {
+    "text": "反设 $x(t),y(t)$ 线性相关，则存在不全为零的常数 $c_1,c_2$，使 $c_1x(t)+c_2y(t)=0$ 在 $[a,b]$ 上恒成立。",
+    "points": 7
+   },
+   {
+    "text": "若 $c_1c_2\\neq0$，则 $\\frac{x}{y}=-\\frac{c_2}{c_1}$、$\\frac{y}{x}=-\\frac{c_1}{c_2}$ 均为常数；若 $c_1=0$ 或 $c_2=0$，则 $y\\equiv0$ 或 $x\\equiv0$，与题设两个比值均不为常数矛盾。",
+    "points": 8
+   },
+   {
+    "text": "故线性相关假设不成立，$x(t)$ 与 $y(t)$ 在 $[a,b]$ 上线性无关。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：反设 $x(t)$ 与 $y(t)$ 线性相关，则存在不全为零的常数 $c_1,c_2$，使 $c_1x(t)+c_2y(t)=0$ 在 $[a,b]$ 上恒成立。若 $c_1c_2\\neq0$，则 $\\frac{x(t)}{y(t)}=-\\frac{c_2}{c_1}$ 为常数，且 $\\frac{y(t)}{x(t)}=-\\frac{c_1}{c_2}$ 也为常数，矛盾。若 $c_1=0$，则 $c_2\\neq0$，从而 $y(t)\\equiv0$；若 $c_2=0$，则 $x(t)\\equiv0$，均与题设比值不为常数矛盾。因此 $x(t),y(t)$ 线性无关。"
+ },
+ {
+  "num": "2",
+  "sec": "习题4.1",
+  "difficulty": 1,
+  "question": "证明非齐次线性微分方程的叠加原理：设 $x_1(t),x_2(t)$ 分别是 $\\frac{\\mathrm{d}^nx}{\\mathrm{d}t^n}+a_1(t)\\frac{\\mathrm{d}^{n-1}x}{\\mathrm{d}t^{n-1}}+\\cdots+a_n(t)x=f_1(t)$ 与 $\\frac{\\mathrm{d}^nx}{\\mathrm{d}t^n}+a_1(t)\\frac{\\mathrm{d}^{n-1}x}{\\mathrm{d}t^{n-1}}+\\cdots+a_n(t)x=f_2(t)$ 的解，则 $x_1(t)+x_2(t)$ 是方程 $\\frac{\\mathrm{d}^nx}{\\mathrm{d}t^n}+a_1(t)\\frac{\\mathrm{d}^{n-1}x}{\\mathrm{d}t^{n-1}}+\\cdots+a_n(t)x=f_1(t)+f_2(t)$ 的解。",
+  "hints": [
+   "把方程左端记成线性微分算子 $L[x]$。",
+   "利用 $L$ 的线性性：$L[x_1+x_2]=L[x_1]+L[x_2]$。"
+  ],
+  "steps": [
+   {
+    "text": "记 $L[x]=x^{(n)}+a_1(t)x^{(n-1)}+\\cdots+a_n(t)x$，则 $L$ 是线性算子。",
+    "points": 6
+   },
+   {
+    "text": "由已知 $L[x_1]=f_1(t)$，$L[x_2]=f_2(t)$，故 $L[x_1+x_2]=L[x_1]+L[x_2]=f_1(t)+f_2(t)$。",
+    "points": 8
+   },
+   {
+    "text": "因此 $x_1(t)+x_2(t)$ 是右端为 $f_1(t)+f_2(t)$ 的非齐次方程的解。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：记 $L[x]=x^{(n)}+a_1(t)x^{(n-1)}+\\cdots+a_n(t)x$。由 $L$ 的线性性及已知条件，$L[x_1+x_2]=L[x_1]+L[x_2]=f_1(t)+f_2(t)$。故 $x_1(t)+x_2(t)$ 是所给非齐次方程的解。"
+ },
+ {
+  "num": "3",
+  "sec": "习题4.1",
+  "difficulty": 3,
+  "question": "已知齐次线性微分方程的基本解组 $x_1,x_2$，求下列方程对应的非齐次线性微分方程的通解：(1) $x''-x=\\cos t,\\ x_1=e^t,\\ x_2=e^{-t}$；(2) $x''+\\frac{t}{1-t}x'-\\frac{1}{1-t}x=t-1,\\ x_1=t,\\ x_2=e^t$；(3) $x''+4x=t\\sin2t,\\ x_1=\\cos2t,\\ x_2=\\sin2t$；(4) $t^2x''-4tx'+6x=36\\frac{\\ln t}{t},\\ x_1=t^2,\\ x_2=t^3$；(5) $t^2x''-tx'+x=6t+34t^2,\\ x_1=t,\\ x_2=t\\ln t$；(6) $t^2x''-3tx'+8x=18t^2\\sin(\\ln t),\\ x_1=t^2\\cos(2\\ln t),\\ x_2=t^2\\sin(2\\ln t)$。",
+  "hints": [
+   "先把方程化成标准形 $x''+p(t)x'+q(t)x=f(t)$，再算 $W=x_1x_2'-x_1'x_2$。",
+   "用常数变易公式 $x_p=-x_1\\int\\frac{x_2f}{W}\\mathrm{d}t+x_2\\int\\frac{x_1f}{W}\\mathrm{d}t$，注意第 (4)—(6) 题右端要先除以最高阶导数系数。"
+  ],
+  "steps": [
+   {
+    "text": "将各小题方程化为标准形，并分别求出基本解组的朗斯基行列式 $W$。",
+    "points": 6
+   },
+   {
+    "text": "设通解为 $x=C_1x_1+C_2x_2+x_p$，利用常数变易公式确定 $x_p=-x_1\\int\\frac{x_2f}{W}\\mathrm{d}t+x_2\\int\\frac{x_1f}{W}\\mathrm{d}t$。",
+    "points": 8
+   },
+   {
+    "text": "逐题计算积分，把结果与齐次通解合并，并用原方程验算。",
+    "points": 6
+   }
+  ],
+  "answer": "解：用常数变易公式（$W=x_1x_2'-x_1'x_2$），方程先化为标准形 $x''+p(t)x'+q(t)x=f(t)$，则 $x=C_1x_1+C_2x_2-x_1\\int\\frac{x_2f}{W}\\mathrm{d}t+x_2\\int\\frac{x_1f}{W}\\mathrm{d}t$。(1) $x=C_1e^t+C_2e^{-t}-\\frac12\\cos t$；(2) $x=C_1t+C_2e^t-t^2-t-1$；(3) $x=C_1\\cos2t+C_2\\sin2t-\\frac{t^2}{8}\\cos2t+\\frac{t}{16}\\sin2t$；(4) $x=C_1t^2+C_2t^3+\\frac{3\\ln t+7/4}{t}$；(5) $x=C_1t+C_2t\\ln t+3t(\\ln t)^2+34t^2$；(6) $x=C_1t^2\\cos(2\\ln t)+C_2t^2\\sin(2\\ln t)+6t^2\\sin(\\ln t)$。"
+ },
+ {
+  "num": "4",
+  "sec": "习题4.1",
+  "difficulty": 1,
+  "question": "已知方程 $\\frac{\\mathrm{d}^2x}{\\mathrm{d}t^2}-x=0$ 有基本解组 $e^t,e^{-t}$，试求此方程适合初值条件 $x(0)=1,\\ x'(0)=0$ 及 $x(0)=0,\\ x'(0)=1$ 的基本解组（称为标准基本解组，即有 $W(0)=1$），并由此求出方程适合初值条件 $x(0)=x_0,\\ x'(0)=x_0'$ 的解。",
+  "hints": [
+   "设 $\\varphi_1=ae^t+be^{-t}$，代入两个初值条件确定 $a,b$。",
+   "标准基本解组要求 $W(0)=1$，再利用叠加原理写出任意初值问题的解。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\varphi_1=ae^t+be^{-t}$，由 $\\varphi_1(0)=1,\\varphi_1'(0)=0$ 得 $a=b=\\frac12$，故 $\\varphi_1(t)=\\frac{e^t+e^{-t}}2=\\cosh t$。",
+    "points": 7
+   },
+   {
+    "text": "令 $\\varphi_2=ce^t+de^{-t}$，由 $\\varphi_2(0)=0,\\varphi_2'(0)=1$ 得 $c=\\frac12,d=-\\frac12$，故 $\\varphi_2(t)=\\frac{e^t-e^{-t}}2=\\sinh t$，且 $W[\\varphi_1,\\varphi_2](0)=1$。",
+    "points": 7
+   },
+   {
+    "text": "由叠加原理，适合 $x(0)=x_0,\\ x'(0)=x_0'$ 的解为 $x=x_0\\varphi_1+x_0'\\varphi_2$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：标准基本解组为 $\\varphi_1(t)=\\frac{e^t+e^{-t}}2=\\cosh t$，$\\varphi_2(t)=\\frac{e^t-e^{-t}}2=\\sinh t$。因为 $\\varphi_1(0)=1,\\varphi_1'(0)=0$，$\\varphi_2(0)=0,\\varphi_2'(0)=1$，且 $W(0)=1$。因此适合 $x(0)=x_0,\\ x'(0)=x_0'$ 的解为 $x(t)=x_0\\cosh t+x_0'\\sinh t$。"
+ },
+ {
+  "num": "5",
+  "sec": "习题4.1",
+  "difficulty": 2,
+  "question": "设 $x_i(t)$（$i=1,2,\\cdots,n$）是齐次线性微分方程 (4.2) 的任意 $n$ 个解，它们所构成的朗斯基行列式记为 $W(t)$。试证明 $W(t)$ 满足一阶线性微分方程 $W'+a_1(t)W=0$，因而有 $W(t)=W(t_0)e^{-\\int_{t_0}^{t}a_1(s)\\mathrm{d}s}$，$t_0,t\\in(a,b)$。",
+  "hints": [
+   "按定义写出 $W(t)$ 的行列式，对其求导，注意只有最后一行求导后的行列式可能不为零。",
+   "利用 $x_i$ 满足方程，把 $x_i^{(n)}$ 用低阶导数表示，于是最后一行可消去前面的各列。"
+  ],
+  "steps": [
+   {
+    "text": "设 $W=\\det(x_j^{(i-1)})$，对 $W$ 求导并展开，只有最后一行求导所得行列式可能不为零，其余行列式均有两行相同而为零。",
+    "points": 7
+   },
+   {
+    "text": "由方程 $x_j^{(n)}=-a_1x_j^{(n-1)}-\\cdots-a_nx_j$，在最后一行中加上前面各行的适当倍数，得 $W'=-a_1W$。",
+    "points": 8
+   },
+   {
+    "text": "解一阶线性方程 $W'+a_1W=0$，得 $W(t)=W(t_0)e^{-\\int_{t_0}^{t}a_1(s)\\mathrm{d}s}$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：记 $W(t)=\\det\\big(x_j^{(i-1)}(t)\\big)_{1\\le i,j\\le n}$。对 $W$ 求导，除最后一行外其余各行求导所得行列式均因有两行成比例（或相同）而为零，故 $W'=\\det$（前 $n-1$ 行不变，最后一行换成 $x_j^{(n)}$）。由 $x_j^{(n)}=-a_1x_j^{(n-1)}-\\cdots-a_nx_j$，把最后一行的各个元素代入，并利用行列式线性性，除 $-a_1$ 乘最后一行的项外，其余各项均使行列式含两个相关的行而为零，故 $W'=-a_1W$，即 $W'+a_1W=0$。解此一阶线性方程得 $W(t)=W(t_0)\\exp\\left(-\\int_{t_0}^{t}a_1(s)\\mathrm{d}s\\right)$。"
+ },
+ {
+  "num": "6",
+  "sec": "习题4.1",
+  "difficulty": 3,
+  "question": "假设 $x_1(t)\\neq0$ 是二阶齐次线性微分方程 $x''+a_1(t)x'+a_2(t)x=0$ 的解，这里 $a_1(t)$ 和 $a_2(t)$ 于区间 $[a,b]$ 上连续。试证：(1) $x_2(t)$ 为方程的解的充要条件是 $W'[x_1,x_2]+a_1W[x_1,x_2]=0$；(2) 方程的通解可表示为 $x=x_1\\left[c_1\\int\\frac{1}{x_1^2}\\exp\\left(-\\int_{t_0}^{t}a_1(s)\\mathrm{d}s\\right)\\mathrm{d}t+c_2\\right]$，其中 $c_1,c_2$ 为任意常数，$t_0,t\\in[a,b]$。",
+  "hints": [
+   "计算 $W'=x_1x_2''-x_1''x_2$，再用 $x_1$ 满足方程消去 $x_1''$。",
+   "第 (2) 问令 $x_2=x_1v$，则 $W[x_1,x_1v]=x_1^2v'$，代入第 (1) 问的方程求解。"
+  ],
+  "steps": [
+   {
+    "text": "由 $W=x_1x_2'-x_1'x_2$ 得 $W'=x_1x_2''-x_1''x_2$；利用 $x_1''=-a_1x_1'-a_2x_1$ 化简得 $W'+a_1W=x_1(x_2''+a_1x_2'+a_2x_2)$。",
+    "points": 7
+   },
+   {
+    "text": "因 $x_1(t)\\neq0$，故 $W'+a_1W=0$ 当且仅当 $x_2''+a_1x_2'+a_2x_2=0$，即 (1) 成立。",
+    "points": 6
+   },
+   {
+    "text": "令 $x=x_1v$，则 $W=x_1^2v'$；由 $W'+a_1W=0$ 得 $(x_1^2v')'+a_1x_1^2v'=0$，积分得 $v'=C\\frac{1}{x_1^2}e^{-\\int a_1\\mathrm{d}t}$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：(1) $W=x_1x_2'-x_1'x_2$，故 $W'=x_1x_2''-x_1''x_2$。由 $x_1''=-a_1x_1'-a_2x_1$ 得 $W'+a_1W=x_1x_2''-x_1''x_2+a_1(x_1x_2'-x_1'x_2)=x_1(x_2''+a_1x_2'+a_2x_2)$。因 $x_1\\neq0$，所以 $W'+a_1W=0$ 当且仅当 $x_2$ 满足原方程，即 (1) 成立。(2) 令 $x=x_1v$，则 $W=x_1^2v'$。由 (1) 得 $(x_1^2v')'+a_1x_1^2v'=0$，于是 $x_1^2v'=C\\exp(-\\int a_1\\mathrm{d}t)$，$v=C\\int\\frac{1}{x_1^2}\\exp(-\\int a_1\\mathrm{d}t)\\mathrm{d}t+C_2$。故通解为 $x=x_1\\left[c_1\\int\\frac{1}{x_1^2}\\exp\\left(-\\int_{t_0}^{t}a_1(s)\\mathrm{d}s\\right)\\mathrm{d}t+c_2\\right]$。"
+ },
+ {
+  "num": "7",
+  "sec": "习题4.1",
+  "difficulty": 2,
+  "question": "试证 $n$ 阶非齐次线性微分方程 (4.1) 存在且最多存在 $n+1$ 个线性无关解。",
+  "hints": [
+   "取一个非齐次特解 $x_p$ 和齐次方程的 $n$ 个线性无关解 $\\varphi_1,\\cdots,\\varphi_n$，构造 $n+1$ 个解 $x_p,x_p+\\varphi_1,\\cdots,x_p+\\varphi_n$。",
+   "证明“最多”时，用任意 $n+2$ 个解两两作差得到 $n+1$ 个齐次解。"
+  ],
+  "steps": [
+   {
+    "text": "设 $x_p$ 是 (4.1) 的一个特解，$\\varphi_1,\\cdots,\\varphi_n$ 是齐次方程的 $n$ 个线性无关解，则 $x_p,x_p+\\varphi_1,\\cdots,x_p+\\varphi_n$ 均为非齐次方程的解。",
+    "points": 6
+   },
+   {
+    "text": "若 $c_0x_p+\\sum_{i=1}^n c_i(x_p+\\varphi_i)=0$，两端作用 $L$ 得 $(c_0+\\sum c_i)f=0$，因 $f\\not\\equiv0$ 得 $c_0+\\sum c_i=0$，再由 $\\varphi_i$ 线性无关得所有系数为零，故这 $n+1$ 个解线性无关。",
+    "points": 8
+   },
+   {
+    "text": "任取 $n+2$ 个解 $y_0,y_1,\\cdots,y_{n+1}$，其差 $y_i-y_0$（$i=1,\\cdots,n+1$）是 $n+1$ 个齐次解，必线性相关，从而原 $n+2$ 个解线性相关，故最多 $n+1$ 个线性无关解。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：取非齐次方程的一个特解 $x_p$ 及对应齐次方程的 $n$ 个线性无关解 $\\varphi_1,\\cdots,\\varphi_n$。则 $x_p,x_p+\\varphi_1,\\cdots,x_p+\\varphi_n$ 都是非齐次方程的解，共 $n+1$ 个。若 $c_0x_p+\\sum c_i(x_p+\\varphi_i)=0$，两端作用 $L$ 得 $(c_0+\\sum c_i)f=0$。因 $f\\not\\equiv0$，得 $c_0+\\sum c_i=0$，于是 $\\sum c_i\\varphi_i=0$，由齐次解组线性无关得 $c_i=0$，再得 $c_0=0$，故这 $n+1$ 个解线性无关。另一方面，任取非齐次方程 $n+2$ 个解 $y_0,y_1,\\cdots,y_{n+1}$，则 $y_i-y_0$（$i=1,\\cdots,n+1$）是齐次方程的 $n+1$ 个解，必线性相关，故存在不全为零的 $c_i$ 使 $\\sum_{i=1}^{n+1}c_i(y_i-y_0)=0$，即 $\\sum c_iy_i-(\\sum c_i)y_0=0$，从而 $y_0,y_1,\\cdots,y_{n+1}$ 线性相关。因此非齐次方程最多有 $n+1$ 个线性无关解。"
+ },
+ {
+  "num": "1",
+  "sec": "习题4.2",
+  "difficulty": 2,
+  "question": "证明命题1和命题2（即 §4.2 中关于常系数齐次线性微分方程特征根与通解的两个命题）。",
+  "hints": [
+   "把微分算子写成 $L(D)=\\prod(D-\\lambda_i)^{m_i}$，并利用 $(D-\\lambda)(t^je^{\\lambda t})=jt^{j-1}e^{\\lambda t}$。",
+   "先验证各解，再说明它们线性无关且总数为 $n$，从而构成通解。"
+  ],
+  "steps": [
+   {
+    "text": "将特征多项式分解为 $F(\\lambda)=\\prod_{i=1}^{s}(\\lambda-\\lambda_i)^{m_i}$，对应算子分解为 $L(D)=\\prod(D-\\lambda_i)^{m_i}$。",
+    "points": 6
+   },
+   {
+    "text": "对 $j=0,1,\\cdots,m_i-1$，反复作用 $(D-\\lambda_i)$ 可使 $t^je^{\\lambda_i t}$ 降次并最终为零，故 $(D-\\lambda_i)^{m_i}(t^je^{\\lambda_i t})=0$，从而这些都是解。",
+    "points": 7
+   },
+   {
+    "text": "不同特征根对应的多项式乘指数函数线性无关；总共有 $\\sum m_i=n$ 个线性无关解，故它们构成通解，命题2成立。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $n$ 阶常系数齐次方程的特征多项式为 $F(\\lambda)=\\lambda^n+a_1\\lambda^{n-1}+\\cdots+a_n=\\prod_{i=1}^{s}(\\lambda-\\lambda_i)^{m_i}$，$\\sum m_i=n$，则 $L(D)=\\prod_{i=1}^{s}(D-\\lambda_i)^{m_i}$。命题1：若 $\\lambda_i$ 是 $m_i$ 重特征根，则对 $j=0,1,\\cdots,m_i-1$，有 $(D-\\lambda_i)(t^je^{\\lambda_i t})=jt^{j-1}e^{\\lambda_i t}$，反复作用 $m_i$ 次即得 $(D-\\lambda_i)^{m_i}(t^je^{\\lambda_i t})=0$，故 $t^je^{\\lambda_i t}$ 是解。命题2：所有这些 $\\sum m_i=n$ 个解线性无关（不同 $\\lambda_i$ 的多项式乘指数函数线性无关；可按特征根个数归纳，用 $(D-\\lambda_s)^{m_s}$ 消去一项）。因此它们构成 $n$ 维解空间的基，通解为 $x=\\sum_{i=1}^{s}P_{m_i-1}(t)e^{\\lambda_i t}$，其中 $P_{m_i-1}$ 是次数小于 $m_i$ 的任意多项式。实系数时，共轭复根对应的项可合并为 $e^{\\alpha t}(A(t)\\cos\\beta t+B(t)\\sin\\beta t)$ 的形式。"
+ },
+ {
+  "num": "2",
+  "sec": "习题4.2",
+  "difficulty": 3,
+  "question": "求解下列常系数线性微分方程：(1) $x^{(4)}-5x''+4x=0$；(2) $x'''-3ax''+3a^2x'-a^3x=0$；(3) $x^{(5)}-4x''=0$；(4) $x''+x'+x=0$；(5) $s''-a^2s=t+1$；(6) $x'''-4x''+5x'-2x=2t+3$；(7) $x^{(4)}-2x''+x=t^2-3$；(8) $x'''-x=\\cos t$；(9) $x''+x'-2x=8\\sin2t$；(10) $x'''-x=e^t$；(11) $s''+2as'+a^2s=e^t$；(12) $x''+6x'+5x=e^{2t}$；(13) $x''-2x'+3x=e^{-t}\\cos t$；(14) $x''+x=\\sin t-\\cos2t$；(15) $x''-4x'+4x=e^t+e^{2t}+1$；(16) $x''+9x=t\\sin3t$；(17) $x''-2x'+2x=te^t\\cos t$；(18) $x''+2x'+5x=4e^{-t}+17\\sin2t$；(19) $x''+x=\\frac{1}{\\sin^3t}$；(20) $x''+x=1-\\frac{1}{\\sin t}$。",
+  "hints": [
+   "先由特征方程求齐次通解，再根据非齐次项判断是否与特征根共振；共振时试探解要乘 $t$ 的适当幂次。",
+   "多项式右端用待定系数多项式，三角函数用 $\\cos\\omega t,\\sin\\omega t$ 试探，右端为两类项之和时逐项求特解。"
+  ],
+  "steps": [
+   {
+    "text": "逐题写出特征方程并因式分解，求全部特征根（注意重根），写出齐次方程通解。",
+    "points": 7
+   },
+   {
+    "text": "对非齐次项按类型选取特解：多项式、$e^{\\lambda t}$、$\\cos\\omega t$ 或 $\\sin\\omega t$；若 $\\lambda$（或 $\\pm\\mathrm{i}\\omega$）是特征根，则乘以 $t^k$。",
+    "points": 7
+   },
+   {
+    "text": "代入原方程比较系数求出特解中的常数，最后把齐次通解与特解相加；对 (19)(20) 用常数变易法并注明 $\\sin t\\neq0$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) $x=C_1e^t+C_2e^{-t}+C_3e^{2t}+C_4e^{-2t}$；(2) $x=(C_1+C_2t+C_3t^2)e^{at}$；(3) 令 $\\alpha=2^{2/3},\\ b=2^{-1/3}$，则 $x=C_1+C_2t+C_3e^{\\alpha t}+e^{-bt}\\left(C_4\\cos(\\sqrt3bt)+C_5\\sin(\\sqrt3bt)\\right)$；(4) $x=e^{-t/2}\\left(C_1\\cos\\frac{\\sqrt3t}{2}+C_2\\sin\\frac{\\sqrt3t}{2}\\right)$；(5) 当 $a\\neq0$ 时 $s=C_1e^{at}+C_2e^{-at}-\\frac{t+1}{a^2}$；当 $a=0$ 时 $s=\\frac{t^3}{6}+\\frac{t^2}{2}+C_1t+C_2$；(6) $x=(C_1+C_2t)e^t+C_3e^{2t}-t-4$；(7) $x=(C_1+C_2t)e^t+(C_3+C_4t)e^{-t}+t^2+1$；(8) $x=C_1e^t+e^{-t/2}\\left(C_2\\cos\\frac{\\sqrt3t}{2}+C_3\\sin\\frac{\\sqrt3t}{2}\\right)-\\frac12(\\cos t+\\sin t)$；(9) $x=C_1e^t+C_2e^{-2t}-\\frac25\\cos2t-\\frac65\\sin2t$；(10) $x=C_1e^t+e^{-t/2}\\left(C_2\\cos\\frac{\\sqrt3t}{2}+C_3\\sin\\frac{\\sqrt3t}{2}\\right)+\\frac{t}{3}e^t$；(11) 当 $a\\neq-1$ 时 $s=(C_1+C_2t)e^{-at}+\\frac{e^t}{(a+1)^2}$；当 $a=-1$ 时 $s=(C_1+C_2t)e^t+\\frac12t^2e^t$；(12) $x=C_1e^{-t}+C_2e^{-5t}+\\frac1{21}e^{2t}$；(13) $x=e^t\\left(C_1\\cos\\sqrt2t+C_2\\sin\\sqrt2t\\right)+e^{-t}\\left(\\frac5{41}\\cos t-\\frac4{41}\\sin t\\right)$；(14) $x=C_1\\cos t+C_2\\sin t-\\frac t2\\cos t+\\frac13\\cos2t$；(15) $x=(C_1+C_2t)e^{2t}+e^t+\\frac12t^2e^{2t}+\\frac14$；(16) $x=C_1\\cos3t+C_2\\sin3t-\\frac{t^2}{12}\\cos3t+\\frac{t}{36}\\sin3t$；(17) $x=e^t\\left[C_1\\cos t+C_2\\sin t+\\frac t4\\cos t+\\frac{t^2}{4}\\sin t\\right]$；(18) $x=e^{-t}(C_1\\cos2t+C_2\\sin2t)+e^{-t}-4\\cos2t+\\sin2t$；(19) $x=C_1\\cos t+C_2\\sin t+\\frac1{2\\sin t}-\\sin t$（$\\sin t\\neq0$）；(20) $x=C_1\\cos t+C_2\\sin t+1+t\\cos t-\\sin t\\ln|\\sin t|$（$\\sin t\\neq0$）。"
+ },
+ {
+  "num": "3",
+  "sec": "习题4.2",
+  "difficulty": 2,
+  "question": "设 $\\varphi(t)$ 是方程 $x''+k^2x=f(t)$ 的解，其中 $k$ 为常数，函数 $f(t)$ 于 $0\\le t<+\\infty$ 连续。试证：(1) 当 $k\\neq0$ 时，能够选择常数 $c_1,c_2$，使得 $\\varphi(t)=c_1\\cos kt+\\frac{c_2}{k}\\sin kt+\\frac1k\\int_0^t\\sin k(t-s)f(s)\\mathrm{d}s$（$0\\le t<+\\infty$）；(2) 当 $k=0$ 时，方程的通解可表示为 $x=c_1+c_2t+\\int_0^t(t-s)f(s)\\mathrm{d}s$（$0\\le t<+\\infty$），其中 $c_1,c_2$ 为任意常数。",
+  "hints": [
+   "验证积分项 $I(t)=\\frac1k\\int_0^t\\sin k(t-s)f(s)\\mathrm{d}s$ 满足 $I''+k^2I=f(t)$，且 $I(0)=I'(0)=0$。",
+   "将给定解 $\\varphi$ 与积分特解作差，差是齐次方程的解，再由初值确定 $c_1,c_2$。"
+  ],
+  "steps": [
+   {
+    "text": "对 $I(t)=\\frac1k\\int_0^t\\sin k(t-s)f(s)\\mathrm{d}s$ 求导得 $I'(t)=\\int_0^t\\cos k(t-s)f(s)\\mathrm{d}s$，再求导得 $I''+k^2I=f(t)$，且 $I(0)=I'(0)=0$。",
+    "points": 8
+   },
+   {
+    "text": "取 $c_1=\\varphi(0),\\ c_2=\\varphi'(0)$，则 $\\varphi(t)-c_1\\cos kt-\\frac{c_2}{k}\\sin kt-I(t)$ 是齐次方程满足零初值的解，必为零，故 (1) 成立。",
+    "points": 7
+   },
+   {
+    "text": "当 $k=0$ 时方程化为 $x''=f(t)$；令 $J(t)=\\int_0^t(t-s)f(s)\\mathrm{d}s$，则 $J(0)=J'(0)=0,\\ J''=f$，故通解为 $x=c_1+c_2t+J(t)$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：(1) 令 $I(t)=\\frac1k\\int_0^t\\sin k(t-s)f(s)\\mathrm{d}s$，则 $I(0)=0$，$I'(t)=\\int_0^t\\cos k(t-s)f(s)\\mathrm{d}s$，$I'(0)=0$，且 $I''(t)=f(t)-k\\int_0^t\\sin k(t-s)f(s)\\mathrm{d}s=f(t)-k^2I(t)$，所以 $I''+k^2I=f$。于是 $I(t)$ 是零初值特解。对给定解 $\\varphi$，取 $c_1=\\varphi(0),c_2=\\varphi'(0)$，则 $\\varphi-c_1\\cos kt-\\frac{c_2}{k}\\sin kt-I$ 是齐次方程满足零初值的解，只能为零，故所给表达式成立。(2) 当 $k=0$ 时方程为 $x''=f(t)$。令 $J(t)=\\int_0^t(t-s)f(s)\\mathrm{d}s$，则 $J(0)=J'(0)=0,\\ J''=f(t)$，于是 $J$ 是一个特解，通解为 $x=c_1+c_2t+\\int_0^t(t-s)f(s)\\mathrm{d}s$。"
+ },
+ {
+  "num": "4",
+  "sec": "习题4.2",
+  "difficulty": 2,
+  "question": "给定方程 $x'''+5x''+6x'=f(t)$，其中 $f(t)$ 在 $-\\infty<t<+\\infty$ 上连续。设 $\\varphi_1(t),\\varphi_2(t)$ 是上述方程的两个解，证明极限 $\\lim_{t\\to\\infty}[\\varphi_1(t)-\\varphi_2(t)]$ 存在。",
+  "hints": [
+   "两个解之差满足对应的齐次方程 $x'''+5x''+6x'=0$。",
+   "求齐次方程的特征根，写出通解，再令 $t\\to\\infty$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $u=\\varphi_1-\\varphi_2$，则 $u'''+5u''+6u'=0$。",
+    "points": 5
+   },
+   {
+    "text": "特征方程 $r^3+5r^2+6r=r(r+2)(r+3)=0$，故 $u=C_1+C_2e^{-2t}+C_3e^{-3t}$。",
+    "points": 10
+   },
+   {
+    "text": "当 $t\\to+\\infty$ 时 $e^{-2t},e^{-3t}\\to0$，故 $\\lim_{t\\to\\infty}u(t)=C_1$ 存在。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：令 $u=\\varphi_1-\\varphi_2$，则 $u$ 满足齐次方程 $u'''+5u''+6u'=0$。特征方程为 $r^3+5r^2+6r=r(r+2)(r+3)=0$，故 $u(t)=C_1+C_2e^{-2t}+C_3e^{-3t}$。当 $t\\to+\\infty$ 时，$e^{-2t}\\to0,e^{-3t}\\to0$，于是 $\\lim_{t\\to\\infty}[\\varphi_1(t)-\\varphi_2(t)]=\\lim_{t\\to\\infty}u(t)=C_1$，极限存在。"
+ },
+ {
+  "num": "5",
+  "sec": "习题4.2",
+  "difficulty": 2,
+  "question": "形式为 $x^n\\frac{\\mathrm{d}^ny}{\\mathrm{d}x^n}+a_1x^{n-1}\\frac{\\mathrm{d}^{n-1}y}{\\mathrm{d}x^{n-1}}+\\cdots+a_{n-1}x\\frac{\\mathrm{d}y}{\\mathrm{d}x}+a_ny=0$ 的方程称为欧拉方程，这里 $a_1,a_2,\\cdots,a_n$ 为常数。引进自变量的变换 $x=e^t,\\ t=\\ln x$，可将之化为常系数线性方程，试证明之，并求解方程：(1) $t^2x''+tx'-x=0$；(2) $t^2x''-4tx'+6x=t$。",
+  "hints": [
+   "令 $x=e^t$，记 $D=\\frac{\\mathrm{d}}{\\mathrm{d}t}$，证明 $x^k\\frac{\\mathrm{d}^ky}{\\mathrm{d}x^k}=D(D-1)\\cdots(D-k+1)y$。",
+   "代入后得到关于 $D$ 的常系数算子多项式；解特征方程，再换回原变量。"
+  ],
+  "steps": [
+   {
+    "text": "令 $x=e^t$，$D=\\frac{\\mathrm{d}}{\\mathrm{d}t}$，则 $x\\frac{\\mathrm{d}}{\\mathrm{d}x}=D$，并由归纳法得 $x^k\\frac{\\mathrm{d}^ky}{\\mathrm{d}x^k}=D(D-1)\\cdots(D-k+1)y$。",
+    "points": 7
+   },
+   {
+    "text": "代入欧拉方程得常系数方程 $\\left[D(D-1)\\cdots(D-n+1)+a_1D(D-1)\\cdots(D-n+2)+\\cdots+a_n\\right]y=0$，故可化为常系数线性方程。",
+    "points": 7
+   },
+   {
+    "text": "对 (1)(2) 令 $t=e^s,D=\\frac{\\mathrm{d}}{\\mathrm{d}s}$：分别化为 $(D^2-1)x=0$ 与 $(D^2-5D+6)x=e^s$，求解后换回 $t$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：令 $x=e^t$（即 $t=\\ln x$），记 $D=\\frac{\\mathrm{d}}{\\mathrm{d}t}$，则 $x\\frac{\\mathrm{d}}{\\mathrm{d}x}=D$，且 $x^k\\frac{\\mathrm{d}^ky}{\\mathrm{d}x^k}=D(D-1)\\cdots(D-k+1)y$。代入原方程，得关于 $y(t)$ 的常系数线性方程 $\\left[D(D-1)\\cdots(D-n+1)+a_1D(D-1)\\cdots(D-n+2)+\\cdots+a_{n-1}D+a_n\\right]y=0$，故欧拉方程可化为常系数线性方程。求解：(1) 在 $t>0$ 上令 $t=e^s$，$D=\\frac{\\mathrm{d}}{\\mathrm{d}s}$，方程化为 $[D(D-1)+D-1]x=(D^2-1)x=0$，故 $x=C_1e^s+C_2e^{-s}=C_1t+\\frac{C_2}{t}$。(2) 令 $t=e^s$，方程化为 $[D(D-1)-4D+6]x=(D^2-5D+6)x=(D-2)(D-3)x=e^s$。齐次通解为 $C_1t^2+C_2t^3$，设特解 $Ae^s$，代入得 $(1-5+6)A=1$，$A=\\frac12$，故 $x=C_1t^2+C_2t^3+\\frac t2$。"
+ },
+ {
+  "num": "1",
+  "sec": "习题4.3",
+  "difficulty": 2,
+  "question": "求解下列方程：$x''=\\frac{1}{2x'}$（这里 $x'=\\frac{\\mathrm{d}x}{\\mathrm{d}t},x''=\\frac{\\mathrm{d}^2x}{\\mathrm{d}t^2}$，以下同）。",
+  "hints": [
+   "令 $p=x'$，则方程变为 $p'=\\frac1{2p}$，这是关于 $p$ 与 $t$ 的一阶可分离变量方程。",
+   "注意 $p\\neq0$，积分后出现 $p^2=t+C_1$，再确定正负号并积分求 $x$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $p=x'$，则 $x''=p'=\\frac1{2p}$，故 $2pp'=1$，即 $(p^2)'=1$。",
+    "points": 7
+   },
+   {
+    "text": "积分得 $p^2=t+C_1$，因 $p\\neq0$，故 $p=\\pm\\sqrt{t+C_1}$（$t+C_1>0$）。",
+    "points": 7
+   },
+   {
+    "text": "再积分：$x=C_2\\pm\\frac23(t+C_1)^{3/2}$，即得通解。",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $p=x'$，则 $p'=\\frac1{2p}$，从而 $2pp'=1$，积分得 $p^2=t+C_1$。因 $p\\neq0$，故 $p=\\pm\\sqrt{t+C_1}$，其中 $t+C_1>0$。于是 $x=\\pm\\int\\sqrt{t+C_1}\\,\\mathrm{d}t+C_2=C_2\\pm\\frac23(t+C_1)^{3/2}$。所以通解为 $x=C_2\\pm\\frac23(t+C_1)^{3/2}$（$t+C_1>0$）。"
+ }
+]

@@ -1,0 +1,350 @@
+[
+ {
+  "num": "1（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "判断下列级数的敛散性：(1) $\\sum_{n=1}^{\\infty}\\frac{\\mathrm{i}^n}{n}$；(2) $\\sum_{n=1}^{\\infty}\\frac{(3+5\\mathrm{i})^n}{n!}$；(3) $\\sum_{n=1}^{\\infty}\\left(\\frac{1+5\\mathrm{i}}{2}\\right)^n$。",
+  "hints": [
+   "(1) 用狄利克雷判别法并检查绝对收敛性；(2) 用比值判别法；(3) 先看通项是否趋于零。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 部分和 $\\sum_{k=1}^{n}\\mathrm{i}^k$ 有界，且 $1/n$ 单调趋于 $0$，故收敛；但 $\\sum 1/n$ 发散，故为条件收敛。",
+    "points": 7
+   },
+   {
+    "text": "(2) 由 $\\left|\\frac{(3+5\\mathrm{i})^{n+1}}{(n+1)!}\\cdot\\frac{n!}{(3+5\\mathrm{i})^n}\\right|=\\frac{\\sqrt{34}}{n+1}\\to0$，绝对收敛。",
+    "points": 7
+   },
+   {
+    "text": "(3) 因为 $\\left|\\frac{1+5\\mathrm{i}}{2}\\right|=\\frac{\\sqrt{26}}2>1$，通项不趋于 $0$，故发散。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) 条件收敛；(2) 绝对收敛；(3) 发散。事实上，(1) 由部分和 $\\sum_{k=1}^{n}\\mathrm{i}^k$ 有界及狄利克雷判别法得收敛，又 $\\sum 1/n$ 发散，所以条件收敛；(2) 由比值判别法知绝对收敛；(3) 通项不趋于 $0$，故发散。"
+ },
+ {
+  "num": "2（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "试确定下列幂级数的收敛半径：(1) $\\sum_{n=1}^{\\infty}\\frac{z^n}{n}$；(2) $\\sum_{n=0}^{\\infty}\\frac{n z^n}{2^n}$；(3) $\\sum_{n=1}^{\\infty}n^n z^n$。",
+  "hints": [
+   "用比值法或柯西—阿达马公式 $1/R=\\limsup_{n\\to\\infty}\\sqrt[n]{|c_n|}$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $c_n=1/n$，$R=\\lim_{n\\to\\infty}\\left|\\frac{c_n}{c_{n+1}}\\right|=1$。",
+    "points": 6
+   },
+   {
+    "text": "(2) $c_n=n/2^n$，$\\lim_{n\\to\\infty}|c_{n+1}/c_n|=1/2$，故 $R=2$。",
+    "points": 7
+   },
+   {
+    "text": "(3) $c_n=n^n$，$\\sqrt[n]{|c_n|}=n\\to\\infty$，故 $R=0$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：(1) $R=1$；(2) $R=2$；(3) $R=0$，该级数仅在 $z=0$ 收敛。"
+ },
+ {
+  "num": "3（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "如果 $\\lim_{n\\to\\infty}\\frac{c_{n+1}}{c_n}$ 存在（$\\neq+\\infty$），试证下列三个幂级数有相同的收敛半径：(1) $\\sum c_n z^n$（原级数）；(2) $\\sum\\frac{c_n}{n+1}z^{n+1}$（原级数逐项积分后所成级数）；(3) $\\sum n c_n z^{n-1}$（原级数逐项求导后所成级数）。",
+  "hints": [
+   "对三个级数的相邻系数之比分别求极限，利用收敛半径的比值形式。"
+  ],
+  "steps": [
+   {
+    "text": "记 $L=\\lim_{n\\to\\infty}\\frac{c_{n+1}}{c_n}$。原级数相邻系数之比为 $c_{n+1}/c_n$，其模趋于 $|L|$。",
+    "points": 6
+   },
+   {
+    "text": "积分级数中 $z^{n+1}$ 的系数为 $d_n=\\frac{c_n}{n+1}$，且 $\\frac{d_{n+1}}{d_n}=\\frac{n+1}{n+2}\\frac{c_{n+1}}{c_n}\\to L$。",
+    "points": 7
+   },
+   {
+    "text": "求导级数中 $z^{n-1}$ 的系数为 $e_n=n c_n$，且 $\\frac{e_{n+1}}{e_n}=\\frac{n+1}{n}\\frac{c_{n+1}}{c_n}\\to L$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $L=\\lim_{n\\to\\infty}c_{n+1}/c_n$。原级数、逐项积分后级数和逐项求导后级数的相邻系数之比分别趋于 $L$。由比值形式 $R=\\lim_{n\\to\\infty}|c_n/c_{n+1}|$，当 $L\\neq0$ 时三者的收敛半径均为 $1/|L|$；当 $L=0$ 时三者的收敛半径均为 $+\\infty$。故三个幂级数有相同的收敛半径。"
+ },
+ {
+  "num": "4（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\sum_{n=0}^{\\infty}c_n z^n$ 的收敛半径为 $R\\ (0<R<+\\infty)$，并且在收敛圆周上一点绝对收敛。试证明这个级数对于所有的点 $z:\\ |z|\\leqslant R$ 为绝对收敛且一致收敛。",
+  "hints": [
+   "利用该圆周点的绝对收敛作优级数，再用魏尔斯特拉斯判别法。"
+  ],
+  "steps": [
+   {
+    "text": "设该点为 $z_0$，则 $|z_0|=R$，且 $\\sum_{n=0}^{\\infty}|c_n|R^n$ 收敛。",
+    "points": 7
+   },
+   {
+    "text": "当 $|z|\\leqslant R$ 时，$|c_n z^n|\\leqslant|c_n|R^n$。",
+    "points": 6
+   },
+   {
+    "text": "由魏尔斯特拉斯 $M$ 判别法，$\\sum c_n z^n$ 在 $|z|\\leqslant R$ 上一致且绝对收敛。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设绝对收敛点为 $z_0$，则 $|z_0|=R$ 且 $\\sum |c_n|R^n$ 收敛。对任意 $|z|\\leqslant R$，有 $|c_n z^n|\\leqslant |c_n|R^n$。由魏尔斯特拉斯 $M$ 判别法，级数在闭圆 $|z|\\leqslant R$ 上一致且绝对收敛。"
+ },
+ {
+  "num": "5（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "将下列函数展成 $z$ 的幂级数，并指出展式成立的范围：(1) $\\frac{1}{az+b}$（$a,b$ 为复数，且 $b\\neq0$）；(2) $\\int_0^z e^{\\zeta^2}\\,d\\zeta$；(3) $\\int_0^z\\frac{\\sin\\zeta}{\\zeta}\\,d\\zeta$；(4) $\\sin^2 z$；(5) $\\frac{1}{(1-z)^2}$。",
+  "hints": [
+   "(1)(5) 用几何级数；(2)(3) 先展开被积函数再逐项积分；(4) 用倍角公式。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $\\frac1{b+az}=\\frac1b\\sum_{n=0}^{\\infty}\\left(-\\frac ab\\right)^n z^n$，范围 $|z|<|b/a|$（$a\\neq0$）。",
+    "points": 5
+   },
+   {
+    "text": "(2)(3) $e^{\\zeta^2}=\\sum_{n=0}^{\\infty}\\frac{\\zeta^{2n}}{n!}$，$\\frac{\\sin\\zeta}{\\zeta}=\\sum_{n=0}^{\\infty}\\frac{(-1)^n\\zeta^{2n}}{(2n+1)!}$，逐项积分。",
+    "points": 5
+   },
+   {
+    "text": "(4) $\\sin^2 z=\\frac{1-\\cos2z}{2}=\\sum_{n=1}^{\\infty}(-1)^{n+1}\\frac{2^{2n-1}z^{2n}}{(2n)!}$。",
+    "points": 5
+   },
+   {
+    "text": "(5) 由 $\\frac1{(1-z)^2}=\\sum_{n=1}^{\\infty}n z^{n-1}=\\sum_{n=0}^{\\infty}(n+1)z^n$，范围 $|z|<1$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) 当 $a\\neq0$ 时，$\\frac1{az+b}=\\frac1b\\sum_{n=0}^{\\infty}\\left(-\\frac ab\\right)^n z^n=\\sum_{n=0}^{\\infty}\\frac{(-1)^n a^n}{b^{n+1}}z^n$，$|z|<|b/a|$；当 $a=0$ 时恒为 $1/b$，全平面成立。(2) $\\int_0^z e^{\\zeta^2}d\\zeta=\\sum_{n=0}^{\\infty}\\frac{z^{2n+1}}{n!(2n+1)}$，$|z|<\\infty$。(3) $\\int_0^z\\frac{\\sin\\zeta}{\\zeta}d\\zeta=\\sum_{n=0}^{\\infty}\\frac{(-1)^n z^{2n+1}}{(2n+1)!(2n+1)}$，$|z|<\\infty$。(4) $\\sin^2 z=\\sum_{n=1}^{\\infty}(-1)^{n+1}\\frac{2^{2n-1}z^{2n}}{(2n)!}$，$|z|<\\infty$。(5) $\\frac1{(1-z)^2}=\\sum_{n=0}^{\\infty}(n+1)z^n$，$|z|<1$。"
+ },
+ {
+  "num": "6（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "将 $\\frac{1}{(1-z)^n}\\ (n=1,2,3,\\cdots)$ 展开成 $z$ 的幂级数。",
+  "hints": [
+   "可由 $\\frac1{1-z}=\\sum_{k=0}^{\\infty}z^k$ 逐项求导 $n-1$ 次，或用二项式级数 $(1-z)^{-n}$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\frac1{1-z}=\\sum_{k=0}^{\\infty}z^k$，两边求 $n-1$ 阶导数得 $\\frac{(n-1)!}{(1-z)^n}=\\sum_{k=n-1}^{\\infty}k(k-1)\\cdots(k-n+2)z^{k-n+1}$。",
+    "points": 10
+   },
+   {
+    "text": "整理系数为 $\\binom{k+n-1}{n-1}$，故 $\\frac1{(1-z)^n}=\\sum_{k=0}^{\\infty}\\binom{k+n-1}{n-1}z^k$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：$\\frac{1}{(1-z)^n}=\\sum_{k=0}^{\\infty}\\binom{n+k-1}{k}z^k=\\sum_{k=0}^{\\infty}\\binom{n+k-1}{n-1}z^k$，$|z|<1$。"
+ },
+ {
+  "num": "7（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "将下列函数按 $z-1$ 的幂展开，并指明其收敛范围：(1) $\\sin z$；(2) $\\frac{z-1}{z+1}$；(3) $\\frac{z}{z^2-2z+5}$；(4) $\\sqrt[3]{z}$，其中取 $\\sqrt[3]{1}=\\frac{-1+\\sqrt3\\mathrm{i}}2$。",
+  "hints": [
+   "令 $w=z-1$，分别利用 $\\sin(1+w)$、几何级数及二项式级数展开，收敛半径由最近奇点决定。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $\\sin z=\\sin1\\cos w+\\cos1\\sin w$，按 $w$ 展开，整个复平面收敛。",
+    "points": 5
+   },
+   {
+    "text": "(2) $\\frac{z-1}{z+1}=\\frac{w}{w+2}=\\sum_{n=1}^{\\infty}(-1)^{n-1}\\frac{w^n}{2^n}$，$|w|<2$。",
+    "points": 5
+   },
+   {
+    "text": "(3) $\\frac{z}{z^2-2z+5}=\\frac{1+w}{w^2+4}=(1+w)\\sum_{k=0}^{\\infty}\\frac{(-1)^k w^{2k}}{4^{k+1}}$，$|w|<2$。",
+    "points": 5
+   },
+   {
+    "text": "(4) 取 $f(1)=\\omega=\\frac{-1+\\sqrt3\\mathrm{i}}2$，$z^{1/3}=\\omega(1+w)^{1/3}=\\omega\\sum_{k=0}^{\\infty}\\binom{1/3}{k}w^k$，$|w|<1$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：令 $w=z-1$。(1) $\\sin z=\\sin1\\sum_{k=0}^{\\infty}\\frac{(-1)^k w^{2k}}{(2k)!}+\\cos1\\sum_{k=0}^{\\infty}\\frac{(-1)^k w^{2k+1}}{(2k+1)!}$，$|w|<\\infty$。(2) $\\frac{z-1}{z+1}=\\sum_{n=1}^{\\infty}(-1)^{n-1}\\frac{(z-1)^n}{2^n}$，$|z-1|<2$。(3) $\\frac{z}{z^2-2z+5}=\\sum_{k=0}^{\\infty}(-1)^k\\left(\\frac{(z-1)^{2k}}{4^{k+1}}+\\frac{(z-1)^{2k+1}}{4^{k+1}}\\right)$，$|z-1|<2$。(4) 取 $\\omega=\\frac{-1+\\sqrt3\\mathrm{i}}2$，则 $\\sqrt[3]{z}=\\omega\\sum_{k=0}^{\\infty}\\binom{1/3}{k}(z-1)^k$，$|z-1|<1$。"
+ },
+ {
+  "num": "8（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "指出下列函数在零点 $z=0$ 的阶：(1) $z^{2}(e^{z^{2}}-1)$；(2) $6\\sin z^{3}+z^{3}(z^{6}-6)$。",
+  "hints": [
+   "展开成幂级数，看首个非零项的次数。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $e^{z^2}-1=z^2+O(z^4)$，故 $z^2(e^{z^2}-1)=z^4+O(z^6)$，为 $4$ 阶零点。",
+    "points": 10
+   },
+   {
+    "text": "(2) $6\\sin(z^3)+z^3(z^6-6)=6(z^3-\\frac{z^9}{3!}+\\frac{z^{15}}{5!}-\\cdots)+z^9-6z^3=\\frac1{20}z^{15}+\\cdots$，故为 $15$ 阶零点。",
+    "points": 10
+   }
+  ],
+  "answer": "解：(1) $z=0$ 是 $4$ 阶零点；(2) $z=0$ 是 $15$ 阶零点。"
+ },
+ {
+  "num": "9（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $z_0$ 是函数 $f(z)$ 的 $m$ 阶零点，又是 $g(z)$ 的 $n$ 阶零点，试问下列函数在 $z_0$ 处具有何种性质？(1) $f(z)+g(z)$；(2) $f(z)\\cdot g(z)$；(3) $\\frac{f(z)}{g(z)}$。",
+  "hints": [
+   "设 $f(z)=(z-z_0)^m f_1(z)$，$g(z)=(z-z_0)^n g_1(z)$，其中 $f_1(z_0)g_1(z_0)\\neq0$，再比较最低次幂。"
+  ],
+  "steps": [
+   {
+    "text": "设 $f=(z-z_0)^m f_1$，$g=(z-z_0)^n g_1$，$f_1(z_0)g_1(z_0)\\neq0$。",
+    "points": 5
+   },
+   {
+    "text": "(1) 若 $m\\neq n$，则 $f+g$ 为 $\\min(m,n)$ 阶零点；若 $m=n$，则当 $f_1(z_0)+g_1(z_0)\\neq0$ 时为 $m$ 阶零点，否则阶数大于 $m$（需具体判断）。",
+    "points": 7
+   },
+   {
+    "text": "(2) $fg$ 为 $m+n$ 阶零点。",
+    "points": 4
+   },
+   {
+    "text": "(3) $f/g$：若 $m>n$，为 $m-n$ 阶零点；若 $m=n$，可去除非零值；若 $m<n$，为 $n-m$ 阶极点。",
+    "points": 4
+   }
+  ],
+  "answer": "解：设 $f=(z-z_0)^m f_1$，$g=(z-z_0)^n g_1$，其中 $f_1(z_0),g_1(z_0)\\neq0$。(1) $m\\neq n$ 时 $f+g$ 是 $\\min(m,n)$ 阶零点；$m=n$ 时，若 $f_1(z_0)+g_1(z_0)\\neq0$ 则为 $m$ 阶零点，否则零点阶数大于 $m$。(2) $fg$ 是 $m+n$ 阶零点。(3) $m>n$ 时 $f/g$ 是 $m-n$ 阶零点；$m=n$ 时为可去奇点，且可补充定义后取非零值；$m<n$ 时 $f/g$ 是 $n-m$ 阶极点。"
+ },
+ {
+  "num": "10（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $z_0$ 为解析函数 $f(z)$ 的至少 $n$ 阶零点，又为解析函数 $\\varphi(z)$ 的 $n$ 阶零点，试证 $$\\lim_{z\\to z_0}\\frac{f(z)}{\\varphi(z)}=\\frac{f^{(n)}(z_0)}{\\varphi^{(n)}(z_0)}\\quad(\\varphi^{(n)}(z_0)\\neq0).$$",
+  "hints": [
+   "在 $z_0$ 处作泰勒展开并约去因子 $(z-z_0)^n$。"
+  ],
+  "steps": [
+   {
+    "text": "在 $z_0$ 的邻域作泰勒展开，$f(z)=\\sum_{k=n}^{\\infty}\\frac{f^{(k)}(z_0)}{k!}(z-z_0)^k$，$\\varphi(z)=\\frac{\\varphi^{(n)}(z_0)}{n!}(z-z_0)^n+o((z-z_0)^n)$。",
+    "points": 8
+   },
+   {
+    "text": "约去 $(z-z_0)^n$ 后，分子趋于 $f^{(n)}(z_0)/n!$，分母趋于 $\\varphi^{(n)}(z_0)/n!$。",
+    "points": 7
+   },
+   {
+    "text": "故极限为 $f^{(n)}(z_0)/\\varphi^{(n)}(z_0)$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：由题设，$f(z)=\\sum_{k=n}^{\\infty}\\frac{f^{(k)}(z_0)}{k!}(z-z_0)^k$，$\\varphi(z)=\\frac{\\varphi^{(n)}(z_0)}{n!}(z-z_0)^n+o((z-z_0)^n)$。于是 $$\\frac{f(z)}{\\varphi(z)}=\\frac{\\frac{f^{(n)}(z_0)}{n!}+o(1)}{\\frac{\\varphi^{(n)}(z_0)}{n!}+o(1)}\\to\\frac{f^{(n)}(z_0)}{\\varphi^{(n)}(z_0)}.$$"
+ },
+ {
+  "num": "11（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "在原点解析，而在 $z=\\frac1n\\ (n=1,2,\\cdots)$ 处取下列各组值的函数是否存在？(1) $0,1,0,1,0,1,\\cdots$；(2) $0,\\frac12,0,\\frac14,0,\\frac16,\\cdots$；(3) $\\frac12,\\frac12,\\frac14,\\frac14,\\frac16,\\frac16,\\cdots$；(4) $\\frac12,\\frac23,\\frac34,\\frac45,\\frac56,\\cdots$。",
+  "hints": [
+   "利用解析函数在 $0$ 点的连续性及唯一性定理；若在一列趋于 $0$ 的点上已确定，则由此可确定整个解析函数。"
+  ],
+  "steps": [
+   {
+    "text": "若 $f$ 在 $0$ 解析，则 $f(1/n)\\to f(0)$。故 (1) 中函数值交替不收敛，函数不存在。",
+    "points": 5
+   },
+   {
+    "text": "(2) 在奇子列 $1/(2k-1)$ 上恒为 $0$，由唯一性定理得 $f\\equiv0$，但偶子列要求 $f(1/(2k))=1/(2k)$，矛盾，故不存在。",
+    "points": 5
+   },
+   {
+    "text": "(3) 在偶子列 $1/(2k)$ 上有 $f(1/(2k))=1/(2k)$，由唯一性定理必得 $f(z)=z$；但奇子列要求 $f(1/(2k-1))=1/(2k)$，而 $1/(2k-1)\\neq1/(2k)$，矛盾，故不存在。",
+    "points": 5
+   },
+   {
+    "text": "(4) $f(z)=\\frac1{1+z}$ 在 $|z|<1$ 内解析，且 $f(1/n)=\\frac{n}{n+1}$，故存在。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) 不存在；(2) 不存在；(3) 不存在；(4) 存在，例如 $f(z)=\\frac1{1+z}$（在 $|z|<1$ 内解析）。"
+ },
+ {
+  "num": "12（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 (1) $f(z)$ 在区域 $D$ 内解析；(2) 在某一点 $z_0\\in D$，有 $f^{(n)}(z_0)=0,\\ n=1,2,\\cdots$，试证 $f(z)$ 在 $D$ 内必为常数。",
+  "hints": [
+   "在 $z_0$ 作泰勒展开可知其某邻域内为常数，再用唯一性定理延拓到整个区域。"
+  ],
+  "steps": [
+   {
+    "text": "由解析性，$f$ 在 $z_0$ 的某邻域内可展为泰勒级数；因 $n\\geq1$ 的系数全为零，$f(z)=f(z_0)$。",
+    "points": 10
+   },
+   {
+    "text": "于是 $f$ 在一个有聚点的集合上取常值；由解析函数唯一性定理，在整个区域 $D$ 内 $f\\equiv f(z_0)$。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：将 $f$ 在 $z_0$ 处展开为 $f(z)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n$。因 $n\\geq1$ 时 $f^{(n)}(z_0)=0$，故在 $z_0$ 的某邻域内 $f(z)=f(z_0)$。该邻域内有聚点且 $f-f(z_0)$ 的零点集有极限点，由唯一性定理，$f(z)\\equiv f(z_0)$ 于 $D$。"
+ },
+ {
+  "num": "13（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "(最小模原理) 若区域 $D$ 内不恒为常数的解析函数 $f(z)$，在 $D$ 内的点 $z_0$ 有 $f(z_0)\\neq0$，则 $|f(z_0)|$ 不可能是 $|f(z)|$ 在 $D$ 内的最小值，试证之。并证明：设 (1) $f(z)$ 在有界区域 $D$ 内解析，在有界闭域 $\\overline{D}=D+\\partial D$ 上连续；(2) $f(z)\\neq0\\ (z\\in D)$；(3) 存在 $m>0$，使 $|f(z)|\\geqslant m\\ (z\\in\\overline{D})$，则除 $f(z)$ 为常数外，在 $D$ 内恒有 $|f(z)|>m$。",
+  "hints": [
+   "第一段用反证法：在最小值点考虑 $1/f$ 并应用最大模原理；第二段对 $|f|$ 在紧集 $\\overline{D}$ 上的最小值点应用最小模原理。"
+  ],
+  "steps": [
+   {
+    "text": "设 $|f(z_0)|$ 是 $|f|$ 在 $D$ 内的最小值且 $f(z_0)\\neq0$。由最小性知 $f$ 在 $D$ 内无零点，故 $g=1/f$ 在 $D$ 内解析。",
+    "points": 6
+   },
+   {
+    "text": "在 $z_0$ 处，$|g(z)|=1/|f(z)|\\leqslant1/|f(z_0)|=|g(z_0)|$，即 $g$ 在内部取到最大模，由最大模原理 $g$ 为常数，从而 $f$ 为常数，矛盾。",
+    "points": 7
+   },
+   {
+    "text": "对第二段，若存在 $z_1\\in D$ 使 $|f(z_1)|=m$，则结合 $|f|\\geqslant m$ 知 $|f|$ 在 $z_1$ 取到最小值，且 $f(z_1)\\neq0$。",
+    "points": 4
+   },
+   {
+    "text": "由最小模原理，$f$ 为常数；因此非恒为常数时必有 $|f(z)|>m\\ (z\\in D)$。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：若 $|f(z_0)|$ 为最小值且 $f(z_0)\\neq0$，则在 $D$ 内 $|f(z)|\\geqslant|f(z_0)|>0$，故 $g=1/f$ 解析。此时 $|g(z)|\\leqslant|g(z_0)|$，由最大模原理 $g$ 为常数，从而 $f$ 为常数，矛盾；故 $|f(z_0)|$ 不可能是最小值。对后一命题，若存在 $z_1\\in D$ 使 $|f(z_1)|=m$，由 $|f(z)|\\geqslant m$ 知 $|f|$ 在 $z_1$ 取到最小值，且 $f(z_1)\\neq0$，由最小模原理 $f$ 为常数。因此当 $f$ 不恒为常数时，$D$ 内处处有 $|f(z)|>m$。"
+ },
+ {
+  "num": "14（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $D$ 是周线 $C$ 的内部，函数 $f(z)$ 在区域 $D$ 内解析，在闭域 $\\overline{D}=D+C$ 上连续，其模 $|f(z)|$ 在 $C$ 上为常数。试证若 $f(z)$ 不恒等于一个常数，则 $f(z)$ 在 $D$ 内至少有一个零点。",
+  "hints": [
+   "反设 $f$ 在 $D$ 内无零点，分别对 $f$ 和 $1/f$ 应用最大模原理。"
+  ],
+  "steps": [
+   {
+    "text": "设 $|f(z)|=M\\ (z\\in C)$。若 $M=0$，由最大模原理 $f\\equiv0$，为常数，与假设矛盾，故 $M>0$。",
+    "points": 5
+   },
+   {
+    "text": "反设 $f$ 在 $D$ 内无零点，则 $g=1/f$ 在 $D$ 内解析且 $|g|=1/M$ 在 $C$ 上为常数。",
+    "points": 7
+   },
+   {
+    "text": "对 $f$ 和 $g$ 分别用最大模原理，得 $|f(z)|\\leqslant M$ 且 $|f(z)|\\geqslant M$，故 $|f|\\equiv M$ 于 $D$。",
+    "points": 5
+   },
+   {
+    "text": "解析函数模为常数则为常数，这与 $f$ 不恒为常数矛盾；故 $f$ 在 $D$ 内至少有一个零点。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：设 $|f(z)|=M\\ (z\\in C)$。若 $M=0$，则 $f$ 在边界上为零，由最大模原理 $f\\equiv0$，与不恒为常数矛盾，故 $M>0$。反设 $f$ 在 $D$ 内无零点，令 $g=1/f$，则 $g$ 在 $D$ 内解析且在 $C$ 上 $|g|=1/M$。由最大模原理，$|f(z)|\\leqslant M$ 且 $|g(z)|\\leqslant1/M$，即 $|f(z)|\\geqslant M$。于是 $|f(z)|\\equiv M$ 于 $D$，从而 $f$ 为常数，矛盾。因此 $f$ 在 $D$ 内至少有一个零点。"
+ }
+]

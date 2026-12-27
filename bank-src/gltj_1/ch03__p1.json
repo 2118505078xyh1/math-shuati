@@ -1,0 +1,548 @@
+[
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 1,
+  "question": "向上抛一颗质地均匀对称的骰子，当它落地时，其向上的表面出现的点数是一个随机变量 $\\xi$，求 $E\\xi$ 与 $D\\xi$。",
+  "hints": [
+   "先写出 $\\xi$ 的分布律，再利用离散型随机变量的期望、方差公式。"
+  ],
+  "steps": [
+   {
+    "text": "分布律为 $P\\{\\xi=k\\}=\\frac16,\\ k=1,2,\\dots,6$。",
+    "points": 6
+   },
+   {
+    "text": "由对称性或直接求和得 $E\\xi=\\frac{1+2+\\cdots+6}{6}=\\frac72$。",
+    "points": 7
+   },
+   {
+    "text": "计算 $E\\xi^2=\\frac{1^2+2^2+\\cdots+6^2}{6}=\\frac{91}{6}$，故 $D\\xi=E\\xi^2-(E\\xi)^2=\\frac{91}{6}-\\frac{49}{4}=\\frac{35}{12}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：$P\\{\\xi=k\\}=1/6\\ (k=1,\\dots,6)$。因此 $E\\xi=\\frac{7}{2}$，$E\\xi^2=\\frac{91}{6}$，$D\\xi=\\frac{91}{6}-\\left(\\frac72\\right)^2=\\frac{35}{12}$。"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi$ 有几何分布 $P\\{\\xi=k\\}=p q^k\\ (k=0,1,\\dots)$，其中 $p+q=1$。证明：$E\\xi=\\frac{q}{p}$，$D\\xi=\\frac{q}{p^2}$。",
+  "hints": [
+   "利用幂级数 $\\sum_{k=0}^{\\infty}q^k$ 及其导数求一阶、二阶矩。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\sum_{k=0}^\\infty q^k=(1-q)^{-1}=p^{-1}$ 归一化，并求 $E\\xi=p\\sum_{k=0}^\\infty kq^k=\\frac{pq}{(1-q)^2}$。",
+    "points": 7
+   },
+   {
+    "text": "计算 $E[\\xi(\\xi-1)]=p\\sum_{k=0}^\\infty k(k-1)q^k=\\frac{2pq^2}{(1-q)^3}$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $E\\xi^2=E[\\xi(\\xi-1)]+E\\xi$，化简得 $D\\xi=\\frac{q}{p^2}$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：$E\\xi=p\\sum_{k=0}^{\\infty}kq^k=\\frac{pq}{(1-q)^2}=\\frac{q}{p}$。又 $E[\\xi(\\xi-1)]=p\\sum_{k=0}^{\\infty}k(k-1)q^k=\\frac{2pq^2}{(1-q)^3}$，故 $E\\xi^2=\\frac{2q^2}{p^2}+\\frac{q}{p}$，从而 $D\\xi=E\\xi^2-(E\\xi)^2=\\frac{q}{p^2}$。"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设 $P\\{\\xi=n\\}=\\frac{1}{2^n},\\ n=1,2,\\dots$，求 $E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "利用 $\\sum_{n=1}^{\\infty}x^n$ 的导数公式计算两个级数。"
+  ],
+  "steps": [
+   {
+    "text": "利用 $\\sum_{n=1}^{\\infty}x^n=\\frac{x}{1-x}$（$|x|<1$）及其导数。",
+    "points": 5
+   },
+   {
+    "text": "$E\\xi=\\sum_{n=1}^{\\infty}\\frac{n}{2^n}=2$。",
+    "points": 7
+   },
+   {
+    "text": "$E\\xi^2=\\sum_{n=1}^{\\infty}\\frac{n^2}{2^n}=6$，故 $D\\xi=6-2^2=2$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：$E\\xi=2$，$E\\xi^2=6$，$D\\xi=2$。"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi$ 取任意正整数的概率依几何数列减少。试选择数列的首项 $a$ 及公比 $q$，使得 $E\\xi=10$，并计算在此条件下 $P\\{\\xi\\leqslant10\\}$。",
+  "hints": [
+   "先由概率归一化确定 $a$ 与 $q$ 的关系，再利用几何分布的均值公式。"
+  ],
+  "steps": [
+   {
+    "text": "设 $P\\{\\xi=k\\}=a q^{k-1}\\ (k=1,2,\\dots)$，由归一化得 $\\frac{a}{1-q}=1$。",
+    "points": 6
+   },
+   {
+    "text": "该几何分布的期望为 $E\\xi=\\frac{1}{1-q}$，令其等于 $10$，得 $q=\\frac9{10},\\ a=\\frac1{10}$。",
+    "points": 7
+   },
+   {
+    "text": "$P\\{\\xi\\leqslant10\\}=1-q^{10}=1-\\left(\\frac9{10}\\right)^{10}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：$a=\\frac{1}{10}$，$q=\\frac{9}{10}$；$P\\{\\xi\\leqslant10\\}=1-\\left(\\frac9{10}\\right)^{10}\\approx0.6513$。"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 2,
+  "question": "无线电台发出的呼叫信号被另一电台接收的概率为 $0.2$。信号每隔 $5\\ \\mathrm{s}$ 拍发一次，直到收到对方的回答信号时为止。发出信号和收到信号之间要经过 $16\\ \\mathrm{s}$ 的时间。求在双方建立起联系以前已拍发的呼唤信号的平均次数。",
+  "hints": [
+   "先求首次被接收的呼叫序号，再考虑等待回答的 $16\\ \\mathrm{s}$ 内还会发出多少次呼叫。"
+  ],
+  "steps": [
+   {
+    "text": "每次呼叫被接收的概率为 $p=0.2$，首次被接收的呼叫序号 $T$ 服从几何分布，故 $E T=\\frac1p=5$。",
+    "points": 7
+   },
+   {
+    "text": "若第 $T$ 次呼叫被接收，回答在 $16\\ \\mathrm{s}$ 后到达；在这段时间内还会于第 $5,10,15\\ \\mathrm{s}$ 拍发 $3$ 次呼叫。",
+    "points": 7
+   },
+   {
+    "text": "因此建立联系前共拍发 $T+3$ 次，平均值 $E(T+3)=5+3=8$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：平均需要拍发 $8$ 次呼叫信号。理由：首次被接收的呼叫平均在第 $5$ 次，等待回答的 $16\\ \\mathrm{s}$ 内还会多拍发 $3$ 次。"
+ },
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 2,
+  "question": "一个有 $n$ 个钥匙的人要开他的门，他随机而独立地用钥匙试开。分别在如下两种情形下求试开次数的数学期望和方差：a) 试开不成功的钥匙没有从以后的选取中除去；b) 除去试开不成功的钥匙。",
+  "hints": [
+   "a) 归结为参数为 $1/n$ 的几何分布；b) 归结为 $\\{1,\\dots,n\\}$ 上的均匀分布。"
+  ],
+  "steps": [
+   {
+    "text": "a) 每次试开成功概率为 $\\frac1n$，且各次独立，故试开次数 $X$ 服从参数 $p=\\frac1n$ 的几何分布。",
+    "points": 5
+   },
+   {
+    "text": "于是 $E X=n$，$D X=\\frac{1-p}{p^2}=n(n-1)$。",
+    "points": 5
+   },
+   {
+    "text": "b) 不成功钥匙除去后，成功位置在 $1,2,\\dots,n$ 中等可能，$X$ 服从均匀分布。",
+    "points": 5
+   },
+   {
+    "text": "故 $E X=\\frac{n+1}{2}$，$D X=\\frac{n^2-1}{12}$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：a) $E X=n$，$D X=n(n-1)$；b) $E X=\\frac{n+1}{2}$，$D X=\\frac{n^2-1}{12}$。"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设随机变量 $(\\xi,\\eta)$ 的联合分布为 $$P\\{\\xi=k_1,\\eta=k_2\\}=\\frac{r!}{k_1!k_2!(r-k_1-k_2)!}p_1^{k_1}p_2^{k_2}p_3^{r-k_1-k_2},$$ 其中 $p_1+p_2+p_3=1$。按下述方法求 $E\\xi$、$D\\xi$ 及 $\\xi$ 和 $\\eta$ 的协方差：a) 直接计算；b) 把 $\\xi$ 和 $\\eta$ 都表为 $r$ 个相互独立的随机变量的和。",
+  "hints": [
+   "这是多项分布：把每次试验结果看成三类，用类属指示变量表示 $\\xi,\\eta$。",
+   "直接计算时，可利用 $E[\\xi(\\xi-1)]$ 与 $E(\\xi\\eta)$。"
+  ],
+  "steps": [
+   {
+    "text": "记 $I_j^{(1)}=1$ 表示第 $j$ 次试验属第 $1$ 类，$I_j^{(2)}=1$ 表示属第 $2$ 类，则 $\\xi=\\sum_{j=1}^r I_j^{(1)}$，$\\eta=\\sum_{j=1}^r I_j^{(2)}$。",
+    "points": 5
+   },
+   {
+    "text": "$E I_j^{(1)}=p_1$，$D I_j^{(1)}=p_1(1-p_1)$，由独立性得 $E\\xi=rp_1$，$D\\xi=rp_1(1-p_1)$。",
+    "points": 5
+   },
+   {
+    "text": "直接计算亦得 $E[\\xi(\\xi-1)]=r(r-1)p_1^2$，从而同样有 $D\\xi=rp_1(1-p_1)$。",
+    "points": 4
+   },
+   {
+    "text": "同一次试验中不可能同时属于第 $1,2$ 类，$\\operatorname{Cov}(I_j^{(1)},I_j^{(2)})=-p_1p_2$，故 $\\operatorname{Cov}(\\xi,\\eta)=-rp_1p_2$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：$E\\xi=rp_1$，$D\\xi=rp_1(1-p_1)$，$\\operatorname{Cov}(\\xi,\\eta)=-rp_1p_2$。也可直接由三项分布的求和或由 $r$ 个独立类属指示变量之和得到同样结果。"
+ },
+ {
+  "num": "8",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设每天到达货站的货物件数 $N$ 的概率分布为 $P\\{N=10,11,12,13,14,15\\}=0.05,0.10,0.10,0.20,0.35,0.20$。如果每天到达的货物中次品的概率是相同的，都等于 $0.10$。用 $\\xi$ 表示每天到达的货物中次品的件数，求 $E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "先求 $N$ 的均值、方差，再用条件期望与条件方差公式。"
+  ],
+  "steps": [
+   {
+    "text": "$E N=\\sum nP\\{N=n\\}=13.3$，$E N^2=178.9$，故 $D N=2.01$。",
+    "points": 6
+   },
+   {
+    "text": "给定 $N$ 时，$\\xi|N\\sim b(N;0.1)$，所以 $E(\\xi|N)=0.1N$，$D(\\xi|N)=0.09N$。",
+    "points": 6
+   },
+   {
+    "text": "$E\\xi=0.1E N=1.33$；$D\\xi=E[D(\\xi|N)]+D[E(\\xi|N)]=0.09E N+0.01D N$。",
+    "points": 5
+   },
+   {
+    "text": "代入得 $D\\xi=0.09\\times13.3+0.01\\times2.01=1.2171$。",
+    "points": 3
+   }
+  ],
+  "answer": "解：$E\\xi=1.33$，$D\\xi=1.2171$。其中 $\\xi|N\\sim b(N;0.1)$，$E N=13.3$，$D N=2.01$。"
+ },
+ {
+  "num": "9",
+  "sec": "",
+  "difficulty": 3,
+  "question": "在 $10$ 件产品中有 $2$ 件一级品、$7$ 件二级品和 $1$ 件次品。从 $10$ 件产品中不放回地抽取 $3$ 件。用 $\\xi$ 表示其中的一级品数，$\\eta$ 表示其中的二级品数。求 $\\xi$ 与 $\\eta$ 的相关系数。",
+  "hints": [
+   "这是不放回抽样下两类计数的联合分布，可用指示变量求协方差与方差。"
+  ],
+  "steps": [
+   {
+    "text": "这是从三类总体中不放回抽样，$E\\xi=3\\cdot\\frac2{10}=\\frac35$，$E\\eta=3\\cdot\\frac7{10}=\\frac{21}{10}$。",
+    "points": 4
+   },
+   {
+    "text": "$D\\xi=3\\cdot\\frac2{10}\\cdot\\frac8{10}\\cdot\\frac7{9}=\\frac{28}{75}$，$D\\eta=3\\cdot\\frac7{10}\\cdot\\frac3{10}\\cdot\\frac7{9}=\\frac{49}{100}$。",
+    "points": 6
+   },
+   {
+    "text": "同一件产品不可能同时是一级品和二级品，计算得 $\\operatorname{Cov}(\\xi,\\eta)=-3\\cdot\\frac2{10}\\cdot\\frac7{10}\\cdot\\frac7{9}=-\\frac{49}{150}$。",
+    "points": 6
+   },
+   {
+    "text": "故 $\\rho=\\frac{\\operatorname{Cov}(\\xi,\\eta)}{\\sqrt{D\\xi D\\eta}}=-\\sqrt{\\frac7{12}}=-\\frac{\\sqrt{21}}6$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：$\\rho_{\\xi,\\eta}=-\\sqrt{\\frac7{12}}=-\\frac{\\sqrt{21}}6\\approx-0.7638$。"
+ },
+ {
+  "num": "10",
+  "sec": "",
+  "difficulty": 3,
+  "question": "试验成功的概率为 $p$，不成功的概率为 $1-p$。经过 $m$ 次成功试验后达到预定结果（某事件发生）的概率（条件概率）$G(m)$ 等于 $$G(m)=1-\\left(1-\\frac1c\\right)^m,$$ 其中 $c$ 为正常数。求为了达到预定结果，必须进行的独立试验次数的期望值。",
+  "hints": [
+   "先求所需成功次数 $M$ 的分布，再把成功次数换算为总试验次数。"
+  ],
+  "steps": [
+   {
+    "text": "令 $M$ 为达到预定结果所需的成功试验次数，则 $P\\{M\\leqslant m\\}=G(m)=1-q^m$，其中 $q=1-\\frac1c$。",
+    "points": 6
+   },
+   {
+    "text": "故 $M$ 服从参数为 $\\frac1c$ 的几何分布，$E M=c$。",
+    "points": 6
+   },
+   {
+    "text": "在成功概率为 $p$ 的伯努利试验中，取得 $m$ 次成功所需试验次数的均值为 $\\frac{m}{p}$。",
+    "points": 5
+   },
+   {
+    "text": "所以总试验次数 $T$ 满足 $E T=\\frac{E M}{p}=\\frac{c}{p}$。",
+    "points": 3
+   }
+  ],
+  "answer": "解：所需独立试验次数的期望为 $\\frac{c}{p}$。因为所需成功次数均值为 $c$，而平均每 $1/p$ 次试验得到一次成功。"
+ },
+ {
+  "num": "11",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $\\xi$ 服从二项分布 $b(n;p)$。证明 $$E(\\xi-np)^4=npq(p^3+q^3)+3p^2q^2(n^2-n),$$ 其中 $q=1-p$。",
+  "hints": [
+   "把 $\\xi$ 写成 $n$ 个独立伯努利指示变量之和，再展开四阶中心矩。"
+  ],
+  "steps": [
+   {
+    "text": "令 $X_i$ 为第 $i$ 次试验成功指示变量，$X_i\\sim B(1,p)$，则 $\\xi=\\sum_{i=1}^n X_i$，$\\xi-np=\\sum_{i=1}^n Y_i$，其中 $Y_i=X_i-p$。",
+    "points": 5
+   },
+   {
+    "text": "各 $Y_i$ 独立同分布，$E Y_i=0$，$E Y_i^2=pq$，$E Y_i^4=pq^4+qp^4=pq(p^3+q^3)$。",
+    "points": 6
+   },
+   {
+    "text": "展开 $(\\sum Y_i)^4$，奇次项期望为 $0$；不同下标成对项由独立性也为 $0$，只剩 $\\sum Y_i^4$ 与 $3\\sum_{i\\neq j}Y_i^2Y_j^2$。",
+    "points": 5
+   },
+   {
+    "text": "故 $E(\\xi-np)^4=npq(p^3+q^3)+3n(n-1)p^2q^2$，即为所证。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：令 $Y_i=X_i-p$，则 $\\xi-np=\\sum_{i=1}^nY_i$。因 $E Y_i=0$，$E Y_i^2=pq$，$E Y_i^4=pq(p^3+q^3)$，故 $$E(\\xi-np)^4=nE Y_1^4+3n(n-1)(E Y_1^2)^2 =npq(p^3+q^3)+3n(n-1)p^2q^2.$$"
+ },
+ {
+  "num": "12",
+  "sec": "",
+  "difficulty": 3,
+  "question": "在伯努利试验序列中，设每次试验出现正面的概率为 $p$，反面概率为 $q=1-p$。令 $\\xi$ 表示由第一个试验开始算起的游程的长度（或正面或反面游程）。求 $\\xi$ 的分布及 $E\\xi$、$D\\xi$。",
+  "hints": [
+   "按首段是正面还是反面分别计算；注意游程结束处必须出现相反结果。"
+  ],
+  "steps": [
+   {
+    "text": "对 $k\\geqslant1$，首段为 $k$ 个正面再接反面，或 $k$ 个反面再接正面，故 $P\\{\\xi=k\\}=p^kq+q^kp$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $E\\xi=q\\sum_{k=1}^{\\infty}kp^k+p\\sum_{k=1}^{\\infty}kq^k=\\frac{p}{q}+\\frac{q}{p}$。",
+    "points": 7
+   },
+   {
+    "text": "计算二阶矩并化简得 $D\\xi=\\frac{p^3+q^3-2p^2q^2}{p^2q^2}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：$P\\{\\xi=k\\}=p^kq+q^kp\\ (k=1,2,\\dots)$；$E\\xi=\\frac{p}{q}+\\frac{q}{p}$；$D\\xi=\\frac{p^3+q^3-2p^2q^2}{p^2q^2}$。"
+ },
+ {
+  "num": "13",
+  "sec": "",
+  "difficulty": 3,
+  "question": "继上题。设 $\\eta$ 是第二个游程的长度，求 $\\eta$ 的分布、$E\\eta$ 及 $D\\eta$。并求 $\\xi$ 和 $\\eta$ 的联合分布。",
+  "hints": [
+   "按第一个游程的符号分情况求和；联合分布由前两个游程及第三个游程首项决定。"
+  ],
+  "steps": [
+   {
+    "text": "对 $k\\geqslant1$，由对称性与全概率公式得 $P\\{\\eta=k\\}=p^2q^{k-1}+q^2p^{k-1}$。",
+    "points": 7
+   },
+   {
+    "text": "于是两个几何部分分别贡献均值 $1$，故 $E\\eta=2$。",
+    "points": 4
+   },
+   {
+    "text": "计算二阶矩可得 $D\\eta=\\frac{2}{pq}-6$。",
+    "points": 5
+   },
+   {
+    "text": "联合分布为 $P\\{\\xi=i,\\eta=k\\}=p^{i+1}q^k+q^{i+1}p^k,\\ i,k=1,2,\\dots$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：$P\\{\\eta=k\\}=p^2q^{k-1}+q^2p^{k-1}\\ (k=1,2,\\dots)$；$E\\eta=2$；$D\\eta=\\frac{2}{pq}-6$；联合分布 $P\\{\\xi=i,\\eta=k\\}=p^{i+1}q^k+q^{i+1}p^k\\ (i,k\\geqslant1)$。"
+ },
+ {
+  "num": "14",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $v$ 为整数，若随机变量 $\\xi$ 的分布律为 $$P\\{\\xi=k\\}=\\frac{\\Gamma(v+k)}{\\Gamma(k+1)\\Gamma(v)}p^v(1-p)^k,\\quad k=0,1,2,\\dots,$$ 其中 $0<p<1$，则称 $\\xi$ 服从负二项分布。求 $E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "把 $\\xi$ 看成 $v$ 个独立同分布的“成功前失败次数”之和。"
+  ],
+  "steps": [
+   {
+    "text": "令 $X_j$ 为第 $j$ 次成功前失败的次数，则 $P\\{X_j=k\\}=p(1-p)^k$，且 $\\xi=\\sum_{j=1}^vX_j$。",
+    "points": 6
+   },
+   {
+    "text": "对单个 $X_j$，$E X_j=\\frac{1-p}{p}$，$D X_j=\\frac{1-p}{p^2}$。",
+    "points": 6
+   },
+   {
+    "text": "由独立性得 $E\\xi=v\\frac{1-p}{p}$，$D\\xi=v\\frac{1-p}{p^2}$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：$E\\xi=\\frac{v(1-p)}{p}$，$D\\xi=\\frac{v(1-p)}{p^2}$。"
+ },
+ {
+  "num": "15",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\xi$ 服从二项分布，即 $$P\\{\\xi=k\\}=C_n^k p^kq^{n-k},\\quad k=0,1,2,\\dots,n,$$ 其中 $0<p<1,\\ q=1-p$。令 $\\eta=\\mathrm{e}^{\\xi}$。求 $E\\eta$ 与 $D\\eta$。",
+  "hints": [
+   "利用二项分布的母函数 $(q+p\\mathrm{e}^t)^n$。"
+  ],
+  "steps": [
+   {
+    "text": "$E\\eta=\\sum_{k=0}^n\\mathrm{e}^kC_n^kp^kq^{n-k}=(q+p\\mathrm{e})^n$。",
+    "points": 7
+   },
+   {
+    "text": "$E\\eta^2=\\sum_{k=0}^n\\mathrm{e}^{2k}C_n^kp^kq^{n-k}=(q+p\\mathrm{e}^2)^n$。",
+    "points": 7
+   },
+   {
+    "text": "故 $D\\eta=E\\eta^2-(E\\eta)^2=(q+p\\mathrm{e}^2)^n-(q+p\\mathrm{e})^{2n}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：$E\\eta=(q+p\\mathrm{e})^n$，$D\\eta=(q+p\\mathrm{e}^2)^n-(q+p\\mathrm{e})^{2n}$。"
+ },
+ {
+  "num": "16",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $\\mu$ 是事件 $A$ 在 $n$ 次重复独立试验中出现的次数，在每次试验中 $P(A)=p$。再设随机变量 $\\eta$ 视 $\\mu$ 为偶数或奇数而取 $0$ 或 $1$，求 $E\\eta$。",
+  "hints": [
+   "$E\\eta=P(\\mu\\text{为奇数})$，可用奇偶项分离公式。"
+  ],
+  "steps": [
+   {
+    "text": "令 $q=1-p$，则 $P(\\mu=k)=C_n^kp^kq^{n-k}$。",
+    "points": 4
+   },
+   {
+    "text": "奇数次概率为 $\\frac12[(p+q)^n-(q-p)^n]$。",
+    "points": 8
+   },
+   {
+    "text": "$E\\eta=P(\\mu\\text{为奇数})=\\frac{1-(1-2p)^n}{2}$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：$E\\eta=P(\\mu\\text{为奇数})=\\frac{1-(1-2p)^n}{2}$。"
+ },
+ {
+  "num": "17",
+  "sec": "",
+  "difficulty": 3,
+  "question": "求随机变量 $\\xi$ 的数学期望 $E\\xi$。设 $\\xi$ 的分布函数 $F(x)$ 分别给定为：\n(1) $F(x)=\\begin{cases}0,&x<0,\\\\ x,&0\\leqslant x<1,\\\\ 1,&x\\geqslant1;\\end{cases}$\n(2) $F(x)=\\begin{cases}0,&x<-1,\\\\ x+1,&-1\\leqslant x<0,\\\\ 1,&x\\geqslant0;\\end{cases}$\n(3) $F(x)=\\begin{cases}0,&x<0,\\\\ x^2,&0\\leqslant x<1,\\\\ 1,&x\\geqslant1.\\end{cases}$",
+  "hints": [
+   "对分段给定的分布函数逐段求导得密度 $f(x)$，再用 $E\\xi=\\int_{-\\infty}^{+\\infty}x f(x)\\,\\mathrm{d}x$。",
+   "三题分别对应 $(0,1)$、$(-1,0)$、$(0,1)$ 上的分布，注意第 (2) 题区间在负半轴。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $f(x)=1\\ (0<x<1)$，故 $E\\xi=\\int_0^1 x\\,\\mathrm{d}x=\\frac12$",
+    "points": 6
+   },
+   {
+    "text": "(2) $f(x)=1\\ (-1<x<0)$，故 $E\\xi=\\int_{-1}^0 x\\,\\mathrm{d}x=-\\frac12$",
+    "points": 7
+   },
+   {
+    "text": "(3) $f(x)=2x\\ (0<x<1)$，故 $E\\xi=\\int_0^1 x\\cdot2x\\,\\mathrm{d}x=\\frac23$",
+    "points": 7
+   }
+  ],
+  "answer": "解：由分布函数与密度的关系 $f(x)=F'(x)$（在可导点）：\n(1) $f(x)=1\\ (0<x<1)$，其余为 $0$，所以\n$$E\\xi=\\int_0^1 x\\,\\mathrm{d}x=\\frac12.$$\n(2) $f(x)=1\\ (-1<x<0)$，其余为 $0$，所以\n$$E\\xi=\\int_{-1}^0 x\\,\\mathrm{d}x=-\\frac12.$$\n(3) $f(x)=2x\\ (0<x<1)$，其余为 $0$，所以\n$$E\\xi=\\int_0^1 x\\cdot 2x\\,\\mathrm{d}x=\\frac23.$$"
+ },
+ {
+  "num": "18",
+  "sec": "",
+  "difficulty": 3,
+  "question": "在 Polya 罐子模型（罐子中有 $b$ 个黑球、$r$ 个红球，随机地取出一个球，然后再放回罐中，并且还多放 $c$ 个同色的球）中，设 $\\xi_n$ 是 $1$ 或 $0$，按第 $n$ 次试验的结果是红球或黑球而定。证明：对 $m\\neq n$，$\\rho_{\\xi_m,\\xi_n}=\\frac{c}{b+r+c}$。",
+  "hints": [
+   "利用 Polya 罐子序列的可交换性，先算 $E\\xi_n$、$D\\xi_n$ 和 $P(\\xi_m=1,\\xi_n=1)$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $T=b+r$，由抽签的对称性 $P(\\xi_n=1)=\\frac rT=p$，故 $D\\xi_n=p(1-p)=\\frac{rb}{T^2}$。",
+    "points": 5
+   },
+   {
+    "text": "Polya 罐子序列具有可交换性，故 $P(\\xi_m=1,\\xi_n=1)=P(\\xi_1=1,\\xi_2=1)=\\frac rT\\cdot\\frac{r+c}{T+c}$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $\\operatorname{Cov}(\\xi_m,\\xi_n)=\\frac rT\\cdot\\frac{r+c}{T+c}-\\frac{r^2}{T^2}=\\frac{rbc}{T^2(T+c)}$。",
+    "points": 5
+   },
+   {
+    "text": "$\\rho_{\\xi_m,\\xi_n}=\\frac{\\operatorname{Cov}(\\xi_m,\\xi_n)}{D\\xi_n}=\\frac{c}{T+c}=\\frac{c}{b+r+c}$。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：令 $T=b+r$，$p=r/T$。则 $D\\xi_n=p(1-p)=rb/T^2$。由可交换性，$P(\\xi_m=1,\\xi_n=1)=\\frac rT\\cdot\\frac{r+c}{T+c}$，所以 $$\\operatorname{Cov}(\\xi_m,\\xi_n)=\\frac rT\\cdot\\frac{r+c}{T+c}-\\frac{r^2}{T^2}=\\frac{rbc}{T^2(T+c)}.$$ 因此 $$\\rho_{\\xi_m,\\xi_n}=\\frac{\\operatorname{Cov}(\\xi_m,\\xi_n)}{D\\xi_n}=\\frac{c}{T+c}=\\frac{c}{b+r+c}.$$"
+ },
+ {
+  "num": "19",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设随机变量 $\\xi$ 服从指数分布：$$f(x)=\\begin{cases}b\\mathrm{e}^{-bx},&\\text{当 }x\\geqslant0;\\\\0,&\\text{当 }x<0,\\end{cases}\\quad (b>0).$$ 求 $E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "直接按指数分布的积分公式计算一阶、二阶矩。"
+  ],
+  "steps": [
+   {
+    "text": "$E\\xi=\\int_0^{\\infty}x b\\mathrm{e}^{-bx}\\,\\mathrm{d}x=\\frac1b$。",
+    "points": 8
+   },
+   {
+    "text": "$E\\xi^2=\\int_0^{\\infty}x^2 b\\mathrm{e}^{-bx}\\,\\mathrm{d}x=\\frac{2}{b^2}$。",
+    "points": 8
+   },
+   {
+    "text": "$D\\xi=E\\xi^2-(E\\xi)^2=\\frac{2}{b^2}-\\frac1{b^2}=\\frac1{b^2}$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：$E\\xi=\\frac1b$，$D\\xi=\\frac1{b^2}$。"
+ },
+ {
+  "num": "20",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi$ 的分布函数为 $$F(x)=\\begin{cases}0,&\\text{当 }x<-1;\\\\a+b\\arcsin x,&\\text{当 }-1\\leqslant x<1;\\\\1,&\\text{当 }1\\leqslant x.\\end{cases}$$ 求 $a$、$b$ 及 $E\\xi$、$D\\xi$。",
+  "hints": [
+   "先用分布函数在端点处的连续性求 $a,b$，再对反正弦分布计算期望与方差。"
+  ],
+  "steps": [
+   {
+    "text": "由 $F(-1+)=0$、$F(1-)=1$，得 $a-\\frac{\\pi b}{2}=0$，$a+\\frac{\\pi b}{2}=1$。",
+    "points": 6
+   },
+   {
+    "text": "解得 $a=\\frac12$，$b=\\frac1\\pi$，密度为 $f(x)=\\frac1{\\pi\\sqrt{1-x^2}}\\ (-1<x<1)$。",
+    "points": 5
+   },
+   {
+    "text": "由密度关于原点对称，$E\\xi=0$。",
+    "points": 4
+   },
+   {
+    "text": "$E\\xi^2=\\int_{-1}^1\\frac{x^2}{\\pi\\sqrt{1-x^2}}\\,\\mathrm{d}x=\\frac12$，故 $D\\xi=\\frac12$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：$a=\\frac12$，$b=\\frac1\\pi$；$E\\xi=0$，$D\\xi=\\frac12$。"
+ },
+ {
+  "num": "21",
+  "sec": "",
+  "difficulty": 2,
+  "question": "($\\beta$-分布) 随机变量 $\\xi$ 的密度函数为 $$f(x)=\\begin{cases}Ax^{\\alpha-1}(1-x)^{\\beta-1},&\\text{当 }0<x<1;\\\\0,&\\text{其他},\\end{cases}$$ 其中 $\\alpha>0,\\beta>0$ 都是常数。求：(1) 系数 $A$；(2) $E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "利用 Beta 函数 $B(\\alpha,\\beta)=\\int_0^1x^{\\alpha-1}(1-x)^{\\beta-1}\\,\\mathrm{d}x$ 进行归一化和求矩。"
+  ],
+  "steps": [
+   {
+    "text": "由归一化条件得 $A\\int_0^1x^{\\alpha-1}(1-x)^{\\beta-1}\\,\\mathrm{d}x=1$，故 $A=\\frac1{B(\\alpha,\\beta)}=\\frac{\\Gamma(\\alpha+\\beta)}{\\Gamma(\\alpha)\\Gamma(\\beta)}$。",
+    "points": 7
+   },
+   {
+    "text": "$E\\xi=A\\int_0^1x^\\alpha(1-x)^{\\beta-1}\\,\\mathrm{d}x=\\frac{B(\\alpha+1,\\beta)}{B(\\alpha,\\beta)}=\\frac{\\alpha}{\\alpha+\\beta}$。",
+    "points": 7
+   },
+   {
+    "text": "$E\\xi^2=\\frac{B(\\alpha+2,\\beta)}{B(\\alpha,\\beta)}=\\frac{\\alpha(\\alpha+1)}{(\\alpha+\\beta)(\\alpha+\\beta+1)}$。",
+    "points": 3
+   },
+   {
+    "text": "$D\\xi=E\\xi^2-(E\\xi)^2=\\frac{\\alpha\\beta}{(\\alpha+\\beta)^2(\\alpha+\\beta+1)}$。",
+    "points": 3
+   }
+  ],
+  "answer": "解：(1) $A=\\frac{\\Gamma(\\alpha+\\beta)}{\\Gamma(\\alpha)\\Gamma(\\beta)}=\\frac1{B(\\alpha,\\beta)}$；(2) $E\\xi=\\frac{\\alpha}{\\alpha+\\beta}$，$D\\xi=\\frac{\\alpha\\beta}{(\\alpha+\\beta)^2(\\alpha+\\beta+1)}$。"
+ }
+]

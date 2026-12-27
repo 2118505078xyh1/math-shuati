@@ -1,0 +1,451 @@
+[
+ {
+  "num": "18（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "将圆 $|z-1|<2$ 和圆 $|z+1|<2$ 的公共部分 $D$ 共形映射到上半平面。",
+  "hints": [
+   "先求两圆交点，用分式线性变换把交点化为 $0,\\infty$，将 $D$ 化为角形区域。",
+   "角形区域可用幂函数化为半平面，注意选取使内部落入上半平面的分支与旋转。"
+  ],
+  "steps": [
+   {
+    "text": "两圆交点为 $z=\\pm\\sqrt{3}\\,\\mathrm{i}$，在交点处公共部分 $D$ 的内角为 $\\frac{2\\pi}{3}$。",
+    "points": 6
+   },
+   {
+    "text": "令 $\\zeta=\\frac{z-\\sqrt{3}\\mathrm{i}}{z+\\sqrt{3}\\mathrm{i}}$，则 $D$ 映成顶点在原点、张角为 $\\frac{2\\pi}{3}$ 的角形区域。",
+    "points": 6
+   },
+   {
+    "text": "对该角形区域取 $-\\zeta$ 的辐角在 $(-\\frac{\\pi}{3},\\frac{\\pi}{3})$ 内的分支，则 $(-\\zeta)^{3/2}$ 将角形域映成右半平面。",
+    "points": 5
+   },
+   {
+    "text": "再乘以 $\\mathrm{i}$，把右半平面变为上半平面。",
+    "points": 3
+   }
+  ],
+  "answer": "解：两圆交于 $\\pm\\sqrt{3}\\,\\mathrm{i}$，在交点处 $D$ 的内角为 $\\frac{2\\pi}{3}$。取\n$$\\zeta=\\frac{z-\\sqrt{3}\\mathrm{i}}{z+\\sqrt{3}\\mathrm{i}},$$\n则 $D$ 被映成以 $0$ 为顶点、辐角属于 $\\left(\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\right)$ 的角形域。于是 $-\\zeta$ 的辐角属于 $\\left(-\\frac{\\pi}{3},\\frac{\\pi}{3}\\right)$，取该角域上的 $\\frac32$ 次幂，$(-\\zeta)^{3/2}$ 将其映成右半平面。因此一个所求映射为\n$$w=\\mathrm{i}\\left(\\frac{\\sqrt{3}\\mathrm{i}-z}{z+\\sqrt{3}\\mathrm{i}}\\right)^{3/2},$$\n其中幂函数取辐角在 $\\left(-\\frac{\\pi}{3},\\frac{\\pi}{3}\\right)$ 内的分支。验证：$z=0\\in D$ 时 $w=\\mathrm{i}$，位于上半平面。"
+ },
+ {
+  "num": "19（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求将 $D:-\\frac{\\pi}{6}<\\arg z<\\frac{\\pi}{6}$ 变为 $G:|w|<1$ 的共形映射。",
+  "hints": [
+   "先用幂函数把角形区域 $D$ 变为半平面。",
+   "再用分式线性变换把所得半平面化为单位圆盘，注意边界的对应。"
+  ],
+  "steps": [
+   {
+    "text": "$z^3$ 将张角为 $\\frac{\\pi}{3}$ 的角形域 $D$ 共形映成右半平面 $\\operatorname{Re}\\zeta>0$。",
+    "points": 8
+   },
+   {
+    "text": "分式线性变换 $\\eta=\\frac{\\zeta-1}{\\zeta+1}$ 把右半平面共形映成单位圆盘，因为 $\\operatorname{Re}\\zeta>0\\iff|\\eta|<1$。",
+    "points": 7
+   },
+   {
+    "text": "代回 $\\zeta=z^3$ 即得所求映射。",
+    "points": 5
+   }
+  ],
+  "answer": "解：$z^3$ 把 $D$ 映成右半平面 $\\operatorname{Re}\\zeta>0$。而\n$$w=\\frac{\\zeta-1}{\\zeta+1}$$\n把右半平面共形映成 $|w|<1$。因此\n$$w=\\frac{z^3-1}{z^3+1}$$\n即为所求（也可乘以单位模常数 $\\mathrm{e}^{\\mathrm{i}\\theta}$ 或取倒数形式）。"
+ },
+ {
+  "num": "1（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明定理 7.3（只需就 $z_0=0$ 的情形证明）：若 $f(z)$ 在 $z_0$ 处解析且 $f'(z_0)\\neq0$，则 $f(z)$ 在 $z_0$ 的某邻域内单叶解析，从而在该邻域内构成共形映射。",
+  "hints": [
+   "平移后可设 $f(0)=0$，记 $F(z)=f(z)-f(0)$，则 $F(0)=0,\\ F'(0)=f'(0)\\neq0$。",
+   "在 $F$ 的单零点附近应用鲁歇定理，证明充分小的 $w$ 只有一个原像。"
+  ],
+  "steps": [
+   {
+    "text": "令 $F(z)=f(z)-f(0)$，则 $F(0)=0,\\ F'(0)=f'(0)\\neq0$，故 $0$ 是 $F$ 的单零点；取 $r>0$ 充分小，使 $F$ 在 $|z|\\leqslant r$ 解析，在 $|z|=r$ 上无零点，且在 $|z|<r$ 内只有 $z=0$ 一个零点。",
+    "points": 6
+   },
+   {
+    "text": "令 $m=\\min_{|z|=r}|F(z)|>0$。当 $|w|<m$ 时，在 $|z|=r$ 上有 $|F(z)|>|w|$，由鲁歇定理 $F(z)-w$ 与 $F(z)$ 在 $|z|<r$ 内零点个数相同，即都恰有一个零点。",
+    "points": 8
+   },
+   {
+    "text": "再取充分小的 $0<r'<r$，使 $|F(z)|<m$ 对 $|z|\\leqslant r'$ 成立，则 $F(z_1)=F(z_2)$ 且 $z_1,z_2\\in D_{r'}$ 时，$F(z)-F(z_1)$ 在 $D_r$ 中只有一个零点，故 $z_1=z_2$，即 $F$ 在 $D_{r'}$ 内单叶；由 $F'(0)\\neq0$ 及连续性，充分缩小邻域后 $F'(z)\\neq0$，因而为共形映射。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：平移后可设 $z_0=0$；再令 $F(z)=f(z)-f(0)$，则 $F(0)=0,\\ F'(0)=f'(0)\\neq0$，只需证 $F$ 在 $0$ 的某邻域内单叶。取充分小的 $r>0$，使 $F$ 在 $|z|\\leqslant r$ 解析，在 $|z|=r$ 上无零点，且 $F$ 在 $|z|<r$ 内只有单零点 $z=0$。令 $m=\\min_{|z|=r}|F(z)|>0$。当 $|w|<m$ 时，在 $|z|=r$ 上有 $|w|<|F(z)|$，由鲁歇定理，$F(z)-w$ 与 $F(z)$ 在 $|z|<r$ 内零点个数相同，故 $F(z)-w$ 恰有一个零点。再取 $0<r'<r$，使 $|F(z)|<m$ 对 $|z|\\leqslant r'$ 成立；若 $z_1,z_2\\in D_{r'}$ 且 $F(z_1)=F(z_2)=w$，则 $|w|<m$，而 $F(z)-w$ 在 $D_r$ 中只有一个零点，故 $z_1=z_2$。因此 $F$ 在 $D_{r'}$ 内单叶。又由 $F'(0)\\neq0$ 及连续性，充分缩小邻域后 $F'(z)\\neq0$，故 $f$ 在该邻域内构成共形映射。"
+ },
+ {
+  "num": "2（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $D$ 是 $z$ 平面上可求面积的有界区域，$C$ 是 $D$ 内一条光滑曲线：$z=z(t)\\ (\\alpha\\leqslant t\\leqslant\\beta)$。$D$ 内的单叶解析函数 $f(z)$ 在 $\\overline{D}$ 上连续。$w=f(z)$ 把 $C$ 和 $D$ 分别映射成 $w$ 平面上的曲线 $\\Gamma$ 和区域 $G$。试证：\n(1) 曲线 $\\Gamma$ 的长为\n$$I=\\int_{\\alpha}^{\\beta}|f'(z)|\\,|z'(t)|\\,\\mathrm{d}t;$$\n(2) $G$ 为有界区域，其面积为\n$$S=\\iint_{D}|f'(z)|^2\\,\\mathrm{d}x\\,\\mathrm{d}y\\quad(z=x+\\mathrm{i}y).$$",
+  "hints": [
+   "(1) 写出像曲线的参数方程，用弧长公式。",
+   "(2) 利用解析变换的雅可比行列式 $J=|f'(z)|^2$，并注意单叶性与有界性。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $\\Gamma$ 的参数方程为 $w(t)=f(z(t))$，故 $w'(t)=f'(z(t))z'(t)$，弧长 $I=\\int_\\alpha^\\beta|w'(t)|\\,\\mathrm{d}t=\\int_\\alpha^\\beta|f'(z)|\\,|z'(t)|\\,\\mathrm{d}t$。",
+    "points": 8
+   },
+   {
+    "text": "由 $D$ 有界且 $f$ 在 $\\overline{D}$ 连续，$|f|$ 在 $\\overline{D}$ 上有界，故 $G=f(D)$ 为有界区域。",
+    "points": 4
+   },
+   {
+    "text": "令 $f=u+\\mathrm{i}v$，由柯西—黎曼方程，变换 $(x,y)\\mapsto(u,v)$ 的雅可比行列式为 $u_xv_y-u_yv_x=|f'(z)|^2$。",
+    "points": 4
+   },
+   {
+    "text": "因 $f$ 单叶，$D\\to G$ 是一一对应；由二重积分换元公式 $S=\\iint_G\\mathrm{d}u\\,\\mathrm{d}v=\\iint_D|f'(z)|^2\\,\\mathrm{d}x\\,\\mathrm{d}y$。",
+    "points": 4
+   }
+  ],
+  "answer": "(1) 设 $w(t)=f(z(t))$。由解析函数的复合求导，$w'(t)=f'(z(t))z'(t)$，所以 $\\Gamma$ 的弧长为\n$$I=\\int_\\alpha^\\beta|w'(t)|\\,\\mathrm{d}t=\\int_\\alpha^\\beta|f'(z(t))|\\,|z'(t)|\\,\\mathrm{d}t.$$\n(2) 因为 $D$ 有界且 $f$ 在 $\\overline{D}$ 上连续，$f(D)$ 有界，故 $G$ 是有界区域。记 $f(z)=u(x,y)+\\mathrm{i}v(x,y)$，由柯西—黎曼方程，其雅可比行列式为\n$$J=\\frac{\\partial(u,v)}{\\partial(x,y)}=u_xv_y-u_yv_x=u_x^2+v_x^2=|f'(z)|^2.$$\n由于 $f$ 单叶，变换是一一的；由二重积分换元公式得\n$$S=\\iint_G\\mathrm{d}u\\,\\mathrm{d}v=\\iint_D|f'(z)|^2\\,\\mathrm{d}x\\,\\mathrm{d}y.$$"
+ },
+ {
+  "num": "3（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证 $w=z+\\frac1z$ 把圆周 $|z|=c$ 变成椭圆周\n$$u=\\left(c+\\frac1c\\right)\\cos\\theta,\\quad v=\\left(c-\\frac1c\\right)\\sin\\theta\\quad(0\\leqslant\\theta\\leqslant2\\pi).$$",
+  "hints": [
+   "写 $z=c\\mathrm{e}^{\\mathrm{i}\\theta}$，则 $z^{-1}=c^{-1}\\mathrm{e}^{-\\mathrm{i}\\theta}$。",
+   "代入后分离实部、虚部即可得到参数方程。"
+  ],
+  "steps": [
+   {
+    "text": "令 $z=c\\mathrm{e}^{\\mathrm{i}\\theta}$，则 $z^{-1}=c^{-1}\\mathrm{e}^{-\\mathrm{i}\\theta}$。",
+    "points": 6
+   },
+   {
+    "text": "代入 $w=z+\\frac1z$，利用 $w=u+\\mathrm{i}v$ 得 $u=(c+c^{-1})\\cos\\theta,\\ v=(c-c^{-1})\\sin\\theta$。",
+    "points": 8
+   },
+   {
+    "text": "这满足椭圆的标准参数方程 $\\frac{u^2}{A^2}+\\frac{v^2}{B^2}=1$，其中 $A=c+\\frac1c,\\ B=\\left|c-\\frac1c\\right|$（$c=1$ 时退化为线段）。",
+    "points": 6
+   }
+  ],
+  "answer": "证：令 $z=c\\mathrm{e}^{\\mathrm{i}\\theta}$（$c>0$），则\n$$w=c(\\cos\\theta+\\mathrm{i}\\sin\\theta)+\\frac1c(\\cos\\theta-\\mathrm{i}\\sin\\theta)\n=\\left(c+\\frac1c\\right)\\cos\\theta+\\mathrm{i}\\left(c-\\frac1c\\right)\\sin\\theta.$$\n因此 $u=\\left(c+\\frac1c\\right)\\cos\\theta,\\ v=\\left(c-\\frac1c\\right)\\sin\\theta$。当 $c\\ne1$ 时，令 $A=c+\\frac1c,\\ B=\\left|c-\\frac1c\\right|$，有\n$$\\frac{u^2}{A^2}+\\frac{v^2}{B^2}=1,$$\n故像为椭圆周；当 $c=1$ 时 $v=0,\\ u=2\\cos\\theta$，退化为实轴上的线段 $[-2,2]$。"
+ },
+ {
+  "num": "4（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "$w=\\frac{\\mathrm{i}}z$ 把半带形区域\n$$\\operatorname{Re}z>0,\\quad0<\\operatorname{Im}z<1$$\n变成什么？",
+  "hints": [
+   "反解 $z=\\mathrm{i}/w$，把 $z=x+\\mathrm{i}y$、$w=u+\\mathrm{i}v$ 代入。",
+   "分别考察 $x>0$ 与 $0<y<1$ 在 $w$ 平面中对应的不等式。"
+  ],
+  "steps": [
+   {
+    "text": "由 $z=\\mathrm{i}/w$ 得 $x=\\frac{v}{u^2+v^2},\\ y=\\frac{u}{u^2+v^2}$。",
+    "points": 8
+   },
+   {
+    "text": "$x>0$ 给出 $v>0$；$0<y<1$ 给出 $u>0$ 且 $u^2+v^2>u$。",
+    "points": 8
+   },
+   {
+    "text": "故像区域为第一象限中圆 $u^2+v^2=u$ 外部的部分，即 $u>0,\\ v>0,\\ (u-\\frac12)^2+v^2>\\frac14$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：设 $w=u+\\mathrm{i}v$，由 $w=\\mathrm{i}/z$ 得 $z=\\mathrm{i}/w$，即\n$$x=\\frac{v}{u^2+v^2},\\qquad y=\\frac{u}{u^2+v^2}.$$\n于是 $x>0\\iff v>0$，而 $0<y<1\\iff u>0$ 且 $u^2+v^2>u$。因此像区域为\n$$\\left\\{w=u+\\mathrm{i}v:\\ u>0,\\ v>0,\\ \\left(u-\\frac12\\right)^2+v^2>\\frac14\\right\\},$$\n即第一象限中圆 $\\left(u-\\frac12\\right)^2+v^2=\\frac14$ 外部的部分（边界为 $u=0,v>0$、$v=0,u>1$ 及该圆的上半圆周）。"
+ },
+ {
+  "num": "5（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求分式线性变换 $w=L(z)$，使点 $1$ 变到 $\\infty$，点 $\\mathrm{i}$ 是二重不动点。",
+  "hints": [
+   "二重不动点 $p$ 的分式线性变换可写成 $\\frac1{w-p}=\\frac1{z-p}+k$。",
+   "由 $L(1)=\\infty$ 确定 $k$，再解出 $w$ 并化简。"
+  ],
+  "steps": [
+   {
+    "text": "以 $p=\\mathrm{i}$ 为二重不动点，设 $\\frac1{w-\\mathrm{i}}=\\frac1{z-\\mathrm{i}}+k$。",
+    "points": 6
+   },
+   {
+    "text": "令 $z=1$ 时 $w=\\infty$，即左边为 $0$，故 $\\frac1{1-\\mathrm{i}}+k=0$，得 $k=-\\frac1{1-\\mathrm{i}}$。",
+    "points": 7
+   },
+   {
+    "text": "解出 $w$ 并化简得 $w=\\frac{(2\\mathrm{i}-1)z+1}{z-1}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：设\n$$\\frac1{w-\\mathrm{i}}=\\frac1{z-\\mathrm{i}}+k.$$\n由 $L(1)=\\infty$ 得 $0=\\frac1{1-\\mathrm{i}}+k$，所以 $k=-\\frac1{1-\\mathrm{i}}$。于是\n$$w=\\mathrm{i}+\\frac1{\\frac1{z-\\mathrm{i}}-\\frac1{1-\\mathrm{i}}}\n=\\frac{(2\\mathrm{i}-1)z+1}{z-1}.$$\n检验：$w(1)=\\infty$，且方程 $w(z)=z$ 有唯一二重根 $z=\\mathrm{i}$；又 $ad-bc=-2\\mathrm{i}\\ne0$，故确为所求分式线性变换。"
+ },
+ {
+  "num": "6（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明有两相异有限不动点 $p,q$ 的分式线性变换可写成\n$$\\frac{w-p}{w-q}=k\\frac{z-p}{z-q},$$\n其中 $k$ 是非零复常数。",
+  "hints": [
+   "令 $\\zeta=\\frac{z-p}{z-q}$，把 $p,q$ 分别送到 $0,\\infty$，考察共轭变换。",
+   "固定 $0,\\infty$ 的分式线性变换只能是乘法。"
+  ],
+  "steps": [
+   {
+    "text": "作分式线性变换 $\\zeta=\\frac{z-p}{z-q}$，则 $p\\mapsto0,\\ q\\mapsto\\infty$。",
+    "points": 6
+   },
+   {
+    "text": "共轭变换 $\\tilde\\zeta=\\frac{w-p}{w-q}$ 仍为分式线性变换，且固定 $0$ 与 $\\infty$。",
+    "points": 7
+   },
+   {
+    "text": "固定 $0,\\infty$ 的分式线性变换形如 $\\tilde\\zeta=k\\zeta$；因变换非退化且 $p\\ne q$，有 $k\\ne0$（$k=1$ 时为恒等变换），即得结论。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：令\n$$\\zeta=\\frac{z-p}{z-q},$$\n它是分式线性变换，且 $p\\mapsto0,\\ q\\mapsto\\infty$。由于 $p,q$ 是原变换 $w=L(z)$ 的不动点，在 $\\zeta$ 坐标下共轭变换\n$$\\tilde\\zeta=\\frac{w-p}{w-q}$$\n仍是分式线性变换，并固定 $0$ 与 $\\infty$。固定 $0,\\infty$ 的分式线性变换只能为 $\\tilde\\zeta=k\\zeta$，其中 $k$ 为非零复常数（$k=1$ 对应恒等变换）。因此\n$$\\frac{w-p}{w-q}=k\\frac{z-p}{z-q}.$$"
+ },
+ {
+  "num": "7（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明只有一个不动点（二重有限）$p$ 的分式线性变换可写成\n$$\\frac1{w-p}=\\frac1{z-p}+k,$$\n其中 $k$ 是非零复常数。",
+  "hints": [
+   "令 $\\zeta=\\frac1{z-p}$ 把 $p$ 送到 $\\infty$，则共轭变换固定 $\\infty$。",
+   "固定 $\\infty$ 的分式线性变换为仿射变换；只有一个不动点迫使其为平移。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\zeta=\\frac1{z-p}$，则 $p\\mapsto\\infty$；对应的共轭变换 $\\tilde\\zeta=\\frac1{w-p}$ 固定 $\\infty$。",
+    "points": 7
+   },
+   {
+    "text": "固定 $\\infty$ 的分式线性变换为 $\\tilde\\zeta=a\\zeta+b$。若 $a\\ne1$，它还有有限不动点 $\\zeta=\\frac b{1-a}$，对应原变换的另一个不动点，矛盾。",
+    "points": 8
+   },
+   {
+    "text": "故 $a=1$，且不能 $b=0$（否则为恒等变换，不止一个不动点），于是 $\\frac1{w-p}=\\frac1{z-p}+b$，$b\\ne0$，记作 $k$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：令\n$$\\zeta=\\frac1{z-p},$$\n则 $p\\mapsto\\infty$。原变换在 $\\zeta$ 坐标下化为共轭变换 $\\tilde\\zeta=\\frac1{w-p}$，它固定 $\\infty$，故形如\n$$\\tilde\\zeta=a\\zeta+b\\quad(a\\ne0).$$\n若 $a\\ne1$，则它还固定有限点 $\\zeta=\\frac b{1-a}$，从而原变换有异于 $p$ 的第二个不动点，矛盾。因此 $a=1$。又若 $b=0$，则变换为恒等变换，每个点都是不动点，也不符合“只有一个不动点”。故 $b\\ne0$，记 $k=b$，得到\n$$\\frac1{w-p}=\\frac1{z-p}+k,\\qquad k\\ne0.$$"
+ },
+ {
+  "num": "8（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明以 $p,q$ 为对称点的圆周的方程为\n$$\\left|\\frac{z-p}{z-q}\\right|=k\\quad(k>0),$$\n当 $k=1$ 时，退化为以 $p,q$ 为对称点的直线。",
+  "hints": [
+   "先证 $\\left|\\frac{z-p}{z-q}\\right|=k$ 在 $k\\ne1$ 时表示圆周、$k=1$ 时表示直线，并验证 $p,q$ 关于所得圆或直线对称。",
+   "反之，用 $\\zeta=\\frac{z-p}{z-q}$ 把 $p,q$ 化为 $0,\\infty$，关于 $p,q$ 对称的圆周在此变换下变为以原点为圆心的圆。"
+  ],
+  "steps": [
+   {
+    "text": "当 $k\\ne1$ 时，$|z-p|^2=k^2|z-q|^2$ 是圆方程。其圆心 $c=\\frac{p-k^2q}{1-k^2}$，半径 $R=\\frac{k|p-q|}{|1-k^2|}$，且 $(p-c)\\overline{(q-c)}=R^2$，故 $p,q$ 关于该圆互为反演点。",
+    "points": 8
+   },
+   {
+    "text": "当 $k=1$ 时，方程为 $|z-p|=|z-q|$，即线段 $pq$ 的垂直平分线，$p,q$ 关于该直线对称。",
+    "points": 5
+   },
+   {
+    "text": "反之，设广义圆关于 $p,q$ 对称。在 $\\zeta=\\frac{z-p}{z-q}$ 下，$p,q$ 变为 $0,\\infty$，该广义圆变为关于原点对称的广义圆；圆情形为以 $0$ 为心的圆 $|\\zeta|=k$，直线情形为过原点的直线，而对应原直线关于 $p,q$ 对称时 $k=1$。故方程必为上述形式。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：当 $k\\ne1$ 时，方程 $\\left|\\frac{z-p}{z-q}\\right|=k$ 等价于\n$$|z-p|^2=k^2|z-q|^2,$$\n这是一圆周。其圆心为 $c=\\frac{p-k^2q}{1-k^2}$，半径为 $R=\\frac{k|p-q|}{|1-k^2|}$，并且\n$$(p-c)\\overline{(q-c)}=\\frac{k^2|p-q|^2}{(1-k^2)^2}=R^2,$$\n故 $p,q$ 关于该圆互为反演点。当 $k=1$ 时，方程变为 $|z-p|=|z-q|$，即 $pq$ 的垂直平分线，$p,q$ 关于该直线对称。\n反之，若广义圆关于 $p,q$ 对称，作 $\\zeta=\\frac{z-p}{z-q}$，则 $p,q$ 化为 $0,\\infty$，对称性使该广义圆化为以原点为圆心的圆 $|\\zeta|=k$（或对应直线情形 $k=1$）。故其方程必为 $\\left|\\frac{z-p}{z-q}\\right|=k$。"
+ },
+ {
+  "num": "9（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "求分式线性变换\n$$w=\\frac{az+b}{cz+d},\\quad ad-bc\\ne0,$$\n使扩充 $z$ 平面上由三圆弧所围成的三角形与扩充 $w$ 平面上的直线三角形相对应的充要条件。",
+  "hints": [
+   "把圆周、直线统一看作扩充平面上的广义圆，分式线性变换将其映为广义圆或直线。",
+   "一条圆弧要映成直线，其所在圆周必须经过变换的极点 $z_0=-d/c$（$c=0$ 时为 $\\infty$）。"
+  ],
+  "steps": [
+   {
+    "text": "变换的极点（$\\infty$ 的原像）为 $z_0=-\\frac dc$（$c=0$ 时 $z_0=\\infty$）。",
+    "points": 4
+   },
+   {
+    "text": "广义圆在分式线性变换下映为直线，当且仅当该广义圆经过极点 $z_0$。",
+    "points": 8
+   },
+   {
+    "text": "三边圆弧均需映为直线，故三边所在圆周必须都经过 $z_0$。",
+    "points": 4
+   },
+   {
+    "text": "反之，若三圆共点 $z_0$，则该变换把三条边映为三条直线，围成直线三角形，条件充分。",
+    "points": 4
+   }
+  ],
+  "answer": "解：记 $w$ 的极点为 $z_0=-\\frac dc$（若 $c=0$，则 $z_0=\\infty$）。分式线性变换把经过 $z_0$ 的广义圆映为直线，把不经过 $z_0$ 的广义圆映为圆周。因此，由三圆弧围成的曲边三角形映成直线三角形的充要条件是：三边圆弧所在的三个广义圆都经过 $z_0=-\\frac dc$。当 $c=0$ 时，$z_0=\\infty$，条件即三条边所在广义圆都经过 $\\infty$，也就是它们本身都是直线。"
+ },
+ {
+  "num": "10（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设函数 $w=f(z)$ 在 $|z|<1$ 内解析，且是将 $|z|<1$ 共形映射成 $|w|<1$ 的分式线性变换。试证：\n(1) $|f'(z)|=\\frac{1-|f(z)|^2}{1-|z|^2}\\quad(|z|<1)$；\n(2) $|f'(a)|=\\frac1{1-|a|^2}$，其中 $a$ 在单位圆 $|z|<1$ 内，$f(a)=0$。",
+  "hints": [
+   "先写出把单位圆盘共形映到自身的分式线性变换的标准形式，其零点为 $a$。",
+   "直接计算 $f'(z)$ 与 $1-|f(z)|^2$，再令 $z=a$ 得 (2)。"
+  ],
+  "steps": [
+   {
+    "text": "任一单位圆盘到自身且把 $a$ 映为 $0$ 的分式线性变换形如 $f(z)=\\mathrm{e}^{\\mathrm{i}\\theta}\\frac{z-a}{1-\\bar a z}$，$|a|<1$。",
+    "points": 6
+   },
+   {
+    "text": "求导得 $f'(z)=\\mathrm{e}^{\\mathrm{i}\\theta}\\frac{1-|a|^2}{(1-\\bar a z)^2}$，且 $1-|f(z)|^2=\\frac{(1-|a|^2)(1-|z|^2)}{|1-\\bar a z|^2}$。",
+    "points": 8
+   },
+   {
+    "text": "两式相除得 (1)；令 $z=a$（此时 $f(a)=0$）得 $|f'(a)|=\\frac{1-|a|^2}{(1-|a|^2)^2}=\\frac1{1-|a|^2}$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：因为 $f$ 是把单位圆盘共形映成自身的分式线性变换，且 $f(a)=0$，所以可写成\n$$f(z)=\\mathrm{e}^{\\mathrm{i}\\theta}\\frac{z-a}{1-\\bar a z},\\qquad |a|<1.$$\n求导得\n$$f'(z)=\\mathrm{e}^{\\mathrm{i}\\theta}\\frac{1-|a|^2}{(1-\\bar a z)^2}.$$\n另一方面，\n$$1-|f(z)|^2=\\frac{|1-\\bar a z|^2-|z-a|^2}{|1-\\bar a z|^2}\n=\\frac{(1-|a|^2)(1-|z|^2)}{|1-\\bar a z|^2}.$$\n故\n$$|f'(z)|=\\frac{1-|a|^2}{|1-\\bar a z|^2}\n=\\frac{1-|f(z)|^2}{1-|z|^2},$$\n即 (1)。令 $z=a$，由 $f(a)=0$ 得\n$$|f'(a)|=\\frac1{1-|a|^2},$$\n即 (2)。"
+ },
+ {
+  "num": "11（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "若 $w=f(z)$ 是将 $|z|<1$ 共形映射成 $|w|<1$ 的单叶解析函数，且\n$$f(0)=0,\\quad\\arg f'(0)=0.$$\n试证这个变换只能是恒等变换，即 $f(z)\\equiv z$。",
+  "hints": [
+   "由 $f$ 共形映满单位圆盘，其反函数 $g=f^{-1}$ 也把单位圆盘映到自身且 $g(0)=0$。",
+   "对 $f$ 和 $g$ 分别用施瓦茨引理，得到 $|f'(0)|=1$，再用等号情形的旋转形式。"
+  ],
+  "steps": [
+   {
+    "text": "对 $f$ 用施瓦茨引理：$|f'(0)|\\leqslant1$。",
+    "points": 5
+   },
+   {
+    "text": "设 $g=f^{-1}$，则 $g(0)=0$ 且 $g'(0)=\\frac1{f'(0)}$；对 $g$ 用施瓦茨引理得 $\\left|\\frac1{f'(0)}\\right|\\leqslant1$，故 $|f'(0)|\\geqslant1$，于是 $|f'(0)|=1$。",
+    "points": 8
+   },
+   {
+    "text": "施瓦茨引理等号情形给出 $f(z)=\\mathrm{e}^{\\mathrm{i}\\alpha}z$（$\\alpha$ 为实常数）。",
+    "points": 4
+   },
+   {
+    "text": "由 $\\arg f'(0)=0$ 知 $\\mathrm{e}^{\\mathrm{i}\\alpha}=1$，故 $f(z)\\equiv z$。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：由 $f$ 共形映满单位圆盘，$f'(0)\\ne0$，且反函数 $g=f^{-1}$ 也把单位圆盘映到自身，$g(0)=0$，$g'(0)=\\frac1{f'(0)}$。对 $f$ 用施瓦茨引理得 $|f'(0)|\\leqslant1$；对 $g$ 用施瓦茨引理得 $|g'(0)|\\leqslant1$，即 $|f'(0)|\\geqslant1$。因此 $|f'(0)|=1$。由施瓦茨引理的等号情形，$f(z)=\\mathrm{e}^{\\mathrm{i}\\alpha}z$（$\\alpha$ 为实常数）。又 $f'(0)=\\mathrm{e}^{\\mathrm{i}\\alpha}$，而 $\\arg f'(0)=0$，故 $\\mathrm{e}^{\\mathrm{i}\\alpha}=1$，于是 $f(z)\\equiv z$。"
+ },
+ {
+  "num": "12（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设函数 $w=f(z)$ 在 $|z|<1$ 内单叶解析，且将 $|z|<1$ 共形映射成 $|w|<1$，试证 $w=f(z)$ 必是分式线性变换。",
+  "hints": [
+   "设 $f(0)=w_0$，先用单位圆盘自同构把 $w_0$ 移到 $0$。",
+   "将所得映射旋转使其在 $0$ 的导数为正，再应用上题的结论。"
+  ],
+  "steps": [
+   {
+    "text": "设 $w_0=f(0)$，取圆盘自同构 $\\phi(w)=\\frac{w-w_0}{1-\\bar w_0 w}$，则 $g(z)=\\phi(f(z))$ 把单位圆盘映满单位圆盘且 $g(0)=0$。",
+    "points": 7
+   },
+   {
+    "text": "取 $\\theta$ 使 $F(z)=\\mathrm{e}^{-\\mathrm{i}\\theta}g(z)$ 满足 $F'(0)>0$（由 $g$ 为共形双射，$g'(0)\\ne0$），则由上题 $F(z)=z$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $g(z)=\\mathrm{e}^{\\mathrm{i}\\theta}z$，代回得 $f(z)=\\frac{w_0+\\mathrm{e}^{\\mathrm{i}\\theta}z}{1+\\bar w_0\\mathrm{e}^{\\mathrm{i}\\theta}z}$，这是分式线性变换。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $w_0=f(0)$，则 $|w_0|<1$。作单位圆盘自同构\n$$\\phi(w)=\\frac{w-w_0}{1-\\bar w_0 w},$$\n则 $g(z)=\\phi(f(z))$ 把 $|z|<1$ 共形映成 $|w|<1$，且 $g(0)=0$。因为 $g$ 是共形双射，$g'(0)\\ne0$；取 $\\theta=\\arg g'(0)$，令 $F(z)=\\mathrm{e}^{-\\mathrm{i}\\theta}g(z)$，则 $F(0)=0,\\ F'(0)>0$。由前题，$F(z)\\equiv z$，故 $g(z)=\\mathrm{e}^{\\mathrm{i}\\theta}z$。代回 $g=\\phi\\circ f$ 得\n$$f(z)=\\frac{w_0+\\mathrm{e}^{\\mathrm{i}\\theta}z}{1+\\bar w_0\\mathrm{e}^{\\mathrm{i}\\theta}z},$$\n这正是分式线性变换。"
+ },
+ {
+  "num": "13（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设在 $|z|<1$ 内 $f(z)$ 解析，且 $|f(z)|<1$；但 $f(a)=0\\ (|a|<1)$。试证在 $|z|<1$ 内，\n$$|f(z)|\\leqslant\\left|\\frac{z-a}{1-\\bar a z}\\right|.$$",
+  "hints": [
+   "先用圆盘自同构 $\\zeta=\\frac{z-a}{1-\\bar a z}$ 把 $a$ 移到 $0$。",
+   "对复合函数 $g(\\zeta)=f(\\varphi_a^{-1}(\\zeta))$ 应用施瓦茨引理。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\varphi_a(z)=\\frac{z-a}{1-\\bar a z}$（其逆为 $\\varphi_a^{-1}(\\zeta)=\\frac{\\zeta+a}{1+\\bar a\\zeta}$），则 $\\varphi_a$ 是单位圆盘自同构且 $\\varphi_a(a)=0$。",
+    "points": 7
+   },
+   {
+    "text": "设 $g(\\zeta)=f(\\varphi_a^{-1}(\\zeta))$，则 $g$ 在单位圆盘解析，$|g(\\zeta)|<1$，且 $g(0)=f(a)=0$。",
+    "points": 6
+   },
+   {
+    "text": "由施瓦茨引理 $|g(\\zeta)|\\leqslant|\\zeta|$。取 $\\zeta=\\varphi_a(z)$ 即得 $|f(z)|\\leqslant\\left|\\frac{z-a}{1-\\bar a z}\\right|$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：作单位圆盘自同构\n$$\\zeta=\\varphi_a(z)=\\frac{z-a}{1-\\bar a z},$$\n其逆为 $\\varphi_a^{-1}(\\zeta)=\\frac{\\zeta+a}{1+\\bar a\\zeta}$。令 $g(\\zeta)=f(\\varphi_a^{-1}(\\zeta))$，则 $g$ 在 $|\\zeta|<1$ 内解析，$|g(\\zeta)|<1$，且 $g(0)=f(a)=0$。由施瓦茨引理，$|g(\\zeta)|\\leqslant|\\zeta|$。取 $\\zeta=\\varphi_a(z)$，得\n$$|f(z)|=|g(\\varphi_a(z))|\\leqslant|\\varphi_a(z)|=\\left|\\frac{z-a}{1-\\bar a z}\\right|.$$"
+ },
+ {
+  "num": "14（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "应用施瓦茨引理证明：把 $|z|<1$ 变成 $|w|<1$，且把 $a\\ (|a|<1)$ 变成 $0$ 的共形映射一定有下列形式：\n$$w=\\mathrm{e}^{\\mathrm{i}\\theta}\\frac{z-a}{1-\\bar a z},$$\n这里 $\\theta$ 是实常数。",
+  "hints": [
+   "先作用自同构 $\\zeta=\\frac{z-a}{1-\\bar a z}$，把问题化为 $0\\mapsto0$ 的单位圆盘自同构。",
+   "对 $g(\\zeta)=f(\\varphi_a^{-1}(\\zeta))$ 及其反函数用施瓦茨引理，证明 $g$ 只能是旋转。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\varphi_a(z)=\\frac{z-a}{1-\\bar a z}$，它是单位圆盘自同构且 $\\varphi_a(a)=0$。",
+    "points": 6
+   },
+   {
+    "text": "设 $g(\\zeta)=f(\\varphi_a^{-1}(\\zeta))$，则 $g$ 把单位圆盘共形映成单位圆盘，且 $g(0)=f(a)=0$。",
+    "points": 6
+   },
+   {
+    "text": "由施瓦茨引理 $|g(\\zeta)|\\leqslant|\\zeta|$；对 $g^{-1}$ 同样有 $|g^{-1}(\\eta)|\\leqslant|\\eta|$，故 $|g(\\zeta)|=|\\zeta|$。",
+    "points": 5
+   },
+   {
+    "text": "施瓦茨引理等号情形得 $g(\\zeta)=\\mathrm{e}^{\\mathrm{i}\\theta}\\zeta$，所以 $f(z)=g(\\varphi_a(z))=\\mathrm{e}^{\\mathrm{i}\\theta}\\frac{z-a}{1-\\bar a z}$。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：令\n$$\\varphi_a(z)=\\frac{z-a}{1-\\bar a z},$$\n则 $\\varphi_a$ 是单位圆盘自同构，且 $\\varphi_a(a)=0$。设 $g(\\zeta)=f(\\varphi_a^{-1}(\\zeta))$，则 $g$ 把单位圆盘共形映成单位圆盘，且 $g(0)=f(a)=0$。由施瓦茨引理，$|g(\\zeta)|\\leqslant|\\zeta|$；对反函数 $g^{-1}$ 应用施瓦茨引理，又有 $|g^{-1}(\\eta)|\\leqslant|\\eta|$，从而 $|g(\\zeta)|=|\\zeta|$。因此由施瓦茨引理的等号情形，$g(\\zeta)=\\mathrm{e}^{\\mathrm{i}\\theta}\\zeta$，其中 $\\theta$ 为实常数。于是\n$$f(z)=g(\\varphi_a(z))=\\mathrm{e}^{\\mathrm{i}\\theta}\\frac{z-a}{1-\\bar a z}.$$"
+ },
+ {
+  "num": "15（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $D$ 是非全平面的单连通区域，$z_0\\in D$。单叶解析函数 $w=f(z)$ 把 $D$ 变换到圆盘 $|w|<1$，且满足 $f(z_0)=0$，$f'(z_0)>0$；又单叶解析函数 $w=F(z)$ 把 $D$ 变换到以 $w_0$ 为圆心的一个圆盘，且 $F(z_0)=w_0$，$F'(z_0)=1$。试求圆盘的半径。",
+  "hints": [
+   "设 $F$ 的像圆盘半径为 $R$，令 $G(z)=\\frac{F(z)-w_0}{R}$，则 $G$ 把 $D$ 映成单位圆盘且 $G(z_0)=0$。",
+   "由黎曼映射的归一化唯一性比较 $G$ 与 $f$，再用 $F'(z_0)=1$ 求 $R$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $F(D)=\\{|w-w_0|<R\\}$，则 $G(z)=\\frac{F(z)-w_0}{R}$ 把 $D$ 共形映成单位圆盘，$G(z_0)=0$。",
+    "points": 7
+   },
+   {
+    "text": "由 $F'(z_0)=1$ 得 $G'(z_0)=\\frac1R>0$。",
+    "points": 5
+   },
+   {
+    "text": "圆盘到圆盘、把 $z_0$ 映为 $0$ 且导数取正实数的共形映射唯一；$f$ 与 $G$ 都满足此归一化，故 $G(z)=f(z)$。",
+    "points": 5
+   },
+   {
+    "text": "比较导数得 $\\frac1R=f'(z_0)$，所以 $R=\\frac1{f'(z_0)}$。",
+    "points": 3
+   }
+  ],
+  "answer": "解：设 $F$ 把 $D$ 映成圆盘 $|w-w_0|<R$。令\n$$G(z)=\\frac{F(z)-w_0}{R},$$\n则 $G$ 把 $D$ 共形映成单位圆盘，且 $G(z_0)=0$。由 $F'(z_0)=1$，得\n$$G'(z_0)=\\frac1R>0.$$\n在归一化条件“$z_0\\mapsto0$ 且在该点导数为正实数”下，把 $D$ 映成单位圆盘的共形映射是唯一的；$f$ 与 $G$ 都满足这一条件，所以 $G(z)=f(z)$。比较 $z_0$ 处的导数：\n$$\\frac1R=f'(z_0),$$\n故所求圆盘半径为\n$$R=\\frac1{f'(z_0)}.$$"
+ }
+]

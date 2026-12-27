@@ -1,0 +1,453 @@
+[
+  {
+    "num": "1",
+    "sec": "§2.2 子群",
+    "difficulty": 1,
+    "question": "设群 $G$ 中元素 $a$ 的阶为 $n(<\\infty)$。证明：对任意正整数 $m$，若 $a^m=e$，则 $n\\mid m$。",
+    "hints": [
+      "用带余除法把 $m$ 写成 $m=qn+r$（$0\\leqslant r<n$），再利用元素阶的最小性。"
+    ],
+    "steps": [
+      {
+        "text": "作带余除法 $m=qn+r$，其中 $q\\in\\mathbb{Z}$，$0\\leqslant r<n$。",
+        "points": 6
+      },
+      {
+        "text": "$a^m=a^{qn+r}=(a^n)^q a^r=e^q a^r=a^r$，由 $a^m=e$ 得 $a^r=e$。",
+        "points": 7
+      },
+      {
+        "text": "若 $r>0$，则 $0<r<n$ 与 $n$ 是 $a$ 的阶（使 $a^n=e$ 的最小正整数）矛盾，故 $r=0$，即 $n\\mid m$。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：作带余除法，设 $m=qn+r$，其中 $q$ 为整数，$0\\leqslant r<n$。则\n$$a^m=a^{qn+r}=(a^n)^q a^r=e^q a^r=a^r.$$\n由 $a^m=e$ 得 $a^r=e$。由于 $n$ 是使 $a^n=e$ 的最小正整数，而 $0\\leqslant r<n$，只能有 $r=0$，即 $n\\mid m$。"
+  },
+  {
+    "num": "2",
+    "sec": "§2.2 子群",
+    "difficulty": 1,
+    "question": "设 $a,b$ 是群 $G$ 中的两个元素。证明：$ab$ 与 $ba$ 有相同的阶。",
+    "hints": [
+      "注意 $ba=a^{-1}(ab)a$，或直接验证 $(ba)^k=a^{-1}(ab)^k a$。"
+    ],
+    "steps": [
+      {
+        "text": "对任意正整数 $k$，有 $(ba)^k=b(ab)^{k-1}a=a^{-1}(ab)^ka$。",
+        "points": 6
+      },
+      {
+        "text": "$(ba)^k=e\\iff a^{-1}(ab)^ka=e\\iff (ab)^k=e$。",
+        "points": 7
+      },
+      {
+        "text": "故使 $(ba)^k=e$ 的正整数 $k$ 与使 $(ab)^k=e$ 的正整数 $k$ 完全相同，从而两者阶相等（有限阶时取最小者；若均不存在这样的正整数，则两者阶都为无穷）。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：由 $ba=a^{-1}(ab)a$，对任意正整数 $k$ 有\n$$(ba)^k=a^{-1}(ab)^ka.$$\n因此 $(ba)^k=e$ 当且仅当 $(ab)^k=e$。于是使 $(ba)^k=e$ 的最小正整数与使 $(ab)^k=e$ 的最小正整数相同；若不存在这样的正整数，则两者阶都为无穷。故 $ab$ 与 $ba$ 的阶相同。"
+  },
+  {
+    "num": "3",
+    "sec": "§2.2 子群",
+    "difficulty": 2,
+    "question": "设 $H$ 和 $K$ 是群 $G$ 的两个子群。证明：\n(1) $HK$ 是 $G$ 的子群当且仅当 $HK=KH$；\n(2) 当 $H$ 是 $G$ 的正规子群时，$HK$ 是 $G$ 的子群。",
+    "hints": [
+      "(1) 若 $HK$ 是子群，则它对取逆封闭，利用 $(HK)^{-1}=KH$；反之设 $HK=KH$，注意 $k_1h_2\\in KH=HK$ 可改写为 $h_2'k_1'$。",
+      "(2) 先由 $H$ 正规证明 $KH=HK$，再用 (1)。"
+    ],
+    "steps": [
+      {
+        "text": "必要性：若 $HK\\leqslant G$，则 $(HK)^{-1}=HK$；而 $(HK)^{-1}=K^{-1}H^{-1}=KH$，故 $HK=KH$。",
+        "points": 5
+      },
+      {
+        "text": "充分性：设 $HK=KH$。则 $e=ee\\in HK$；$(h_1k_1)(h_2k_2)=h_1(k_1h_2)k_2$，而 $k_1h_2\\in KH=HK$，可写成 $h_2'k_1'$，故乘积 $=(h_1h_2')(k_1'k_2)\\in HK$；又 $(hk)^{-1}=k^{-1}h^{-1}\\in KH=HK$。故 $HK\\leqslant G$。",
+        "points": 5
+      },
+      {
+        "text": "若 $H\\trianglelefteq G$，则对任意 $k\\in K$，$kHk^{-1}=H$，即 $kH=Hk$，从而 $KH=HK$。",
+        "points": 5
+      },
+      {
+        "text": "由 (1) 即得 $HK$ 是 $G$ 的子群。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：(1) 必要性：若 $HK$ 是 $G$ 的子群，则 $(HK)^{-1}=HK$。但 $(HK)^{-1}=\\{k^{-1}h^{-1}\\mid h\\in H,k\\in K\\}=KH$，故 $HK=KH$。\n充分性：设 $HK=KH$。显然 $e=ee\\in HK$。任取 $h_1k_1,h_2k_2\\in HK$，由 $k_1h_2\\in KH=HK$，可设 $k_1h_2=h_2'k_1'$（$h_2'\\in H,k_1'\\in K$），则\n$$(h_1k_1)(h_2k_2)=h_1(k_1h_2)k_2=(h_1h_2')(k_1'k_2)\\in HK.$$\n又 $(hk)^{-1}=k^{-1}h^{-1}\\in KH=HK$。故 $HK$ 是 $G$ 的子群。\n(2) 若 $H\\trianglelefteq G$，则对任意 $k\\in K$ 有 $kHk^{-1}=H$，即 $kH=Hk$，于是 $KH=\\bigcup_{k\\in K}kH=\\bigcup_{k\\in K}Hk=HK$。由 (1) 知 $HK$ 是 $G$ 的子群。"
+  },
+  {
+    "num": "4",
+    "sec": "§2.2 子群",
+    "difficulty": 2,
+    "question": "找出对称群 $S_3$ 的所有子群和正规子群。",
+    "hints": [
+      "写出 $S_3$ 的全部 $6$ 个元素，按子群的阶 $1,2,3,6$ 分类列举。",
+      "正规子群对共轭封闭；$S_3$ 中三个对换彼此共轭，两个 $3$-轮换彼此共轭。"
+    ],
+    "steps": [
+      {
+        "text": "写出 $S_3=\\{e,(12),(13),(23),(123),(132)\\}$，其中对换的阶为 $2$，$3$-轮换的阶为 $3$。",
+        "points": 5
+      },
+      {
+        "text": "列出所有子群：$\\{e\\}$；$\\{e,(12)\\}$、$\\{e,(13)\\}$、$\\{e,(23)\\}$；$A_3=\\{e,(123),(132)\\}$；以及 $S_3$ 本身，共 $6$ 个。",
+        "points": 6
+      },
+      {
+        "text": "三个二阶子群都不正规：例如 $(13)(12)(13)=(23)\\notin\\{e,(12)\\}$，故 $\\{e,(12)\\}$ 不正规，同理另两个也不正规。",
+        "points": 5
+      },
+      {
+        "text": "$\\{e\\}$ 和 $S_3$ 显然正规；$A_3$ 由 $e$ 与两个 $3$-轮换组成，共轭保持轮换类型，故 $gA_3g^{-1}=A_3$，即 $A_3\\trianglelefteq S_3$。",
+        "points": 4
+      }
+    ],
+    "answer": "解：$S_3=\\{e,(12),(13),(23),(123),(132)\\}$。其全部子群为：\n$$\\{e\\};\\quad \\{e,(12)\\},\\ \\{e,(13)\\},\\ \\{e,(23)\\};\\quad A_3=\\{e,(123),(132)\\};\\quad S_3.$$\n共 $6$ 个。理由：子群的阶只能是 $1,2,3,6$；阶 $2$ 子群由对换生成，阶 $3$ 子群只能由两个 $3$-轮换与 $e$ 组成。\n正规子群为：\n$$\\{e\\},\\qquad A_3=\\{e,(123),(132)\\},\\qquad S_3.$$\n因为 $A_3$ 是 $e$ 与全体 $3$-轮换之并，而共轭保持轮换类型，故 $A_3\\trianglelefteq S_3$；三个阶 $2$ 子群不正规，例如 $(13)\\{e,(12)\\}(13)^{-1}=\\{e,(23)\\}\\neq\\{e,(12)\\}$。"
+  },
+  {
+    "num": "5",
+    "sec": "§2.2 子群",
+    "difficulty": 2,
+    "question": "设 $G$ 是群。证明：内自同构群 $\\operatorname{Inn}(G)$ 是自同构群 $\\operatorname{Aut}(G)$ 的正规子群。",
+    "hints": [
+      "内自同构是形如 $\\sigma_a:x\\mapsto axa^{-1}$ 的自同构；先验证 $\\operatorname{Inn}(G)\\leqslant\\operatorname{Aut}(G)$，再对 $\\varphi\\in\\operatorname{Aut}(G)$ 计算 $\\varphi\\sigma_a\\varphi^{-1}$。"
+    ],
+    "steps": [
+      {
+        "text": "对每个 $a\\in G$，$\\sigma_a(x)=axa^{-1}$ 是 $G$ 的自同构，且 $\\sigma_a\\sigma_b=\\sigma_{ab}$，$\\sigma_a^{-1}=\\sigma_{a^{-1}}$，$\\sigma_e=\\mathrm{id}$，故 $\\operatorname{Inn}(G)\\leqslant\\operatorname{Aut}(G)$。",
+        "points": 7
+      },
+      {
+        "text": "任取 $\\varphi\\in\\operatorname{Aut}(G)$、$\\sigma_a\\in\\operatorname{Inn}(G)$，对任意 $x\\in G$ 有 $\\varphi\\sigma_a\\varphi^{-1}(x)=\\varphi(axa^{-1})=\\varphi(a)x\\varphi(a)^{-1}=\\sigma_{\\varphi(a)}(x)$。",
+        "points": 7
+      },
+      {
+        "text": "因 $\\varphi(a)\\in G$，故 $\\varphi\\sigma_a\\varphi^{-1}=\\sigma_{\\varphi(a)}\\in\\operatorname{Inn}(G)$，即 $\\operatorname{Inn}(G)\\trianglelefteq\\operatorname{Aut}(G)$。",
+        "points": 6
+      }
+    ],
+    "answer": "证明：对 $a\\in G$，令 $\\sigma_a(x)=axa^{-1}$（$x\\in G$），则 $\\sigma_a$ 是 $G$ 的自同构（内自同构），且 $\\operatorname{Inn}(G)=\\{\\sigma_a\\mid a\\in G\\}$。\n由 $\\sigma_a\\sigma_b(x)=a(bxb^{-1})a^{-1}=(ab)x(ab)^{-1}=\\sigma_{ab}(x)$，得 $\\sigma_a\\sigma_b=\\sigma_{ab}$；又 $\\sigma_a\\sigma_{a^{-1}}=\\sigma_e=\\mathrm{id}$，故 $\\operatorname{Inn}(G)$ 是 $\\operatorname{Aut}(G)$ 的子群。\n任取 $\\varphi\\in\\operatorname{Aut}(G)$ 及 $\\sigma_a\\in\\operatorname{Inn}(G)$，对任意 $x\\in G$，\n$$(\\varphi\\sigma_a\\varphi^{-1})(x)=\\varphi\\bigl(a\\varphi^{-1}(x)a^{-1}\\bigr)=\\varphi(a)x\\varphi(a)^{-1}=\\sigma_{\\varphi(a)}(x).$$\n故 $\\varphi\\sigma_a\\varphi^{-1}=\\sigma_{\\varphi(a)}\\in\\operatorname{Inn}(G)$，所以 $\\operatorname{Inn}(G)\\trianglelefteq\\operatorname{Aut}(G)$。"
+  },
+  {
+    "num": "1",
+    "sec": "§2.4 子群 (续)",
+    "difficulty": 2,
+    "question": "设 $G=\\langle a\\rangle$ 是有限循环群。如果 $a$ 的阶 $n$ 为偶数，证明：存在元素 $e\\neq b\\in G$，使得 $b$ 是 $G$ 的所有自同构的不动点，即对任意 $f\\in\\operatorname{Aut}(G)$，有 $f(b)=b$。",
+    "hints": [
+      "取 $b=a^{n/2}$，它是阶为 $2$ 的元素；自同构把生成元 $a$ 送到 $a^k$，其中 $k$ 与 $n$ 互素，因而 $k$ 为奇数。"
+    ],
+    "steps": [
+      {
+        "text": "取 $b=a^{n/2}$。因 $n$ 为偶数且 $0<n/2<n$，而 $a$ 的阶为 $n$，故 $b\\neq e$。",
+        "points": 6
+      },
+      {
+        "text": "自同构 $f$ 由 $f(a)$ 决定，设 $f(a)=a^k$；由 $f$ 为自同构知 $a^k$ 也生成 $G$，故 $(k,n)=1$。因 $n$ 为偶数，$k$ 必为奇数。",
+        "points": 7
+      },
+      {
+        "text": "$f(b)=f(a^{n/2})=(a^k)^{n/2}=a^{kn/2}=(a^{n/2})^k=b^k$；由 $b^2=a^n=e$ 及 $k$ 为奇数得 $b^k=b$。故 $f(b)=b$。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：因 $n$ 为偶数，令 $b=a^{n/2}$。由 $0<n/2<n$ 及 $a$ 的阶为 $n$，得 $b=a^{n/2}\\neq e$，且 $b^2=a^n=e$。\n设 $f\\in\\operatorname{Aut}(G)$。由于 $G=\\langle a\\rangle$，$f$ 由 $f(a)$ 唯一决定；设 $f(a)=a^k$。因为 $f$ 是自同构，$a^k$ 也生成 $G$，所以 $(k,n)=1$。由 $n$ 为偶数可知 $k$ 为奇数。于是\n$$f(b)=f(a^{n/2})=(a^k)^{n/2}=a^{kn/2}=(a^{n/2})^k=b^k.$$\n又 $b^2=e$ 且 $k$ 为奇数，故 $b^k=b$，从而 $f(b)=b$。所以 $e\\neq b=a^{n/2}\\in G$ 是 $G$ 的所有自同构的不动点。"
+  },
+  {
+    "num": "2",
+    "sec": "§2.4 子群 (续)",
+    "difficulty": 2,
+    "question": "设 $B_4=\\{e,a,b,c\\}$ 是四元群，其乘法由下列乘法表给出：\n\n| $\\cdot$ | $e$ | $a$ | $b$ | $c$ |\n|---|---|---|---|---|\n| $e$ | $e$ | $a$ | $b$ | $c$ |\n| $a$ | $a$ | $e$ | $c$ | $b$ |\n| $b$ | $b$ | $c$ | $e$ | $a$ |\n| $c$ | $c$ | $b$ | $a$ | $e$ |\n\n此时称 $B_4$ 为 Klein 四元群。试将 $B_4$ 用对称群 $S_4$ 中的置换表示出来，并把这些置换写成不相交的轮换的乘积形式。",
+    "hints": [
+      "按左正则表示：让 $e,a,b,c$ 分别对应 $1,2,3,4$，每个元素 $x$ 对应置换“左乘 $x$”所诱导的置换。",
+      "考察左乘后各元素的像：例如 $e\\leftrightarrow a$、$b\\leftrightarrow c$ 对应轮换 $(12)(34)$。"
+    ],
+    "steps": [
+      {
+        "text": "给 $\\{e,a,b,c\\}$ 依次编号 $1,2,3,4$，令 $B_4$ 中每个元素通过左乘作用在该集合上。",
+        "points": 5
+      },
+      {
+        "text": "$e$ 对应恒等置换 $(1)$；$a$ 左乘使 $e\\leftrightarrow a$，$b\\leftrightarrow c$，故 $a\\mapsto(12)(34)$。",
+        "points": 5
+      },
+      {
+        "text": "$b$ 左乘使 $e\\leftrightarrow b$，$a\\leftrightarrow c$，故 $b\\mapsto(13)(24)$。",
+        "points": 5
+      },
+      {
+        "text": "$c$ 左乘使 $e\\leftrightarrow c$，$a\\leftrightarrow b$，故 $c\\mapsto(14)(23)$；验证 $(12)(34)\\cdot(13)(24)=(14)(23)$，与乘法表一致。",
+        "points": 5
+      }
+    ],
+    "answer": "解：把 $e,a,b,c$ 依次编号为 $1,2,3,4$，用左正则表示给出 $B_4$ 到 $S_4$ 的单同态：\n$$e\\mapsto(1),\\quad a\\mapsto(12)(34),\\quad b\\mapsto(13)(24),\\quad c\\mapsto(14)(23).$$\n验证：$a$ 的左乘作用为 $e\\leftrightarrow a,\\ b\\leftrightarrow c$，即 $(12)(34)$；$b$ 的左乘作用为 $e\\leftrightarrow b,\\ a\\leftrightarrow c$，即 $(13)(24)$；$c$ 的左乘作用为 $e\\leftrightarrow c,\\ a\\leftrightarrow b$，即 $(14)(23)$。并且\n$$(12)(34)\\cdot(13)(24)=(14)(23),\\qquad (12)(34)^2=(13)(24)^2=(14)(23)^2=(1),$$\n与所给乘法表完全一致。故 $B_4$ 可表示为 $S_4$ 的子群\n$$\\{(1),\\ (12)(34),\\ (13)(24),\\ (14)(23)\\}\\leqslant S_4.$$"
+  },
+  {
+    "num": "1",
+    "sec": "§2.5 商群",
+    "difficulty": 2,
+    "question": "设 $G$ 是群，$\\psi=\\{[a]\\mid a\\in G\\}$ 是群 $G$ 的一个合同划分。证明：对任意 $a,b\\in G$，有子集的相等 $[a]\\cdot[b]=[ab]$。",
+    "hints": [
+      "先由合同性得 $[a][b]\\subseteq[ab]$。",
+      "为证反向包含，把任意 $z\\in[ab]$ 写成 $a\\cdot(a^{-1}z)$，再用合同性判断 $a^{-1}z$ 所属的块。"
+    ],
+    "steps": [
+      {
+        "text": "任取 $x\\in[a]$、$y\\in[b]$，则 $[x]=[a]$、$[y]=[b]$，由合同划分的性质 $[xy]=[ab]$，即 $xy\\in[ab]$，故 $[a][b]\\subseteq[ab]$。",
+        "points": 7
+      },
+      {
+        "text": "任取 $z\\in[ab]$，则 $[z]=[ab]$。又 $a^{-1}\\in[a^{-1}]$，由合同性得 $a^{-1}z\\in[a^{-1}\\cdot ab]=[b]$。",
+        "points": 7
+      },
+      {
+        "text": "于是 $z=a(a^{-1}z)\\in[a][b]$，故 $[ab]\\subseteq[a][b]$。综上 $[a][b]=[ab]$。",
+        "points": 6
+      }
+    ],
+    "answer": "证明：这里 $[a][b]=\\{xy\\mid x\\in[a],\\ y\\in[b]\\}$。\n一方面，任取 $x\\in[a]$、$y\\in[b]$，则 $[x]=[a]$、$[y]=[b]$。由 $\\psi$ 是合同划分，得 $[xy]=[ab]$，即 $xy\\in[ab]$。故 $[a][b]\\subseteq[ab]$。\n另一方面，任取 $z\\in[ab]$，则 $[z]=[ab]$。因为 $a^{-1}\\in[a^{-1}]$，再次由合同性得\n$$a^{-1}z\\in[a^{-1}\\cdot ab]=[b].$$\n于是 $z=a(a^{-1}z)\\in[a][b]$，故 $[ab]\\subseteq[a][b]$。因此 $[a][b]=[ab]$。"
+  },
+  {
+    "num": "2",
+    "sec": "§2.5 商群",
+    "difficulty": 2,
+    "question": "设 $H$ 是群 $G$ 的非空子集。在 $G$ 中定义关系 $x\\sim y$ 当且仅当 $xy^{-1}\\in H$。证明：\n(1) $\\sim$ 是等价关系当且仅当 $H$ 是 $G$ 的子群；\n(2) $\\sim$ 是合同关系当且仅当 $H$ 是 $G$ 的正规子群。",
+    "hints": [
+      "(1) 自反性给出 $e\\in H$，对称性给出 $H$ 对取逆封闭，传递性配合取逆可得 $H$ 对乘法封闭。",
+      "(2) 合同性即 $x\\sim x',\\ y\\sim y'\\Rightarrow xy\\sim x'y'$；正规性可由 $g\\sim g$、$h\\sim e$ 推出 $gh\\sim g$。"
+    ],
+    "steps": [
+      {
+        "text": "(1) 若 $\\sim$ 是等价关系：自反得 $e=xx^{-1}\\in H$；对 $h\\in H$ 有 $e\\sim h$，由对称得 $h\\sim e$，即 $h^{-1}\\in H$；对 $x,y\\in H$ 有 $x\\sim e$、$e\\sim y^{-1}$，由传递得 $x\\sim y^{-1}$，即 $xy\\in H$。故 $H\\leqslant G$。反之若 $H\\leqslant G$，直接验证自反、对称、传递。",
+        "points": 5
+      },
+      {
+        "text": "(2) 若 $\\sim$ 是合同关系：由 (1) 知 $H\\leqslant G$。对任意 $g\\in G$、$h\\in H$，有 $g\\sim g$、$h\\sim e$，由合同性得 $gh\\sim g$，即 $ghg^{-1}\\in H$，故 $gHg^{-1}\\subseteq H$，$H\\trianglelefteq G$。",
+        "points": 5
+      },
+      {
+        "text": "反之设 $H\\trianglelefteq G$，则 $H\\leqslant G$，由 (1) $\\sim$ 是等价关系。",
+        "points": 4
+      },
+      {
+        "text": "再证合同性：设 $x\\sim x'$、$y\\sim y'$，即 $xx'^{-1}\\in H$、$yy'^{-1}\\in H$。则 $xy(x'y')^{-1}=x(yy'^{-1})x'^{-1}=\\bigl(x(yy'^{-1})x^{-1}\\bigr)(xx'^{-1})$。因 $H$ 正规，$x(yy'^{-1})x^{-1}\\in H$，与 $xx'^{-1}\\in H$ 相乘仍在 $H$，故 $xy\\sim x'y'$。",
+        "points": 6
+      }
+    ],
+    "answer": "证明：(1) 若 $\\sim$ 是等价关系，则对任意 $x\\in G$，由 $x\\sim x$ 得 $e=xx^{-1}\\in H$。若 $h\\in H$，则 $e\\sim h$，由对称性得 $h\\sim e$，即 $h^{-1}\\in H$。若 $x,y\\in H$，则 $x\\sim e$ 且 $e\\sim y^{-1}$（因 $(y^{-1})^{-1}=y\\in H$），由传递性得 $x\\sim y^{-1}$，即 $xy\\in H$。故 $H$ 是 $G$ 的子群。\n反之，若 $H\\leqslant G$，则 $xx^{-1}=e\\in H$（自反）；$xy^{-1}\\in H\\Rightarrow yx^{-1}=(xy^{-1})^{-1}\\in H$（对称）；$xy^{-1}\\in H,\\ yz^{-1}\\in H\\Rightarrow xz^{-1}=(xy^{-1})(yz^{-1})\\in H$（传递）。故 $\\sim$ 是等价关系。\n(2) 若 $\\sim$ 是合同关系，由 (1) 知 $H\\leqslant G$。任取 $g\\in G$、$h\\in H$，由 $g\\sim g$、$h\\sim e$ 及合同性得 $gh\\sim ge=g$，即 $ghg^{-1}\\in H$。故 $gHg^{-1}\\subseteq H$ 对一切 $g\\in G$ 成立，$H\\trianglelefteq G$。\n反之，设 $H\\trianglelefteq G$，由 (1) 知 $\\sim$ 是等价关系。若 $x\\sim x'$、$y\\sim y'$，则 $xx'^{-1}\\in H$、$yy'^{-1}\\in H$，且\n$$xy(x'y')^{-1}=x(yy'^{-1})x'^{-1}=\\bigl(x(yy'^{-1})x^{-1}\\bigr)(xx'^{-1})\\in H,$$\n故 $xy\\sim x'y'$，即 $\\sim$ 是合同关系。"
+  },
+  {
+    "num": "3",
+    "sec": "§2.5 商群",
+    "difficulty": 2,
+    "question": "固定一个正实数 $a$。对任意实数 $x\\in\\mathbb{R}$，记 $[x]=\\{na+x\\mid n\\in\\mathbb{Z}\\}$ 和 $\\psi=\\{[x]\\mid x\\in\\mathbb{R}\\}$。\n(1) 证明 $\\psi$ 是加群 $(\\mathbb{R},+)$ 的一个合同划分；\n(2) 记 $e^{\\mathrm{i}\\theta}=\\cos\\theta+\\mathrm{i}\\sin\\theta$，其中 $\\theta$ 为实数，$\\mathrm{i}$ 为虚数单位，即 $\\mathrm{i}^2=-1$。那么 $C=\\{e^{\\mathrm{i}\\theta}\\mid\\theta\\in\\mathbb{R}\\}$ 在通常复数乘法之下形成一个群（称为单位圆群）。又记 $(\\Psi,+)$ 是 (1) 中的商群。证明\n$$\\phi:(\\Psi,+)\\to(C,\\cdot),\\qquad [x]\\mapsto e^{\\mathrm{i}\\frac{2\\pi x}{a}}$$\n是群同构。",
+    "hints": [
+      "(1) 先说明 $[x]=[y]\\iff x-y\\in a\\mathbb{Z}$，再验证“同块相加仍同块”。",
+      "(2) 依次验证 $\\phi$ 良定义、保持加法、满射与单射（或核平凡）。"
+    ],
+    "steps": [
+      {
+        "text": "(1) $x\\in[x]$；若 $[x]\\cap[y]\\neq\\varnothing$，则 $x+na=y+ma$，故 $y=x+(n-m)a\\in[x]$，即 $[x]=[y]$，所以 $\\psi$ 是划分。又若 $x'=x+na$、$y'=y+ma$，则 $x'+y'=(x+y)+(n+m)a\\in[x+y]$，故 $[x']=[x]$、$[y']=[y]$ 时 $[x'+y']=[x+y]$，即 $\\psi$ 是合同划分。",
+        "points": 5
+      },
+      {
+        "text": "(2) 良定义：若 $[x']=[x]$，则 $x'=x+na$，$\\phi([x'])=e^{\\mathrm{i}2\\pi(x+na)/a}=e^{\\mathrm{i}2\\pi x/a}e^{2n\\pi\\mathrm{i}}=\\phi([x])$。",
+        "points": 5
+      },
+      {
+        "text": "同态：$\\phi([x]+[y])=\\phi([x+y])=e^{\\mathrm{i}2\\pi(x+y)/a}=\\phi([x])\\phi([y])$；满射：对任意 $e^{\\mathrm{i}\\theta}\\in C$，取 $x=\\frac{a\\theta}{2\\pi}$，则 $\\phi([x])=e^{\\mathrm{i}\\theta}$。",
+        "points": 5
+      },
+      {
+        "text": "单射：若 $\\phi([x])=\\phi([y])$，则 $e^{\\mathrm{i}2\\pi(x-y)/a}=1$，故 $\\frac{2\\pi(x-y)}{a}=2k\\pi$（$k\\in\\mathbb{Z}$），即 $x-y=ka\\in a\\mathbb{Z}$，于是 $[x]=[y]$。所以 $\\phi$ 是群同构。",
+        "points": 5
+      }
+    ],
+    "answer": "解：(1) 对任意 $x\\in\\mathbb{R}$ 有 $x=x+0\\cdot a\\in[x]$。若 $[x]\\cap[y]\\neq\\varnothing$，则存在 $n,m\\in\\mathbb{Z}$ 使 $x+na=y+ma$，于是 $y=x+(n-m)a\\in[x]$；同理 $x\\in[y]$，故 $[x]=[y]$。所以 $\\psi$ 是 $\\mathbb{R}$ 的一个划分。\n再证合同性：若 $[x']=[x]$、$[y']=[y]$，则 $x'=x+na$、$y'=y+ma$（$n,m\\in\\mathbb{Z}$），从而 $x'+y'=(x+y)+(n+m)a\\in[x+y]$，故 $[x'+y']=[x+y]$。因此 $\\psi$ 是 $(\\mathbb{R},+)$ 的合同划分。\n(2) 先证 $\\phi$ 良定义：若 $[x']=[x]$，则 $x'=x+na$，于是\n$$\\phi([x'])=e^{\\mathrm{i}\\frac{2\\pi(x+na)}{a}}=e^{\\mathrm{i}\\frac{2\\pi x}{a}}\\cdot e^{2n\\pi\\mathrm{i}}=e^{\\mathrm{i}\\frac{2\\pi x}{a}}=\\phi([x]).$$\n同态性：$\\phi([x]+[y])=\\phi([x+y])=e^{\\mathrm{i}\\frac{2\\pi(x+y)}{a}}=e^{\\mathrm{i}\\frac{2\\pi x}{a}}e^{\\mathrm{i}\\frac{2\\pi y}{a}}=\\phi([x])\\phi([y])$。\n满射：任取 $e^{\\mathrm{i}\\theta}\\in C$，令 $x=\\frac{a\\theta}{2\\pi}\\in\\mathbb{R}$，则 $\\phi([x])=e^{\\mathrm{i}\\theta}$。\n单射：若 $\\phi([x])=\\phi([y])$，则 $e^{\\mathrm{i}\\frac{2\\pi(x-y)}{a}}=1$，故 $\\frac{2\\pi(x-y)}{a}=2k\\pi$（$k\\in\\mathbb{Z}$），即 $x-y=ka$，从而 $[x]=[y]$。综上，$\\phi$ 是群同构 $(\\Psi,+)\\cong(C,\\cdot)$。"
+  },
+  {
+    "num": "1",
+    "sec": "§2.6 同态",
+    "difficulty": 2,
+    "question": "设 $\\phi$ 是群 $G$ 到群 $H$ 的一个同态。设 $M$ 和 $N$ 分别是 $G$ 和 $H$ 的非空子集，记 $\\phi(M)=\\{\\phi(a)\\mid a\\in M\\}$，称为 $M$（在 $\\phi$ 之下）的像；记 $\\phi^{-1}(N)=\\{a\\in G\\mid\\phi(a)\\in N\\}$，称为 $N$（在 $\\phi$ 之下）的完全原像。证明：\n(1) 如果 $S$ 是 $G$ 的子群，那么 $S$ 的像 $\\phi(S)$ 是 $H$ 的子群；\n(2) 如果 $T$ 是 $H$ 的子群，那么 $T$ 的完全原像 $\\phi^{-1}(T)$ 是 $G$ 的子群。进一步，如果 $T$ 是 $H$ 的正规子群，那么 $\\phi^{-1}(T)$ 是 $G$ 的正规子群；\n(3) 如果 $S$ 是 $G$ 的子群，那么 $\\phi^{-1}(\\phi(S))=S\\cdot\\operatorname{Ker}\\phi$。",
+    "hints": [
+      "利用同态保持单位元、乘积与逆：$\\phi(e_G)=e_H$，$\\phi(ab)=\\phi(a)\\phi(b)$，$\\phi(a^{-1})=\\phi(a)^{-1}$。",
+      "(3) 设 $g\\in G$，把 $\\phi(g)\\in\\phi(S)$ 转化为存在 $s\\in S$ 使 $s^{-1}g\\in\\operatorname{Ker}\\phi$。"
+    ],
+    "steps": [
+      {
+        "text": "(1) $e_H=\\phi(e_G)\\in\\phi(S)$；$\\phi(s_1)\\phi(s_2)=\\phi(s_1s_2)\\in\\phi(S)$；$\\phi(s)^{-1}=\\phi(s^{-1})\\in\\phi(S)$，故 $\\phi(S)\\leqslant H$。",
+        "points": 5
+      },
+      {
+        "text": "(2) $e_G\\in\\phi^{-1}(T)$；若 $a,b\\in\\phi^{-1}(T)$，则 $\\phi(ab)=\\phi(a)\\phi(b)\\in T$，$\\phi(a^{-1})=\\phi(a)^{-1}\\in T$，故 $\\phi^{-1}(T)\\leqslant G$。",
+        "points": 5
+      },
+      {
+        "text": "若 $T\\trianglelefteq H$，对 $g\\in G$、$a\\in\\phi^{-1}(T)$，有 $\\phi(gag^{-1})=\\phi(g)\\phi(a)\\phi(g)^{-1}\\in T$，故 $gag^{-1}\\in\\phi^{-1}(T)$，即 $\\phi^{-1}(T)\\trianglelefteq G$。",
+        "points": 5
+      },
+      {
+        "text": "(3) $g\\in\\phi^{-1}(\\phi(S))\\iff\\exists s\\in S,\\ \\phi(g)=\\phi(s)\\iff\\exists s\\in S,\\ \\phi(s^{-1}g)=e\\iff\\exists s\\in S,\\ s^{-1}g\\in\\operatorname{Ker}\\phi\\iff g\\in S\\operatorname{Ker}\\phi$。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：(1) 因 $e_G\\in S$，故 $e_H=\\phi(e_G)\\in\\phi(S)$。对任意 $\\phi(s_1),\\phi(s_2)\\in\\phi(S)$（$s_1,s_2\\in S$），有 $\\phi(s_1)\\phi(s_2)=\\phi(s_1s_2)\\in\\phi(S)$；又 $\\phi(s)^{-1}=\\phi(s^{-1})\\in\\phi(S)$。故 $\\phi(S)\\leqslant H$。\n(2) 因 $e_H\\in T$，故 $\\phi(e_G)=e_H\\in T$，即 $e_G\\in\\phi^{-1}(T)$。若 $a,b\\in\\phi^{-1}(T)$，则 $\\phi(a),\\phi(b)\\in T$，从而 $\\phi(ab)=\\phi(a)\\phi(b)\\in T$，$\\phi(a^{-1})=\\phi(a)^{-1}\\in T$，故 $ab,a^{-1}\\in\\phi^{-1}(T)$，即 $\\phi^{-1}(T)\\leqslant G$。\n若还有 $T\\trianglelefteq H$，则对任意 $g\\in G$、$a\\in\\phi^{-1}(T)$，\n$$\\phi(gag^{-1})=\\phi(g)\\phi(a)\\phi(g)^{-1}\\in T$$\n（因 $\\phi(g)\\in H$ 且 $T$ 正规），所以 $gag^{-1}\\in\\phi^{-1}(T)$，即 $\\phi^{-1}(T)\\trianglelefteq G$。\n(3) 对 $g\\in G$，\n$$\\begin{aligned}g\\in\\phi^{-1}(\\phi(S))&\\iff \\phi(g)\\in\\phi(S)\\\\&\\iff \\exists\\,s\\in S,\\ \\phi(g)=\\phi(s)\\\\&\\iff \\exists\\,s\\in S,\\ \\phi(s^{-1}g)=e\\\\&\\iff \\exists\\,s\\in S,\\ s^{-1}g\\in\\operatorname{Ker}\\phi\\\\&\\iff g\\in S\\operatorname{Ker}\\phi.\\end{aligned}$$\n故 $\\phi^{-1}(\\phi(S))=S\\cdot\\operatorname{Ker}\\phi$。"
+  },
+  {
+    "num": "2",
+    "sec": "§2.6 同态",
+    "difficulty": 3,
+    "question": "证明定理 2.6.5（群的第二同态定理）：设 $\\phi:G\\to\\bar G$ 是群 $G$ 到群 $\\bar G$ 上的满同态，$H=\\operatorname{Ker}\\phi$。令\n$$L(G,H)=\\{S\\mid S\\text{ 是 }G\\text{ 的子群且 }H\\subseteq S\\},\\qquad L(\\bar G)=\\{\\bar S\\mid \\bar S\\text{ 是 }\\bar G\\text{ 的子群}\\}.$$\n则 $\\Phi:L(G,H)\\to L(\\bar G),\\ S\\mapsto\\phi(S)$ 是一个一一对应，并且：\n(1) $S\\subseteq T$ 当且仅当 $\\phi(S)\\subseteq\\phi(T)$；\n(2) $S$ 是 $G$ 的正规子群当且仅当 $\\phi(S)$ 是 $\\bar G$ 的正规子群；\n(3) 当 $S$ 是 $G$ 的正规子群时，有群同构 $\\bar G/\\phi(S)\\cong G/S$。",
+    "hints": [
+      "先证 $\\Phi$ 良定义且为一一对应：单射用 $\\phi^{-1}(\\phi(S))=S\\operatorname{Ker}\\phi=SH=S$；满射用 $\\Phi(\\phi^{-1}(\\bar S))=\\bar S$。",
+      "(3) 对自然满同态 $G\\to\\bar G/\\Phi(S)$ 应用同态基本定理，并证明其核为 $\\phi^{-1}(\\phi(S))=S$。"
+    ],
+    "steps": [
+      {
+        "text": "记 $\\Phi(S)=\\phi(S)$。若 $H\\subseteq S\\leqslant G$，则 $\\phi(S)\\leqslant\\bar G$，故 $\\Phi$ 良定义。若 $\\phi(S)=\\phi(T)$，由 $H\\subseteq S,T$ 及 $\\phi^{-1}(\\phi(S))=S\\operatorname{Ker}\\phi=SH=S$，同理 $T=TH=T$，故 $S=T$，$\\Phi$ 单射。",
+        "points": 5
+      },
+      {
+        "text": "任取 $\\bar S\\leqslant\\bar G$，令 $S=\\phi^{-1}(\\bar S)$，则 $H=\\phi^{-1}(e)\\subseteq S$，$S\\leqslant G$，且由 $\\phi$ 满射得 $\\phi(S)=\\bar S$，故 $\\Phi$ 是满射。",
+        "points": 5
+      },
+      {
+        "text": "(1) $S\\subseteq T\\Rightarrow\\phi(S)\\subseteq\\phi(T)$；反之 $\\phi(S)\\subseteq\\phi(T)\\Rightarrow S\\subseteq\\phi^{-1}(\\phi(S))\\subseteq\\phi^{-1}(\\phi(T))=TH=T$。(2) 若 $S\\trianglelefteq G$，则 $\\phi(g)\\phi(s)\\phi(g)^{-1}=\\phi(gsg^{-1})\\in\\phi(S)$，故 $\\phi(S)\\trianglelefteq\\bar G$；反之若 $\\phi(S)\\trianglelefteq\\bar G$，则 $\\phi(gsg^{-1})=\\phi(g)\\phi(s)\\phi(g)^{-1}\\in\\phi(S)$，故 $gsg^{-1}\\in\\phi^{-1}(\\phi(S))=S$，即 $S\\trianglelefteq G$。",
+        "points": 5
+      },
+      {
+        "text": "(3) 设 $S\\trianglelefteq G$ 且 $S\\supseteq H$。定义 $\\pi:G\\to\\bar G/\\phi(S)$，$\\pi(g)=\\phi(g)\\phi(S)$，则 $\\pi$ 是满同态，且 $\\operatorname{Ker}\\pi=\\phi^{-1}(\\phi(S))=SH=S$。由同态基本定理得 $G/S\\cong\\bar G/\\phi(S)$。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：记 $\\Phi(S)=\\phi(S)$。\n首先，$\\Phi$ 良定义且为一一对应。若 $S\\in L(G,H)$，由 §2.6 习题 1，$\\phi(S)\\leqslant\\bar G$，故 $\\Phi(S)\\in L(\\bar G)$。\n单射：若 $\\Phi(S)=\\Phi(T)$，因 $H\\subseteq S$、$H\\subseteq T$，由 §2.6 习题 1(3) 得\n$$S\\supseteq H\\Rightarrow S=\\phi^{-1}(\\phi(S))=\\phi^{-1}(\\phi(T))=TH=T,$$\n故 $S=T$。\n满射：任取 $\\bar S\\in L(\\bar G)$，令 $S=\\phi^{-1}(\\bar S)$。由 §2.6 习题 1(2)，$S\\leqslant G$；又 $\\phi(H)=\\{e\\}\\subseteq\\bar S$，故 $H\\subseteq S$，即 $S\\in L(G,H)$。由于 $\\phi$ 是满射，每个 $\\bar s\\in\\bar S$ 都可写成 $\\bar s=\\phi(s)$（$s\\in G$），此时 $s\\in\\phi^{-1}(\\bar S)=S$，故 $\\bar s\\in\\phi(S)$；反向 $\\phi(S)\\subseteq\\bar S$ 显然，所以 $\\Phi(S)=\\bar S$。因此 $\\Phi$ 是 $L(G,H)$ 到 $L(\\bar G)$ 上的一一对应（且 $\\Phi^{-1}(\\bar S)=\\phi^{-1}(\\bar S)$）。\n(1) 若 $S\\subseteq T$，显然 $\\phi(S)\\subseteq\\phi(T)$。反之，若 $\\phi(S)\\subseteq\\phi(T)$，则对任意 $s\\in S$，$\\phi(s)\\in\\phi(T)$，故 $s\\in\\phi^{-1}(\\phi(T))=TH=T$，所以 $S\\subseteq T$。\n(2) 若 $S\\trianglelefteq G$，任取 $\\phi(g)\\in\\bar G$（$g\\in G$）及 $\\phi(s)\\in\\phi(S)$（$s\\in S$），有\n$$\\phi(g)\\phi(s)\\phi(g)^{-1}=\\phi(gsg^{-1})\\in\\phi(S),$$\n故 $\\phi(S)\\trianglelefteq\\bar G$。反之，若 $\\phi(S)\\trianglelefteq\\bar G$，则对任意 $g\\in G$、$s\\in S$，$\\phi(gsg^{-1})=\\phi(g)\\phi(s)\\phi(g)^{-1}\\in\\phi(S)$，即 $gsg^{-1}\\in\\phi^{-1}(\\phi(S))=SH=S$，故 $S\\trianglelefteq G$。\n(3) 设 $S\\trianglelefteq G$ 且 $H\\subseteq S$。因 $\\phi(S)\\trianglelefteq\\bar G$，商群 $\\bar G/\\phi(S)$ 有定义。作映射\n$$\\pi:G\\to\\bar G/\\phi(S),\\qquad \\pi(g)=\\phi(g)\\phi(S).$$\n由 $\\phi$ 为满同态及商映射 $\\bar G\\to\\bar G/\\phi(S)$ 为满同态，$\\pi$ 是满同态。其核为\n$$\\operatorname{Ker}\\pi=\\{g\\in G\\mid\\phi(g)\\in\\phi(S)\\}=\\phi^{-1}(\\phi(S))=SH=S,$$\n这里用了 $H=\\operatorname{Ker}\\phi\\subseteq S$。由同态基本定理，$G/S\\cong\\bar G/\\phi(S)$。证毕。"
+  },
+  {
+    "num": "3",
+    "sec": "§2.6 同态",
+    "difficulty": 2,
+    "question": "设 $\\phi:G\\to H$ 是群 $G$ 到群 $H$ 的一个群同态，$S$ 是 $G$ 的子群。定义\n$$\\phi':S\\to\\phi(S),\\qquad s\\mapsto\\phi(s).$$\n证明：\n(1) $\\phi'$ 是群的满同态（称为由 $\\phi$ 限制在 $S$ 上导出的群满同态）；\n(2) $\\operatorname{Ker}\\phi'=S\\cap\\operatorname{Ker}\\phi$；\n(3) 有群同构 $S/(S\\cap\\operatorname{Ker}\\phi)\\cong\\phi(S)$。特别地，如果 $S\\supseteq\\operatorname{Ker}\\phi$，那么有群同构 $S/\\operatorname{Ker}\\phi\\cong\\phi(S)$。",
+    "hints": [
+      "(1) 由 $\\phi$ 的同态性直接验证 $\\phi'(s_1s_2)=\\phi'(s_1)\\phi'(s_2)$，满射由 $\\phi(S)$ 的定义。",
+      "(3) 对满同态 $\\phi'$ 用同态基本定理，并用 (2) 识别其核。"
+    ],
+    "steps": [
+      {
+        "text": "(1) 对 $s_1,s_2\\in S$，$\\phi'(s_1s_2)=\\phi(s_1s_2)=\\phi(s_1)\\phi(s_2)=\\phi'(s_1)\\phi'(s_2)$；对任意 $t=\\phi(s)\\in\\phi(S)$ 有 $\\phi'(s)=t$，故 $\\phi'$ 是满同态。",
+        "points": 7
+      },
+      {
+        "text": "(2) $s\\in\\operatorname{Ker}\\phi'\\iff s\\in S$ 且 $\\phi'(s)=\\phi(s)=e_H\\iff s\\in S\\cap\\operatorname{Ker}\\phi$。",
+        "points": 6
+      },
+      {
+        "text": "(3) $\\phi(S)\\leqslant H$，对满同态 $\\phi':S\\to\\phi(S)$ 用同态基本定理得 $S/\\operatorname{Ker}\\phi'\\cong\\phi(S)$，代入 (2) 即 $S/(S\\cap\\operatorname{Ker}\\phi)\\cong\\phi(S)$。特别地，若 $S\\supseteq\\operatorname{Ker}\\phi$，则 $S\\cap\\operatorname{Ker}\\phi=\\operatorname{Ker}\\phi$，故 $S/\\operatorname{Ker}\\phi\\cong\\phi(S)$。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：(1) 对任意 $s_1,s_2\\in S$，因 $s_1s_2\\in S$ 且 $\\phi$ 是同态，\n$$\\phi'(s_1s_2)=\\phi(s_1s_2)=\\phi(s_1)\\phi(s_2)=\\phi'(s_1)\\phi'(s_2),$$\n故 $\\phi'$ 是 $S$ 到 $\\phi(S)$ 的同态。又对任意 $t\\in\\phi(S)$，按定义存在 $s\\in S$ 使 $t=\\phi(s)=\\phi'(s)$，所以 $\\phi'$ 是满射，因而是满同态。\n(2) 对 $s\\in S$，\n$$s\\in\\operatorname{Ker}\\phi'\\iff\\phi'(s)=e_H\\iff\\phi(s)=e_H\\iff s\\in\\operatorname{Ker}\\phi,$$\n故 $\\operatorname{Ker}\\phi'=S\\cap\\operatorname{Ker}\\phi$。\n(3) 由 (1) $\\phi':S\\to\\phi(S)$ 是满同态，由同态基本定理\n$$S/\\operatorname{Ker}\\phi'\\cong\\phi(S).$$\n再由 (2) $\\operatorname{Ker}\\phi'=S\\cap\\operatorname{Ker}\\phi$，得\n$$S/(S\\cap\\operatorname{Ker}\\phi)\\cong\\phi(S).$$\n特别地，当 $S\\supseteq\\operatorname{Ker}\\phi$ 时，$S\\cap\\operatorname{Ker}\\phi=\\operatorname{Ker}\\phi$，于是 $S/\\operatorname{Ker}\\phi\\cong\\phi(S)$。"
+  },
+  {
+    "num": "4",
+    "sec": "§2.6 同态",
+    "difficulty": 2,
+    "question": "设 $G$ 是群，$H$ 是 $G$ 的正规子群，$S$ 是 $G$ 的子群。证明：\n(1) $SH$ 是 $G$ 的子群，并且 $H$ 是 $SH$ 的正规子群，也有 $S\\cap H$ 是 $S$ 的正规子群；\n(2) 有群同构 $SH/H\\cong S/(S\\cap H)$。",
+    "hints": [
+      "(1) 由 $H\\trianglelefteq G$ 得 $SH=HS$，再用“$HK$ 为子群 $\\iff HK=KH$”；正规性用共轭封闭验证。",
+      "(2) 考虑 $\\psi:S\\to SH/H,\\ s\\mapsto sH$，求其核并用同态基本定理。"
+    ],
+    "steps": [
+      {
+        "text": "(1) 因 $H\\trianglelefteq G$，对 $s\\in S$ 有 $sH=Hs$，故 $SH=HS$；于是由 §2.2 习题 3 得 $SH\\leqslant G$。",
+        "points": 5
+      },
+      {
+        "text": "对 $sh\\in SH$、$h_1\\in H$，$(sh)h_1(sh)^{-1}=s(hh_1h^{-1})s^{-1}\\in H$（因 $H\\trianglelefteq G$），故 $H\\trianglelefteq SH$；对 $s\\in S$、$h\\in S\\cap H$，$shs^{-1}\\in H\\cap S$，故 $S\\cap H\\trianglelefteq S$。",
+        "points": 5
+      },
+      {
+        "text": "(2) 定义 $\\psi:S\\to SH/H$，$\\psi(s)=sH$。这是同态：$\\psi(s_1s_2)=s_1s_2H=(s_1H)(s_2H)$；且满射：任取 $shH\\in SH/H$（$s\\in S,h\\in H$），有 $shH=sH=\\psi(s)$。",
+        "points": 5
+      },
+      {
+        "text": "核：$s\\in\\operatorname{Ker}\\psi\\iff sH=H\\iff s\\in H\\iff s\\in S\\cap H$。由同态基本定理得 $S/(S\\cap H)\\cong SH/H$。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：(1) 因 $H\\trianglelefteq G$，对任意 $s\\in S$ 有 $sH=Hs$，故 $SH=\\bigcup_{s\\in S}sH=\\bigcup_{s\\in S}Hs=HS$。由 §2.2 习题 3，$SH$ 是 $G$ 的子群。\n对任意 $sh\\in SH$（$s\\in S,h\\in H$）及 $h_1\\in H$，\n$$(sh)h_1(sh)^{-1}=s(hh_1h^{-1})s^{-1}\\in H$$\n（因 $hh_1h^{-1}\\in H$ 且 $H\\trianglelefteq G$），故 $H\\trianglelefteq SH$。\n对任意 $s\\in S$、$h\\in S\\cap H$，由 $H\\trianglelefteq G$ 得 $shs^{-1}\\in H$，又 $shs^{-1}\\in S$，故 $shs^{-1}\\in S\\cap H$，即 $S\\cap H\\trianglelefteq S$。\n(2) 由 (1)，$SH/H$ 有意义。作映射\n$$\\psi:S\\to SH/H,\\qquad s\\mapsto sH.$$\n对 $s_1,s_2\\in S$，$\\psi(s_1s_2)=s_1s_2H=(s_1H)(s_2H)=\\psi(s_1)\\psi(s_2)$，故 $\\psi$ 是同态。任取 $SH/H$ 中的元素 $shH$（$s\\in S,h\\in H$），有 $shH=sH=\\psi(s)$，故 $\\psi$ 是满射。\n又 $s\\in\\operatorname{Ker}\\psi\\iff sH=H\\iff s\\in H$，故 $\\operatorname{Ker}\\psi=S\\cap H$。由同态基本定理得\n$$S/(S\\cap H)\\cong SH/H.$$"
+  },
+  {
+    "num": "1",
+    "sec": "§2.7 有限群",
+    "difficulty": 1,
+    "question": "设 $G$ 是 $p$ 阶群，其中 $p$ 为素数。证明：对任意 $a\\in G$，若 $a\\neq e$，则 $G=\\langle a\\rangle$。",
+    "hints": [
+      "元素 $a$ 的阶整除群的阶 $p$，且 $a\\neq e$ 时阶大于 $1$。"
+    ],
+    "steps": [
+      {
+        "text": "设 $a$ 的阶为 $d$。由 Lagrange 定理 $d\\mid |G|=p$，故 $d=1$ 或 $d=p$。",
+        "points": 10
+      },
+      {
+        "text": "因 $a\\neq e$ 得 $d>1$，故 $d=p$；于是 $\\langle a\\rangle$ 含 $p$ 个元素，又 $\\langle a\\rangle\\subseteq G$ 且 $|G|=p$，故 $G=\\langle a\\rangle$。",
+        "points": 10
+      }
+    ],
+    "answer": "证明：设 $a$ 的阶为 $d$。由 Lagrange 定理，$d$ 整除 $|G|=p$，所以 $d=1$ 或 $d=p$。因为 $a\\neq e$，故 $d\\neq 1$，于是 $d=p$，即 $|\\langle a\\rangle|=p=|G|$。又 $\\langle a\\rangle\\subseteq G$，所以 $G=\\langle a\\rangle$。"
+  },
+  {
+    "num": "2",
+    "sec": "§2.7 有限群",
+    "difficulty": 2,
+    "question": "设 $G$ 是群。证明：$G$ 的指数为 $2$ 的子群 $H$ 为正规子群。",
+    "hints": [
+      "指数为 $2$ 时，左陪集只有 $H$ 与 $gH$（$g\\notin H$），右陪集只有 $H$ 与 $Hg$；利用 $G\\setminus H=gH=Hg$。"
+    ],
+    "steps": [
+      {
+        "text": "若 $g\\in H$，则 $gH=H=Hg$。",
+        "points": 6
+      },
+      {
+        "text": "若 $g\\notin H$，由 $[G:H]=2$，$H$ 与 $gH$ 是两个不同的左陪集且不交，故 $G\\setminus H=gH$；同理右陪集分解给出 $G\\setminus H=Hg$。",
+        "points": 8
+      },
+      {
+        "text": "因此对任意 $g\\in G$ 都有 $gH=Hg$，即 $H\\trianglelefteq G$。",
+        "points": 6
+      }
+    ],
+    "answer": "证明：由 $[G:H]=2$，$H$ 在 $G$ 中恰有两个左陪集。任取 $g\\in G$：\n若 $g\\in H$，则 $gH=H=Hg$。\n若 $g\\notin H$，则左陪集 $gH\\neq H$，而 $G$ 只有两个左陪集，且不同左陪集不交、并为 $G$，故 $G\\setminus H=gH$。同理，$G$ 只有两个右陪集 $H$ 与 $Hg$，且 $g\\notin H$ 时 $Hg\\neq H$，故 $G\\setminus H=Hg$。于是 $gH=Hg$。\n综上，对一切 $g\\in G$ 有 $gH=Hg$，所以 $H$ 是 $G$ 的正规子群。"
+  },
+  {
+    "num": "3",
+    "sec": "§2.7 有限群",
+    "difficulty": 2,
+    "question": "设 $p$ 为素数。\n(1) 设 $Z_p=\\{[i]\\mid i=0,1,2,\\cdots,p-1\\}$ 是模 $p$ 的剩余类加群。在 $Z_p\\setminus\\{[0]\\}$ 中定义乘法 $[i][j]=[ij]$。证明：$Z_p\\setminus\\{[0]\\}$ 在此乘法之下构成一个 $p-1$ 阶群；\n(2) 证明：对任意整数 $a$，有 $a^p\\equiv a\\pmod p$（Fermat 定理）。",
+    "hints": [
+      "(1) 关键是乘法封闭：$p$ 为素数时 $p\\nmid i$、$p\\nmid j\\Rightarrow p\\nmid ij$；逆元用 Bézout 等式。",
+      "(2) 对 $p\\nmid a$ 用 (1) 中群的阶为 $p-1$ 及 Lagrange 定理；$p\\mid a$ 时显然。"
+    ],
+    "steps": [
+      {
+        "text": "(1) 乘法良定义且封闭：若 $i\\equiv i'$、$j\\equiv j'\\pmod p$，则 $ij\\equiv i'j'\\pmod p$；又 $p\\nmid i$、$p\\nmid j\\Rightarrow p\\nmid ij$，故 $[i][j]\\in Z_p\\setminus\\{[0]\\}$。",
+        "points": 5
+      },
+      {
+        "text": "结合律由整数乘法结合律继承，单位元为 $[1]$。对 $[i]\\neq[0]$，$\\gcd(i,p)=1$，存在整数 $u,v$ 使 $ui+vp=1$，故 $[u][i]=[ui]=[1]$，即 $[i]^{-1}=[u]$。因此构成群，元素个数为 $p-1$。",
+        "points": 5
+      },
+      {
+        "text": "(2) 若 $p\\mid a$，则 $a^p\\equiv 0\\equiv a\\pmod p$。若 $p\\nmid a$，则 $[a]\\in Z_p\\setminus\\{[0]\\}$，该群阶为 $p-1$，由 Lagrange 定理 $[a]^{p-1}=[1]$。",
+        "points": 5
+      },
+      {
+        "text": "两边同乘 $[a]$ 得 $[a]^p=[a]$，即 $a^p\\equiv a\\pmod p$。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：(1) 先验证乘法与封闭性。若 $[i]=[i']$、$[j]=[j']$，则 $i'=i+kp$、$j'=j+lp$，从而 $i'j'\\equiv ij\\pmod p$，即 $[i'j']=[ij]$，乘法良定义。若 $[i],[j]\\in Z_p\\setminus\\{[0]\\}$，则 $p\\nmid i$、$p\\nmid j$，因 $p$ 为素数得 $p\\nmid ij$，故 $[ij]\\neq[0]$，乘法封闭。\n结合律由整数乘法的结合律直接继承；$[1]$ 是单位元。对任意 $[i]\\in Z_p\\setminus\\{[0]\\}$，$\\gcd(i,p)=1$，由 Bézout 等式存在 $u,v\\in\\mathbb{Z}$ 使 $ui+vp=1$，于是 $ui\\equiv1\\pmod p$，即 $[u][i]=[1]$，故 $[i]$ 有逆元 $[u]$。所以 $Z_p\\setminus\\{[0]\\}$ 是群，其元素个数为 $p-1$。\n(2) 设 $a\\in\\mathbb{Z}$。若 $p\\mid a$，则 $a^p\\equiv0\\equiv a\\pmod p$。若 $p\\nmid a$，则 $[a]\\in Z_p\\setminus\\{[0]\\}$。由 (1)，该群是 $p-1$ 阶群，由 Lagrange 定理，元素 $[a]$ 的阶整除 $p-1$，故\n$$[a]^{p-1}=[1].$$\n两边同乘 $[a]$ 得 $[a]^p=[a]$，即 $a^p\\equiv a\\pmod p$。"
+  }
+]

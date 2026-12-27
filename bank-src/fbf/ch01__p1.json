@@ -1,0 +1,401 @@
+[
+  {
+    "num": "1（一）",
+    "sec": "",
+    "difficulty": 1,
+    "question": "设 $z=\\frac{1-\\sqrt{3}\\,\\mathrm{i}}{2}$，求 $|z|$ 及 $\\operatorname{Arg} z$。",
+    "hints": [
+      "先由实部、虚部求模，再确定辐角主值，最后写出一般辐角。"
+    ],
+    "steps": [
+      {
+        "text": "$|z|=\\sqrt{\\left(\\frac{1}{2}\\right)^2+\\left(-\\frac{\\sqrt{3}}{2}\\right)^2}=\\sqrt{\\frac{1}{4}+\\frac{3}{4}}=1$",
+        "points": 6
+      },
+      {
+        "text": "由 $\\cos\\theta=\\frac{1}{2}$，$\\sin\\theta=-\\frac{\\sqrt{3}}{2}$ 且 $z$ 在第四象限，得 $\\arg z=-\\frac{\\pi}{3}$",
+        "points": 7
+      },
+      {
+        "text": "$\\operatorname{Arg} z=\\arg z+2k\\pi=-\\frac{\\pi}{3}+2k\\pi\\ (k\\in\\mathbb{Z})$",
+        "points": 7
+      }
+    ],
+    "answer": "解：$|z|=\\sqrt{\\frac{1}{4}+\\frac{3}{4}}=1$。因为 $z=\\frac{1}{2}-\\frac{\\sqrt{3}}{2}\\mathrm{i}=\\cos\\left(-\\frac{\\pi}{3}\\right)+\\mathrm{i}\\sin\\left(-\\frac{\\pi}{3}\\right)$，所以 $\\arg z=-\\frac{\\pi}{3}$，从而\n$$\\operatorname{Arg} z=-\\frac{\\pi}{3}+2k\\pi\\quad(k\\in\\mathbb{Z}).$$"
+  },
+  {
+    "num": "2（一）",
+    "sec": "",
+    "difficulty": 1,
+    "question": "设 $z_1=\\frac{1+\\mathrm{i}}{\\sqrt{2}}$，$z_2=\\sqrt{3}-\\mathrm{i}$，试用指数形式表示 $z_1z_2$ 及 $\\frac{z_1}{z_2}$。",
+    "hints": [
+      "先把 $z_1,z_2$ 分别化为指数形式，再利用指数相乘、相除时模与辐角的运算规律。"
+    ],
+    "steps": [
+      {
+        "text": "$z_1=\\frac{1+\\mathrm{i}}{\\sqrt{2}}=\\cos\\frac{\\pi}{4}+\\mathrm{i}\\sin\\frac{\\pi}{4}=\\mathrm{e}^{\\mathrm{i}\\pi/4}$；$|z_2|=2$，$z_2=2\\left(\\frac{\\sqrt{3}}{2}-\\frac{1}{2}\\mathrm{i}\\right)=2\\mathrm{e}^{-\\mathrm{i}\\pi/6}$",
+        "points": 8
+      },
+      {
+        "text": "$z_1z_2=\\mathrm{e}^{\\mathrm{i}\\pi/4}\\cdot 2\\mathrm{e}^{-\\mathrm{i}\\pi/6}=2\\mathrm{e}^{\\mathrm{i}(\\pi/4-\\pi/6)}=2\\mathrm{e}^{\\mathrm{i}\\pi/12}$",
+        "points": 6
+      },
+      {
+        "text": "$\\frac{z_1}{z_2}=\\frac{\\mathrm{e}^{\\mathrm{i}\\pi/4}}{2\\mathrm{e}^{-\\mathrm{i}\\pi/6}}=\\frac{1}{2}\\mathrm{e}^{\\mathrm{i}(\\pi/4+\\pi/6)}=\\frac{1}{2}\\mathrm{e}^{\\mathrm{i}5\\pi/12}$",
+        "points": 6
+      }
+    ],
+    "answer": "解：$z_1=\\mathrm{e}^{\\mathrm{i}\\pi/4}$，$z_2=2\\mathrm{e}^{-\\mathrm{i}\\pi/6}$。因此\n$$z_1z_2=2\\mathrm{e}^{\\mathrm{i}(\\pi/4-\\pi/6)}=2\\mathrm{e}^{\\mathrm{i}\\pi/12},$$\n$$\\frac{z_1}{z_2}=\\frac{1}{2}\\mathrm{e}^{\\mathrm{i}(\\pi/4+\\pi/6)}=\\frac{1}{2}\\mathrm{e}^{\\mathrm{i}5\\pi/12}.$$"
+  },
+  {
+    "num": "3（一）",
+    "sec": "",
+    "difficulty": 1,
+    "question": "试求方程 $z^3+z^2+z+1=0$ 的根，并将 $z^3+z^2+z+1$ 写成因式分解的形式。",
+    "hints": [
+      "先分组提取公因式，再在复数范围内分解二次因式。"
+    ],
+    "steps": [
+      {
+        "text": "$z^3+z^2+z+1=z^2(z+1)+(z+1)=(z+1)(z^2+1)$",
+        "points": 7
+      },
+      {
+        "text": "由 $z+1=0$ 得 $z=-1$；由 $z^2+1=0$ 得 $z=\\pm\\mathrm{i}$，故方程的根为 $-1,\\mathrm{i},-\\mathrm{i}$",
+        "points": 6
+      },
+      {
+        "text": "在复数范围内 $z^2+1=(z-\\mathrm{i})(z+\\mathrm{i})$，所以 $z^3+z^2+z+1=(z+1)(z-\\mathrm{i})(z+\\mathrm{i})$",
+        "points": 7
+      }
+    ],
+    "answer": "解：$z^3+z^2+z+1=(z+1)(z^2+1)$，故方程的根为 $z_1=-1$，$z_2=\\mathrm{i}$，$z_3=-\\mathrm{i}$。因式分解为\n$$z^3+z^2+z+1=(z+1)(z-\\mathrm{i})(z+\\mathrm{i}).$$\n（在实数范围内分解为 $(z+1)(z^2+1)$。）"
+  },
+  {
+    "num": "4（一）",
+    "sec": "",
+    "difficulty": 1,
+    "question": "证明 $|z_1+z_2|^2+|z_1-z_2|^2=2(|z_1|^2+|z_2|^2)$，并说明其几何意义。",
+    "hints": [
+      "利用 $|z|^2=z\\bar z$ 把两边的模平方展开；几何上考察以 $z_1,z_2$ 为邻边的平行四边形的两条对角线。"
+    ],
+    "steps": [
+      {
+        "text": "$|z_1+z_2|^2=(z_1+z_2)(\\bar z_1+\\bar z_2)=|z_1|^2+|z_2|^2+z_1\\bar z_2+\\bar z_1z_2$",
+        "points": 7
+      },
+      {
+        "text": "$|z_1-z_2|^2=(z_1-z_2)(\\bar z_1-\\bar z_2)=|z_1|^2+|z_2|^2-z_1\\bar z_2-\\bar z_1z_2$",
+        "points": 7
+      },
+      {
+        "text": "两式相加得 $|z_1+z_2|^2+|z_1-z_2|^2=2(|z_1|^2+|z_2|^2)$；几何意义为平行四边形两条对角线的平方和等于四条边的平方和",
+        "points": 6
+      }
+    ],
+    "answer": "证明：由 $|z|^2=z\\bar z$ 得\n$$|z_1+z_2|^2=(z_1+z_2)(\\bar z_1+\\bar z_2)=|z_1|^2+|z_2|^2+z_1\\bar z_2+\\bar z_1z_2,$$\n$$|z_1-z_2|^2=(z_1-z_2)(\\bar z_1-\\bar z_2)=|z_1|^2+|z_2|^2-z_1\\bar z_2-\\bar z_1z_2.$$\n两式相加即得\n$$|z_1+z_2|^2+|z_1-z_2|^2=2(|z_1|^2+|z_2|^2).$$\n几何意义：以向量 $z_1,z_2$ 为邻边作平行四边形，则 $|z_1|,|z_2|$ 是两邻边的长，$|z_1+z_2|$ 与 $|z_1-z_2|$ 是两条对角线的长。该等式表明：平行四边形两条对角线的平方和等于四条边的平方和。"
+  },
+  {
+    "num": "5（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设 $z_1,z_2,z_3$ 三点适合条件 $z_1+z_2+z_3=0$ 及 $|z_1|=|z_2|=|z_3|=1$。试证明 $z_1,z_2,z_3$ 是一个内接于单位圆周 $|z|=1$ 的正三角形的顶点。",
+    "hints": [
+      "三点已在单位圆上，只需证 $|z_1-z_2|=|z_2-z_3|=|z_3-z_1|$；由 $z_1+z_2=-z_3$ 两边取模，求 $\\operatorname{Re}(z_1\\bar z_2)$。"
+    ],
+    "steps": [
+      {
+        "text": "由 $z_1+z_2+z_3=0$ 得 $z_1+z_2=-z_3$，两边取模的平方：$|z_1+z_2|^2=|z_3|^2=1$",
+        "points": 6
+      },
+      {
+        "text": "展开得 $|z_1+z_2|^2=|z_1|^2+|z_2|^2+2\\operatorname{Re}(z_1\\bar z_2)=2+2\\operatorname{Re}(z_1\\bar z_2)$，故 $\\operatorname{Re}(z_1\\bar z_2)=-\\frac{1}{2}$",
+        "points": 7
+      },
+      {
+        "text": "于是 $|z_1-z_2|^2=|z_1|^2+|z_2|^2-2\\operatorname{Re}(z_1\\bar z_2)=2-2\\left(-\\frac{1}{2}\\right)=3$，即 $|z_1-z_2|=\\sqrt{3}$；同理 $|z_2-z_3|=|z_3-z_1|=\\sqrt{3}$。三边相等且三点都在单位圆 $|z|=1$ 上，故它们是内接于该圆的正三角形的顶点。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：由 $z_1+z_2+z_3=0$ 得 $z_1+z_2=-z_3$，两边取模的平方得 $|z_1+z_2|^2=1$。展开：\n$$1=|z_1+z_2|^2=|z_1|^2+|z_2|^2+2\\operatorname{Re}(z_1\\bar z_2)=2+2\\operatorname{Re}(z_1\\bar z_2),$$\n故 $\\operatorname{Re}(z_1\\bar z_2)=-\\frac{1}{2}$，从而\n$$|z_1-z_2|^2=|z_1|^2+|z_2|^2-2\\operatorname{Re}(z_1\\bar z_2)=3,\\quad |z_1-z_2|=\\sqrt{3}.$$\n同理 $|z_2-z_3|=|z_3-z_1|=\\sqrt{3}$。因此 $z_1,z_2,z_3$ 两两距离相等，且都在单位圆周 $|z|=1$ 上，故它们构成内接于单位圆的正三角形的三个顶点。"
+  },
+  {
+    "num": "6（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "下列关系表示的点 $z$ 的轨迹的图形是什么？它是不是区域？\n\n(1) $|z-z_1|=|z-z_2|$，$z_1\\neq z_2$；\n\n(2) $|z|\\leqslant|z-4|$；\n\n(3) $\\left|\\frac{z-1}{z+1}\\right|<1$；\n\n(4) $0<\\arg(z-1)<\\frac{\\pi}{4}$ 且 $2\\leqslant\\operatorname{Re} z\\leqslant3$；\n\n(5) $|z|>2$ 且 $|z-3|>1$；\n\n(6) $\\operatorname{Im} z>1$ 且 $|z|<2$；\n\n(7) $|z|<2$ 且 $0<\\arg z<\\frac{\\pi}{4}$；\n\n(8) $\\left|z-\\frac{\\mathrm{i}}{2}\\right|>\\frac{1}{2}$ 且 $\\left|z-\\frac{3\\mathrm{i}}{2}\\right|>\\frac{1}{2}$。",
+    "hints": [
+      "逐小题把条件化为 $x=\\operatorname{Re} z$、$y=\\operatorname{Im} z$ 的方程或不等式，先认出图形。",
+      "判断是否为区域要同时检查两点：点集是否为开集、是否连通。"
+    ],
+    "steps": [
+      {
+        "text": "(1) $|z-z_1|=|z-z_2|$ 表示线段 $z_1z_2$ 的垂直平分线；(2) 由 $|z|\\leqslant|z-4|$ 得 $x^2+y^2\\leqslant(x-4)^2+y^2$，即 $x\\leqslant2$，是直线 $x=2$ 左侧的闭半平面。",
+        "points": 5
+      },
+      {
+        "text": "(3) $\\left|\\frac{z-1}{z+1}\\right|<1$ 等价于 $|z-1|<|z+1|$，即 $x>0$，是右半开平面；(4) 条件化为 $2\\leqslant x\\leqslant3$，$0<y<x-1$，是以 $(2,0),(3,0),(3,2),(2,1)$ 为顶点的梯形区域（边界 $y=0$ 与 $y=x-1$ 不含，直线 $x=2$、$x=3$ 上的相应边含）。",
+        "points": 5
+      },
+      {
+        "text": "(5) 是两圆 $|z|=2$ 与 $|z-3|=1$ 外部的公共部分（两圆外切于 $z=2$），即两闭圆盘 $|z|\\leqslant2$、$|z-3|\\leqslant1$ 外部的交集；(6) 是圆 $|z|<2$ 内位于直线 $y=1$ 上方的弓形；(7) 是圆 $|z|<2$ 内介于射线 $\\arg z=0$ 与 $\\arg z=\\frac{\\pi}{4}$ 之间的扇形；(8) 是两圆 $\\left|z-\\frac{\\mathrm{i}}{2}\\right|=\\frac{1}{2}$ 与 $\\left|z-\\frac{3\\mathrm{i}}{2}\\right|=\\frac{1}{2}$ 外部的公共部分（两圆外切于 $z=\\mathrm{i}$），即两闭圆盘外部的交集。",
+        "points": 6
+      },
+      {
+        "text": "(3)(5)(6)(7)(8) 均为开集且连通，因而是区域；(1) 是直线、(2) 是闭半平面、(4) 含边界线段，它们都不是开集，故不是区域。",
+        "points": 4
+      }
+    ],
+    "answer": "解：\n(1) 图形为线段 $z_1z_2$ 的垂直平分线（一条直线），不是区域。\n(2) 由 $|z|\\leqslant|z-4|$ 得 $x\\leqslant2$，图形为直线 $x=2$ 及其左侧的闭半平面，不是区域（不是开集）。\n(3) $\\left|\\frac{z-1}{z+1}\\right|<1\\iff|z-1|<|z+1|\\iff x>0$，图形为右半开平面（不含虚轴），是区域。\n(4) 令 $z=x+\\mathrm{i}y$，条件为 $2\\leqslant x\\leqslant3$ 且 $0<y<x-1$，图形是以 $(2,0),(3,0),(3,2),(2,1)$ 为顶点的梯形区域，其中底边 $y=0$ 和斜边 $y=x-1$ 不含，而 $x=2$、$x=3$ 上的边含。它不是开集，故不是区域。\n(5) 图形为两圆 $|z|=2$ 与 $|z-3|=1$ 外部的公共部分（两圆外切于 $z=2$）。它是开集且连通，是区域。\n(6) 图形为圆 $|z|<2$ 内位于直线 $y=1$ 上方的弓形。它是开集且连通，是区域。\n(7) 图形为圆 $|z|<2$ 内介于射线 $\\arg z=0$ 与 $\\arg z=\\frac{\\pi}{4}$ 之间的开扇形（不含两条半径）。它是开集且连通，是区域。\n(8) 图形为两圆 $\\left|z-\\frac{\\mathrm{i}}{2}\\right|=\\frac{1}{2}$ 与 $\\left|z-\\frac{3\\mathrm{i}}{2}\\right|=\\frac{1}{2}$ 外部的公共部分（两圆外切于 $z=\\mathrm{i}$）。它是开集且连通，是区域。"
+  },
+  {
+    "num": "7（一）",
+    "sec": "",
+    "difficulty": 3,
+    "question": "试证 $\\prod_{k=1}^{n-1}\\left(x^2-2x\\cos\\frac{k\\pi}{n}+1\\right)=\\frac{x^{2n}-1}{x^2-1}$，其中 $n>1$ 为正整数。",
+    "hints": [
+      "把 $x^{2n}-1$ 在复数范围内完全分解，利用 $2n$ 次单位根 $\\mathrm{e}^{\\mathrm{i}k\\pi/n}$ 成共轭对出现，将一次因式两两配对。"
+    ],
+    "steps": [
+      {
+        "text": "$x^{2n}-1=\\prod_{k=0}^{2n-1}\\left(x-\\mathrm{e}^{\\mathrm{i}k\\pi/n}\\right)$，其中 $k=0$ 与 $k=n$ 的因式分别为 $x-1$ 与 $x+1$",
+        "points": 6
+      },
+      {
+        "text": "对 $k=1,\\dots,n-1$，把 $\\mathrm{e}^{\\mathrm{i}k\\pi/n}$ 与 $\\mathrm{e}^{-\\mathrm{i}k\\pi/n}=\\mathrm{e}^{\\mathrm{i}(2n-k)\\pi/n}$ 配对：$\\left(x-\\mathrm{e}^{\\mathrm{i}k\\pi/n}\\right)\\left(x-\\mathrm{e}^{-\\mathrm{i}k\\pi/n}\\right)=x^2-2x\\cos\\frac{k\\pi}{n}+1$",
+        "points": 8
+      },
+      {
+        "text": "于是 $x^{2n}-1=(x^2-1)\\prod_{k=1}^{n-1}\\left(x^2-2x\\cos\\frac{k\\pi}{n}+1\\right)$；当 $x\\neq\\pm1$ 时两边除以 $x^2-1$ 即得所证，$x=\\pm1$ 时两边按连续延拓取值均为 $n$",
+        "points": 6
+      }
+    ],
+    "answer": "证明：$x^{2n}-1$ 的 $2n$ 个根为 $\\mathrm{e}^{\\mathrm{i}k\\pi/n}\\ (k=0,1,\\dots,2n-1)$，故\n$$x^{2n}-1=\\prod_{k=0}^{2n-1}\\left(x-\\mathrm{e}^{\\mathrm{i}k\\pi/n}\\right)=(x-1)(x+1)\\prod_{k=1}^{n-1}\\left(x-\\mathrm{e}^{\\mathrm{i}k\\pi/n}\\right)\\left(x-\\mathrm{e}^{-\\mathrm{i}k\\pi/n}\\right).$$\n而对 $1\\leqslant k\\leqslant n-1$，\n$$\\left(x-\\mathrm{e}^{\\mathrm{i}k\\pi/n}\\right)\\left(x-\\mathrm{e}^{-\\mathrm{i}k\\pi/n}\\right)=x^2-2x\\cos\\frac{k\\pi}{n}+1,$$\n所以\n$$x^{2n}-1=(x^2-1)\\prod_{k=1}^{n-1}\\left(x^2-2x\\cos\\frac{k\\pi}{n}+1\\right).$$\n当 $x\\neq\\pm1$ 时，两边同除以 $x^2-1$ 即得\n$$\\prod_{k=1}^{n-1}\\left(x^2-2x\\cos\\frac{k\\pi}{n}+1\\right)=\\frac{x^{2n}-1}{x^2-1}.$$\n（$x=\\pm1$ 时右端理解为 $x\\to\\pm1$ 的极限，两边均为 $n$。）"
+  },
+  {
+    "num": "8（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "证明：\n\n(1) $z$ 平面上的直线方程可以写成\n$$\\bar{\\alpha}z+\\alpha\\bar{z}=c$$\n（$\\alpha$ 是非零复常数，$c$ 是实常数）；\n\n(2) $z$ 平面上的圆周方程可以写成\n$$Az\\bar{z}+\\bar{\\beta}z+\\beta\\bar{z}+C=0,$$\n其中 $A,C$ 为实数，$A\\neq0$，$\\beta$ 为复数，且 $|\\beta|^2>AC$。",
+    "hints": [
+      "(1) 设 $\\alpha=a+\\mathrm{i}b$，把 $\\bar\\alpha z+\\alpha\\bar z$ 化为 $x,y$ 的实线性式；(2) 设 $\\beta=p+\\mathrm{i}q$，配方化为圆的标准方程。"
+    ],
+    "steps": [
+      {
+        "text": "(1) 设 $\\alpha=a+\\mathrm{i}b\\neq0$，$z=x+\\mathrm{i}y$，则 $\\bar\\alpha z+\\alpha\\bar z=2(ax+by)$，故方程化为 $ax+by=\\frac{c}{2}$，这是一条直线；反之任给直线 $a_0x+b_0y=d$（$(a_0,b_0)\\neq(0,0)$），取 $\\alpha=a_0+\\mathrm{i}b_0$、$c=2d$ 即可。",
+        "points": 7
+      },
+      {
+        "text": "(2) 设 $\\beta=p+\\mathrm{i}q$，则 $Az\\bar z+\\bar\\beta z+\\beta\\bar z+C=A(x^2+y^2)+2px+2qy+C=0$，配方得 $\\left(x+\\frac{p}{A}\\right)^2+\\left(y+\\frac{q}{A}\\right)^2=\\frac{|\\beta|^2-AC}{A^2}$。",
+        "points": 8
+      },
+      {
+        "text": "由 $A\\neq0$ 且 $|\\beta|^2>AC$ 知右端为正数，故方程表示以 $-\\frac{\\beta}{A}$ 为圆心、$\\frac{\\sqrt{|\\beta|^2-AC}}{|A|}$ 为半径的圆周；反之任一圆周方程乘以适当的非零实常数即可化为该形式，且条件 $|\\beta|^2-AC=A^2R^2>0$ 成立。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：\n(1) 设 $\\alpha=a+\\mathrm{i}b\\neq0$，$z=x+\\mathrm{i}y$。则\n$$\\bar\\alpha z+\\alpha\\bar z=(a-\\mathrm{i}b)(x+\\mathrm{i}y)+(a+\\mathrm{i}b)(x-\\mathrm{i}y)=2(ax+by),$$\n故方程 $\\bar\\alpha z+\\alpha\\bar z=c$ 即 $ax+by=\\frac{c}{2}$。由于 $(a,b)\\neq(0,0)$，它表示一条直线。\n反之，任一直线可写为 $a_0x+b_0y=d$，其中 $(a_0,b_0)\\neq(0,0)$，$d\\in\\mathbb{R}$。取 $\\alpha=a_0+\\mathrm{i}b_0$、$c=2d$，即化为 $\\bar\\alpha z+\\alpha\\bar z=c$。\n(2) 设 $\\beta=p+\\mathrm{i}q$，$z=x+\\mathrm{i}y$。则\n$$Az\\bar z+\\bar\\beta z+\\beta\\bar z+C=A(x^2+y^2)+2px+2qy+C=0,$$\n配方得\n$$\\left(x+\\frac{p}{A}\\right)^2+\\left(y+\\frac{q}{A}\\right)^2=\\frac{|\\beta|^2-AC}{A^2}.$$\n因为 $A\\neq0$，且 $|\\beta|^2>AC$，右端为正数，所以该方程表示以 $-\\frac{\\beta}{A}$ 为圆心、$\\frac{\\sqrt{|\\beta|^2-AC}}{|A|}$ 为半径的圆周。\n反之，任一圆周 $|z-z_0|=R\\ (R>0)$ 可写成 $z\\bar z-\\bar z_0z-z_0\\bar z+|z_0|^2-R^2=0$，取 $A=1$、$\\beta=-z_0$、$C=|z_0|^2-R^2$，则 $|\\beta|^2-AC=|z_0|^2-(|z_0|^2-R^2)=R^2>0$，符合所给形式。"
+  },
+  {
+    "num": "9（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设 $z_1,z_2,\\cdots,z_n$ 是以原点为圆心的单位圆周上的 $n$ 个点。如果 $z_1,z_2,\\cdots,z_n$ 是正 $n$ 边形的 $n$ 个顶点，证明 $z_1+z_2+\\cdots+z_n=0$。",
+    "hints": [
+      "正 $n$ 边形的顶点可由其中一个顶点依次乘以 $n$ 次单位根 $\\omega=\\mathrm{e}^{2\\pi\\mathrm{i}/n}$ 得到，再用等比数列求和。"
+    ],
+    "steps": [
+      {
+        "text": "因 $z_1,\\dots,z_n$ 是内接于单位圆的正 $n$ 边形顶点，它们恰为 $z_1,z_1\\omega,\\dots,z_1\\omega^{n-1}$ 的一个排列，其中 $\\omega=\\mathrm{e}^{2\\pi\\mathrm{i}/n}$，$\\omega^n=1$，$\\omega\\neq1$",
+        "points": 8
+      },
+      {
+        "text": "$z_1+z_2+\\cdots+z_n=z_1(1+\\omega+\\cdots+\\omega^{n-1})=z_1\\frac{1-\\omega^n}{1-\\omega}$",
+        "points": 6
+      },
+      {
+        "text": "由 $\\omega^n=1$ 得 $1-\\omega^n=0$，而 $\\omega\\neq1$，故 $z_1+z_2+\\cdots+z_n=0$",
+        "points": 6
+      }
+    ],
+    "answer": "证明：设 $\\omega=\\mathrm{e}^{2\\pi\\mathrm{i}/n}$，则 $\\omega^n=1$ 且 $\\omega\\neq1$。由于 $z_1,\\dots,z_n$ 是内接于单位圆的正 $n$ 边形的顶点，它们恰为\n$$z_1,\\ z_1\\omega,\\ z_1\\omega^2,\\ \\dots,\\ z_1\\omega^{n-1}$$\n的一个排列。于是由等比数列求和公式，\n$$z_1+z_2+\\cdots+z_n=z_1\\left(1+\\omega+\\cdots+\\omega^{n-1}\\right)=z_1\\cdot\\frac{1-\\omega^n}{1-\\omega}=0.$$"
+  },
+  {
+    "num": "10（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "求下列方程（$t$ 是实参数）给出的曲线：\n\n(1) $z=(1+\\mathrm{i})t$；\n\n(2) $z=a\\cos t+\\mathrm{i}b\\sin t$；\n\n(3) $z=t+\\frac{\\mathrm{i}}{t}$；\n\n(4) $z=t^2+\\frac{\\mathrm{i}}{t^2}$。",
+    "hints": [
+      "令 $z=x+\\mathrm{i}y$，分别写出 $x=x(t),y=y(t)$，再消去参数 $t$；注意 $t$ 的取值范围。"
+    ],
+    "steps": [
+      {
+        "text": "(1) $x=t,y=t$，故 $y=x$，是过原点、斜率为 $1$ 的直线。",
+        "points": 5
+      },
+      {
+        "text": "(2) $x=a\\cos t,y=b\\sin t$，当 $a,b>0$ 时消去 $t$ 得 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$，是以原点为中心、半轴长分别为 $a,b$ 的椭圆。",
+        "points": 5
+      },
+      {
+        "text": "(3) $t\\neq0$，$x=t,y=\\frac{1}{t}$，故 $xy=1$（$x\\neq0$），是双曲线；$t>0$ 与 $t<0$ 分别对应第一、三象限的两支。",
+        "points": 5
+      },
+      {
+        "text": "(4) $t\\neq0$，$x=t^2>0$，$y=\\frac{1}{t^2}>0$，故 $xy=1$ 且 $x>0$，是双曲线 $xy=1$ 位于第一象限的一支。",
+        "points": 5
+      }
+    ],
+    "answer": "解：\n(1) 由 $x=t,y=t$ 得 $y=x$，曲线为过原点、斜率为 $1$ 的直线。\n(2) 当 $a,b>0$ 时，由 $x=a\\cos t,y=b\\sin t$ 消去 $t$ 得 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$，曲线为以原点为中心、半轴长分别为 $a,b$ 的椭圆。\n(3) $t\\neq0$，由 $x=t,y=\\frac{1}{t}$ 得 $xy=1$（$x\\neq0$），曲线为双曲线 $xy=1$；$t>0$ 与 $t<0$ 分别对应第一、三象限的两支。\n(4) $t\\neq0$，$x=t^2>0$，$y=\\frac{1}{t^2}>0$，故 $xy=1$ 且 $x>0$，曲线为双曲线 $xy=1$ 位于第一象限的一支。"
+  },
+  {
+    "num": "11（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "函数 $w=\\frac{1}{z}$ 将 $z$ 平面上的下列曲线变成 $w$ 平面上的什么曲线（$z=x+\\mathrm{i}y$，$w=u+\\mathrm{i}v$）？\n\n(1) $x^2+y^2=4$；\n\n(2) $y=x$；\n\n(3) $x=1$；\n\n(4) $(x-1)^2+y^2=1$。",
+    "hints": [
+      "由 $w=\\frac{1}{z}$ 得 $z=\\frac{1}{w}=\\frac{\\bar w}{|w|^2}$，即 $x=\\frac{u}{u^2+v^2}$，$y=-\\frac{v}{u^2+v^2}$，代入原曲线方程化简。"
+    ],
+    "steps": [
+      {
+        "text": "由 $w=\\frac{1}{z}$ 得 $z=\\frac{1}{w}=\\frac{\\bar w}{|w|^2}$，所以 $x=\\frac{u}{u^2+v^2}$，$y=-\\frac{v}{u^2+v^2}$（$w\\neq0$）。",
+        "points": 5
+      },
+      {
+        "text": "(1) $x^2+y^2=4\\iff|z|=2\\iff|w|=\\frac{1}{2}$，即圆 $u^2+v^2=\\frac{1}{4}$；(2) $y=x\\iff -\\frac{v}{u^2+v^2}=\\frac{u}{u^2+v^2}\\iff v=-u$（$w\\neq0$），即直线 $v=-u$（去掉原点）。",
+        "points": 5
+      },
+      {
+        "text": "(3) $x=1\\iff\\frac{u}{u^2+v^2}=1\\iff\\left(u-\\frac{1}{2}\\right)^2+v^2=\\frac{1}{4}$（$w\\neq0$），即圆心为 $\\left(\\frac{1}{2},0\\right)$、半径为 $\\frac{1}{2}$ 的圆（去掉原点）。",
+        "points": 5
+      },
+      {
+        "text": "(4) $(x-1)^2+y^2=1\\iff x^2+y^2=2x$；代入 $x^2+y^2=\\frac{1}{u^2+v^2}$、$x=\\frac{u}{u^2+v^2}$ 得 $\\frac{1}{u^2+v^2}=\\frac{2u}{u^2+v^2}$，即 $u=\\frac{1}{2}$，是平行于虚轴的直线。",
+        "points": 5
+      }
+    ],
+    "answer": "解：由 $w=\\frac{1}{z}$ 得 $z=\\frac{1}{w}=\\frac{\\bar w}{|w|^2}$，即\n$$x=\\frac{u}{u^2+v^2},\\qquad y=-\\frac{v}{u^2+v^2}\\quad(w\\neq0).$$\n(1) $x^2+y^2=4\\iff|z|=2\\iff|w|=\\frac{1}{2}$，故映射为圆 $u^2+v^2=\\frac{1}{4}$。\n(2) $y=x\\iff u=-v$，故映射为直线 $v=-u$（原点 $w=0$ 不在像中）。\n(3) $x=1\\iff\\frac{u}{u^2+v^2}=1\\iff\\left(u-\\frac{1}{2}\\right)^2+v^2=\\frac{1}{4}$，故映射为圆心 $\\left(\\frac{1}{2},0\\right)$、半径 $\\frac{1}{2}$ 的圆（去掉原点）。\n(4) $(x-1)^2+y^2=1\\iff x^2+y^2=2x$，代入得 $\\frac{1}{u^2+v^2}=\\frac{2u}{u^2+v^2}$，即 $u=\\frac{1}{2}$，故映射为平行于虚轴的直线 $u=\\frac{1}{2}$。"
+  },
+  {
+    "num": "12（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "试证：\n\n(1) 多项式 $p(z)=a_0z^n+a_1z^{n-1}+\\cdots+a_n$（$a_0\\neq0$）在 $z$ 平面上连续；\n\n(2) 有理分式函数\n$$f(z)=\\frac{a_0z^n+a_1z^{n-1}+\\cdots+a_n}{b_0z^m+b_1z^{m-1}+\\cdots+b_m}\\quad(a_0\\neq0,\\ b_0\\neq0)$$\n在 $z$ 平面上除使分母为零的点外都连续。",
+    "hints": [
+      "(1) 可直接估计 $|p(z)-p(z_0)|$，也可用连续函数的和、积运算法则；(2) 用连续函数的商法则，并说明分母在非零点附近有正下界。"
+    ],
+    "steps": [
+      {
+        "text": "(1) 对任意 $z_0$，当 $|z-z_0|<1$ 时令 $M=|z_0|+1$，则 $|z^k-z_0^k|\\leqslant kM^{k-1}|z-z_0|$，故 $|p(z)-p(z_0)|\\leqslant L|z-z_0|$，其中 $L=\\sum_{k=1}^{n}|a_{n-k}|kM^{k-1}$，从而 $p$ 在 $z_0$ 连续。",
+        "points": 8
+      },
+      {
+        "text": "(2) 记分子为 $P(z)$、分母为 $Q(z)$，二者都是多项式，因而处处连续。设 $Q(z_0)\\neq0$，由 $Q$ 在 $z_0$ 连续，存在 $\\delta>0$，当 $|z-z_0|<\\delta$ 时 $|Q(z)|>\\frac{|Q(z_0)|}{2}$。",
+        "points": 6
+      },
+      {
+        "text": "在此邻域内 $\\left|\\frac{P(z)}{Q(z)}-\\frac{P(z_0)}{Q(z_0)}\\right|=\\frac{|P(z)Q(z_0)-P(z_0)Q(z)|}{|Q(z)||Q(z_0)|}\\leqslant\\frac{2}{|Q(z_0)|^2}|P(z)Q(z_0)-P(z_0)Q(z)|$；由 $P,Q$ 的连续性，当 $z\\to z_0$ 时右端趋于 $0$，故 $f$ 在 $z_0$ 连续。因此 $f$ 除分母零点外处处连续。",
+        "points": 6
+      }
+    ],
+    "answer": "证明：\n(1) 对任意 $z_0$，取 $|z-z_0|<1$，令 $M=|z_0|+1$。由\n$$z^k-z_0^k=(z-z_0)\\left(z^{k-1}+z^{k-2}z_0+\\cdots+z_0^{k-1}\\right)$$\n得 $|z^k-z_0^k|\\leqslant kM^{k-1}|z-z_0|$，从而\n$$|p(z)-p(z_0)|\\leqslant \\sum_{k=1}^{n}|a_{n-k}|kM^{k-1}|z-z_0|=L|z-z_0|,$$\n其中 $L=\\sum_{k=1}^{n}|a_{n-k}|kM^{k-1}$。故对任意 $\\varepsilon>0$，取 $\\delta=\\min\\left\\{1,\\frac{\\varepsilon}{L}\\right\\}$，当 $|z-z_0|<\\delta$ 时 $|p(z)-p(z_0)|<\\varepsilon$，所以 $p(z)$ 在 $z_0$ 连续。由 $z_0$ 的任意性，$p(z)$ 在 $z$ 平面上连续。\n(2) 记 $P(z)=a_0z^n+\\cdots+a_n$，$Q(z)=b_0z^m+\\cdots+b_m$，它们都是多项式，因而处处连续。设 $Q(z_0)\\neq0$，由 $Q$ 在 $z_0$ 连续且 $Q(z_0)\\neq0$，存在 $\\delta>0$，当 $|z-z_0|<\\delta$ 时\n$$|Q(z)|>\\frac{|Q(z_0)|}{2}.$$\n于是当 $0<|z-z_0|<\\delta$ 时，\n$$\\left|\\frac{P(z)}{Q(z)}-\\frac{P(z_0)}{Q(z_0)}\\right|\n=\\frac{|P(z)Q(z_0)-P(z_0)Q(z)|}{|Q(z)||Q(z_0)|}\n\\leqslant\\frac{2}{|Q(z_0)|^2}|P(z)Q(z_0)-P(z_0)Q(z)|.$$\n由 $P,Q$ 在 $z_0$ 连续，右端当 $z\\to z_0$ 时趋于 $0$，故 $f(z)=\\frac{P(z)}{Q(z)}$ 在 $z_0$ 连续。因此 $f(z)$ 在 $z$ 平面上除使分母 $Q(z)=0$ 的点外处处连续。"
+  },
+  {
+    "num": "13（一）",
+    "sec": "",
+    "difficulty": 3,
+    "question": "试证 $\\arg z$（$-\\pi<\\arg z\\leqslant\\pi$）在负实轴上（包括原点）不连续，除此而外在 $z$ 平面上处处连续。\n\n（注：若 $0\\leqslant\\arg z<2\\pi$，则 $\\arg z$ 在正实轴上（包括原点）不连续，在 $z$ 平面上其他点处处连续。）",
+    "hints": [
+      "在负实轴上的点分别沿上半平面、下半平面趋近，比较所得到的不同极限；在其余点取不碰割线的小邻域，用连续的反三角函数表示 $\\arg z$。"
+    ],
+    "steps": [
+      {
+        "text": "在负实轴上任取 $z_0=-a\\ (a>0)$，按所给分支 $\\arg z_0=\\pi$。当 $z=-a+\\mathrm{i}\\varepsilon\\ (\\varepsilon\\to0^+)$ 时 $\\arg z\\to\\pi$；当 $z=-a-\\mathrm{i}\\varepsilon\\ (\\varepsilon\\to0^+)$ 时 $\\arg z\\to-\\pi$。两方极限不同，故 $\\arg z$ 在 $z_0$ 不连续。",
+        "points": 7
+      },
+      {
+        "text": "在原点的任意邻域内，沿正实轴 $\\arg z=0$，沿负实轴 $\\arg z=\\pi$，极限不存在，且 $\\arg0$ 无定义，故 $\\arg z$ 在原点也不连续。",
+        "points": 6
+      },
+      {
+        "text": "设 $z_0$ 不在负实轴及原点。若 $\\operatorname{Im} z_0>0$，取小邻域使 $\\operatorname{Im} z>0$，则 $\\arg z=\\arccos\\frac{x}{|z|}$ 连续；若 $\\operatorname{Im} z_0<0$，取小邻域使 $\\operatorname{Im} z<0$，则 $\\arg z=-\\arccos\\frac{x}{|z|}$ 连续；若 $z_0>0$，取右半小邻域，则 $\\arg z=\\arctan\\frac{y}{x}$ 连续。故除此而外 $\\arg z$ 处处连续。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：按分支 $-\\pi<\\arg z\\leqslant\\pi$，在负实轴上 $z=-a\\ (a>0)$ 处 $\\arg(-a)=\\pi$。\n当 $z=-a+\\mathrm{i}\\varepsilon\\ (\\varepsilon>0,\\ \\varepsilon\\to0^+)$ 时 $\\arg z\\to\\pi$；当 $z=-a-\\mathrm{i}\\varepsilon\\ (\\varepsilon>0,\\ \\varepsilon\\to0^+)$ 时 $\\arg z\\to-\\pi$。两者不相等，故 $\\arg z$ 在 $z=-a$ 不连续，即在负实轴上不连续。在原点，沿正实轴 $\\arg z=0$，沿负实轴 $\\arg z=\\pi$，极限不存在（且 $\\arg0$ 无定义），故原点处也不连续。\n再设 $z_0$ 不是负实轴或原点上的点。\n若 $\\operatorname{Im} z_0>0$，取小邻域使其中 $\\operatorname{Im} z>0$，则 $\\arg z=\\arccos\\frac{x}{|z|}$，它是连续函数；\n若 $\\operatorname{Im} z_0<0$，取小邻域使其中 $\\operatorname{Im} z<0$，则 $\\arg z=-\\arccos\\frac{x}{|z|}$，连续；\n若 $z_0>0$（正实轴上的点），取小邻域使其中 $x>0$，则 $\\arg z=\\arctan\\frac{y}{x}$，连续。\n所以除负实轴（包括原点）外，$\\arg z$ 在 $z$ 平面上处处连续。\n（注中 $0\\leqslant\\arg z<2\\pi$ 的分支只需把割线换成正实轴，同理可证。）"
+  },
+  {
+    "num": "14（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设 $f(z)=\\mathrm{e}^{x}(\\cos y+\\mathrm{i}\\sin y)$，其中 $z=x+\\mathrm{i}y$，问当 $z\\to\\infty$ 时，$f(z)$ 有无极限（包括广义极限）？",
+    "hints": [
+      "写出 $|f(z)|=\\mathrm{e}^{x}$，分别让 $z$ 沿正实轴、负实轴和虚轴趋于无穷，比较 $f(z)$ 的性态。"
+    ],
+    "steps": [
+      {
+        "text": "沿正实轴 $z=x\\to+\\infty$，$f(x)=\\mathrm{e}^{x}\\to+\\infty$，故 $f$ 无有限极限，若存在广义极限只能是 $\\infty$。",
+        "points": 6
+      },
+      {
+        "text": "沿负实轴 $z=x\\to-\\infty$，$f(x)=\\mathrm{e}^{x}\\to0$，故极限不可能是 $\\infty$。",
+        "points": 7
+      },
+      {
+        "text": "沿虚轴 $z=\\mathrm{i}y,\\ y\\to+\\infty$，$f(\\mathrm{i}y)=\\cos y+\\mathrm{i}\\sin y$ 的模恒为 $1$ 但随 $y$ 周期变化，不趋于任何确定值；故 $f(z)$ 当 $z\\to\\infty$ 时既无有限极限，也无广义极限 $\\infty$。",
+        "points": 7
+      }
+    ],
+    "answer": "解：由 $f(z)=\\mathrm{e}^{x}(\\cos y+\\mathrm{i}\\sin y)$ 得 $|f(z)|=\\mathrm{e}^{x}$。\n沿正实轴 $z=x\\to+\\infty$ 时，$f(x)=\\mathrm{e}^{x}\\to+\\infty$；沿负实轴 $z=x\\to-\\infty$ 时，$f(x)=\\mathrm{e}^{x}\\to0$；沿虚轴 $z=\\mathrm{i}y,\\ y\\to+\\infty$ 时，$f(\\mathrm{i}y)=\\cos y+\\mathrm{i}\\sin y$，其模恒为 $1$ 而辐角周期变化，不趋于任何确定值。\n由于沿不同路径 $z\\to\\infty$ 时 $f(z)$ 的性态不同，故当 $z\\to\\infty$ 时 $f(z)$ 没有极限，既无有限极限，也无广义极限 $\\infty$。"
+  },
+  {
+    "num": "15（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "试问函数 $f(z)=\\frac{1}{1-z}$ 在单位圆 $|z|<1$ 内是否连续？是否一致连续？",
+    "hints": [
+      "先看分母在 $|z|<1$ 内是否为零；再考察 $z$ 趋近边界点 $1$ 时 $f(z)$ 的增长，用两列点否定一致连续。"
+    ],
+    "steps": [
+      {
+        "text": "在 $|z|<1$ 内 $1-z\\neq0$，且 $1-z$ 连续，由商的连续性知 $f(z)=\\frac{1}{1-z}$ 在 $|z|<1$ 内处处连续。",
+        "points": 8
+      },
+      {
+        "text": "但 $f$ 在 $|z|<1$ 内无界：取 $z_n=1-\\frac{1}{n}\\ (n=2,3,\\dots)$，则 $|z_n|<1$ 且 $f(z_n)=n\\to\\infty$。",
+        "points": 6
+      },
+      {
+        "text": "取 $z_n=1-\\frac{1}{n}$，$w_n=1-\\frac{1}{n+1}$，则 $z_n,w_n$ 都在单位圆内，$|z_n-w_n|=\\frac{1}{n(n+1)}\\to0$，而 $|f(z_n)-f(w_n)|=|n-(n+1)|=1\\not\\to0$，故 $f$ 在 $|z|<1$ 内不一致连续。",
+        "points": 6
+      }
+    ],
+    "answer": "解：在 $|z|<1$ 内 $1-z\\neq0$，且 $1-z$ 连续，故 $f(z)=\\frac{1}{1-z}$ 在 $|z|<1$ 内处处连续。\n但 $f$ 在 $|z|<1$ 内不一致连续。事实上，取\n$$z_n=1-\\frac{1}{n},\\qquad w_n=1-\\frac{1}{n+1}\\quad(n=2,3,\\dots),$$\n则 $z_n,w_n$ 都在 $|z|<1$ 内，且\n$$|z_n-w_n|=\\frac{1}{n(n+1)}\\to0,$$\n而\n$$|f(z_n)-f(w_n)|=|n-(n+1)|=1\\not\\to0.$$\n所以 $f$ 在 $|z|<1$ 内连续，但不一致连续。"
+  },
+  {
+    "num": "16（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "一个复数列 $z_n=x_n+\\mathrm{i}y_n\\ (n=1,2,\\dots)$ 以 $z_0=x_0+\\mathrm{i}y_0$ 为极限的定义为：任给 $\\varepsilon>0$，存在一个正整数 $N=N(\\varepsilon)$，使当 $n>N$ 时，恒有\n$$|z_n-z_0|<\\varepsilon.$$\n试证：复数列 $\\{z_n\\}$ 以 $z_0=x_0+\\mathrm{i}y_0$ 为极限的充要条件为实数列 $\\{x_n\\}$ 及 $\\{y_n\\}$ 分别以 $x_0$ 及 $y_0$ 为极限（这是一个定理）。\n\n（注：本题的定理有如下的三角表示：复数列 $z_n=r_n(\\cos\\theta_n+\\mathrm{i}\\sin\\theta_n)$ 以 $z_0=r_0(\\cos\\theta_0+\\mathrm{i}\\sin\\theta_0)$（$z_0\\neq0$）为极限的充要条件是实数列 $\\{r_n\\}$ 及 $\\{\\theta_n\\}$ 分别以 $r_0$ 及 $\\theta_0$ 为极限。）",
+    "hints": [
+      "把复数极限的定义与实数列极限的定义（$\\varepsilon$-$N$ 语言）对照，比较 $|z_n-z_0|$ 与 $|x_n-x_0|$、$|y_n-y_0|$ 的大小。",
+      "必要性用 $|x_n-x_0|\\leqslant|z_n-z_0|$、$|y_n-y_0|\\leqslant|z_n-z_0|$；充分性用 $|z_n-z_0|\\leqslant|x_n-x_0|+|y_n-y_0|$，取 $N=\\max\\{N_1,N_2\\}$。",
+      "注中的三角形式：必要性时适当选择各 $\\theta_n$ 及 $\\theta_0$ 的值，使 $\\theta_n$ 落在 $\\theta_0$ 的邻近分支；充分性直接用 $r_n\\to r_0$、$\\theta_n\\to\\theta_0$。"
+    ],
+    "steps": [
+      {
+        "text": "必要性：设 $z_n\\to z_0$。对任意 $\\varepsilon>0$，存在 $N$，当 $n>N$ 时 $|z_n-z_0|<\\varepsilon$。由 $|x_n-x_0|\\leqslant|z_n-z_0|$、$|y_n-y_0|\\leqslant|z_n-z_0|$，得 $x_n\\to x_0$，$y_n\\to y_0$。",
+        "points": 8
+      },
+      {
+        "text": "充分性：设 $x_n\\to x_0$，$y_n\\to y_0$。对任意 $\\varepsilon>0$，存在 $N_1,N_2$，当 $n>N_1$ 时 $|x_n-x_0|<\\frac{\\varepsilon}{2}$，当 $n>N_2$ 时 $|y_n-y_0|<\\frac{\\varepsilon}{2}$。",
+        "points": 6
+      },
+      {
+        "text": "取 $N=\\max\\{N_1,N_2\\}$，当 $n>N$ 时 $|z_n-z_0|=\\sqrt{(x_n-x_0)^2+(y_n-y_0)^2}\\leqslant|x_n-x_0|+|y_n-y_0|<\\varepsilon$，故 $z_n\\to z_0$。",
+        "points": 6
+      }
+    ],
+    "answer": "证明：\n必要性：设 $z_n\\to z_0$。对任意 $\\varepsilon>0$，存在正整数 $N$，当 $n>N$ 时 $|z_n-z_0|<\\varepsilon$。因为\n$$|x_n-x_0|\\leqslant|z_n-z_0|<\\varepsilon,\\qquad |y_n-y_0|\\leqslant|z_n-z_0|<\\varepsilon,$$\n所以 $x_n\\to x_0$，$y_n\\to y_0$。\n充分性：设 $x_n\\to x_0$，$y_n\\to y_0$。对任意 $\\varepsilon>0$，存在正整数 $N_1,N_2$，使当 $n>N_1$ 时 $|x_n-x_0|<\\frac{\\varepsilon}{2}$，当 $n>N_2$ 时 $|y_n-y_0|<\\frac{\\varepsilon}{2}$。取 $N=\\max\\{N_1,N_2\\}$，则当 $n>N$ 时\n$$|z_n-z_0|=\\sqrt{(x_n-x_0)^2+(y_n-y_0)^2}\\leqslant|x_n-x_0|+|y_n-y_0|<\\varepsilon,$$\n故 $z_n\\to z_0$。\n注中三角形式的结论：必要性由 $z_n\\to z_0\\ (z_0\\neq0)$ 得 $r_n=|z_n|\\to|z_0|=r_0$，再适当选取 $\\theta_n,\\theta_0$ 的代表，由 $z_n/z_0\\to1$ 可得 $\\theta_n\\to\\theta_0$；充分性由 $r_n\\to r_0$、$\\theta_n\\to\\theta_0$ 及 $z_n=r_n\\mathrm{e}^{\\mathrm{i}\\theta_n}$ 直接得 $z_n\\to r_0\\mathrm{e}^{\\mathrm{i}\\theta_0}=z_0$。"
+  }
+]

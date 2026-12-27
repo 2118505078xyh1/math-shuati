@@ -1,0 +1,446 @@
+[
+ {
+  "num": "1",
+  "sec": "§ 1 曲面的概念",
+  "difficulty": 1,
+  "question": "求正螺面 $r=\\{u\\cos v,u\\sin v,bv\\}$ 的坐标曲线。",
+  "hints": [
+   "分别令一个参数为常数，写出两族坐标曲线。"
+  ],
+  "steps": [
+   {
+    "text": "令 $v=v_0$，得 $r(u,v_0)=\\{u\\cos v_0,u\\sin v_0,bv_0\\}$，这是与 $xy$ 平面平行的直线。",
+    "points": 10
+   },
+   {
+    "text": "令 $u=u_0$，得 $r(u_0,v)=\\{u_0\\cos v,u_0\\sin v,bv\\}$，这是螺距为 $2\\pi b$ 的螺旋线。",
+    "points": 10
+   }
+  ],
+  "answer": "解：坐标曲线为两族：$v=v_0$ 时是水平直线 $r(u,v_0)=\\{u\\cos v_0,u\\sin v_0,bv_0\\}$；$u=u_0$ 时是螺旋线 $r(u_0,v)=\\{u_0\\cos v,u_0\\sin v,bv\\}$。"
+ },
+ {
+  "num": "2",
+  "sec": "§ 1 曲面的概念",
+  "difficulty": 2,
+  "question": "证明双曲抛物面 $r=\\{a(u+v),b(u-v),2uv\\}$ 的坐标曲线就是它的直母线。",
+  "hints": [
+   "固定一个参数，观察所得参数曲线是否为直线。"
+  ],
+  "steps": [
+   {
+    "text": "令 $u=u_0$，则 $r(u_0,v)=\\{a(u_0+v),b(u_0-v),2u_0v\\}$ 关于 $v$ 是一次函数，故为直线。",
+    "points": 10
+   },
+   {
+    "text": "令 $v=v_0$ 同理得另一族直线；双曲抛物面由这两族直线生成，因此坐标曲线正是它的两族直母线。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：固定 $u=u_0$，有 $r(u_0,v)=\\{a(u_0+v),b(u_0-v),2u_0v\\}$，其坐标均为 $v$ 的一次函数，故为直线；固定 $v=v_0$，$r(u,v_0)=\\{a(u+v_0),b(u-v_0),2uv_0\\}$ 也是直线。这两族直线均在双曲抛物面上并生成整个曲面，所以坐标曲线就是它的直母线。"
+ },
+ {
+  "num": "3",
+  "sec": "§ 1 曲面的概念",
+  "difficulty": 2,
+  "question": "求球面 $r=\\{a\\cos\\theta\\cos\\varphi,a\\cos\\theta\\sin\\varphi,a\\sin\\theta\\}$ 上任意点的切平面和法线方程。",
+  "hints": [
+   "先求出 $r_\\theta$ 与 $r_\\varphi$，再求法向量。"
+  ],
+  "steps": [
+   {
+    "text": "$r_\\theta=a(-\\sin\\theta\\cos\\varphi,-\\sin\\theta\\sin\\varphi,\\cos\\theta)$，$r_\\varphi=a(-\\cos\\theta\\sin\\varphi,\\cos\\theta\\cos\\varphi,0)$。",
+    "points": 10
+   },
+   {
+    "text": "$r_\\theta\\times r_\\varphi$ 平行于球面的位置向量 $(\\cos\\theta\\cos\\varphi,\\cos\\theta\\sin\\varphi,\\sin\\theta)$，故切平面为 $x\\cos\\theta\\cos\\varphi+y\\cos\\theta\\sin\\varphi+z\\sin\\theta=a$，法线过球心。",
+    "points": 10
+   }
+  ],
+  "answer": "解：在点 $r(\\theta,\\varphi)$ 处，法向量可取为 $(\\cos\\theta\\cos\\varphi,\\cos\\theta\\sin\\varphi,\\sin\\theta)$。切平面方程为 $$x\\cos\\theta\\cos\\varphi+y\\cos\\theta\\sin\\varphi+z\\sin\\theta=a.$$ 法线方程为 $$X=\\lambda(\\cos\\theta\\cos\\varphi,\\cos\\theta\\sin\\varphi,\\sin\\theta),\\quad \\lambda\\in\\mathbb{R},$$ 即过球心与该点连线的直线。"
+ },
+ {
+  "num": "4",
+  "sec": "§ 1 曲面的概念",
+  "difficulty": 2,
+  "question": "求椭圆柱面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ 在任意点的切平面方程，并证明沿每一条直母线，此曲面只有一个切平面。",
+  "hints": [
+   "把椭圆柱面参数化为 $r(u,v)=(a\\cos u,b\\sin u,v)$。"
+  ],
+  "steps": [
+   {
+    "text": "取参数化 $r(u,v)=(a\\cos u,b\\sin u,v)$，则法向量可取为 $(b\\cos u,a\\sin u,0)$。",
+    "points": 10
+   },
+   {
+    "text": "切平面为 $\\frac{x\\cos u}{a}+\\frac{y\\sin u}{b}=1$；沿固定 $u=u_0$ 的直母线，法向量不随 $v$ 改变，故切平面唯一。",
+    "points": 10
+   }
+  ],
+  "answer": "解：参数化 $r(u,v)=(a\\cos u,b\\sin u,v)$。在点 $r(u,v)$ 处，切平面方程为 $$\\frac{x\\cos u}{a}+\\frac{y\\sin u}{b}=1.$$ 对固定 $u=u_0$ 的直母线 $v\\mapsto(a\\cos u_0,b\\sin u_0,v)$，法向量 $(b\\cos u_0,a\\sin u_0,0)$ 为常向量，所以沿该直母线只有一个切平面。"
+ },
+ {
+  "num": "5",
+  "sec": "§ 1 曲面的概念",
+  "difficulty": 3,
+  "question": "证明曲面 $r=\\{u,v,\\frac{a^3}{uv}\\}$ 的切平面和三个坐标平面所构成的四面体的体积是常数。",
+  "hints": [
+   "把曲面写成 $xyz=a^3$，再求切平面的截距。"
+  ],
+  "steps": [
+   {
+    "text": "曲面上点 $(u,v,w)$ 满足 $uvw=a^3$。由 $xyz=a^3$ 得切平面 $\\frac{x}{u}+\\frac{y}{v}+\\frac{z}{w}=3$。",
+    "points": 10
+   },
+   {
+    "text": "切平面在三个坐标轴上的截距分别为 $3u,3v,3w$，故四面体体积为 $\\frac16|27uvw|=\\frac16\\cdot27a^3=\\frac92a^3$，为常数。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：令 $w=\\frac{a^3}{uv}$，则曲面为 $xyz=a^3$。在点 $(u,v,w)$ 处的切平面为 $$\\frac{x}{u}+\\frac{y}{v}+\\frac{z}{w}=3.$$ 它在三条坐标轴上的截距分别为 $3u,3v,3w$，因此与三个坐标平面围成的四面体体积为 $$V=\\frac16|3u\\cdot3v\\cdot3w|=\\frac{27}{6}|uvw|=\\frac92a^3,$$ 为常数。"
+ },
+ {
+  "num": "1",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 2,
+  "question": "求双曲抛物面 $r=\\{a(u+v),b(u-v),2uv\\}$ 的第一基本形式。",
+  "hints": [
+   "计算 $r_u,r_v$ 及 $E=r_u\\cdot r_u$、$F=r_u\\cdot r_v$、$G=r_v\\cdot r_v$。"
+  ],
+  "steps": [
+   {
+    "text": "$r_u=(a,b,2v)$，$r_v=(a,-b,2u)$。",
+    "points": 10
+   },
+   {
+    "text": "$E=a^2+b^2+4v^2$，$F=a^2-b^2+4uv$，$G=a^2+b^2+4u^2$，故得第一基本形式。",
+    "points": 10
+   }
+  ],
+  "answer": "解：$$\\mathrm{I}=(a^2+b^2+4v^2)\\,\\mathrm{d}u^2+2(a^2-b^2+4uv)\\,\\mathrm{d}u\\,\\mathrm{d}v+(a^2+b^2+4u^2)\\,\\mathrm{d}v^2.$$"
+ },
+ {
+  "num": "2",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 1,
+  "question": "求正螺面 $r=\\{u\\cos v,u\\sin v,bv\\}$ 的第一基本形式，并证明坐标曲线互相垂直。",
+  "hints": [
+   "计算两个切向量及其内积，$F=0$ 即表示坐标曲线正交。"
+  ],
+  "steps": [
+   {
+    "text": "$r_u=(\\cos v,\\sin v,0)$，$r_v=(-u\\sin v,u\\cos v,b)$。",
+    "points": 10
+   },
+   {
+    "text": "$E=1$，$F=0$，$G=u^2+b^2$；因 $F=0$，所以 $u$-曲线与 $v$-曲线互相垂直。",
+    "points": 10
+   }
+  ],
+  "answer": "解：$$\\mathrm{I}=\\mathrm{d}u^2+(u^2+b^2)\\,\\mathrm{d}v^2.$$ 因为 $F=r_u\\cdot r_v=0$，故两族坐标曲线互相垂直。"
+ },
+ {
+  "num": "3",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 2,
+  "question": "在第一基本形式为 $$\\mathrm{I}=\\mathrm{d}u^2+\\sinh^2u\\,\\mathrm{d}v^2$$ 的曲面上，求方程为 $u=v$ 的曲线的弧长。",
+  "hints": [
+   "沿 $u=v$ 有 $\\mathrm{d}u=\\mathrm{d}v$，代入第一基本形式。"
+  ],
+  "steps": [
+   {
+    "text": "沿 $u=v$，$\\mathrm{d}u=\\mathrm{d}v$，故 $\\mathrm{d}s^2=(1+\\sinh^2u)\\,\\mathrm{d}u^2=\\cosh^2u\\,\\mathrm{d}u^2$。",
+    "points": 10
+   },
+   {
+    "text": "于是 $s=\\int\\cosh u\\,\\mathrm{d}u=\\sinh u+C$；若从 $u=0$ 量起，则 $s=\\sinh u$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：沿 $u=v$ 有 $\\mathrm{d}s=\\cosh u\\,\\mathrm{d}u$，所以弧长为 $$s=\\int\\cosh u\\,\\mathrm{d}u=\\sinh u+C.$$ 若约定从 $u=0$ 起量弧长，则 $s=\\sinh u$。"
+ },
+ {
+  "num": "4",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 2,
+  "question": "设一个曲面的第一基本形式为 $$\\mathrm{d}s^2=\\mathrm{d}u^2+(u^2+a^2)\\,\\mathrm{d}v^2,$$ 求它上面两条曲线 $u+v=0,\\ u-v=0$ 的交角。",
+  "hints": [
+   "先求交点，再求两条曲线在该点的切方向。"
+  ],
+  "steps": [
+   {
+    "text": "两曲线交于 $u=0,v=0$。曲线 $u+v=0$ 的切方向为 $(1:-1)$，曲线 $u-v=0$ 的切方向为 $(1:1)$。",
+    "points": 10
+   },
+   {
+    "text": "在交点处 $E=1,F=0,G=a^2$，故交角 $\\omega$ 满足 $\\cos\\omega=\\frac{1-a^2}{1+a^2}$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：交点为 $u=0,v=0$。两条曲线的切方向分别为 $(1:-1)$ 与 $(1:1)$。在交点处 $E=1,F=0,G=a^2$，所以 $$\\cos\\omega=\\frac{E- G}{\\sqrt{E+G}\\sqrt{E+G}}=\\frac{1-a^2}{1+a^2},$$ 从而交角为 $$\\omega=\\arccos\\frac{1-a^2}{1+a^2}.$$"
+ },
+ {
+  "num": "5",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 2,
+  "question": "求曲面 $z=axy$ 上坐标曲线 $x=x_0$，$y=y_0$ 的交角。",
+  "hints": [
+   "以 $x,y$ 为参数，计算第一基本量后取坐标切向的内积。"
+  ],
+  "steps": [
+   {
+    "text": "取参数 $x,y$，$r_x=(1,0,ay)$，$r_y=(0,1,ax)$，故 $E=1+a^2y^2$，$F=a^2xy$，$G=1+a^2x^2$。",
+    "points": 10
+   },
+   {
+    "text": "在 $x=x_0,y=y_0$ 处，交角 $\\theta$ 满足 $\\cos\\theta=\\frac{a^2x_0y_0}{\\sqrt{(1+a^2y_0^2)(1+a^2x_0^2)}}$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：在点 $(x_0,y_0)$ 处，两坐标曲线的切向量为 $r_x$ 与 $r_y$，故交角 $\\theta$ 满足 $$\\cos\\theta=\\frac{a^2x_0y_0}{\\sqrt{(1+a^2y_0^2)(1+a^2x_0^2)}}.$$ 特别地，当 $x_0=0$ 或 $y_0=0$ 时两坐标曲线正交。"
+ },
+ {
+  "num": "6",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 2,
+  "question": "求 $u$-曲线和 $v$-曲线的正交轨线的微分方程。",
+  "hints": [
+   "用第一基本形式表示两方向的內积；分别令其与 $u$-曲线、$v$-曲线方向正交。"
+  ],
+  "steps": [
+   {
+    "text": "$u$-曲线切方向为 $(1:0)$，与方向 $(\\mathrm{d}u:\\mathrm{d}v)$ 正交的条件是 $E\\,\\mathrm{d}u+F\\,\\mathrm{d}v=0$。",
+    "points": 10
+   },
+   {
+    "text": "$v$-曲线切方向为 $(0:1)$，与方向 $(\\mathrm{d}u:\\mathrm{d}v)$ 正交的条件是 $F\\,\\mathrm{d}u+G\\,\\mathrm{d}v=0$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：$u$-曲线的正交轨线满足 $$E\\,\\mathrm{d}u+F\\,\\mathrm{d}v=0;$$ $v$-曲线的正交轨线满足 $$F\\,\\mathrm{d}u+G\\,\\mathrm{d}v=0.$$"
+ },
+ {
+  "num": "7",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 3,
+  "question": "在曲面上一点，含 $\\mathrm{d}u,\\mathrm{d}v$ 的二次方程 $$P\\,\\mathrm{d}u^2+2Q\\,\\mathrm{d}u\\,\\mathrm{d}v+R\\,\\mathrm{d}v^2=0$$ 确定两个切方向 $(\\mathrm{d}u:\\mathrm{d}v)$ 和 $(\\delta u:\\delta v)$，证明这两个方向互相垂直的充要条件是 $$ER-2FQ+GP=0.$$",
+  "hints": [
+   "设 $t=\\mathrm{d}u/\\mathrm{d}v$，利用二次方程根与系数的关系。"
+  ],
+  "steps": [
+   {
+    "text": "令 $t=\\mathrm{d}u/\\mathrm{d}v$，两方向对应方程 $Pt^2+2Qt+R=0$ 的两根 $t_1,t_2$，有 $t_1+t_2=-\\frac{2Q}{P}$，$t_1t_2=\\frac RP$。",
+    "points": 6
+   },
+   {
+    "text": "两方向 $(t_1:1)$、$(t_2:1)$ 正交的条件为 $E t_1t_2+F(t_1+t_2)+G=0$。",
+    "points": 8
+   },
+   {
+    "text": "代入根与系数的关系得 $E\\frac RP-2F\\frac QP+G=0$，即 $ER-2FQ+GP=0$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：令 $t=\\mathrm{d}u/\\mathrm{d}v$，方程化为 $Pt^2+2Qt+R=0$，其两根为 $t_1,t_2$。两方向正交的条件是 $$E t_1t_2+F(t_1+t_2)+G=0.$$ 由 $t_1+t_2=-\\frac{2Q}{P}$，$t_1t_2=\\frac RP$，得 $$E\\frac RP-2F\\frac QP+G=0,$$ 即 $$ER-2FQ+GP=0.$$ 反之亦然。"
+ },
+ {
+  "num": "8",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 3,
+  "question": "证明曲面的坐标曲线的二等分角轨线的微分方程为 $$E\\,\\mathrm{d}u^2=G\\,\\mathrm{d}v^2.$$",
+  "hints": [
+   "二等分角轨线与两坐标曲线的夹角相等，用内积和长度表示此条件。"
+  ],
+  "steps": [
+   {
+    "text": "设轨线方向为 $(\\mathrm{d}u:\\mathrm{d}v)$，它与 $u$-曲线、$v$-曲线成等角，故 $$\\frac{E\\mathrm{d}u+F\\mathrm{d}v}{\\sqrt E}=\\pm\\frac{F\\mathrm{d}u+G\\mathrm{d}v}{\\sqrt G}.$$",
+    "points": 8
+   },
+   {
+    "text": "两边平方并展开，交叉项相消，得到 $(EG-F^2)(E\\mathrm{d}u^2-G\\mathrm{d}v^2)=0$。",
+    "points": 8
+   },
+   {
+    "text": "因曲面正则，$EG-F^2>0$，故 $E\\mathrm{d}u^2=G\\mathrm{d}v^2$。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：设轨线切方向为 $(\\mathrm{d}u:\\mathrm{d}v)$。它与 $u$-曲线、$v$-曲线成等角，故 $$\\frac{E\\mathrm{d}u+F\\mathrm{d}v}{\\sqrt E}=\\pm\\frac{F\\mathrm{d}u+G\\mathrm{d}v}{\\sqrt G}.$$ 平方整理得 $$(EG-F^2)(E\\mathrm{d}u^2-G\\mathrm{d}v^2)=0.$$ 由于 $EG-F^2>0$，所以 $$E\\,\\mathrm{d}u^2=G\\,\\mathrm{d}v^2.$$"
+ },
+ {
+  "num": "9",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 3,
+  "question": "设曲面的第一基本形式为 $\\mathrm{d}s^2=\\mathrm{d}u^2+(u^2+a^2)\\,\\mathrm{d}v^2$，求出曲面上由三条曲线 $u=\\pm av,\\ v=1$ 相交所成的三角形的面积。",
+  "hints": [
+   "面积元为 $\\sqrt{EG-F^2}\\,\\mathrm{d}u\\,\\mathrm{d}v$，参数区域由三条直线围成。"
+  ],
+  "steps": [
+   {
+    "text": "在参数平面中区域为 $0\\le v\\le1,\\ -av\\le u\\le av$，面积元为 $\\sqrt{u^2+a^2}\\,\\mathrm{d}u\\,\\mathrm{d}v$。",
+    "points": 6
+   },
+   {
+    "text": "面积 $S=\\int_0^1\\int_{-av}^{av}\\sqrt{u^2+a^2}\\,\\mathrm{d}u\\,\\mathrm{d}v$。",
+    "points": 8
+   },
+   {
+    "text": "计算得 $S=a^2\\left[\\ln(1+\\sqrt2)+\\frac{2-\\sqrt2}{3}\\right]$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：参数区域为 $0\\le v\\le1,\\ -av\\le u\\le av$。于是 $$S=\\int_0^1\\int_{-av}^{av}\\sqrt{u^2+a^2}\\,\\mathrm{d}u\\,\\mathrm{d}v.$$ 计算得 $$S=a^2\\left(\\ln(1+\\sqrt2)+\\frac{2-\\sqrt2}{3}\\right).$$"
+ },
+ {
+  "num": "10",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 1,
+  "question": "求球面 $r=a\\{\\cos\\varphi\\cos\\theta,\\cos\\varphi\\sin\\theta,\\sin\\varphi\\}$ 的面积。",
+  "hints": [
+   "计算第一基本量，注意 $\\varphi$ 与 $\\theta$ 的积分范围。"
+  ],
+  "steps": [
+   {
+    "text": "$E=a^2$，$F=0$，$G=a^2\\cos^2\\varphi$，面积元为 $a^2\\cos\\varphi\\,\\mathrm{d}\\varphi\\,\\mathrm{d}\\theta$。",
+    "points": 10
+   },
+   {
+    "text": "积分范围为 $-\\frac\\pi2\\le\\varphi\\le\\frac\\pi2$，$0\\le\\theta\\le2\\pi$，故 $S=4\\pi a^2$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：球面参数化为 $r(\\varphi,\\theta)$，其中 $-\\frac\\pi2\\le\\varphi\\le\\frac\\pi2$，$0\\le\\theta\\le2\\pi$。面积元为 $a^2\\cos\\varphi\\,\\mathrm{d}\\varphi\\,\\mathrm{d}\\theta$，所以 $$S=\\int_0^{2\\pi}\\int_{-\\pi/2}^{\\pi/2}a^2\\cos\\varphi\\,\\mathrm{d}\\varphi\\,\\mathrm{d}\\theta=4\\pi a^2.$$"
+ },
+ {
+  "num": "11",
+  "sec": "§ 2 曲面的第一基本形式",
+  "difficulty": 3,
+  "question": "证明螺面 $r=\\{u\\cos v,u\\sin v,u+v\\}$ 与旋转曲面 $r=\\{t\\cos\\theta,t\\sin\\theta,\\sqrt{t^2-1}\\}$ 的等距变换为 $$\\theta=\\arctan u+v,\\quad t=\\sqrt{u^2+1}.$$",
+  "hints": [
+   "分别计算两曲面的第一基本形式，再作变量替换。"
+  ],
+  "steps": [
+   {
+    "text": "螺面第一基本形式为 $\\mathrm{I}=2\\,\\mathrm{d}u^2+2\\,\\mathrm{d}u\\,\\mathrm{d}v+(u^2+1)\\,\\mathrm{d}v^2$。",
+    "points": 6
+   },
+   {
+    "text": "旋转曲面第一基本形式为 $\\mathrm{I}=\\frac{2t^2-1}{t^2-1}\\mathrm{d}t^2+t^2\\mathrm{d}\\theta^2$。",
+    "points": 8
+   },
+   {
+    "text": "令 $t=\\sqrt{u^2+1}$，$\\theta=\\arctan u+v$，代入可化为同一形式，故为等距对应。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：螺面的第一基本形式为 $$\\mathrm{I}=2\\,\\mathrm{d}u^2+2\\,\\mathrm{d}u\\,\\mathrm{d}v+(u^2+1)\\,\\mathrm{d}v^2.$$ 旋转曲面的第一基本形式为 $$\\mathrm{I}=\\frac{2t^2-1}{t^2-1}\\,\\mathrm{d}t^2+t^2\\,\\mathrm{d}\\theta^2.$$ 令 $t=\\sqrt{u^2+1}$，$\\theta=\\arctan u+v$，则 $$\\mathrm{d}t=\\frac{u}{\\sqrt{u^2+1}}\\,\\mathrm{d}u,\\qquad \\mathrm{d}\\theta=\\frac{\\mathrm{d}u}{1+u^2}+\\mathrm{d}v.$$ 代入后两者相同，故所给变换为等距变换。"
+ },
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 2,
+  "question": "计算悬链面 $$r=\\{\\cosh u\\cos v,\\cosh u\\sin v,u\\}$$ 的第一、第二类基本量。",
+  "hints": [
+   "先求 $r_u,r_v$ 得第一基本量，再由单位法向量求第二基本量。"
+  ],
+  "steps": [
+   {
+    "text": "$r_u=(\\sinh u\\cos v,\\sinh u\\sin v,1)$，$r_v=(-\\cosh u\\sin v,\\cosh u\\cos v,0)$，故 $E=G=\\cosh^2u$，$F=0$。",
+    "points": 5
+   },
+   {
+    "text": "$r_u\\times r_v=\\cosh u(-\\cos v,-\\sin v,\\sinh u)$，单位法向量 $n=(-\\operatorname{sech}u\\cos v,-\\operatorname{sech}u\\sin v,\\tanh u)$。",
+    "points": 5
+   },
+   {
+    "text": "计算 $r_{uu}\\cdot n=-1$，$r_{uv}\\cdot n=0$，$r_{vv}\\cdot n=1$，故 $L=-1,M=0,N=1$。",
+    "points": 5
+   },
+   {
+    "text": "因此在所选法向下，$\\mathrm{I}=\\cosh^2u(\\mathrm{d}u^2+\\mathrm{d}v^2)$，$\\mathrm{II}=-\\mathrm{d}u^2+\\mathrm{d}v^2$；若法向取反，则 $L,M,N$ 同时变号。",
+    "points": 5
+   }
+  ],
+  "answer": "解：$E=\\cosh^2u$，$F=0$，$G=\\cosh^2u$。取单位法向量 $$n=(-\\operatorname{sech}u\\cos v,-\\operatorname{sech}u\\sin v,\\tanh u),$$ 则 $$L=-1,\\qquad M=0,\\qquad N=1.$$ 因此 $$\\mathrm{I}=\\cosh^2u(\\mathrm{d}u^2+\\mathrm{d}v^2),\\qquad \\mathrm{II}=-\\mathrm{d}u^2+\\mathrm{d}v^2.$$"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "计算抛物面 $2x_3=5x_1^2+4x_1x_2+2x_2^2$ 在原点的第一、第二基本形式。",
+  "hints": [
+   "以 $x_1,x_2$ 为参数，在原点的法向量为 $(0,0,1)$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $x_1=u,x_2=v$，则 $x_3=\\frac12(5u^2+4uv+2v^2)$。在原点 $r_u=(1,0,0)$，$r_v=(0,1,0)$，故 $E=G=1,F=0$。",
+    "points": 10
+   },
+   {
+    "text": "在原点 $x_{3,uu}=5$，$x_{3,uv}=2$，$x_{3,vv}=2$，故 $L=5,M=2,N=2$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：在原点，第一基本形式为 $$\\mathrm{I}=\\mathrm{d}u^2+\\mathrm{d}v^2.$$ 取上侧法向量 $(0,0,1)$，第二基本形式为 $$\\mathrm{II}=5\\,\\mathrm{d}u^2+4\\,\\mathrm{d}u\\,\\mathrm{d}v+2\\,\\mathrm{d}v^2.$$"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明对于正螺面 $$r=\\{u\\cos v,u\\sin v,bv\\},\\quad -\\infty<u<+\\infty,\\ -\\infty<v<+\\infty,$$ 处处有 $EN-2FM+GL=0$。",
+  "hints": [
+   "直接计算正螺面的第一、第二基本量。"
+  ],
+  "steps": [
+   {
+    "text": "正螺面的第一基本量为 $E=1,F=0,G=u^2+b^2$。",
+    "points": 10
+   },
+   {
+    "text": "计算得 $L=0,M=-\\frac{b}{\\sqrt{u^2+b^2}},N=0$，代入即得 $EN-2FM+GL=0$。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：正螺面的第一基本量为 $$E=1,\\qquad F=0,\\qquad G=u^2+b^2.$$ 取单位法向量 $$n=\\frac{(b\\sin v,-b\\cos v,u)}{\\sqrt{u^2+b^2}},$$ 可得 $$L=0,\\qquad M=-\\frac{b}{\\sqrt{u^2+b^2}},\\qquad N=0.$$ 因此 $$EN-2FM+GL=1\\cdot0-2\\cdot0\\cdot M+(u^2+b^2)\\cdot0=0.$$"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求出抛物面 $z=\\frac12(ax^2+by^2)$ 在 $(0,0)$ 点和方向 $(\\mathrm{d}x:\\mathrm{d}y)$ 的法曲率。",
+  "hints": [
+   "在原点 $E=G=1,F=0$，法曲率等于第二基本形式与第一基本形式之比。"
+  ],
+  "steps": [
+   {
+    "text": "在原点，$r_x=(1,0,0)$，$r_y=(0,1,0)$，故 $E=G=1,F=0$，法向量取 $(0,0,1)$。",
+    "points": 10
+   },
+   {
+    "text": "$L=a,M=0,N=b$，故法曲率为 $k_n=\\frac{a\\,\\mathrm{d}x^2+b\\,\\mathrm{d}y^2}{\\mathrm{d}x^2+\\mathrm{d}y^2}$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：在原点，$E=G=1,F=0$，且 $L=a,M=0,N=b$。所以沿方向 $(\\mathrm{d}x:\\mathrm{d}y)$ 的法曲率为 $$k_n=\\frac{a\\,\\mathrm{d}x^2+b\\,\\mathrm{d}y^2}{\\mathrm{d}x^2+\\mathrm{d}y^2}.$$"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 3,
+  "question": "已知平面 $\\pi$ 到单位球面 $S$ 的中心距离为 $d\\ (0<d<1)$，求 $\\pi$ 与 $S$ 交线的曲率与法曲率。",
+  "hints": [
+   "交线是半径为 $\\sqrt{1-d^2}$ 的圆；球面法向沿半径方向。"
+  ],
+  "steps": [
+   {
+    "text": "交线为平面 $\\pi$ 上的圆，半径 $\\rho=\\sqrt{1-d^2}$，故其空间曲率 $\\kappa=\\frac{1}{\\rho}=\\frac{1}{\\sqrt{1-d^2}}$。",
+    "points": 10
+   },
+   {
+    "text": "该圆的主法线指向小圆圆心，与球面外法向的夹角余弦为 $-\\rho$，故法曲率 $k_n=\\kappa\\cdot(-\\rho)=-1$（若取内法向则为 $1$）。",
+    "points": 10
+   }
+  ],
+  "answer": "解：交线是半径为 $\\rho=\\sqrt{1-d^2}$ 的小圆，所以曲率为 $$\\kappa=\\frac{1}{\\rho}=\\frac{1}{\\sqrt{1-d^2}}.$$ 取单位球面的外法向时，法曲率为 $$k_n=\\kappa\\cos\\psi=-1,$$ 其中 $\\cos\\psi=-\\rho$；若球面法向取内法向，则 $k_n=1$。其绝对值恒为 $1$。"
+ }
+]

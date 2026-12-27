@@ -1,0 +1,227 @@
+[
+ {
+  "num": "1（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 (1) $u(x,y)$ 为区域 $D$ 内的调和函数；(2) 圆 $|z-a|<R$ 全含于 $D$。求证当 $z=a+re^{\\mathrm{i}\\theta}, r<R$ 时，有 $$u(a+r\\cos\\theta,a+r\\sin\\theta)=\\operatorname{Re}f(a+re^{\\mathrm{i}\\theta})=\\frac{a_0}{2}+\\sum_{n=1}^{\\infty}r^n(a_n\\cos n\\theta+b_n\\sin n\\theta),$$ 且展式是惟一的（其中 $f$ 为圆内满足 $u=\\operatorname{Re}f$ 的解析函数）。",
+  "hints": [
+   "先由调和函数在圆内存在共轭调和函数，作出解析函数 $f=u+\\mathrm{i}v$。",
+   "把 $f$ 在圆心 $a$ 处展开为幂级数，再取实部并利用三角函数的正交性说明系数唯一。"
+  ],
+  "steps": [
+   {
+    "text": "因 $|z-a|<R$ 单连通，存在调和函数 $v$，使 $f=u+\\mathrm{i}v$ 在圆内解析。",
+    "points": 6
+   },
+   {
+    "text": "写 $f(a+w)=\\sum_{n=0}^{\\infty}c_nw^n$，$c_n=\\alpha_n+\\mathrm{i}\\beta_n$，取 $w=re^{\\mathrm{i}\\theta}$ 的实部得所需级数，其中 $a_0=2\\alpha_0, a_n=\\alpha_n, b_n=-\\beta_n$。",
+    "points": 8
+   },
+   {
+    "text": "级数在 $r<R$ 上一致收敛，乘以 $\\cos n\\theta$ 或 $\\sin n\\theta$ 后逐项积分，利用正交性可由 $u$ 的值唯一确定各系数。",
+    "points": 6
+   }
+  ],
+  "answer": "解：圆盘 $|z-a|<R$ 单连通，故存在共轭调和函数 $v$，使 $f=u+\\mathrm{i}v$ 在圆内解析。设 $f(a+w)=\\sum_{n=0}^{\\infty}c_nw^n$，$c_n=\\alpha_n+\\mathrm{i}\\beta_n$。令 $w=re^{\\mathrm{i}\\theta}$，则 $$u=\\operatorname{Re}f(a+re^{\\mathrm{i}\\theta})=\\alpha_0+\\sum_{n=1}^{\\infty}r^n(\\alpha_n\\cos n\\theta-\\beta_n\\sin n\\theta).$$ 取 $a_0=2\\alpha_0, a_n=\\alpha_n, b_n=-\\beta_n$ 即得所证展式。唯一性：对 $0<r<R$，上述级数关于 $\\theta$ 一致收敛，逐项积分得 $$\\frac1\\pi\\int_0^{2\\pi}u(a+re^{\\mathrm{i}\\theta})\\cos n\\theta\\,\\mathrm{d}\\theta=a_nr^n,\\quad \\frac1\\pi\\int_0^{2\\pi}u(a+re^{\\mathrm{i}\\theta})\\sin n\\theta\\,\\mathrm{d}\\theta=b_nr^n\\quad(n\\ge1),$$ 又 $a_0=\\frac1\\pi\\int_0^{2\\pi}u(a+re^{\\mathrm{i}\\theta})\\,\\mathrm{d}\\theta$，故各系数由 $u$ 的值唯一确定。"
+ },
+ {
+  "num": "2（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "如果 $u(z)$ 在 $z$ 平面内是有界的调和函数，试证 $u(z)$ 恒等于常数。",
+  "hints": [
+   "作共轭调和函数 $v$，考虑整函数 $f=u+\\mathrm{i}v$。",
+   "利用 $u$ 有界得 $e^{f}$ 有界，再由刘维尔定理。"
+  ],
+  "steps": [
+   {
+    "text": "全平面单连通，$u$ 有共轭调和函数 $v$，故 $f=u+\\mathrm{i}v$ 为整函数。",
+    "points": 7
+   },
+   {
+    "text": "设 $|u|\\le M$。取 $g=e^{f}$，则 $|g|=e^u\\le e^M$，故 $g$ 为有界整函数。",
+    "points": 7
+   },
+   {
+    "text": "由刘维尔定理 $g$ 为常数，从而 $f$ 为常数，进而 $u=\\operatorname{Re}f$ 为常数。",
+    "points": 6
+   }
+  ],
+  "answer": "解：因全平面单连通，存在调和函数 $v$，使 $f=u+\\mathrm{i}v$ 为整函数。设 $|u|\\le M$。有 $|e^f|=e^u\\le e^M$，故 $e^f$ 为有界整函数，由刘维尔定理为常数。于是 $(e^f)'=f'e^f=0$，而 $e^f\\ne0$，故 $f'=0$，$f$ 为常数，所以 $u=\\operatorname{Re}f$ 恒等于常数。"
+ },
+ {
+  "num": "3（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $f(z)$ 为一整函数且不恒等于常数，$u(x,y)=\\operatorname{Re}f(z)$，则对于任一实数 $a$，必有平面上的点 $(x_0,y_0)$，使 $u(x_0,y_0)=a$。",
+  "hints": [
+   "若 $u$ 恒不等于 $a$，利用连续性说明 $u-a$ 在整个平面同号。",
+   "构造 $e^{\\pm(f-a)}$，其模有界，再用刘维尔定理推出矛盾。"
+  ],
+  "steps": [
+   {
+    "text": "因 $u$ 连续且 $\\mathbb{C}$ 连通，若 $u\\ne a$ 处处成立，则 $u-a>0$ 或 $u-a<0$ 恒成立。",
+    "points": 6
+   },
+   {
+    "text": "设 $f=u+\\mathrm{i}v$ 为整函数。若 $u-a>0$，则 $|e^{-(f-a)}|=e^{-(u-a)}<1$；若 $u-a<0$，则 $|e^{f-a}|=e^{u-a}<1$。",
+    "points": 8
+   },
+   {
+    "text": "由刘维尔定理相应整函数为常数，从而 $f$ 为常数，与 $f$ 不恒等于常数矛盾；故必有 $u(x_0,y_0)=a$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设 $f=u+\\mathrm{i}v$ 为不恒等于常数的整函数。若存在实数 $a$ 使 $u(x,y)\\ne a$ 对所有 $(x,y)$ 成立，则由连续性及平面的连通性，必有 $u-a>0$ 恒成立或 $u-a<0$ 恒成立。若 $u-a>0$，则整函数 $e^{-(f-a)}$ 满足 $|e^{-(f-a)}|=e^{-(u-a)}<1$；由刘维尔定理它恒为常数，于是 $f$ 为常数，矛盾。若 $u-a<0$，同理用 $e^{f-a}$ 得 $|e^{f-a}|=e^{u-a}<1$，也推出 $f$ 为常数。故对任一实数 $a$，必存在 $(x_0,y_0)$ 使 $u(x_0,y_0)=a$。"
+ },
+ {
+  "num": "4（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 (1) $u(x,y)$ 是区域 $D$ 内的调和函数；(2) 圆 $K$ 全含于 $D$，$u(x,y)$ 在 $K$ 内恒等于一常数 $a$。求证 $u(x,y)$ 在 $D$ 内恒等于 $a$。",
+  "hints": [
+   "只要证明：在一个非空开集上为常数的调和函数必在整个连通区域上为常数。",
+   "考察使 $u$ 在某个邻域内恒等于 $a$ 的点集，证明它既开又闭。"
+  ],
+  "steps": [
+   {
+    "text": "令 $v=u-a$。在圆盘 $K$ 内 $v\\equiv0$，所以使 $v$ 在某个邻域内恒为零的点集 $E$ 非空且为开集。",
+    "points": 7
+   },
+   {
+    "text": "若 $z_n\\in E$ 且 $z_n\\to z\\in D$，则 $v$ 在 $z$ 附近实解析；由各阶偏导在 $z_n$ 处为零及连续性，知 $z$ 处所有偏导为零，故 $v$ 在 $z$ 的某邻域内恒为零，即 $z\\in E$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $E$ 在 $D$ 中既开又闭；因 $D$ 连通且 $E\\ne\\emptyset$，得 $E=D$，故 $u\\equiv a$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：令 $v=u-a$。在圆盘 $K$ 内 $v\\equiv0$。记 $E$ 为 $D$ 中这样的点集：在该点的某个邻域内 $v\\equiv0$。显然 $K\\subset E$，故 $E$ 非空；由定义 $E$ 为开集。若 $z_n\\in E$ 且 $z_n\\to z\\in D$，则对任意多重指标 $\\alpha$，由 $v$ 的偏导连续性，$D^{\\alpha}v(z_n)=0$ 推出 $D^{\\alpha}v(z)=0$。调和函数 $v$ 在 $z$ 附近实解析，因此其泰勒展开所有系数为零，$v$ 在 $z$ 的某邻域内恒为零，故 $z\\in E$。因此 $E$ 在 $D$ 中既开又闭。由于 $D$ 连通且 $E\\ne\\emptyset$，得 $E=D$，从而 $v\\equiv0$，即 $u\\equiv a$。"
+ },
+ {
+  "num": "5（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 (1) $u(x,y)$ 为区域 $D$ 内的调和函数；(2) $(x_0,y_0)\\in D$，$u(x_0,y_0)=a$；(3) $U$ 是 $(x_0,y_0)$ 的一个邻域，$U\\subseteq D$。求证 $U$ 内有无穷多个点，$u(x,y)$ 在其上的值都是 $a$。",
+  "hints": [
+   "若 $u\\equiv a$ 于某邻域则结论显然；否则考察非零调和函数 $u-a$ 的零点集。",
+   "调和函数不能有孤立的水平点，否则该点会成为局部极值，违反最大、最小值原理。"
+  ],
+  "steps": [
+   {
+    "text": "若 $u\\equiv a$ 在 $U$ 的某个小邻域内，则立刻有无穷多个点。",
+    "points": 5
+   },
+   {
+    "text": "否则 $v=u-a$ 在 $(x_0,y_0)$ 附近不恒为零。若在 $U$ 内只有有限个 $v=0$ 的点，则可取足够小的圆盘把点 $(x_0,y_0)$ 与其余零点隔离。",
+    "points": 7
+   },
+   {
+    "text": "在该圆盘内除中心外 $v$ 无零点，故在圆周上不变号，于是 $v$ 在中心成为局部极大或极小值点，矛盾于调和函数的最大、最小值原理；故零点必为无穷多个。",
+    "points": 8
+   }
+  ],
+  "answer": "解：令 $v(x,y)=u(x,y)-a$，则 $v(x_0,y_0)=0$。若 $v$ 在 $(x_0,y_0)$ 的某个邻域内恒为零，则结论显然。否则假设在 $U$ 内只有有限个点使 $v=0$。取足够小的圆盘 $B\\subset U$，中心为 $(x_0,y_0)$，使 $B$ 内除中心外不含 $v$ 的零点。于是 $v$ 在圆周 $\\partial B$ 上不为零；由圆周连通，$v$ 在 $\\partial B$ 上同号。由于 $B$ 去掉中心后仍连通且无零点，$v$ 在 $B\\setminus\\{(x_0,y_0)\\}$ 内保持该符号，而 $v(x_0,y_0)=0$。于是 $v$ 在中心取到严格的局部极小值（若 $v>0$）或局部极大值（若 $v<0$），这与非常数调和函数不能在内部取极值矛盾。故 $U$ 内有无限多个点使 $u=a$。"
+ },
+ {
+  "num": "6（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "试求在单位圆 $K$ 内调和，在闭圆 $\\overline{K}$ 上（除去其上两点 $\\alpha,\\beta$ 外）连续的函数，这个函数在圆弧 $\\widehat{\\alpha\\beta}$ 上取值 $1$，在单位圆周的其余部分上取值 $0$。",
+  "hints": [
+   "把单位圆保形映到半平面，或直接用 $\\operatorname{Im}\\log\\frac{z-\\alpha}{z-\\beta}$ 作为调和测度。",
+   "该函数的边界值在两段圆弧上分别为常数，选择一个分支和常数平移即可。"
+  ],
+  "steps": [
+   {
+    "text": "令 $F(z)=\\log\\frac{z-\\alpha}{z-\\beta}$ 在 $|z|<1$ 内取单值解析分支（因 $\\alpha,\\beta$ 在边界且圆盘单连通）。",
+    "points": 6
+   },
+   {
+    "text": "$\\operatorname{Im}F(z)$ 调和；当 $z$ 沿边界趋向两段圆弧时，$\\frac{z-\\alpha}{z-\\beta}$ 的辐角在两段上分别取相差 $\\pi$ 的常数。",
+    "points": 8
+   },
+   {
+    "text": "适当选择分支并令 $u(z)=\\frac12+\\frac1\\pi\\operatorname{Im}F(z)$，使其在 $\\widehat{\\alpha\\beta}$ 上为 $1$，在其余部分为 $0$；端点处不要求连续。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设 $\\widehat{\\alpha\\beta}$ 为从 $\\alpha$ 到 $\\beta$ 的指定圆弧，取 $\\log\\frac{z-\\alpha}{z-\\beta}$ 在单位圆内的单值解析分支，使其虚部在 $\\widehat{\\alpha\\beta}$ 上的边界值为 $\\frac{\\pi}{2}$，在其余圆弧上的边界值为 $-\\frac{\\pi}{2}$。则 $$u(z)=\\frac12+\\frac1\\pi\\operatorname{Im}\\log\\frac{z-\\alpha}{z-\\beta}$$ 在 $|z|<1$ 内调和；且当 $z$ 从圆内趋于 $\\widehat{\\alpha\\beta}$ 的内点时 $u(z)\\to1$，趋于其余边界点时 $u(z)\\to0$。在 $\\alpha,\\beta$ 处函数保持有界但不连续，正符合题设。若题中 $\\widehat{\\alpha\\beta}$ 指另一段圆弧，则取 $1-u(z)$（或交换 $\\alpha,\\beta$）。"
+ },
+ {
+  "num": "1（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试用调和函数的平均值定理证明 $$\\int_0^\\pi \\ln(1-2r\\cos\\theta+r^2)\\,\\mathrm{d}\\theta=0,$$ 其中 $-1<r<1$。",
+  "hints": [
+   "当 $0\\le r<1$ 时，考虑 $u(z)=\\operatorname{Re}\\log(1-z)$ 在单位圆内的平均值；当 $-1<r<0$ 时考虑 $u(z)=\\operatorname{Re}\\log(1+z)$。",
+   "先算 $0$ 到 $2\\pi$ 的积分，再利用被积函数关于 $\\theta$ 的偶性化为 $0$ 到 $\\pi$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $0\\le r<1$。函数 $u(z)=\\ln|1-z|=\\operatorname{Re}\\log(1-z)$ 在 $|z|<1$ 内调和，且 $u(0)=0$。",
+    "points": 6
+   },
+   {
+    "text": "由平均值定理，$0=\\frac1{2\\pi}\\int_0^{2\\pi}\\ln|1-re^{\\mathrm{i}\\theta}|\\,\\mathrm{d}\\theta$。因 $\\ln(1-2r\\cos\\theta+r^2)=2\\ln|1-re^{\\mathrm{i}\\theta}|$，且关于 $\\theta=\\pi$ 对称，得题设积分。",
+    "points": 7
+   },
+   {
+    "text": "若 $-1<r<0$，写 $r=-\\rho$（$0<\\rho<1$），改用 $u(z)=\\ln|1+z|=\\operatorname{Re}\\log(1+z)$，同理可得积分仍为 $0$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：当 $0\\le r<1$ 时，令 $u(z)=\\operatorname{Re}\\log(1-z)=\\ln|1-z|$，它在 $|z|<1$ 内调和且 $u(0)=0$。由平均值定理 $$0=\\frac1{2\\pi}\\int_0^{2\\pi}\\ln|1-re^{\\mathrm{i}\\theta}|\\,\\mathrm{d}\\theta.$$ 于是 $$\\int_0^\\pi\\ln(1-2r\\cos\\theta+r^2)\\,\\mathrm{d}\\theta=2\\int_0^\\pi\\ln|1-re^{\\mathrm{i}\\theta}|\\,\\mathrm{d}\\theta=\\int_0^{2\\pi}\\ln|1-re^{\\mathrm{i}\\theta}|\\,\\mathrm{d}\\theta=0.$$ 当 $-1<r<0$ 时，令 $r=-\\rho$（$0<\\rho<1$），原积分化为 $\\int_0^\\pi\\ln(1+2\\rho\\cos\\theta+\\rho^2)\\,\\mathrm{d}\\theta$。对 $u(z)=\\operatorname{Re}\\log(1+z)=\\ln|1+z|$ 在圆周 $z=\\rho e^{\\mathrm{i}\\theta}$ 上用平均值定理，同理得到该积分为 $0$。故对一切 $-1<r<1$，题设积分等于 $0$。"
+ },
+ {
+  "num": "2（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "如果两个二元实函数 $u_1(x,y)$ 与 $u_2(x,y)$ 在区域 $D$ 内调和，在闭域 $\\overline{D}$ 上连续，且在 $D$ 的所有边界点处有 $u_1(x,y)=u_2(x,y)$，试证在 $D$ 内恒有 $u_1(x,y)=u_2(x,y)$。",
+  "hints": [
+   "令 $u=u_1-u_2$，把问题化为边界值为零的调和函数的唯一性。",
+   "在闭域上应用最大值、最小值原理。"
+  ],
+  "steps": [
+   {
+    "text": "令 $u=u_1-u_2$。则 $u$ 在 $D$ 内调和，在 $\\overline{D}$ 上连续，且在 $\\partial D$ 上 $u=0$。",
+    "points": 7
+   },
+   {
+    "text": "由调和函数的最大值原理，$\\max_{\\overline{D}}u$ 和 $\\min_{\\overline{D}}u$ 均在边界取得（或 $u$ 为常数）。",
+    "points": 7
+   },
+   {
+    "text": "边界上 $u=0$，故 $\\max u=\\min u=0$，从而 $u\\equiv0$，即 $u_1\\equiv u_2$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $u=u_1-u_2$。则 $u$ 在 $D$ 内调和、在 $\\overline{D}$ 上连续，并且在 $\\partial D$ 上 $u=0$。由调和函数的最大值原理，$u$ 在 $\\overline{D}$ 上的最大值和最小值都在边界 $\\partial D$ 上取得；因此 $$\\max_{\\overline{D}}u=\\max_{\\partial D}u=0,\\quad \\min_{\\overline{D}}u=\\min_{\\partial D}u=0,$$ 于是 $u(x,y)\\equiv0$，从而 $u_1(x,y)=u_2(x,y)$ 在 $D$ 内恒成立。"
+ },
+ {
+  "num": "3（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设二元实函数 $u(x,y)$ 是在 $0<|z|<\\rho$（$\\rho<+\\infty$）内的有界调和函数。试证适当定义 $u(0,0)$ 后，$u(x,y)$ 是在 $|z|<\\rho$ 内的调和函数。",
+  "hints": [
+   "用圆周上的泊松积分把 $u$ 与一个在原点附近调和的函数比较。",
+   "在去掉原点的环形区域上应用最大值原理，并让内圆半径趋于 $0$。"
+  ],
+  "steps": [
+   {
+    "text": "取 $0<R<\\rho$，设 $V$ 为以 $u$ 在 $|z|=R$ 上的值为边界数据的泊松积分，则 $V$ 在 $|z|<R$ 内调和。",
+    "points": 6
+   },
+   {
+    "text": "对 $0<\\varepsilon<|z|<R$，令 $w=u-V$。它在环域内调和，外边界为零，内边界模不超过 $2M$，其中 $M=\\sup|u|$。",
+    "points": 7
+   },
+   {
+    "text": "环域中以 $|z|=\\varepsilon$ 为内边界、$|z|=R$ 为外边界的调和测度为 $\\omega(z)=\\frac{\\log(R/|z|)}{\\log(R/\\varepsilon)}$，故 $|w(z)|\\le2M\\omega(z)\\to0$（$\\varepsilon\\to0$）。于是 $u(z)=V(z)$（$0<|z|<R$）。",
+    "points": 7
+   }
+  ],
+  "answer": "解：设 $|u|\\le M$。取 $0<R<\\rho$，令 $V$ 为 $u$ 在圆周 $|z|=R$ 上的泊松积分，则 $V$ 在 $|z|<R$ 内调和。对 $0<\\varepsilon<|z|<R$，函数 $w=u-V$ 在环域 $\\varepsilon<|z|<R$ 内调和，且 $w=0$ 于 $|z|=R$，$|w|\\le2M$ 于 $|z|=\\varepsilon$。该环域中内边界的调和测度为 $$\\omega(z)=\\frac{\\log(R/|z|)}{\\log(R/\\varepsilon)},$$ 由最大值原理 $|w(z)|\\le2M\\omega(z)$。固定 $z\\ne0$，令 $\\varepsilon\\to0$，得 $w(z)=0$，故 $u(z)=V(z)$ 对 $0<|z|<R$ 成立。于是定义 $$u(0,0)=V(0)=\\frac1{2\\pi}\\int_0^{2\\pi}u(Re^{\\mathrm{i}\\theta})\\,\\mathrm{d}\\theta,$$ 则 $u$ 在 $|z|<R$ 内与调和函数 $V$ 一致；而它在 $0<|z|<\\rho$ 内本来调和，所以扩展后的 $u$ 在 $|z|<\\rho$ 内调和。"
+ }
+]

@@ -1,0 +1,382 @@
+[
+ {
+  "num": "3.1",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "证明：若 $E$ 为狭义线性赋范空间，$M$ 为 $E$ 的有限维子空间，则对任意 $f\\in E$、$f\\notin M$，在 $M$ 中存在唯一的元素为 $f$ 的最佳逼近元素。",
+  "hints": [
+   "存在性利用最佳逼近序列的有界性和有限维子空间的致密性；唯一性利用狭义（严格凸）范数性。"
+  ],
+  "steps": [
+   {
+    "text": "令 $d=\\inf_{m\\in M}\\|f-m\\|$，取 $m_k\\in M$ 使 $\\|f-m_k\\|\\to d$。",
+    "points": 6
+   },
+   {
+    "text": "证明 $\\|m_k\\|$ 有界，由 $M$ 有限维抽取收敛子列 $m_{k_j}\\to m^*\\in M$，由范数连续性得 $\\|f-m^*\\|=d$。",
+    "points": 8
+   },
+   {
+    "text": "若 $m_1,m_2$ 均为最佳逼近元素，则由严格凸性，$\\|f-\\frac{m_1+m_2}{2}\\|<d$，除非 $m_1=m_2$，故最佳逼近元素唯一。",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $d=\\inf_{m\\in M}\\|f-m\\|$。取 $m_k\\in M$ 使 $\\|f-m_k\\|\\to d$，则 $\\|m_k\\|\\leqslant\\|f\\|+\\|f-m_k\\|$ 有界。因 $M$ 有限维，存在收敛子列 $m_{k_j}\\to m^*\\in M$，于是 $\\|f-m^*\\|=\\lim_{j\\to\\infty}\\|f-m_{k_j}\\|=d$，存在性得证。若 $m_1,m_2$ 均为最佳逼近元素，则 $\\frac{m_1+m_2}{2}\\in M$，由严格凸性，$\\|f-\\frac{m_1+m_2}{2}\\|=\\frac12\\|(f-m_1)+(f-m_2)\\|<d$，除非 $m_1=m_2$。故最佳逼近元素唯一。"
+ },
+ {
+  "num": "3.2",
+  "sec": "习题3",
+  "difficulty": 1,
+  "question": "设 $f(x),g(x)\\in C^{1}[a,b]$，定义 $(f,g)=\\int_{a}^{b}f'(x)g'(x)\\mathrm{d}x$。问 $(\\cdot,\\cdot)$ 是否为内积？令空间 $$C_{0}^{1}[a,b]=\\{f(x)\\mid f(a)=0,\\ f(x)\\in C^{1}[a,b]\\}，$$ 若将 $f,g$ 限制在子空间 $C_{0}^{1}[a,b]$ 中，上述 $(\\cdot,\\cdot)$ 是否构成内积？",
+  "hints": [
+   "逐条检查双线性、对称性与正定性；在 $C^1$ 中零范数对应常数函数。"
+  ],
+  "steps": [
+   {
+    "text": "双线性与对称性显然，且 $(f,f)=\\int_a^b(f')^2\\mathrm{d}x\\geqslant 0$。",
+    "points": 6
+   },
+   {
+    "text": "在 $C^1[a,b]$ 中，$(f,f)=0$ 仅推出 $f'\\equiv0$，即 $f$ 为非零常数时也可成立，故非正定，不是内积。",
+    "points": 8
+   },
+   {
+    "text": "限制到 $C_0^1[a,b]$ 后，若 $(f,f)=0$，则 $f\\equiv C$，再由 $f(a)=0$ 得 $C=0$，正定性成立，故构成内积。",
+    "points": 6
+   }
+  ],
+  "answer": "解：在 $C^1[a,b]$ 上，$(f,g)$ 双线性、对称且 $(f,f)\\geqslant0$，但 $(f,f)=0$ 只说明 $f'=0$，即 $f$ 为常数，因此零空间不只有零函数，不是内积。限制在 $C_0^1[a,b]$ 后，若 $(f,f)=0$，则 $f$ 为常数，又 $f(a)=0$，故 $f\\equiv0$，于是正定性成立，$(\\cdot,\\cdot)$ 在 $C_0^1[a,b]$ 上构成内积。"
+ },
+ {
+  "num": "3.3",
+  "sec": "习题3",
+  "difficulty": 1,
+  "question": "设 $A$ 为任意的 $n$ 阶实对称正定矩阵，$\\mathbb{R}^{n}$ 为 $n$ 维实向量空间，对任意 $x,y\\in\\mathbb{R}^{n}$，试证明定义式 $$(x,y)_{A}=(Ax,y)$$ 为 $\\mathbb{R}^n$ 的一个内积（称为 $A$ 内积）。",
+  "hints": [
+   "利用 $A$ 的对称性与正定性逐条验证内积公理。"
+  ],
+  "steps": [
+   {
+    "text": "双线性：由矩阵乘法及内积的线性性，$(x,y)_A$ 对 $x,y$ 均线性。",
+    "points": 6
+   },
+   {
+    "text": "对称性：$(x,y)_A=(Ax,y)=(x,Ay)=(Ay,x)=(y,x)_A$。",
+    "points": 6
+   },
+   {
+    "text": "正定性：$(x,x)_A=(Ax,x)>0$ 对 $x\\neq0$ 成立，且 $(x,x)_A=0$ 当且仅当 $x=0$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：因 $A$ 对称，$(x,y)_A=(Ax,y)=(x,Ay)=(y,Ax)=(y,x)_A$；由矩阵乘法，$(x,y)_A$ 对两个变量均线性；由 $A$ 正定，对 $x\\neq0$ 有 $(x,x)_A=(Ax,x)>0$，且 $(x,x)_A=0$ 仅当 $x=0$。故 $(x,y)_A$ 为 $\\mathbb{R}^n$ 上的内积。"
+ },
+ {
+  "num": "3.4",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "设 $f(x)\\in C[0,1]$，相应的 $n$ 次 Bernstein（伯恩斯坦）多项式定义为 $$B_n(x)=\\sum_{k=0}^{n}\\binom{n}{k}f\\left(\\frac{k}{n}\\right)x^{k}(1-x)^{n-k}，$$ 其中 $\\binom{n}{k}=\\frac{n!}{k!(n-k)!}$。证明：$B_n f\\to f$ 对 $f(x)=1$、$x$ 和 $x^{2}$ 成立。",
+  "hints": [
+   "利用二项式恒等式 $\\sum_{k=0}^n\\binom{n}{k}x^k(1-x)^{n-k}=1$ 以及 $k$、$k^2$ 的加权和公式。"
+  ],
+  "steps": [
+   {
+    "text": "对 $f\\equiv1$，$B_n1=\\sum_{k=0}^n\\binom{n}{k}x^k(1-x)^{n-k}=(x+1-x)^n=1$。",
+    "points": 5
+   },
+   {
+    "text": "对 $f(x)=x$，利用 $\\sum k\\binom{n}{k}x^k(1-x)^{n-k}=nx$，得 $B_nx=x$。",
+    "points": 7
+   },
+   {
+    "text": "对 $f(x)=x^2$，利用 $\\sum k^2\\binom{n}{k}x^k(1-x)^{n-k}=n(n-1)x^2+nx$，得 $B_nx^2=x^2+\\frac{x(1-x)}{n}\\to x^2$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：(1) $f(x)=1$ 时，$B_n1=(x+1-x)^n=1$，故 $B_n1\\to1$。(2) $f(x)=x$ 时，$B_nx=\\frac1n\\sum_{k=0}^n k\\binom{n}{k}x^k(1-x)^{n-k}=x$，故 $B_nx\\to x$。(3) $f(x)=x^2$ 时，$B_nx^2=\\frac1{n^2}\\sum_{k=0}^n k^2\\binom{n}{k}x^k(1-x)^{n-k}=\\frac{n(n-1)x^2+nx}{n^2}=x^2+\\frac{x(1-x)}{n}$，故 $B_nx^2\\to x^2$（在 $[0,1]$ 上一致）。"
+ },
+ {
+  "num": "3.5",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "设 $f(x)\\in C^{2}[a,b]$，$f^{\\prime\\prime}(x)\\neq0$。若设 $f(x)$ 在 $[a,b]$ 上的一次最佳一致逼近多项式为 $p_1(x)=\\alpha_0+\\alpha_1x$。(1) 求证：$\\alpha_1=f^{\\prime}(c)=\\frac{f(b)-f(a)}{b-a}$，$\\alpha_0=\\frac{f(a)+f(c)}{2}-\\frac{f(b)-f(a)}{b-a}\\cdot\\frac{a+c}{2}$；(2) 利用 (1) 的结论，求 $f(x)=\\cos x$ 在 $[0,\\pi/2]$ 上的一次最佳一致逼近多项式，并估计误差。",
+  "hints": [
+   "最佳一次逼近的误差在 $a,c,b$ 三点等幅交错；内点 $c$ 处误差取极值，故 $f'(c)$ 等于割线斜率。"
+  ],
+  "steps": [
+   {
+    "text": "由交错定理，误差 $f-p_1$ 在 $a,c,b$ 三点交替达到 $\\pm E$；由 $a,b$ 两点误差同号且等值得 $\\alpha_1=\\frac{f(b)-f(a)}{b-a}$。",
+    "points": 6
+   },
+   {
+    "text": "内点 $c$ 为误差极值点，故 $f'(c)-\\alpha_1=0$，即 $f'(c)=\\frac{f(b)-f(a)}{b-a}$。",
+    "points": 6
+   },
+   {
+    "text": "由 $a,c$ 两点误差互为相反数，得 $p_1(a)+p_1(c)=f(a)+f(c)$，解出 $\\alpha_0=\\frac{f(a)+f(c)}{2}-\\alpha_1\\frac{a+c}{2}$。",
+    "points": 4
+   },
+   {
+    "text": "对 $\\cos x$，$\\sin c=2/\\pi$，$c=\\arcsin(2/\\pi)$，$\\alpha_1=-2/\\pi$，$\\alpha_0\\approx1.10526$，误差约 $0.10526$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：(1) 设最佳一次逼近为 $p_1$，由交错定理，误差 $f-p_1$ 在 $a<c<b$ 三点等幅交替，即 $f(a)-p_1(a)=E$，$f(c)-p_1(c)=-E$，$f(b)-p_1(b)=E$（或整体反号）。由 $a,b$ 两式相减得 $\\alpha_1=\\frac{f(b)-f(a)}{b-a}$；又 $c$ 为内点极值，故 $f'(c)-\\alpha_1=0$，即 $f'(c)=\\alpha_1$。由 $a,c$ 两式相加得 $\\alpha_0+\\alpha_1\\frac{a+c}{2}=\\frac{f(a)+f(c)}2$，故 $\\alpha_0=\\frac{f(a)+f(c)}2-\\alpha_1\\frac{a+c}{2}$。(2) 对 $f(x)=\\cos x$，$a=0,b=\\pi/2$，割线斜率 $\\frac{0-1}{\\pi/2}=-\\frac2\\pi$。由 $-\\sin c=-\\frac2\\pi$ 得 $c=\\arcsin\\frac2\\pi\\approx0.69011$，$\\cos c=\\sqrt{1-4/\\pi^2}\\approx0.77118$。于是 $\\alpha_1=-\\frac2\\pi\\approx-0.63662$，$\\alpha_0=\\frac{1+\\cos c}{2}+\\frac c\\pi\\approx1.10526$。故 $p_1(x)\\approx1.10526-0.63662x$，最大误差 $E\\approx\\alpha_0-1\\approx0.10526$。"
+ },
+ {
+  "num": "3.6",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "选取常数 $\\alpha$，使 $\\max_{0\\leqslant x\\leqslant1}|x^2-\\alpha x|$ 达到极小，又问该解是否唯一。",
+  "hints": [
+   "考察 $x(x-\\alpha)$ 在 $[0,1]$ 上的内部极小点与端点 $x=1$ 的绝对值，并令二者相等。"
+  ],
+  "steps": [
+   {
+    "text": "在 $0<\\alpha<1$ 时，$x=0$ 处误差为 $0$，内部驻点 $x=\\alpha/2$ 处误差为 $-\\alpha^2/4$，端点 $x=1$ 处误差为 $1-\\alpha$。",
+    "points": 7
+   },
+   {
+    "text": "最大误差为 $\\max\\{\\alpha^2/4,1-\\alpha\\}$，极小值在两项相等时取得。",
+    "points": 7
+   },
+   {
+    "text": "解 $\\alpha^2/4=1-\\alpha$ 得 $\\alpha=2(\\sqrt2-1)$，最小最大误差为 $3-2\\sqrt2$；分段单调性说明 $\\alpha$ 唯一，故最佳多项式唯一。",
+    "points": 6
+   }
+  ],
+  "answer": "解：当 $0<\\alpha<1$ 时，$x^2-\\alpha x$ 在 $x=\\alpha/2$ 处取负最小值 $-\\alpha^2/4$，在 $x=1$ 处为 $1-\\alpha$，在 $x=0$ 处为 $0$，故最大绝对误差为 $\\max\\{\\alpha^2/4,1-\\alpha\\}$。令 $\\alpha^2/4=1-\\alpha$，得 $\\alpha^2+4\\alpha-4=0$，取正根 $\\alpha=2(\\sqrt2-1)\\approx0.82843$。此时最大误差为 $3-2\\sqrt2\\approx0.17157$。其他范围的 $\\alpha$ 使误差更大，且上述最大值函数在交点两侧分别单调，故解唯一，即最佳逼近多项式 $p(x)=2(\\sqrt2-1)x$ 唯一。"
+ },
+ {
+  "num": "3.7",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "证明：$f(x)$ 的 $n$ 次最佳一致逼近多项式也是它的插值多项式。",
+  "hints": [
+   "用最佳一致逼近的交错定理，误差在 $n+2$ 个点交替取 $\\pm E$，相邻极值之间必有零点。"
+  ],
+  "steps": [
+   {
+    "text": "设 $p_n$ 为 $n$ 次最佳一致逼近多项式，误差 $e=f-p_n$ 在 $n+2$ 个点 $x_0<\\cdots<x_{n+1}$ 交替取 $\\pm E$。",
+    "points": 10
+   },
+   {
+    "text": "由介值定理，在每个区间 $(x_{i-1},x_i)$ 内至少有一个 $e$ 的零点 $\\xi_i$，共得 $n+1$ 个互异零点，故 $p_n(\\xi_i)=f(\\xi_i)$，即 $p_n$ 是 $f$ 的插值多项式。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：设 $p_n\\in P_n$ 为 $f$ 的 $n$ 次最佳一致逼近多项式。若 $f\\notin P_n$，由交错定理，存在 $n+2$ 个点 $x_0<\\cdots<x_{n+1}$，使 $f(x_i)-p_n(x_i)=(-1)^i E$（或整体反号），$E>0$。相邻两点的误差异号，由连续函数介值定理，在每个 $(x_{i-1},x_i)$ 内存在 $\\xi_i$ 使 $f(\\xi_i)-p_n(\\xi_i)=0$，$i=1,\\dots,n+1$。这 $n+1$ 个点互异，故 $p_n$ 是在这些节点上取 $f$ 值的次数不超过 $n$ 的插值多项式。"
+ },
+ {
+  "num": "3.8",
+  "sec": "习题3",
+  "difficulty": 1,
+  "question": "设 $f(x)\\in C[a,b]$，求 $f(x)$ 的零次最佳一致逼近多项式。",
+  "hints": [
+   "零次最佳一致逼近就是找 $f$ 的值域区间 $[m,M]$ 的中点。"
+  ],
+  "steps": [
+   {
+    "text": "令 $m=\\min_{x\\in[a,b]}f(x)$，$M=\\max_{x\\in[a,b]}f(x)$，零次逼近多项式为常数 $c$。",
+    "points": 10
+   },
+   {
+    "text": "最大误差为 $\\max\\{|m-c|,|M-c|\\}$，在 $c=(m+M)/2$ 时最小，最小误差为 $(M-m)/2$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：设 $m=\\min_{[a,b]}f$，$M=\\max_{[a,b]}f$。对常数 $c$，有 $\\max_{[a,b]}|f(x)-c|=\\max\\{|m-c|,|M-c|\\}$，当 $c=\\frac{m+M}{2}$ 时该最大值最小，最小值为 $\\frac{M-m}{2}$。故零次最佳一致逼近多项式为 $p_0(x)=\\frac{m+M}{2}$。"
+ },
+ {
+  "num": "3.9",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "求多项式 $f(x)=6x^{3}+3x^{2}+x+4$ 在 $[-1,1]$ 上的二次最佳一致逼近多项式。",
+  "hints": [
+   "最高次项 $6x^3$ 用三次 Chebyshev 多项式的最佳逼近性质处理。"
+  ],
+  "steps": [
+   {
+    "text": "令 $p_2\\in P_2$，误差 $f-p_2=6x^3+3x^2+x+4-p_2$；问题等价于用二次多项式逼近 $x^3$。",
+    "points": 6
+   },
+   {
+    "text": "由 $T_3(x)=4x^3-3x$，得 $x^3-\\frac34x=\\frac14T_3(x)$，其在 $[-1,1]$ 上的最大绝对值为 $1/4$，为 $x^3$ 的二次最佳一致逼近。",
+    "points": 7
+   },
+   {
+    "text": "取 $p_2=3x^2+\\frac{11}{2}x+4$，则 $f-p_2=6x^3-\\frac92x=\\frac32T_3(x)$，最大误差 $3/2$，并在 $\\pm1,\\pm\\frac12$ 处交错。",
+    "points": 7
+   }
+  ],
+  "answer": "解：设 $f-p_2=6x^3+q_2(x)$，其中 $q_2\\in P_2$。因 $T_3(x)=4x^3-3x$，故 $x^3-\\frac34x=\\frac14T_3(x)$，且 $\\max_{[-1,1]}|T_3|=1$，所以 $x^3$ 的最佳二次一致逼近为 $\\frac34x$，误差为 $\\frac14$。于是 $6x^3$ 用二次多项式逼近时取 $6\\cdot\\frac34x=\\frac92x$，误差为 $6\\cdot\\frac14=\\frac32$。故 $p_2(x)=f(x)-(6x^3-\\frac92x)=3x^2+\\frac{11}{2}x+4$，最大误差为 $\\frac32$。"
+ },
+ {
+  "num": "3.10",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "设 $f(x)\\in C[-a,a]$，$p_{n}(x)\\in P_{n}$ 是 $f(x)$ 的 $n$ 次最佳一致逼近多项式，证明：当 $f(x)$ 是偶（奇）函数时，$p_n(x)$ 亦是偶（奇）函数。",
+  "hints": [
+   "利用最佳一致逼近多项式的唯一性，对 $p_n$ 作对称变换。"
+  ],
+  "steps": [
+   {
+    "text": "若 $f$ 为偶函数，令 $q(x)=p_n(-x)\\in P_n$，则 $\\|f-q\\|_\\infty=\\|f-p_n\\|_\\infty$，故 $q$ 也是最佳逼近；由唯一性得 $q=p_n$，即 $p_n$ 为偶函数。",
+    "points": 10
+   },
+   {
+    "text": "若 $f$ 为奇函数，令 $q(x)=-p_n(-x)\\in P_n$，则 $\\|f-q\\|_\\infty=\\|f-p_n\\|_\\infty$，由唯一性得 $q=p_n$，即 $p_n$ 为奇函数。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：在 $P_n$ 中最佳一致逼近多项式唯一。若 $f$ 为偶函数，设 $q(x)=p_n(-x)$，则 $q\\in P_n$，且 $\\max_{[-a,a]}|f(x)-q(x)|=\\max_{[-a,a]}|f(-x)-p_n(-x)|=\\max_{[-a,a]}|f(x)-p_n(x)|$，故 $q$ 也是最佳逼近多项式，从而 $q=p_n$，即 $p_n(-x)=p_n(x)$。若 $f$ 为奇函数，设 $q(x)=-p_n(-x)$，则 $q\\in P_n$，且 $\\max|f(x)-q(x)|=\\max|f(-x)-p_n(-x)|=\\max|f(x)-p_n(x)|$，故 $q=p_n$，即 $p_n(-x)=-p_n(x)$。"
+ },
+ {
+  "num": "3.11",
+  "sec": "习题3",
+  "difficulty": 3,
+  "question": "利用 Remes 算法计算函数 $f(x)=\\sin\\pi x$ 在区间 $[0,1]$ 上的二次最佳一致逼近多项式 $p_2(x)$（要求精度为 $0.0005$）。",
+  "hints": [
+   "由对称性可设 $p_2(x)=A+B(x-\\frac12)^2$；交错点可取 $0,\\frac12\\pm r,\\frac12,1$ 的对称形式。"
+  ],
+  "steps": [
+   {
+    "text": "因 $f(1-x)=f(x)$，最佳二次多项式关于 $x=\\frac12$ 对称，设 $p_2(x)=A+B(x-\\frac12)^2$。",
+    "points": 4
+   },
+   {
+    "text": "由交错条件，误差在 $x=0,\\frac12,1$ 取同号 $E$，在 $x=\\frac12\\pm r$ 取 $-E$，解得 $B=-4$，$A=1-E$。",
+    "points": 6
+   },
+   {
+    "text": "内点极值条件给 $\\sin(\\pi r)=\\frac{8r}{\\pi}$，解得 $r\\approx0.349767$，$E=\\frac{1-\\cos(\\pi r)-4r^2}{2}\\approx0.028005$。",
+    "points": 5
+   },
+   {
+    "text": "故 $p_2(x)\\approx-4x^2+4x-0.028005$，最大误差约 $0.028005$；经 Remes 迭代至系数与误差变化小于 $0.0005$ 即得。",
+    "points": 5
+   }
+  ],
+  "answer": "解：由于 $\\sin\\pi(1-x)=\\sin\\pi x$，最佳二次一致逼近多项式必关于 $x=\\frac12$ 对称，设 $p_2(x)=A+B(x-\\frac12)^2$。Remes 交错点取 $0,\\frac12-r,\\frac12,\\frac12+r,1$。由 $x=0,\\frac12,1$ 处误差同为 $E$，可得 $B=-4$，$A=1-E$。在 $x=\\frac12+r$ 处误差取 $-E$ 且为极值，故 $\\sin(\\pi r)=\\frac{8r}{\\pi}$，解得 $r\\approx0.349767$。于是 $E=\\frac{1-\\cos(\\pi r)-4r^2}{2}\\approx0.028005$。因此 $p_2(x)\\approx -4x^2+4x-0.028005$，即 $p_2(x)\\approx0.971995-4(x-\\frac12)^2$，最大误差 $\\|\\sin\\pi x-p_2\\|_\\infty\\approx0.028005$，满足 $0.0005$ 的计算精度要求。"
+ },
+ {
+  "num": "3.12",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "求函数 $f(x)=\\cos\\pi x$，$x\\in[0,1]$ 的一次和二次最佳平方逼近多项式。",
+  "hints": [
+   "利用 $[0,1]$ 上的移位 Legendre 多项式；注意 $f$ 关于 $x=\\frac12$ 奇对称。"
+  ],
+  "steps": [
+   {
+    "text": "令 $t=x-\\frac12$，则 $f=-\\sin\\pi t$ 关于 $t$ 为奇函数，区间对称，故一次最佳平方逼近只能含 $t$ 项。",
+    "points": 6
+   },
+   {
+    "text": "计算 $(f,t)=-\\frac{2}{\\pi^2}$，$(t,t)=\\frac1{12}$，得系数 $c=\\frac{(f,t)}{(t,t)}=-\\frac{24}{\\pi^2}$。",
+    "points": 8
+   },
+   {
+    "text": "二次空间的正交基可取 $1,t,t^2$，且 $(f,1)=(f,t^2)=0$，故二次最佳平方逼近多项式的二次项系数为 $0$，与一次相同。",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $t=x-\\frac12$，则 $f(x)=\\cos\\pi(t+\\frac12)=-\\sin\\pi t$，关于 $t$ 为奇函数。一次最佳平方逼近为 $p_1(t)=ct$，其中 $c=\\frac{\\int_{-1/2}^{1/2}(-\\sin\\pi t)t\\,\\mathrm{d}t}{\\int_{-1/2}^{1/2}t^2\\,\\mathrm{d}t}=-\\frac{2/\\pi^2}{1/12}=-\\frac{24}{\\pi^2}$。因此 $p_1(x)=-\\frac{24}{\\pi^2}(x-\\frac12)=\\frac{12}{\\pi^2}-\\frac{24}{\\pi^2}x$。在二次空间 $\\operatorname{span}\\{1,t,t^2\\}$ 中，$(f,1)=0$，$(f,t^2)=0$，故二次最佳平方逼近多项式仍为 $p_2(x)=p_1(x)=\\frac{12}{\\pi^2}-\\frac{24}{\\pi^2}x$。"
+ },
+ {
+  "num": "3.13",
+  "sec": "习题3",
+  "difficulty": 1,
+  "question": "证明法方程组 (3.15) 的系数矩阵 $G$ 是正定矩阵。",
+  "hints": [
+   "对任意非零向量 $c$，考察二次型 $c^{T}Gc$ 的积分表示。"
+  ],
+  "steps": [
+   {
+    "text": "设 $G_{ij}=(\\varphi_i,\\varphi_j)_\\rho$，则 $G$ 对称，且对任意 $c=(c_0,\\dots,c_n)^T$，$c^TGc=\\int_a^b\\rho(x)(\\sum c_i\\varphi_i(x))^2\\mathrm{d}x\\geqslant0$。",
+    "points": 8
+   },
+   {
+    "text": "若 $c^TGc=0$，由 $\\rho(x)>0$ 及 $\\sum c_i\\varphi_i$ 连续，得 $\\sum c_i\\varphi_i\\equiv0$，由 $\\{\\varphi_i\\}$ 线性无关知 $c=0$，故 $G$ 正定。",
+    "points": 12
+   }
+  ],
+  "answer": "证明：法方程组系数矩阵为 $G=(g_{ij})$，$g_{ij}=(\\varphi_i,\\varphi_j)_\\rho=\\int_a^b\\rho(x)\\varphi_i(x)\\varphi_j(x)\\mathrm{d}x$。显然 $G$ 对称。对任意向量 $c=(c_0,\\dots,c_n)^T$，有 $c^TGc=\\int_a^b\\rho(x)\\left(\\sum_{i=0}^n c_i\\varphi_i(x)\\right)^2\\mathrm{d}x\\geqslant0$。若 $c^TGc=0$，则连续函数 $\\sum c_i\\varphi_i$ 在 $[a,b]$ 上恒为零；由于 $\\varphi_0,\\dots,\\varphi_n$ 线性无关，必有 $c=0$。因此 $G$ 正定。"
+ },
+ {
+  "num": "3.14",
+  "sec": "习题3",
+  "difficulty": 1,
+  "question": "设 $g_{l}(x)$ 是 $[a,b]$ 上带权 $\\rho(x)$ 的 $l$ 次正交多项式，$p_k(x)$ 为任意 $k$ 次代数多项式，证明：$(p_k,g_l)=0$，$k<l$。",
+  "hints": [
+   "把 $p_k$ 按正交多项式系 $\\{g_0,\\dots,g_k\\}$ 展开。"
+  ],
+  "steps": [
+   {
+    "text": "$p_k\\in P_k$，可表示为 $p_k(x)=\\sum_{i=0}^{k}a_i g_i(x)$。",
+    "points": 10
+   },
+   {
+    "text": "当 $l>k$ 时，每个 $g_i$ 与 $g_l$ 正交，故 $(p_k,g_l)=\\sum_{i=0}^{k}a_i(g_i,g_l)=0$。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：因 $g_0,\\dots,g_k$ 构成 $P_k$ 的一组基，故 $p_k(x)=\\sum_{i=0}^{k}a_i g_i(x)$。当 $k<l$ 时，$g_l$ 与所有次数小于 $l$ 的多项式正交，故 $(g_i,g_l)=0$（$i=0,\\dots,k$）。于是 $(p_k,g_l)=\\sum_{i=0}^{k}a_i(g_i,g_l)=0$。"
+ },
+ {
+  "num": "3.15",
+  "sec": "习题3",
+  "difficulty": 3,
+  "question": "设 $\\rho(x)=1$，试证 Legendre 多项式 $\\{l_i(x)\\}_{0}^{n}$ $$l_k(x)=\\frac{1}{2^k k!}\\sqrt{\\frac{2k+1}{2}}\\frac{\\mathrm{d}^k}{\\mathrm{d}x^k}[(x^2-1)^k],\\quad k=0,1,\\dots,n$$ 为 $[-1,1]$ 上 $P_n$ 的正规正交基。",
+  "hints": [
+   "先证标准 Legendre 多项式的正交性（分部积分），再计算其模方 $2/(2k+1)$。"
+  ],
+  "steps": [
+   {
+    "text": "记 $P_k(x)=\\frac{1}{2^k k!}\\frac{\\mathrm{d}^k}{\\mathrm{d}x^k}[(x^2-1)^k]$，则 $l_k=\\sqrt{\\frac{2k+1}{2}}P_k$，且 $P_k$ 为 $k$ 次多项式，故 $\\{l_0,\\dots,l_n\\}$ 生成 $P_n$。",
+    "points": 5
+   },
+   {
+    "text": "当 $k<l$ 时，对 $\\int_{-1}^1P_kP_l\\mathrm{d}x$ 分部积分 $l$ 次，边界项因 $(x^2-1)^l$ 在 $\\pm1$ 有 $l$ 重零点而消失，且 $\\mathrm{d}^lP_k=0$，故正交。",
+    "points": 7
+   },
+   {
+    "text": "计算模方：$\\int_{-1}^1P_k^2\\mathrm{d}x=\\frac{1}{2^{2k}(k!)^2}\\int_{-1}^1(\\mathrm{d}^k[(x^2-1)^k])^2\\mathrm{d}x=\\frac{2}{2k+1}$。",
+    "points": 4
+   },
+   {
+    "text": "乘以归一化因子 $\\sqrt{\\frac{2k+1}{2}}$ 后，$\\int_{-1}^1l_kl_l\\mathrm{d}x=\\delta_{kl}$，故 $\\{l_k\\}_{0}^{n}$ 为正规正交基。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：令 $P_k(x)=\\frac{1}{2^k k!}\\frac{\\mathrm{d}^k}{\\mathrm{d}x^k}[(x^2-1)^k]$，则 $l_k(x)=\\sqrt{\\frac{2k+1}{2}}P_k(x)$，且 $P_k$ 是首项系数为 $\\frac{(2k)!}{2^k k!}$ 的 $k$ 次多项式，故 $\\{l_0,\\dots,l_n\\}$ 线性无关并张成 $P_n$。当 $k<l$ 时，分部积分 $l$ 次得 $\\int_{-1}^1P_kP_l\\mathrm{d}x=C_kC_l(-1)^l\\int_{-1}^1P_k\\frac{\\mathrm{d}^l}{\\mathrm{d}x^l}[(x^2-1)^l]\\mathrm{d}x$，边界项因 $(x^2-1)^l$ 在 $\\pm1$ 有 $l$ 重零点而全为零；又 $\\deg P_k=k<l$，故 $\\mathrm{d}^lP_k=0$，从而积分为 $0$。再计算模方：$\\int_{-1}^1P_k^2\\mathrm{d}x=\\frac{1}{2^{2k}(k!)^2}\\int_{-1}^1\\left(\\frac{\\mathrm{d}^k}{\\mathrm{d}x^k}[(x^2-1)^k]\\right)^2\\mathrm{d}x$。分部积分 $k$ 次并利用 $\\frac{\\mathrm{d}^{2k}}{\\mathrm{d}x^{2k}}[(x^2-1)^k]=(2k)!$，可得 $\\int_{-1}^1P_k^2\\mathrm{d}x=\\frac{2}{2k+1}$。因此 $\\int_{-1}^1l_kl_m\\mathrm{d}x=\\delta_{km}$，即 $\\{l_k\\}_{0}^{n}$ 为 $[-1,1]$ 上 $P_n$ 的正规正交基。"
+ },
+ {
+  "num": "3.16",
+  "sec": "习题3",
+  "difficulty": 3,
+  "question": "设 $\\{g_l(x)\\}_{l=0}^{n}$ 为带权正交多项式系，证明：对 $l\\geqslant1$，多项式 $g_{l}(x)$ 和 $g_{l+1}(x)$ 的零点必交错。",
+  "hints": [
+   "用正交多项式的三项递推关系和零点交错归纳法。"
+  ],
+  "steps": [
+   {
+    "text": "正交多项式系满足三项递推 $xg_l=\\alpha_l g_{l+1}+\\beta_l g_l+\\gamma_l g_{l-1}$，其中 $\\alpha_l,\\gamma_l>0$；且 $g_l$ 有 $l$ 个互异单零点位于 $(a,b)$。",
+    "points": 5
+   },
+   {
+    "text": "在 $g_l$ 的零点 $x_i$ 处，由递推式得 $g_{l+1}(x_i)=-\\frac{\\gamma_l}{\\alpha_l}g_{l-1}(x_i)$。",
+    "points": 5
+   },
+   {
+    "text": "归纳假设 $g_{l-1}$ 与 $g_l$ 零点交错，则 $g_{l-1}(x_i)$ 的符号随 $i$ 交替，从而 $g_{l+1}(x_i)$ 的符号交替，故每个 $(x_i,x_{i+1})$ 内有一个 $g_{l+1}$ 的零点。",
+    "points": 5
+   },
+   {
+    "text": "比较端点与最外侧零点的符号，得 $(a,x_1)$ 与 $(x_l,b)$ 各有一个零点；连同中间的共 $l+1$ 个，故 $g_l$ 与 $g_{l+1}$ 的零点严格交错。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：带权正交多项式系满足三项递推 $xg_l(x)=\\alpha_l g_{l+1}(x)+\\beta_l g_l(x)+\\gamma_l g_{l-1}(x)$，其中 $\\alpha_l>0,\\gamma_l>0$。由正交性可知每个 $g_l$ 在 $(a,b)$ 内有 $l$ 个互异单零点，记为 $x_1<\\cdots<x_l$。对 $l=1$，$g_1$ 有一个零点 $x_1$，由递推式 $g_2(x_1)=-\\frac{\\gamma_1}{\\alpha_1}g_0(x_1)$，结合 $g_2$ 在两端符号相反，可知 $g_2$ 的两个零点分别在 $x_1$ 两侧，结论成立。设 $g_{l-1}$ 与 $g_l$ 零点交错。由 $g_{l+1}(x_i)=-\\frac{\\gamma_l}{\\alpha_l}g_{l-1}(x_i)$ 及归纳假设，$g_{l-1}(x_i)$ 的符号随 $i$ 交替，故 $g_{l+1}(x_i)$ 的符号也交替，于是在每个 $(x_i,x_{i+1})$ 内至少有一个 $g_{l+1}$ 的零点。再由端点与最外侧零点的符号比较，$(a,x_1)$ 和 $(x_l,b)$ 内也各有一个零点。这样共得到 $l+1$ 个互异零点，恰好是 $g_{l+1}$ 的全部零点，因此 $g_l$ 与 $g_{l+1}$ 的零点严格交错。"
+ }
+]

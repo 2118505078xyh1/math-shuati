@@ -1,0 +1,481 @@
+[
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明圆柱螺线 $x=a\\cos t,\\ y=a\\sin t,\\ z=bt$ 的主法线和 $z$ 轴垂直相交。",
+  "hints": [
+   "先求单位切向量，再由切向量关于弧长的导数确定主法线方向。",
+   "证明主法线与 $z$ 轴有交点，并检查二者方向互相垂直。"
+  ],
+  "steps": [
+   {
+    "text": "$r'=(-a\\sin t,a\\cos t,b)$，$|r'|=c=\\sqrt{a^2+b^2}$，故 $\\alpha=\\frac1c(-a\\sin t,a\\cos t,b)$。",
+    "points": 6
+   },
+   {
+    "text": "由 $\\alpha'=\\frac{a}{c^2}(-\\cos t,-\\sin t,0)$ 得主法线方向 $\\beta=(-\\cos t,-\\sin t,0)$。",
+    "points": 7
+   },
+   {
+    "text": "主法线为 $r+\\lambda\\beta$；令 $x=y=0$ 得 $\\lambda=a$，交点 $(0,0,bt)$ 在 $z$ 轴上，且 $\\beta\\cdot(0,0,1)=0$。",
+    "points": 7
+   }
+  ],
+  "answer": "设 $c=\\sqrt{a^2+b^2}$。\\n$r'=(-a\\sin t,a\\cos t,b)$，$|r'|=c$，单位切向量 $\\alpha=\\frac1c(-a\\sin t,a\\cos t,b)$。于是\\n$$\\alpha'=\\frac1c(-a\\cos t,-a\\sin t,0)=\\frac{a}{c^2}(-\\cos t,-\\sin t,0),$$\\n故主法线方向可取为 $\\beta=(-\\cos t,-\\sin t,0)$。主法线方程为 $X=r(t)+\\lambda\\beta$。令其 $x=y=0$，得 $\\lambda=a$，交点为 $(0,0,bt)$，它在 $z$ 轴上；又 $\\beta\\cdot(0,0,1)=0$，故主法线与 $z$ 轴垂直。因此主法线与 $z$ 轴垂直相交。"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 3,
+  "question": "在曲线 $x=\\cos\\alpha\\cos t,\\ y=\\cos\\alpha\\sin t,\\ z=t\\sin\\alpha$ 的副法线的正向取单位长，求其端点组成的新曲线的密切平面。",
+  "hints": [
+   "令 $a=\\cos\\alpha,\\ b=\\sin\\alpha$，先求原曲线的副法向量。",
+   "新曲线为 $R=r+\\gamma$，用 $R'$ 与 $R''$ 求密切平面的法向量。"
+  ],
+  "steps": [
+   {
+    "text": "令 $a=\\cos\\alpha,\\ b=\\sin\\alpha$，则原曲线 $r=(a\\cos t,a\\sin t,bt)$ 的副法向量 $\\gamma=(b\\sin t,-b\\cos t,a)$。",
+    "points": 7
+   },
+   {
+    "text": "新曲线 $R=r+\\gamma=(a\\cos t+b\\sin t,a\\sin t-b\\cos t,bt+a)$，且 $R'\\times R''=(b(a\\sin t-b\\cos t),-b(a\\cos t+b\\sin t),1)$。",
+    "points": 7
+   },
+   {
+    "text": "密切平面法向量为 $R'\\times R''$，过点 $R(t)$，故平面为 $b(a\\sin t-b\\cos t)X-b(a\\cos t+b\\sin t)Y+Z=bt+a$。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $a=\\cos\\alpha,\\ b=\\sin\\alpha$，则 $a^2+b^2=1$，原曲线为 $r=(a\\cos t,a\\sin t,bt)$，其副法向量可取\\n$$\\gamma=(b\\sin t,-b\\cos t,a).$$\\n端点新曲线为\\n$$R=r+\\gamma=(a\\cos t+b\\sin t,\\ a\\sin t-b\\cos t,\\ bt+a).$$\\n计算得\\n$$R'=(-a\\sin t+b\\cos t,\\ a\\cos t+b\\sin t,\\ b),$$\\n$$R''=(-a\\cos t-b\\sin t,\\ -a\\sin t+b\\cos t,\\ 0),$$\\n$$R'\\times R''=(b(a\\sin t-b\\cos t),\\ -b(a\\cos t+b\\sin t),\\ 1).$$\\n故在参数 $t$ 对应点，新曲线的密切平面为\\n$$b(a\\sin t-b\\cos t)X-b(a\\cos t+b\\sin t)Y+Z=bt+a.$$\\n其中 $a=\\cos\\alpha,\\ b=\\sin\\alpha$。"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明球面曲线的法平面通过球的中心。",
+  "hints": [
+   "写出球面曲线的位置向量，利用到球心距离为常数求导。",
+   "说明切向量与半径向量垂直，从而半径向量落在法平面内。"
+  ],
+  "steps": [
+   {
+    "text": "设球心为 $O$，曲线上点为 $r(s)$，则 $|r(s)-O|=R$ 为常数，故 $(r(s)-O)\\cdot r'(s)=0$。",
+    "points": 8
+   },
+   {
+    "text": "法平面在 $r(s)$ 处且垂直于切向量 $r'(s)$，而半径向量 $r(s)-O$ 恰好垂直于 $r'(s)$。",
+    "points": 6
+   },
+   {
+    "text": "因此 $O$ 在该法平面内，即球面曲线的法平面通过球心。",
+    "points": 6
+   }
+  ],
+  "answer": "设球面中心为 $O$，曲线上点为 $r(s)$，球半径为 $R$，则\\n$$|r(s)-O|=R.$$\\n对 $s$ 求导得\\n$$(r(s)-O)\\cdot r'(s)=0.$$\\n所以半径向量 $r(s)-O$ 与切向量 $r'(s)$ 垂直。曲线在 $r(s)$ 处的法平面是过 $r(s)$ 且垂直于切向量的平面，因此向量 $r(s)-O$ 在该法平面内，端点 $O$ 也在该平面内。故球面曲线的法平面通过球心。"
+ },
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明过原点平行于圆柱螺线 $r=\\{a\\cos t,a\\sin t,bt\\}$ 的副法线的直线轨迹是锥面 $a^2(x^2+y^2)=b^2z^2$。",
+  "hints": [
+   "先求圆柱螺线的副法向量。",
+   "过原点的直线可写成 $\\lambda\\gamma(t)$，再消去参数 $t,\\lambda$。"
+  ],
+  "steps": [
+   {
+    "text": "$r'=(-a\\sin t,a\\cos t,b)$，$r''=(-a\\cos t,-a\\sin t,0)$，故 $r'\\times r''=a(b\\sin t,-b\\cos t,a)$。",
+    "points": 6
+   },
+   {
+    "text": "副法线方向可取 $\\gamma=(b\\sin t,-b\\cos t,a)$，过原点的平行直线为 $(x,y,z)=\\lambda(b\\sin t,-b\\cos t,a)$。",
+    "points": 7
+   },
+   {
+    "text": "由 $x^2+y^2=\\lambda^2b^2$、$z^2=\\lambda^2a^2$ 消去 $\\lambda$，得 $a^2(x^2+y^2)=b^2z^2$。",
+    "points": 7
+   }
+  ],
+  "answer": "圆柱螺线的导数为\\n$$r'=(-a\\sin t,a\\cos t,b),\\qquad r''=(-a\\cos t,-a\\sin t,0).$$\\n因此副法线方向为\\n$$\\gamma=(b\\sin t,-b\\cos t,a).$$\\n过原点且平行于该副法线的直线为\\n$$(x,y,z)=\\lambda(b\\sin t,-b\\cos t,a).$$\\n于是\\n$$x^2+y^2=\\lambda^2b^2,\\qquad z^2=\\lambda^2a^2.$$\\n消去 $\\lambda$ 得\\n$$a^2(x^2+y^2)=b^2z^2.$$\\n故这些直线构成题中所给锥面。"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求以下曲线的曲率和挠率：\\n(1) $r=\\{a\\cosh t,a\\sinh t,at\\}$；\\n(2) $r=\\{a(3t-t^3),3at^2,a(3t+t^3)\\}$（$a>0$）。",
+  "hints": [
+   "使用 $k=\\frac{|r'\\times r''|}{|r'|^3}$，$\\tau=\\frac{(r',r'',r''')}{|r'\\times r''|^2}$。",
+   "先提出公因子化简，尤其第 (2) 题中 $1+t^2$ 会反复出现。"
+  ],
+  "steps": [
+   {
+    "text": "对 (1) 求导：$r'=a(\\sinh t,\\cosh t,1)$，$r''=a(\\cosh t,\\sinh t,0)$，$r'''=a(\\sinh t,\\cosh t,0)$。",
+    "points": 5
+   },
+   {
+    "text": "得 $|r'\\times r''|=\\sqrt2a^2\\cosh t$，$(r',r'',r''')=a^3$，故 $k=\\tau=\\frac{1}{2a\\cosh^2 t}$。",
+    "points": 5
+   },
+   {
+    "text": "对 (2) 令 $p=(1-t^2,2t,1+t^2)$，则 $r'=3ap$，$r''=6a(-t,1,t)$，$r'''=6a(-1,0,1)$。",
+    "points": 5
+   },
+   {
+    "text": "算得 $|r'|=3\\sqrt2a(1+t^2)$，$|r'\\times r''|=18\\sqrt2a^2(1+t^2)$，$(r',r'',r''')=216a^3$，故 $k=\\tau=\\frac{1}{3a(1+t^2)^2}$。",
+    "points": 5
+   }
+  ],
+  "answer": "(1) $r'=a(\\sinh t,\\cosh t,1)$，$r''=a(\\cosh t,\\sinh t,0)$，$r'''=a(\\sinh t,\\cosh t,0)$。于是\\n$$|r'\\times r''|=\\sqrt2a^2\\cosh t,\\qquad (r',r'',r''')=a^3,$$\\n故\\n$$k=\\frac{|r'\\times r''|}{|r'|^3}=\\frac{1}{2a\\cosh^2 t},\\qquad \\tau=\\frac{(r',r'',r''')}{|r'\\times r''|^2}=\\frac{1}{2a\\cosh^2 t}.$$\\n\\n(2) 令 $p=(1-t^2,2t,1+t^2)$，则\\n$$r'=3ap,\\quad r''=6a(-t,1,t),\\quad r'''=6a(-1,0,1).$$\\n算得\\n$$|r'|=3\\sqrt2a(1+t^2),\\quad |r'\\times r''|=18\\sqrt2a^2(1+t^2),\\quad (r',r'',r''')=216a^3.$$\\n因此\\n$$k=\\frac{1}{3a(1+t^2)^2},\\qquad \\tau=\\frac{1}{3a(1+t^2)^2}.$$"
+ },
+ {
+  "num": "8",
+  "sec": "",
+  "difficulty": 3,
+  "question": "已知曲线 $r=\\{\\cos^3t,\\sin^3t,\\cos2t\\}$，求：\\n(1) 基本向量 $\\alpha,\\beta,\\gamma$；\\n(2) 曲率和挠率；\\n(3) 验证伏雷内公式。",
+  "hints": [
+   "先计算 $r'$，它可提出因子 $5\\sin t\\cos t$，据此归一化得到 $\\alpha$。",
+   "用 $\\alpha'$ 求 $\\beta$，再用 $\\gamma=\\alpha\\times\\beta$；最后按弧长参数求导验证伏雷内公式。"
+  ],
+  "steps": [
+   {
+    "text": "令 $c=\\cos t,s=\\sin t,\\varepsilon=\\operatorname{sgn}(sc)$，则 $\\alpha=\\varepsilon(-\\frac{3c}{5},\\frac{3s}{5},-\\frac45)$，$\\beta=\\varepsilon(s,c,0)$，$\\gamma=(\\frac{4c}{5},-\\frac{4s}{5},-\\frac35)$。",
+    "points": 7
+   },
+   {
+    "text": "由 $|r'|=5|sc|$ 得 $k=\\frac{3}{25|sc|}$；再由 $\\gamma_s=-\\tau\\beta$ 得 $\\tau=\\frac{4}{25sc}$。",
+    "points": 7
+   },
+   {
+    "text": "在 $sc>0$ 时验证：$\\alpha_s=\\frac1{5sc}\\alpha'=k\\beta$，$\\beta_s=\\frac1{5sc}\\beta'=-k\\alpha+\\tau\\gamma$，$\\gamma_s=\\frac1{5sc}\\gamma'=-\\tau\\beta$。",
+    "points": 6
+   }
+  ],
+  "answer": "令 $c=\\cos t,\\ s=\\sin t,\\ \\varepsilon=\\operatorname{sgn}(sc)$。可取基本向量为\\n$$\\alpha=\\varepsilon\\left(-\\frac{3c}{5},\\frac{3s}{5},-\\frac45\\right),\\qquad \\beta=\\varepsilon(s,c,0),\\qquad \\gamma=\\left(\\frac{4c}{5},-\\frac{4s}{5},-\\frac35\\right).$$\\n其中当 $sc>0$ 时可取 $\\varepsilon=1$。曲率和挠率分别为\\n$$k=\\frac{3}{25|sc|},\\qquad \\tau=\\frac{4}{25sc}.$$\\n\\n验证伏雷内公式（以 $sc>0$ 为例，$ds/dt=5sc$）：\\n$$\\alpha_s=\\frac1{5sc}\\left(\\frac{3s}{5},\\frac{3c}{5},0\\right)=\\frac{3}{25sc}(s,c,0)=k\\beta,$$\\n$$\\beta_s=\\frac1{5sc}(c,-s,0)=\\left(\\frac1{5s},-\\frac1{5c},0\\right)=-k\\alpha+\\tau\\gamma,$$\\n$$\\gamma_s=\\frac1{5sc}\\left(-\\frac{4s}{5},-\\frac{4c}{5},0\\right)=-\\frac{4}{25sc}(s,c,0)=-\\tau\\beta.$$\\n当 $sc<0$ 时 $\\alpha,\\beta$ 同时变号，公式同样成立。"
+ },
+ {
+  "num": "9",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明如果曲线的所有切线都经过一个定点，则此曲线是直线。",
+  "hints": [
+   "把定点到曲线上点的向量写成切向量的数量倍。",
+   "对关系式求导，利用伏雷内公式推出曲率恒为零。"
+  ],
+  "steps": [
+   {
+    "text": "设曲线以弧长 $s$ 为参数，切向量为 $\\alpha$，定点为 $P$。条件给出 $P-r(s)=\\lambda(s)\\alpha(s)$。",
+    "points": 7
+   },
+   {
+    "text": "求导得 $-\\alpha=\\lambda'\\alpha+\\lambda k\\beta$，与 $\\beta$ 作内积得 $\\lambda k=0$。",
+    "points": 7
+   },
+   {
+    "text": "若在某一区间 $k\\neq0$，则 $\\lambda=0$，即 $P=r(s)$，与其为定点的非退化情形矛盾；故 $k\\equiv0$，曲线为直线。",
+    "points": 6
+   }
+  ],
+  "answer": "设曲线为 $r=r(s)$（$s$ 为弧长），切向量为 $\\alpha$，曲率为 $k$，主法向量为 $\\beta$。若所有切线都过定点 $P$，则存在数量函数 $\\lambda(s)$ 使\\n$$P-r(s)=\\lambda(s)\\alpha(s).$$\\n两边对 $s$ 求导，得\\n$$-\\alpha=\\lambda'\\alpha+\\lambda k\\beta.$$\\n与 $\\beta$ 作内积，利用 $\\alpha\\cdot\\beta=0$，得\\n$$\\lambda(s)k(s)=0.$$\\n若某区间内 $k\\neq0$，则 $\\lambda=0$，从而 $P=r(s)$ 在该区间上恒成立，这与定点 $P$ 固定而曲线非退化矛盾。因此只能有 $k\\equiv0$。曲率恒为零的曲线切向量为常向量，故曲线是直线。"
+ },
+ {
+  "num": "10",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明如果曲线的所有密切平面都经过一个定点，则此曲线是平面曲线。",
+  "hints": [
+   "密切平面的法向量是副法向量 $\\gamma$。",
+   "对“定点在密切平面内”的条件求导，并结合上一题排除直线情形。"
+  ],
+  "steps": [
+   {
+    "text": "设定点为 $P$，密切平面法向量为 $\\gamma$，则条件为 $(P-r(s))\\cdot\\gamma(s)=0$。",
+    "points": 7
+   },
+   {
+    "text": "对 $s$ 求导，利用 $r'=\\alpha$、$\\alpha\\cdot\\gamma=0$、$\\gamma'=-\\tau\\beta$，得 $\\tau(s)(P-r(s))\\cdot\\beta(s)=0$。",
+    "points": 7
+   },
+   {
+    "text": "若 $\\tau$ 不恒为零，在 $\\tau\\neq0$ 的区间上 $P-r$ 同时垂直于 $\\beta,\\gamma$，故平行于 $\\alpha$；由上一题曲线为直线，从而 $\\tau=0$，矛盾。因此 $\\tau\\equiv0$，曲线为平面曲线。",
+    "points": 6
+   }
+  ],
+  "answer": "设曲线为 $r=r(s)$，伏雷内标架为 $\\{\\alpha,\\beta,\\gamma\\}$，曲率、挠率为 $k,\\tau$。所有密切平面过定点 $P$ 等价于\\n$$(P-r(s))\\cdot\\gamma(s)=0.$$\\n求导得\\n$$-\\alpha\\cdot\\gamma+(P-r)\\cdot\\gamma'=0.$$\\n因 $\\alpha\\cdot\\gamma=0$，且 $\\gamma'=-\\tau\\beta$，故\\n$$\\tau(s)\\,(P-r(s))\\cdot\\beta(s)=0.$$\\n若 $\\tau$ 在某个区间内不恒为零，则在该区间上 $(P-r)\\cdot\\beta=0$；又 $(P-r)\\cdot\\gamma=0$，所以 $P-r$ 平行于 $\\alpha$，即所有切线都过 $P$。由上一题，曲线为直线，此时 $\\tau=0$，与假设矛盾。因此只能有 $\\tau\\equiv0$，即曲线为平面曲线。"
+ },
+ {
+  "num": "11",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明如果一条曲线的所有法平面包含常向量 $e$，那么此曲线是直线或平面曲线。",
+  "hints": [
+   "法平面垂直于切向量，故 $e\\cdot\\alpha=0$。",
+   "求导得到 $k(e\\cdot\\beta)=0$，再分 $k\\equiv0$ 与 $k\\not\\equiv0$ 讨论。"
+  ],
+  "steps": [
+   {
+    "text": "法平面包含 $e$ 等价于 $e\\cdot\\alpha=0$。对弧长 $s$ 求导得 $k(e\\cdot\\beta)=0$。",
+    "points": 7
+   },
+   {
+    "text": "若 $k\\equiv0$，则曲线为直线。若在某区间 $k\\neq0$，则 $e\\cdot\\beta=0$，结合 $e\\cdot\\alpha=0$ 知 $e$ 平行于 $\\gamma$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $\\gamma$ 为常向量，$\\gamma'=-\\tau\\beta=0$，故 $\\tau=0$，曲线为平面曲线。由连续性，非直线情形整体为平面曲线。",
+    "points": 6
+   }
+  ],
+  "answer": "设曲线以弧长 $s$ 为参数，切向量为 $\\alpha$，主法向量为 $\\beta$，副法向量为 $\\gamma$，曲率、挠率为 $k,\\tau$。法平面包含常向量 $e$ 等价于\\n$$e\\cdot\\alpha=0.$$\\n求导，利用 $\\alpha'=k\\beta$，得\\n$$k\\,(e\\cdot\\beta)=0.$$\\n若 $k\\equiv0$，则曲线是直线。\\n若 $k$ 不恒为零，则在 $k\\neq0$ 的区间上 $e\\cdot\\beta=0$。又 $e\\cdot\\alpha=0$，故 $e$ 平行于副法向量 $\\gamma$。由于 $e$ 为常向量，$\\gamma$ 在该区间为常向量，于是\\n$$\\gamma'=-\\tau\\beta=0,$$\\n从而 $\\tau=0$，曲线为平面曲线。由连续性可知非直线情形整体为平面曲线。"
+ },
+ {
+  "num": "12",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明曲率为常数的空间曲线的曲率中心的轨迹仍是曲率等于常数的曲线。",
+  "hints": [
+   "曲率中心为 $\\rho=r+\\frac1k\\beta$。",
+   "利用伏雷内公式求 $\\rho'$ 与 $\\rho''$，再代曲率公式。"
+  ],
+  "steps": [
+   {
+    "text": "设曲线 $r(s)$ 的曲率 $k$ 为常数，曲率中心 $\\rho=r+\\frac1k\\beta$。由伏雷内公式 $\\beta'=-k\\alpha+\\tau\\gamma$，得 $\\rho'=\\frac{\\tau}{k}\\gamma$。",
+    "points": 6
+   },
+   {
+    "text": "再求导得 $\\rho''=\\frac{\\tau'}{k}\\gamma-\\frac{\\tau^2}{k}\\beta$，故 $|\\rho'\\times\\rho''|=\\frac{|\\tau|^3}{k^2}$，$|\\rho'|^3=\\frac{|\\tau|^3}{k^3}$。",
+    "points": 7
+   },
+   {
+    "text": "所以轨迹曲线的曲率 $k_\\rho=\\frac{|\\rho'\\times\\rho''|}{|\\rho'|^3}=k$，仍为常数。",
+    "points": 7
+   }
+  ],
+  "answer": "设原曲线 $r=r(s)$ 的曲率为常数 $k>0$，其曲率中心为\\n$$\\rho(s)=r(s)+\\frac1k\\beta(s).$$\\n由伏雷内公式 $\\beta'=-k\\alpha+\\tau\\gamma$，得\\n$$\\rho'=\\alpha+\\frac1k(-k\\alpha+\\tau\\gamma)=\\frac{\\tau}{k}\\gamma.$$\\n再求导：\\n$$\\rho''=\\frac{\\tau'}{k}\\gamma+\\frac{\\tau}{k}(-\\tau\\beta)=\\frac{\\tau'}{k}\\gamma-\\frac{\\tau^2}{k}\\beta.$$\\n于是\\n$$\\rho'\\times\\rho''=\\frac{\\tau^3}{k^2}\\alpha,\\qquad |\\rho'\\times\\rho''|=\\frac{|\\tau|^3}{k^2},\\qquad |\\rho'|^3=\\frac{|\\tau|^3}{k^3}.$$\\n故轨迹曲线的曲率为\\n$$k_\\rho=\\frac{|\\rho'\\times\\rho''|}{|\\rho'|^3}=k,$$\\n即曲率中心的轨迹仍为曲率等于常数的曲线。"
+ },
+ {
+  "num": "13",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明曲线 $x=1+3t+2t^2,\\ y=2-2t+5t^2,\\ z=1-t^2$ 为平面曲线，并求出它所在的平面方程。",
+  "hints": [
+   "设平面方程为 $Ax+By+Cz+D=0$，代入参数式后比较 $1,t,t^2$ 的系数。",
+   "得到关于 $A,B,C,D$ 的齐次方程组，取一组非零解。"
+  ],
+  "steps": [
+   {
+    "text": "将 $x,y,z$ 代入 $Ax+By+Cz+D=0$，比较 $1,t,t^2$ 的系数，得 $A+2B+C+D=0$，$3A-2B=0$，$2A+5B-C=0$。",
+    "points": 5
+   },
+   {
+    "text": "由 $3A-2B=0$ 得 $B=\\frac32A$，由 $2A+5B-C=0$ 得 $C=\\frac{19}{2}A$，再得 $D=-\\frac{27}{2}A$。",
+    "points": 8
+   },
+   {
+    "text": "取 $A=2$，得平面 $2x+3y+19z-27=0$。曲线上所有点均满足此方程，故曲线为平面曲线。",
+    "points": 7
+   }
+  ],
+  "answer": "设曲线所在平面为\\n$$Ax+By+Cz+D=0.$$\\n代入\\n$$x=1+3t+2t^2,\\quad y=2-2t+5t^2,\\quad z=1-t^2,$$\\n得\\n$$(A+2B+C+D)+(3A-2B)t+(2A+5B-C)t^2=0.$$\\n要对所有 $t$ 成立，需\\n$$A+2B+C+D=0,\\qquad 3A-2B=0,\\qquad 2A+5B-C=0.$$\\n解得可取\\n$$A=2,\\quad B=3,\\quad C=19,\\quad D=-27.$$\\n故曲线在平面\\n$$2x+3y+19z-27=0$$\\n上，因此为平面曲线。"
+ },
+ {
+  "num": "14",
+  "sec": "",
+  "difficulty": 2,
+  "question": "若在两条曲线 $\\Gamma,\\bar{\\Gamma}$ 的点之间建立了一一对应关系，使它们在对应点的主法线总是互相平行。证明它们在对应点的切线成固定角。",
+  "hints": [
+   "用共同参数 $t$ 表示两条曲线，切向量记为 $\\alpha,\\bar{\\alpha}$。",
+   "证明 $(\\alpha\\cdot\\bar{\\alpha})'=0$，即可得夹角为常数。"
+  ],
+  "steps": [
+   {
+    "text": "设对应参数为 $t$，两条曲线的单位切向量为 $\\alpha,\\bar{\\alpha}$，主法线方向为 $\\beta,\\bar{\\beta}$，且 $\\beta\\parallel\\bar{\\beta}$。",
+    "points": 7
+   },
+   {
+    "text": "因为 $\\alpha'$ 平行于 $\\beta$，$\\bar{\\alpha}'$ 平行于 $\\bar{\\beta}$，故 $\\alpha'\\parallel\\bar{\\alpha}'$，且它们都垂直于 $\\beta$ 方向的法线。",
+    "points": 7
+   },
+   {
+    "text": "于是 $(\\alpha\\cdot\\bar{\\alpha})'=\\alpha'\\cdot\\bar{\\alpha}+\\alpha\\cdot\\bar{\\alpha}'=0$，故 $\\alpha\\cdot\\bar{\\alpha}$ 为常数，两切线夹角固定。",
+    "points": 6
+   }
+  ],
+  "answer": "用同一参数 $t$ 表示两条曲线，单位切向量分别记为 $\\alpha,\\bar{\\alpha}$，主法线方向记为 $\\beta,\\bar{\\beta}$。已知 $\\beta\\parallel\\bar{\\beta}$。\\n由于 $\\alpha'$ 平行于 $\\beta$，$\\bar{\\alpha}'$ 平行于 $\\bar{\\beta}$，故 $\\alpha'\\parallel\\bar{\\alpha}'$。又 $\\alpha'$ 与 $\\alpha$ 垂直，$\\bar{\\alpha}'$ 与 $\\bar{\\alpha}$ 垂直，因此\\n$$\\alpha'\\cdot\\bar{\\alpha}=0,\\qquad \\alpha\\cdot\\bar{\\alpha}'=0.$$\\n于是\\n$$\\frac{d}{dt}(\\alpha\\cdot\\bar{\\alpha})=\\alpha'\\cdot\\bar{\\alpha}+\\alpha\\cdot\\bar{\\alpha}'=0.$$\\n所以 $\\alpha\\cdot\\bar{\\alpha}$ 为常数，即两条曲线在对应点的切线成固定角。"
+ },
+ {
+  "num": "15",
+  "sec": "",
+  "difficulty": 3,
+  "question": "若曲线 $\\Gamma$ 的主法线是曲线 $\\overline{\\Gamma}$ 的副法线，$\\Gamma$ 的曲率、挠率分别为 $k,\\tau$，求证 $k=\\lambda_0(k^2+\\tau^2)$，其中 $\\lambda_0$ 是常数。",
+  "hints": [
+   "把 $\\overline{\\Gamma}$ 上的点写成 $\\bar r=r+\\lambda\\beta$。",
+   "利用副法线 $\\beta$ 垂直于 $\\overline{\\Gamma}$ 的切向量，以及 $\\beta'$ 垂直于切向量，得到关于 $\\lambda$ 的关系。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\bar r=r+\\lambda(s)\\beta(s)$，且 $\\overline{\\Gamma}$ 的副法线方向为 $\\beta$。由 $\\bar r'\\cdot\\beta=0$ 得 $\\lambda'=0$，故 $\\lambda=\\lambda_0$。",
+    "points": 6
+   },
+   {
+    "text": "计算 $\\bar r'=(1-k\\lambda_0)\\alpha+\\lambda_0\\tau\\gamma$。",
+    "points": 7
+   },
+   {
+    "text": "因 $\\beta$ 为副法线，$\\beta'$ 垂直于切向量 $\\bar r'$。由 $\\beta'=-k\\alpha+\\tau\\gamma$，得 $0=\\beta'\\cdot\\bar r'=-k+\\lambda_0(k^2+\\tau^2)$，即证。",
+    "points": 7
+   }
+  ],
+  "answer": "设 $\\Gamma$ 以弧长 $s$ 为参数，伏雷内标架为 $\\{\\alpha,\\beta,\\gamma\\}$。由于 $\\Gamma$ 的主法线是 $\\overline{\\Gamma}$ 的副法线，可设 $\\overline{\\Gamma}$ 上的对应点为\\n$$\\bar r(s)=r(s)+\\lambda(s)\\beta(s),$$\\n并将 $\\overline{\\Gamma}$ 的副法线方向取为 $\\beta$。副法线垂直于切向量，故 $\\bar r'\\cdot\\beta=0$。而\\n$$\\bar r'=\\alpha+\\lambda'\\beta+\\lambda(-k\\alpha+\\tau\\gamma)=(1-k\\lambda)\\alpha+\\lambda'\\beta+\\lambda\\tau\\gamma,$$\\n于是 $\\bar r'\\cdot\\beta=\\lambda'$，从而 $\\lambda'=0$，即 $\\lambda=\\lambda_0$ 为常数。\\n此时\\n$$\\bar r'=(1-k\\lambda_0)\\alpha+\\lambda_0\\tau\\gamma.$$\\n又因 $\\beta$ 是 $\\overline{\\Gamma}$ 的副法线，$\\beta'$ 应垂直于 $\\overline{\\Gamma}$ 的切向量 $\\bar r'$。利用\\n$$\\beta'=-k\\alpha+\\tau\\gamma,$$\\n得\\n$$0=\\beta'\\cdot\\bar r'=-k(1-k\\lambda_0)+\\tau(\\lambda_0\\tau)\n=-k+\\lambda_0(k^2+\\tau^2).$$\\n故\\n$$k=\\lambda_0(k^2+\\tau^2).$$"
+ },
+ {
+  "num": "16",
+  "sec": "",
+  "difficulty": 3,
+  "question": "曲线 $r=\\left\\{a(t-\\sin t),a(1-\\cos t),4a\\cos\\frac t2\\right\\}$ 在哪些点的曲率半径最大？",
+  "hints": [
+   "先算 $r'$ 与 $r''$，用曲率半径公式 $R=\\frac{|r'|^3}{|r'\\times r''|}$。",
+   "化简后会得到 $R$ 只与 $\\sin\\frac t2$ 的绝对值有关。"
+  ],
+  "steps": [
+   {
+    "text": "求导得 $r'=2a\\sin\\frac t2(\\sin\\frac t2,\\cos\\frac t2,-1)$，故 $|r'|=2\\sqrt2a|\\sin\\frac t2|$。",
+    "points": 6
+   },
+   {
+    "text": "再算 $r''=a(\\sin t,\\cos t,-\\cos\\frac t2)$，可得 $|r'\\times r''|=2\\sqrt2a^2\\sin^2\\frac t2$，因而 $k=\\frac{1}{8a|\\sin(t/2)|}$。",
+    "points": 7
+   },
+   {
+    "text": "曲率半径 $R=\\frac1k=8a|\\sin\\frac t2|$，在 $|\\sin\\frac t2|=1$ 即 $t=(2n+1)\\pi$ 时最大，最大值为 $8a$。",
+    "points": 7
+   }
+  ],
+  "answer": "设 $a>0$。令 $s=\\sin\\frac t2$，则\\n$$r'=2as\\left(s,\\cos\\frac t2,-1\\right),\\qquad |r'|=2\\sqrt2a|s|.$$\\n又\\n$$r''=a\\left(\\sin t,\\cos t,-\\cos\\frac t2\\right),$$\\n计算得\\n$$|r'\\times r''|=2\\sqrt2a^2s^2.$$\\n故曲率为\\n$$k=\\frac{|r'\\times r''|}{|r'|^3}=\\frac{1}{8a|s|},$$\\n曲率半径为\\n$$R=\\frac1k=8a\\left|\\sin\\frac t2\\right|.$$\\n因此当 $\\left|\\sin\\frac t2\\right|=1$，即\\n$$t=(2n+1)\\pi\\quad(n\\in\\mathbb Z)$$\\n时，曲率半径最大，最大值为 $8a$。对应的点为\\n$$\\left(a(2n+1)\\pi,\\ 2a,\\ 0\\right).$$"
+ },
+ {
+  "num": "17",
+  "sec": "",
+  "difficulty": 3,
+  "question": "已知曲线 $(C)\\in C^3:r=r(s)$ 上一点 $r(s_0)$ 的邻近一点 $r(s_0+\\Delta s)$，求 $r(s_0+\\Delta s)$ 点到 $r(s_0)$ 点的密切平面、法平面的距离（设 $r(s_0)$ 点的曲率、挠率分别为 $k_0,\\tau_0$）。",
+  "hints": [
+   "在 $s_0$ 处建立伏雷内标架，作 $r(s_0+\\Delta s)$ 的三阶泰勒展开。",
+   "到密切平面的距离取与副法向量的内积，到法平面的距离取与切向量的内积。"
+  ],
+  "steps": [
+   {
+    "text": "取 $r(s_0)$ 处标架 $\\{\\alpha_0,\\beta_0,\\gamma_0\\}$，则 $r(s_0+\\Delta s)-r(s_0)=\\alpha_0\\Delta s+\\frac12k_0\\beta_0\\Delta s^2+\\frac16(-k_0^2\\alpha_0+k_0'\\beta_0+k_0\\tau_0\\gamma_0)\\Delta s^3+o(\\Delta s^3)$。",
+    "points": 7
+   },
+   {
+    "text": "密切平面法向量为 $\\gamma_0$，故距离为 $|(r-r(s_0))\\cdot\\gamma_0|=\\frac16|k_0\\tau_0||\\Delta s|^3+o(|\\Delta s|^3)$。",
+    "points": 7
+   },
+   {
+    "text": "法平面法向量为 $\\alpha_0$，故距离为 $|(r-r(s_0))\\cdot\\alpha_0|=\\left|\\Delta s-\\frac16k_0^2\\Delta s^3\\right|+o(|\\Delta s|^3)$，主项为 $|\\Delta s|$。",
+    "points": 6
+   }
+  ],
+  "answer": "在 $s_0$ 处取伏雷内标架 $\\{\\alpha_0,\\beta_0,\\gamma_0\\}$，其中 $\\alpha_0$ 为切向量，$\\gamma_0$ 为密切平面的法向量。三阶泰勒展开为\\n$$r(s_0+\\Delta s)-r(s_0)=\\alpha_0\\Delta s+\\frac12k_0\\beta_0\\Delta s^2\n+\\frac16(-k_0^2\\alpha_0+k_0'\\beta_0+k_0\\tau_0\\gamma_0)\\Delta s^3+o(\\Delta s^3).$$\\n到 $r(s_0)$ 处密切平面的距离为沿 $\\gamma_0$ 的分量，因此\\n$$d_1=\\left|(r(s_0+\\Delta s)-r(s_0))\\cdot\\gamma_0\\right|\n=\\frac16|k_0\\tau_0||\\Delta s|^3+o(|\\Delta s|^3).$$\\n到 $r(s_0)$ 处法平面的距离为沿 $\\alpha_0$ 的分量，因此\\n$$d_2=\\left|(r(s_0+\\Delta s)-r(s_0))\\cdot\\alpha_0\\right|\n=\\left|\\Delta s-\\frac16k_0^2\\Delta s^3\\right|+o(|\\Delta s|^3),$$\\n其主项为 $|\\Delta s|$。若取有向距离，则分别为 $\\frac16k_0\\tau_0\\Delta s^3$ 与 $\\Delta s-\\frac16k_0^2\\Delta s^3$。"
+ },
+ {
+  "num": "18",
+  "sec": "",
+  "difficulty": 2,
+  "question": "如果曲线 $\\Gamma:r=r(s)$ 为一般螺线，$\\alpha,\\beta$ 为 $\\Gamma$ 的切向量和主法向量，$R$ 为 $\\Gamma$ 的曲率半径，证明 $\\overline{\\Gamma}:\\bar r(s)=R\\alpha-\\int\\beta\\,\\mathrm{d}s$ 也是一般螺线。",
+  "hints": [
+   "先求 $\\bar r'(s)$，利用 $\\alpha'=k\\beta$ 与 $Rk=1$ 化简。",
+   "一般螺线的切向量与某固定方向成定角，比较 $\\bar r'$ 与 $\\alpha$ 的方向。"
+  ],
+  "steps": [
+   {
+    "text": "对 $\\bar r=R\\alpha-\\int\\beta\\,\\mathrm{d}s$ 求导，得 $\\bar r'=R'\\alpha+R\\alpha'-\\beta=R'\\alpha+Rk\\beta-\\beta=R'\\alpha$。",
+    "points": 6
+   },
+   {
+    "text": "在非退化区间 $R'\\neq0$，$\\overline{\\Gamma}$ 的单位切向量与 $\\alpha$ 平行（或反向）。",
+    "points": 7
+   },
+   {
+    "text": "因 $\\Gamma$ 为一般螺线，$\\alpha$ 与某固定方向成定角，故 $\\overline{\\Gamma}$ 的切向量也与该固定方向成定角，即为一般螺线。",
+    "points": 7
+   }
+  ],
+  "answer": "设 $\\Gamma$ 以弧长 $s$ 为参数，曲率为 $k$，曲率半径 $R=1/k$，且 $\\alpha'=k\\beta$。对\\n$$\\bar r(s)=R\\alpha-\\int\\beta\\,\\mathrm{d}s$$\\n求导，得\\n$$\\bar r'=R'\\alpha+R\\alpha'-\\beta\n=R'\\alpha+Rk\\beta-\\beta\n=R'\\alpha.$$\\n在非退化区间 $R'\\neq0$ 上，$\\overline{\\Gamma}$ 的切向量与 $\\alpha$ 平行（可能反向）。由于 $\\Gamma$ 是一般螺线，其切向量 $\\alpha$ 与某个固定方向成定角，所以 $\\overline{\\Gamma}$ 的切向量也与该固定方向成定角。因此 $\\overline{\\Gamma}$ 也是一般螺线。"
+ },
+ {
+  "num": "19",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明一条曲线 $r=r(s)$ 为一般螺线的充要条件是 $(r'',r^{(3)},r^{(4)})=0$。",
+  "hints": [
+   "用弧长参数下的伏雷内公式计算 $r'',r''',r^{(4)}$。",
+   "把混合积化简为与 $\\tau/k$ 的导数有关的式子。"
+  ],
+  "steps": [
+   {
+    "text": "令 $r'=\\alpha$，$r''=k\\beta$，$r'''=-k^2\\alpha+k'\\beta+k\\tau\\gamma$，再求 $r^{(4)}$。",
+    "points": 5
+   },
+   {
+    "text": "计算得 $(r'',r''',r^{(4)})=k^3(k\\tau'-k'\\tau)=k^5\\left(\\frac{\\tau}{k}\\right)'$。",
+    "points": 8
+   },
+   {
+    "text": "故混合积为零等价于 $\\left(\\frac{\\tau}{k}\\right)'=0$，即 $\\frac{\\tau}{k}$ 为常数；由兰克雷定理，这正是曲线为一般螺线的充要条件。",
+    "points": 7
+   }
+  ],
+  "answer": "设 $r=r(s)$ 以弧长 $s$ 为参数，伏雷内标架为 $\\{\\alpha,\\beta,\\gamma\\}$，曲率、挠率为 $k,\\tau$。则\\n$$r'=\\alpha,\\qquad r''=k\\beta,$$\\n$$r'''=-k^2\\alpha+k'\\beta+k\\tau\\gamma,$$\\n$$r^{(4)}=-3kk'\\alpha+(k''-k^3-k\\tau^2)\\beta+(2k'\\tau+k\\tau')\\gamma.$$\\n计算混合积得\\n$$(r'',r''',r^{(4)})=k^3(k\\tau'-k'\\tau)\n=k^5\\left(\\frac{\\tau}{k}\\right)'.$$\\n因此\\n$$(r'',r''',r^{(4)})=0\n\\iff \\left(\\frac{\\tau}{k}\\right)'=0\n\\iff \\frac{\\tau}{k}=\\text{常数}.$$\\n由兰克雷定理，一条曲线为一般螺线当且仅当其切向量与某固定方向成定角，等价于 $\\frac{\\tau}{k}$ 为常数。故题中条件正是曲线为一般螺线的充要条件。"
+ },
+ {
+  "num": "20",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明一条曲线的所有切线不可能同时都是另一条曲线的切线。",
+  "hints": [
+   "若两条曲线有同一族切线，把第二条曲线的点写成 $r+\\lambda\\alpha$。",
+   "要求该点的导数仍沿切线方向，推出 $\\lambda k=0$。"
+  ],
+  "steps": [
+   {
+    "text": "设第一条曲线为 $r=r(s)$，切向量为 $\\alpha$，曲率为 $k$。若同一直线也是第二条曲线的切线，则可写成 $\\bar r(s)=r(s)+\\lambda(s)\\alpha(s)$。",
+    "points": 7
+   },
+   {
+    "text": "因第二条曲线的切线也沿 $\\alpha$，需 $\\bar r'=(1+\\lambda')\\alpha+\\lambda k\\beta$ 与 $\\alpha$ 平行，故 $\\lambda k=0$。",
+    "points": 7
+   },
+   {
+    "text": "若原曲线非直线，则在 $k\\neq0$ 的区间上 $\\lambda=0$，即两曲线重合；若原曲线为直线，则所有切线皆为同一直线，也不能成为另一条非平凡曲线的全部切线。故不可能。",
+    "points": 6
+   }
+  ],
+  "answer": "设第一条曲线为 $r=r(s)$，$s$ 为弧长，切向量为 $\\alpha$，主法向量为 $\\beta$，曲率为 $k$。若同一族切线同时是另一条曲线的切线，则可把第二条曲线上对应点写成\\n$$\\bar r(s)=r(s)+\\lambda(s)\\alpha(s).$$\\n第二条曲线在该点的切向量应仍沿 $\\alpha$ 方向，于是\\n$$\\bar r'=\\alpha+\\lambda'\\alpha+\\lambda\\alpha'\n=(1+\\lambda')\\alpha+\\lambda k\\beta$$\\n必须与 $\\alpha$ 平行。比较 $\\beta$ 方向分量，得\\n$$\\lambda k=0.$$\\n若原曲线不是直线，则在 $k\\neq0$ 的区间上 $\\lambda=0$，从而 $\\bar r=r$，两曲线重合，不是“另一条曲线”。若原曲线是直线，则所有切线都是同一条直线，另一条曲线若以这些直线为切线也只能是这条直线的一部分，也不是真正不同的曲线。故一条曲线的所有切线不可能同时都是另一条曲线的切线。"
+ },
+ {
+  "num": "21",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设在两条曲线 $(C),(\\bar C)$ 的点之间建立了一一对应关系，使它们在对应点的切线平行。证明它们在对应点的主法线和副法线也分别平行，而且它们的挠率和曲率都成比例，因此如果 $(C)$ 是一般螺线，$(\\bar C)$ 也是一般螺线。",
+  "hints": [
+   "用共同参数 $t$ 表示两条曲线，必要时选取同向使 $\\bar\\alpha=\\alpha$。",
+   "由 $\\dot\\alpha=\\sigma k\\beta=\\bar\\sigma\\bar k\\bar\\beta$ 得到法线平行及曲率比例，再由副法线求挠率比例。"
+  ],
+  "steps": [
+   {
+    "text": "取共同参数 $t$，令 $\\sigma=ds/dt,\\bar\\sigma=d\\bar s/dt$，并取同向 $\\bar\\alpha=\\alpha$。由 $\\dot\\alpha=\\sigma k\\beta=\\bar\\sigma\\bar k\\bar\\beta$ 得 $\\bar\\beta\\parallel\\beta$，从而 $\\bar\\gamma=\\bar\\alpha\\times\\bar\\beta\\parallel\\gamma$。",
+    "points": 6
+   },
+   {
+    "text": "比较模长得 $\\bar k\\bar\\sigma=k\\sigma$，即 $\\bar k/k=\\sigma/\\bar\\sigma$。",
+    "points": 7
+   },
+   {
+    "text": "由 $\\dot\\gamma=-\\tau\\sigma\\beta$、$\\dot{\\bar\\gamma}=-\\bar\\tau\\bar\\sigma\\bar\\beta$ 且 $\\gamma\\parallel\\bar\\gamma,\\beta\\parallel\\bar\\beta$，得 $\\bar\\tau\\bar\\sigma=\\tau\\sigma$，故 $\\bar\\tau/\\tau=\\sigma/\\bar\\sigma$。于是 $\\bar\\tau/\\bar k=\\tau/k$，一般螺线性质保持。",
+    "points": 7
+   }
+  ],
+  "answer": "用同一参数 $t$ 表示两条曲线，单位切向量为 $\\alpha,\\bar\\alpha$，主法向量为 $\\beta,\\bar\\beta$，副法向量为 $\\gamma,\\bar\\gamma$。已知 $\\alpha\\parallel\\bar\\alpha$，必要时改变参数方向，可设 $\\bar\\alpha=\\alpha$。令\\n$$\\frac{ds}{dt}=\\sigma,\\qquad \\frac{d\\bar s}{dt}=\\bar\\sigma.$$\\n由伏雷内公式\\n$$\\dot\\alpha=\\sigma k\\beta,\\qquad \\dot{\\bar\\alpha}=\\bar\\sigma\\bar k\\bar\\beta.$$\\n因 $\\dot{\\bar\\alpha}=\\dot\\alpha$，故 $\\bar\\beta\\parallel\\beta$，且\\n$$\\bar k\\bar\\sigma=k\\sigma\\quad\\Longrightarrow\\quad \\frac{\\bar k}{k}=\\frac{\\sigma}{\\bar\\sigma}.$$\\n于是\\n$$\\bar\\gamma=\\bar\\alpha\\times\\bar\\beta\\parallel\\alpha\\times\\beta=\\gamma,$$\\n故副法线也平行。再对 $\\gamma$ 求导：\\n$$\\dot\\gamma=-\\tau\\sigma\\beta,\\qquad \\dot{\\bar\\gamma}=-\\bar\\tau\\bar\\sigma\\bar\\beta.$$\\n由 $\\gamma\\parallel\\bar\\gamma$、$\\beta\\parallel\\bar\\beta$ 得\\n$$\\bar\\tau\\bar\\sigma=\\tau\\sigma\\quad\\Longrightarrow\\quad \\frac{\\bar\\tau}{\\tau}=\\frac{\\sigma}{\\bar\\sigma}.$$\\n因此\\n$$\\frac{\\bar k}{k}=\\frac{\\bar\\tau}{\\tau}=\\frac{\\sigma}{\\bar\\sigma},$$\\n即两条曲线的曲率、挠率以同一因子成比例。若 $(C)$ 为一般螺线，则 $\\tau/k$ 为常数，于是\\n$$\\frac{\\bar\\tau}{\\bar k}=\\frac{\\bar\\tau}{\\tau}\\cdot\\frac{k}{\\bar k}\\cdot\\frac{\\tau}{k}=\\frac{\\tau}{k}$$\\n也为常数，所以 $(\\bar C)$ 也是一般螺线。"
+ }
+]

@@ -1,0 +1,451 @@
+[
+ {
+  "num": "1",
+  "sec": "§3.4 交换环",
+  "difficulty": 2,
+  "question": "设整环 $R$ 的特征为素数 $p$，证明：1) 对任意 $a,b\\in R$，有 $(a+b)^{p^n}=a^{p^n}+b^{p^n}$；2) $\\phi:R\\to R,\\ a\\mapsto a^p$ 是环同态，称为 Frobenius 同态。",
+  "hints": [
+   "利用特征 $p$ 下二项式系数 $\\binom{p}{k}$ 被 $p$ 整除，先证 $n=1$ 再归纳。",
+   "第 2) 只需用第 1) 的加法性和交换性验证乘法。"
+  ],
+  "steps": [
+   {
+    "text": "在特征 $p$ 下，$(a+b)^p=\\sum_{k=0}^{p}\\binom pk a^k b^{p-k}=a^p+b^p$，因为 $1\\leqslant k\\leqslant p-1$ 时 $p\\mid\\binom pk$。",
+    "points": 7
+   },
+   {
+    "text": "归纳得 $(a+b)^{p^n}=((a+b)^{p^{n-1}})^p=(a^{p^{n-1}}+b^{p^{n-1}})^p=a^{p^n}+b^{p^n}$。",
+    "points": 7
+   },
+   {
+    "text": "$\\phi(a+b)=\\phi(a)+\\phi(b)$ 由 1) 取 $n=1$；且 $\\phi(ab)=(ab)^p=a^p b^p=\\phi(a)\\phi(b)$，$\\phi(1)=1$，故 $\\phi$ 是环同态。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：1) 因 $R$ 的特征为 $p$，对 $1\\leqslant k\\leqslant p-1$ 有 $p\\mid\\binom pk$，故 $\\binom pk a^k b^{p-k}=0$，从而 $(a+b)^p=a^p+b^p$。若 $(a+b)^{p^{n-1}}=a^{p^{n-1}}+b^{p^{n-1}}$，则 $(a+b)^{p^n}=((a+b)^{p^{n-1}})^p=(a^{p^{n-1}}+b^{p^{n-1}})^p=a^{p^n}+b^{p^n}$。2) 由 1) 取 $n=1$ 得 $\\phi(a+b)=a^p+b^p=\\phi(a)+\\phi(b)$；又 $\\phi(ab)=(ab)^p=a^p b^p=\\phi(a)\\phi(b)$，且 $\\phi(1)=1$，所以 $\\phi$ 是环同态。"
+ },
+ {
+  "num": "2",
+  "sec": "§3.4 交换环",
+  "difficulty": 2,
+  "question": "设 $\\mathbb{Z}[\\mathrm{i}]=\\{a+b\\mathrm{i}\\mid a,b\\in\\mathbb{Z}\\}$。求证：$\\mathbb{Z}[\\mathrm{i}]/(1+\\mathrm{i})$ 是域。",
+  "hints": [
+   "先算商环中 $\\mathrm{i}$ 与 $2$ 的像，说明商环至多有两个元素。",
+   "再用第一同构定理把核算成理想 $(1+\\mathrm{i})$。"
+  ],
+  "steps": [
+   {
+    "text": "在商环中 $\\mathrm{i}\\equiv -1$，故任意 $a+b\\mathrm{i}\\equiv a-b\\pmod{(1+\\mathrm{i})}$；又 $(1+\\mathrm{i})(1-\\mathrm{i})=2\\in(1+\\mathrm{i})$，所以商环至多有两个元素。",
+    "points": 8
+   },
+   {
+    "text": "定义 $\\psi:\\mathbb Z[\\mathrm i]\\to\\mathbb F_2$，$\\psi(a+b\\mathrm i)=\\overline{a+b}$。它是满环同态，且核为 $\\{a+b\\mathrm i\\mid a+b\\text{ 为偶数}\\}=(1+\\mathrm i)$。",
+    "points": 8
+   },
+   {
+    "text": "由第一同构定理 $\\mathbb Z[\\mathrm i]/(1+\\mathrm i)\\cong\\mathbb F_2$，而 $\\mathbb F_2$ 是域。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：在 $\\mathbb Z[\\mathrm i]/(1+\\mathrm i)$ 中，$1+\\mathrm i=0$，即 $\\mathrm i\\equiv-1$。于是任意 $a+b\\mathrm i$ 的像为 $a-b$。又 $2=(1+\\mathrm i)(1-\\mathrm i)\\in(1+\\mathrm i)$，所以商环中只有 $0,1$ 两种可能。映射 $\\psi:\\mathbb Z[\\mathrm i]\\to\\mathbb F_2,\\ a+b\\mathrm i\\mapsto a-b\\pmod2$ 是满环同态，其核为 $\\{a+b\\mathrm i\\mid a-b\\equiv0\\pmod2\\}=(1+\\mathrm i)$（因为 $a+b\\mathrm i=(1+\\mathrm i)(m+n\\mathrm i)$ 等价于 $a=m-n,b=m+n$，即 $a,b$ 同奇偶）。故 $\\mathbb Z[\\mathrm i]/(1+\\mathrm i)\\cong\\mathbb F_2$，它是域。"
+ },
+ {
+  "num": "3",
+  "sec": "§3.4 交换环",
+  "difficulty": 2,
+  "question": "证明：$(4)$ 是偶数环 $R=2\\mathbb Z$ 的最大理想，但 $R/(4)$ 不是域。",
+  "hints": [
+   "偶数环 $R=2\\mathbb Z$ 的加法子群都是 $2k\\mathbb Z$，检查真包含 $(4)=4\\mathbb Z$ 的理想只有 $R$。",
+   "计算商环中 $2\\cdot2=0$，看它是否有零因子。"
+  ],
+  "steps": [
+   {
+    "text": "设 $R=2\\mathbb Z$，则 $(4)=4\\mathbb Z$。若 $I$ 为 $R$ 的理想且 $4\\mathbb Z\\subsetneq I\\subseteq 2\\mathbb Z$，由加法子群包含关系必有 $I=2\\mathbb Z=R$。",
+    "points": 7
+   },
+   {
+    "text": "故 $(4)$ 是 $R$ 的真理想且极大。",
+    "points": 4
+   },
+   {
+    "text": "商环 $R/(4)=2\\mathbb Z/4\\mathbb Z=\\{\\bar0,\\bar2\\}$，且 $\\bar2\\neq\\bar0$ 但 $\\bar2\\cdot\\bar2=\\overline4=\\bar0$，故有非零零因子，不是整环，更不是域。",
+    "points": 9
+   }
+  ],
+  "answer": "证明：令 $R=2\\mathbb Z$，则理想 $(4)=4\\mathbb Z$。$R$ 的加法子群都形如 $2k\\mathbb Z$，而包含 $4\\mathbb Z$ 且真包含于 $2\\mathbb Z$ 的子群不存在（商群 $2\\mathbb Z/4\\mathbb Z\\cong\\mathbb Z_2$ 无非平凡子群），故 $4\\mathbb Z$ 为极大理想。商环 $R/(4)=\\{\\bar0,\\bar2\\}$ 中 $\\bar2\\cdot\\bar2=\\bar0$，有非零零因子，因此不是整环，当然不是域。"
+ },
+ {
+  "num": "4",
+  "sec": "§3.4 交换环",
+  "difficulty": 2,
+  "question": "在 $\\mathbb Z[\\mathrm i]$ 中的理想 $(5)$ 和 $(11)$ 是不是素理想？",
+  "hints": [
+   "看商环 $\\mathbb Z[\\mathrm i]/(p)\\cong\\mathbb F_p[x]/(x^2+1)$。",
+   "判断 $-1$ 在模 $5$、模 $11$ 下是否为平方剩余。"
+  ],
+  "steps": [
+   {
+    "text": "有 $\\mathbb Z[\\mathrm i]/(p)\\cong\\mathbb F_p[x]/(x^2+1)$。在 $\\mathbb F_5$ 中 $x^2+1=(x-2)(x+2)$，故 $(5)$ 不是素理想；实为 $5=(2+\\mathrm i)(2-\\mathrm i)$，两因子均不属于 $(5)$。",
+    "points": 10
+   },
+   {
+    "text": "在 $\\mathbb F_{11}$ 中 $-1$ 不是平方剩余（平方数为 $0,1,3,4,5,9$），故 $x^2+1$ 不可约，$\\mathbb F_{11}[x]/(x^2+1)$ 是域，$(11)$ 是素理想（也是极大理想）。",
+    "points": 10
+   }
+  ],
+  "answer": "解：$(5)$ 不是素理想。因为 $5=(2+\\mathrm i)(2-\\mathrm i)\\in(5)$，但 $2\\pm\\mathrm i\\notin(5)$。等价地 $\\mathbb Z[\\mathrm i]/(5)\\cong\\mathbb F_5[x]/(x^2+1)$，而 $x^2+1$ 在 $\\mathbb F_5$ 上可约。$(11)$ 是素理想。因为 $-1$ 不是模 $11$ 的平方剩余，$x^2+1$ 在 $\\mathbb F_{11}$ 上不可约，故 $\\mathbb Z[\\mathrm i]/(11)\\cong\\mathbb F_{11}[x]/(x^2+1)$ 是域，从而 $(11)$ 为素理想（且极大）。"
+ },
+ {
+  "num": "5",
+  "sec": "§3.4 交换环",
+  "difficulty": 2,
+  "question": "设 $P_1\\supseteq P_2\\supseteq\\cdots$ 是交换环 $R$ 的一个素理想降链。证明：$P=\\bigcap_{i=1}^{\\infty}P_i$ 是 $R$ 的素理想。",
+  "hints": [
+   "先说明交是理想；素性用反证。",
+   "若 $ab\\in P$ 而 $a,b\\notin P$，利用降链找到同一个 $P_k$ 同时不包含 $a,b$。"
+  ],
+  "steps": [
+   {
+    "text": "$P$ 是理想：每个 $P_i$ 为理想，交对加法和乘法封闭。",
+    "points": 5
+   },
+   {
+    "text": "设 $ab\\in P$。若 $a\\notin P$，则存在 $i$ 使 $a\\notin P_i$；若 $b\\notin P$，则存在 $j$ 使 $b\\notin P_j$。取 $k=\\max\\{i,j\\}$，由 $P_k\\subseteq P_i,P_j$ 得 $a,b\\notin P_k$。",
+    "points": 8
+   },
+   {
+    "text": "但 $ab\\in P\\subseteq P_k$，与 $P_k$ 是素理想矛盾；故 $a\\in P$ 或 $b\\in P$，即 $P$ 为素理想。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：交 $P=\\bigcap P_i$ 显然为理想。设 $ab\\in P$ 且 $a\\notin P$。则存在 $i$ 使 $a\\notin P_i$。若 $b\\notin P$，又存在 $j$ 使 $b\\notin P_j$。取 $k=\\max\\{i,j\\}$，由降链 $P_k\\subseteq P_i$、$P_k\\subseteq P_j$，若 $a\\in P_k$ 则 $a\\in P_i$，矛盾，故 $a\\notin P_k$；同理 $b\\notin P_k$。但 $ab\\in P\\subseteq P_k$，这与 $P_k$ 为素理想矛盾。因此必有 $b\\in P$，故 $P$ 是素理想。"
+ },
+ {
+  "num": "1",
+  "sec": "§3.5 整环的整除理论",
+  "difficulty": 2,
+  "question": "在 $\\mathbb{Z}[\\mathrm{i}]$ 中，1) 求证 $a+b\\mathrm{i}$ 是单位的充要条件是 $|a+b\\mathrm{i}|=1$，这里 $|a+b\\mathrm{i}|$ 是 $a+b\\mathrm{i}$ 的模，并且求 $\\mathbb{Z}[\\mathrm{i}]$ 的所有单位；2) 证明：$1-2\\mathrm{i}$ 是既约元。",
+  "hints": [
+   "用模的平方 $N(a+b\\mathrm i)=a^2+b^2$ 的乘法性。",
+   "既约性可由范数 $N(1-2\\mathrm i)=5$ 为素数推出。"
+  ],
+  "steps": [
+   {
+    "text": "若 $u=a+b\\mathrm i$ 为单位，则存在 $v$ 使 $uv=1$，取模得 $|u||v|=1$；因 $|u|^2=a^2+b^2\\in\\mathbb Z_{\\geqslant0}$，故 $a^2+b^2=1$。反之 $a^2+b^2=1$ 时 $(a+b\\mathrm i)(a-b\\mathrm i)=1$。",
+    "points": 8
+   },
+   {
+    "text": "由 $a^2+b^2=1$ 得 $(a,b)=(\\pm1,0),(0,\\pm1)$，故单位群为 $\\{\\pm1,\\pm\\mathrm i\\}$。",
+    "points": 5
+   },
+   {
+    "text": "若 $1-2\\mathrm i=zw$，则 $N(z)N(w)=N(1-2\\mathrm i)=5$。因 $5$ 为素数，$N(z),N(w)$ 中有一个为 $1$，对应因子是单位；又 $1-2\\mathrm i$ 非零非单位，所以它是既约元。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：1) 设 $u=a+b\\mathrm i$。若 $u$ 为单位，则存在 $v$ 使 $uv=1$，于是 $|u||v|=1$，而 $|u|^2=a^2+b^2$ 为非负整数，故 $a^2+b^2=1$，即 $|u|=1$。反之若 $|u|^2=a^2+b^2=1$，则 $(a+b\\mathrm i)(a-b\\mathrm i)=1$，故 $u$ 是单位。于是 $a^2+b^2=1$，整数解为 $(\\pm1,0),(0,\\pm1)$，因此所有单位为 $\\{\\pm1,\\pm\\mathrm i\\}$。2) 记 $N(a+b\\mathrm i)=a^2+b^2$。$N(1-2\\mathrm i)=1+4=5$。若 $1-2\\mathrm i=zw$，则 $N(z)N(w)=5$，故 $N(z)=1$ 或 $N(w)=1$，由 1) 知相应因子是单位。又 $1-2\\mathrm i$ 非零且不是单位，因此 $1-2\\mathrm i$ 是既约元。"
+ },
+ {
+  "num": "2",
+  "sec": "§3.5 整环的整除理论",
+  "difficulty": 3,
+  "question": "证明：$\\mathbb Z[\\sqrt2]=\\{a+b\\sqrt2\\mid a,b\\in\\mathbb Z\\}$ 是 Euclid 环。",
+  "hints": [
+   "取欧氏函数 $\\varphi(a+b\\sqrt2)=|a^2-2b^2|$。",
+   "对 $\\alpha=x/y\\in\\mathbb Q(\\sqrt2)$ 用最近整数逼近其 $1,\\sqrt2$ 坐标，使 $|N(\\alpha-q)|<1$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $N(a+b\\sqrt2)=a^2-2b^2$，$\\varphi(z)=|N(z)|$。对非零 $z$，$N(z)\\neq0$，且 $N$ 有乘法性。",
+    "points": 7
+   },
+   {
+    "text": "任取 $x,y\\in R,y\\neq0$，写 $x/y=u+v\\sqrt2$（$u,v\\in\\mathbb Q$）。取 $m,n\\in\\mathbb Z$ 使 $|u-m|\\leqslant1/2, |v-n|\\leqslant1/2$，令 $q=m+n\\sqrt2$。",
+    "points": 6
+   },
+   {
+    "text": "则 $|N(x/y-q)|=|(u-m)^2-2(v-n)^2|\\leqslant (1/2)^2+2(1/2)^2=3/4<1$。",
+    "points": 4
+   },
+   {
+    "text": "令 $r=x-qy$，则 $r=0$ 或 $\\varphi(r)=|N(y)|\\,|N(x/y-q)|<|N(y)|=\\varphi(y)$，满足欧氏除法。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：定义 $N(a+b\\sqrt2)=a^2-2b^2$，$\\varphi(a+b\\sqrt2)=|N(a+b\\sqrt2)|$。对非零元素 $N\\neq0$。任取 $x,y\\in R,y\\neq0$。因 $y$ 的倒数属于 $\\mathbb Q(\\sqrt2)$，可写 $x/y=u+v\\sqrt2$，$u,v\\in\\mathbb Q$。取整数 $m,n$ 使 $|u-m|\\leqslant1/2$、$|v-n|\\leqslant1/2$，令 $q=m+n\\sqrt2$。则 $|N(x/y-q)|=|(u-m)^2-2(v-n)^2|\\leqslant (u-m)^2+2(v-n)^2\\leqslant3/4<1$。令 $r=x-qy$。若 $r\\neq0$，则 $\\varphi(r)=|N(r)|=|N(y)|\\,|N(x/y-q)|<|N(y)|=\\varphi(y)$。故满足欧氏除法，$R$ 是 Euclid 环。"
+ },
+ {
+  "num": "3",
+  "sec": "§3.5 整环的整除理论",
+  "difficulty": 2,
+  "question": "证明：Euclid 环是主理想整环。",
+  "hints": [
+   "非零理想中取欧氏函数值最小的非零元。",
+   "用带余除法说明理想中每个元素都被它整除。"
+  ],
+  "steps": [
+   {
+    "text": "设 $R$ 为 Euclid 环，欧氏函数 $\\varphi$，$I\\trianglelefteq R$。若 $I=(0)$ 已为主理想。",
+    "points": 4
+   },
+   {
+    "text": "若 $I\\neq(0)$，取 $a\\in I\\setminus\\{0\\}$ 使 $\\varphi(a)$ 最小。对任意 $b\\in I$，作欧氏除法 $b=qa+r$，其中 $r=0$ 或 $\\varphi(r)<\\varphi(a)$。",
+    "points": 7
+   },
+   {
+    "text": "因 $r=b-qa\\in I$，由 $a$ 的最小性只能有 $r=0$，故 $b\\in(a)$，于是 $I\\subseteq(a)\\subseteq I$，即 $I=(a)$。",
+    "points": 6
+   },
+   {
+    "text": "因此每个理想都是主理想，且 Euclid 环按定义为整环，故是主理想整环。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：设 $R$ 为 Euclid 环，$I$ 为理想。若 $I=0$，显然为主理想。若 $I\\neq0$，取 $I$ 中非零元 $a$ 使 $\\varphi(a)$ 最小。对任意 $b\\in I$，由欧氏除法 $b=qa+r$，其中 $r=0$ 或 $\\varphi(r)<\\varphi(a)$。因 $r=b-qa\\in I$，若 $r\\neq0$ 则与 $a$ 的最小性矛盾；故 $r=0$，即 $a\\mid b$。于是 $I\\subseteq(a)\\subseteq I$，从而 $I=(a)$。所以 $R$ 是主理想整环。"
+ },
+ {
+  "num": "4",
+  "sec": "§3.5 整环的整除理论",
+  "difficulty": 3,
+  "question": "证明：主理想整环的商环是主理想整环。",
+  "hints": [
+   "利用商环理想与 $R$ 中含核理想的理想一一对应。",
+   "注意商环未必是整环，需要加素理想条件；结论应理解为主理想环。"
+  ],
+  "steps": [
+   {
+    "text": "设 $R$ 为主理想整环，$I\\trianglelefteq R$，$\\overline R=R/I$。$\\overline R$ 的理想均形如 $J/I$，其中 $J$ 为 $R$ 中满足 $I\\subseteq J$ 的理想。",
+    "points": 6
+   },
+   {
+    "text": "因 $R$ 是主理想整环，$J=(a)$，于是 $J/I=(a+I)$，故 $\\overline R$ 是主理想环。",
+    "points": 7
+   },
+   {
+    "text": "$\\overline R$ 为整环当且仅当 $I$ 为素理想；因此原题若要求“整环”，需假定 $I$ 为素理想（例如 $\\mathbb Z/(4)$ 说明一般情形不成立）。",
+    "points": 7
+   }
+  ],
+  "answer": "证明（并作说明）：设 $R$ 为主理想整环，$I$ 为理想。商环 $\\overline R=R/I$ 的理想与 $R$ 中含 $I$ 的理想一一对应。任取 $\\overline R$ 中理想 $\\overline J=J/I$，其中 $J\\supseteq I$。因 $R$ 是主理想整环，$J=(a)$，故 $\\overline J=(a+I)$，因此 $\\overline R$ 是主理想环。严格地说，商环未必是整环；$\\overline R$ 是整环当且仅当 $I$ 是素理想。所以在“$I$ 为素理想”的条件下，$R/I$ 才是主理想整环。一般情形只能断言它是主理想环。"
+ },
+ {
+  "num": "5",
+  "sec": "§3.5 整环的整除理论",
+  "difficulty": 2,
+  "question": "证明：在唯一分解整环 $R$ 中，任意两个元素都有一个最大公因子。",
+  "hints": [
+   "把非零元素分解成素元乘积，逐素元取指数最小值。",
+   "零元情形单独约定：$\\gcd(0,a)\\sim a$。"
+  ],
+  "steps": [
+   {
+    "text": "若 $a=0$，则 $\\gcd(0,b)=b$（$b\\neq0$）；两个均为零的情形通常单独约定。",
+    "points": 4
+   },
+   {
+    "text": "设 $a,b\\neq0$，在 UFD 中写成 $a=u\\prod p_i^{\\alpha_i}$，$b=v\\prod p_i^{\\beta_i}$（同一有限素元集合，指数非负）。",
+    "points": 7
+   },
+   {
+    "text": "令 $d=\\prod p_i^{\\min(\\alpha_i,\\beta_i)}$。则 $d\\mid a,b$；若 $c\\mid a,b$，对每个 $p_i$ 有 $v_{p_i}(c)\\leqslant\\min(\\alpha_i,\\beta_i)$，故 $c\\mid d$。",
+    "points": 6
+   },
+   {
+    "text": "所以 $d$ 是 $a,b$ 的最大公因子，且除单位外唯一。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：若其中一个为零，例如 $a=0,b\\neq0$，则 $b$ 是 $0,b$ 的最大公因子（任意公因子都整除 $b$，且 $b$ 本身整除 $0$ 和 $b$）。若 $a,b\\neq0$，在 UFD 中作素元分解 $a=u\\prod p_i^{\\alpha_i}$，$b=v\\prod p_i^{\\beta_i}$，其中 $u,v$ 为单位，$\\alpha_i,\\beta_i\\geqslant0$。令 $d=\\prod p_i^{\\min(\\alpha_i,\\beta_i)}$，则 $d\\mid a$ 且 $d\\mid b$。若 $c$ 是任一公因子，则对每个 $p_i$，$v_{p_i}(c)$ 不超过 $\\alpha_i$ 与 $\\beta_i$，故不超过 $\\min(\\alpha_i,\\beta_i)$，于是 $c\\mid d$。因此 $d$ 是最大公因子。"
+ },
+ {
+  "num": "6",
+  "sec": "§3.5 整环的整除理论",
+  "difficulty": 2,
+  "question": "设 $R$ 是唯一分解整环，$0\\neq a\\in R$，则 $R$ 仅有有限个含 $a$ 的主理想。",
+  "hints": [
+   "$(b)\\supseteq(a)$ 当且仅当 $b\\mid a$。",
+   "对 $a$ 作素元分解，$b$ 的每个素因子指数不超过 $a$ 中对应指数。"
+  ],
+  "steps": [
+   {
+    "text": "$(b)$ 含 $a$ 等价于 $a\\in(b)$，即 $b\\mid a$。",
+    "points": 5
+   },
+   {
+    "text": "若 $a$ 为单位，则只有 $(1)=R$；以下 $a$ 非单位。写 $a=u p_1^{e_1}\\cdots p_s^{e_s}$，其中 $p_i$ 为互不相伴的素元。",
+    "points": 7
+   },
+   {
+    "text": "由 UFD 的唯一性，$b\\mid a$ 时（忽略单位）$b$ 只能形如 $\\prod p_i^{f_i}$，其中 $0\\leqslant f_i\\leqslant e_i$。",
+    "points": 5
+   },
+   {
+    "text": "这样的指数组只有 $\\prod_{i=1}^s(e_i+1)$ 个，故含 $a$ 的主理想只有有限多个。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：含 $a$ 的主理想为 $(b)$ 且满足 $(a)\\subseteq(b)$，等价于 $b\\mid a$。若 $a$ 为单位，则仅有 $R=(1)$。否则在 UFD 中写 $a=u\\prod_{i=1}^s p_i^{e_i}$（$p_i$ 互不相伴，$e_i>0$）。若 $b\\mid a$，除单位外 $b$ 只能是 $\\prod p_i^{f_i}$，其中 $0\\leqslant f_i\\leqslant e_i$。每个指数的选择有限，共 $\\prod(e_i+1)$ 组，因此形如 $(b)$ 且含 $a$ 的主理想只有有限多个。"
+ },
+ {
+  "num": "1",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "证明下列环同构：1) $\\mathbb Z[\\mathrm i]/(3+\\mathrm i)\\cong\\mathbb Z_{10}$；2) $F[x]/(1+x^2)\\cong\\mathbb C$，这里 $F$ 是实数域。",
+  "hints": [
+   "1) 在商环中 $\\mathrm i\\equiv -3$，且 $10=(3+\\mathrm i)(3-\\mathrm i)$。",
+   "2) 用赋值同态 $f(x)\\mapsto f(\\mathrm i)$ 及第一同构定理。"
+  ],
+  "steps": [
+   {
+    "text": "1) 定义 $\\psi:\\mathbb Z[\\mathrm i]\\to\\mathbb Z_{10}$，$\\psi(a+b\\mathrm i)=\\overline{a-3b}$。因 $(-3)^2\\equiv-1\\pmod{10}$，$\\psi$ 是满环同态。",
+    "points": 7
+   },
+   {
+    "text": "$\\ker\\psi=\\{a+b\\mathrm i\\mid a-3b\\equiv0\\pmod{10}\\}=(3+\\mathrm i)$，故 $\\mathbb Z[\\mathrm i]/(3+\\mathrm i)\\cong\\mathbb Z_{10}$。",
+    "points": 6
+   },
+   {
+    "text": "2) 定义 $\\Phi:\\mathbb R[x]\\to\\mathbb C$，$f(x)\\mapsto f(\\mathrm i)$。它满（$a+bx\\mapsto a+b\\mathrm i$），核为 $(x^2+1)$，因为实系数多项式以 $\\mathrm i$ 为根当且仅当被 $x^2+1$ 整除。故 $\\mathbb R[x]/(x^2+1)\\cong\\mathbb C$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：1) 令 $\\psi(a+b\\mathrm i)=\\overline{a-3b}\\in\\mathbb Z_{10}$。由于 $\\mathrm i^2=-1$ 而 $(-3)^2\\equiv-1\\pmod{10}$，$\\psi$ 是满环同态。计算核：$a-3b\\equiv0\\pmod{10}$ 等价于存在 $m,n$ 使 $a=3m-n,b=m+3n$，即 $a+b\\mathrm i=(3+\\mathrm i)(m+n\\mathrm i)$，故 $\\ker\\psi=(3+\\mathrm i)$，于是 $\\mathbb Z[\\mathrm i]/(3+\\mathrm i)\\cong\\mathbb Z_{10}$。2) 考虑赋值同态 $\\Phi:\\mathbb R[x]\\to\\mathbb C,\\ f(x)\\mapsto f(\\mathrm i)$。它是满射，因为任意 $a+b\\mathrm i$ 都是 $a+bx$ 的像。核由以 $\\mathrm i$ 为根的实系数多项式组成；因实系数多项式若以 $\\mathrm i$ 为根，也以 $-\\mathrm i$ 为根，故被 $x^2+1$ 整除。因此 $\\ker\\Phi=(x^2+1)$，从而 $\\mathbb R[x]/(x^2+1)\\cong\\mathbb C$。"
+ },
+ {
+  "num": "2",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设环 $A$ 仅有有限多个理想，$\\phi$ 是 $A$ 的满自同态，证明：$\\phi$ 是自同构。",
+  "hints": [
+   "考虑核链 $\\ker\\phi\\subseteq\\ker\\phi^2\\subseteq\\cdots$，由理想数有限必稳定。",
+   "利用 $\\phi^k$ 的满射性从 $\\ker\\phi^{r+1}=\\ker\\phi^r$ 推出 $\\ker\\phi=0$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $K_n=\\ker(\\phi^n)$。因 $\\phi$ 满，$\\phi^n$ 满；$K_1\\subseteq K_2\\subseteq\\cdots$ 是理想升链。",
+    "points": 5
+   },
+   {
+    "text": "由 $A$ 只有有限多个理想，存在 $r$ 使 $K_{r+1}=K_r$。",
+    "points": 5
+   },
+   {
+    "text": "任取 $x\\in K_1$。由 $\\phi^r$ 满，存在 $y\\in A$ 使 $x=\\phi^r(y)$。于是 $\\phi^{r+1}(y)=\\phi(x)=0$，即 $y\\in K_{r+1}=K_r$，从而 $x=\\phi^r(y)=0$。",
+    "points": 8
+   },
+   {
+    "text": "故 $\\ker\\phi=0$；又 $\\phi$ 满，所以 $\\phi$ 是双射，即自同构。",
+    "points": 2
+   }
+  ],
+  "answer": "证明：设 $K_n=\\ker(\\phi^n)$。因为 $\\phi$ 满射，每个 $\\phi^n$ 也满射。$K_n$ 是 $A$ 的理想且 $K_1\\subseteq K_2\\subseteq\\cdots$。由题设 $A$ 只有有限多个理想，该升链稳定，故存在 $r$ 使 $K_{r+1}=K_r$。任取 $x\\in\\ker\\phi$。因 $\\phi^r$ 满射，存在 $y\\in A$ 使 $x=\\phi^r(y)$。于是 $\\phi^{r+1}(y)=\\phi(x)=0$，即 $y\\in K_{r+1}=K_r$，从而 $x=\\phi^r(y)=0$。所以 $\\ker\\phi=0$。又 $\\phi$ 是满射，故 $\\phi$ 是双射，即自同构。"
+ },
+ {
+  "num": "3",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $\\phi$ 是环 $R$ 到环 $R'$ 的映射，使得对于任意 $a,b\\in R$，有 $\\phi(a+b)=\\phi(a)+\\phi(b)$ 和 $\\phi(ab)=\\phi(a)\\phi(b)$ 或 $\\phi(ab)=\\phi(b)\\phi(a)$。证明：$\\phi$ 是环同态，或者 $\\phi$ 是环反同态（即对任意 $a,b\\in R$，有 $\\phi(a+b)=\\phi(a)+\\phi(b),\\ \\phi(ab)=\\phi(b)\\phi(a)$）。",
+  "hints": [
+   "先用华罗庚引理：若存在一对元素使像不交换，则所有乘法次序必统一。",
+   "证明可在 $(a+x)b$、$a(b+x)$ 和 $(a+x)(b+y)$ 中比较两种可能次序。"
+  ],
+  "steps": [
+   {
+    "text": "若 $\\phi(R)$ 交换，则对任意 $a,b$，$\\phi(a)\\phi(b)=\\phi(b)\\phi(a)$，故 $\\phi(ab)=\\phi(a)\\phi(b)$，$\\phi$ 为同态。",
+    "points": 5
+   },
+   {
+    "text": "否则取 $a,b$ 使 $A=\\phi(a),B=\\phi(b)$ 不交换。若 $\\phi(ab)=AB$，对任意 $x$，考察 $\\phi((a+x)b)$ 可得 $\\phi(xb)=XB$；考察 $\\phi(a(b+x))$ 可得 $\\phi(ax)=AX$。",
+    "points": 7
+   },
+   {
+    "text": "再用 $(a+x)(b+y)$ 与 $\\phi(xy)$ 的两种可能次序比较；反序会推出 $AB=BA$，故只能 $\\phi(xy)=XY$ 对所有 $x,y$ 成立。",
+    "points": 5
+   },
+   {
+    "text": "若初始为 $\\phi(ab)=BA$，同理论证所有对均为反序，得反同态。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：若 $\\phi(R)$ 交换，则对任意 $a,b$，$\\phi(a)\\phi(b)=\\phi(b)\\phi(a)$，故题设两种乘法次序相同，$\\phi(ab)=\\phi(a)\\phi(b)$，$\\phi$ 是环同态。否则存在 $a,b$，令 $A=\\phi(a),B=\\phi(b)$，有 $AB\\neq BA$。先设 $\\phi(ab)=AB$。对任意 $x$，由 $(a+x)b=ab+xb$ 得 $AB+\\phi(xb)$ 等于 $(A+X)B=AB+XB$ 或 $B(A+X)=BA+BX$；若为后者则比较可知必须同时 $\\phi(xb)=BX$ 且 $AB=BA$，矛盾，故 $\\phi(xb)=XB$。同理，由 $a(b+x)=ab+ax$ 可得 $\\phi(ax)=AX$。现在对任意 $x,y$，将 $(a+x)(b+y)$ 展开为 $ab+ay+xb+xy$，得 $\\phi((a+x)(b+y))=AB+AY+XB+\\phi(xy)$。另一方面题设乘法次序只有两种；若取反序 $(B+Y)(A+X)$，再由已得的一侧乘法性比较会迫使 $AB=BA$，矛盾。因此只能取正序，于是 $\\phi(xy)=XY=\\phi(x)\\phi(y)$ 对一切 $x,y$ 成立，$\\phi$ 为环同态。若最初 $\\phi(ab)=BA$，把上述论证中的乘法次序全部反转，即得 $\\phi(xy)=\\phi(y)\\phi(x)$ 对一切 $x,y$ 成立，$\\phi$ 为环反同态。"
+ },
+ {
+  "num": "4",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $R$ 为交换环，$N$ 为 $R$ 中所有幂零元的集合，即 $N=\\{a\\in R\\mid \\text{存在 }n\\in\\mathbb Z^+,\\text{使得 }a^n=0\\}$。证明：$N$ 是 $R$ 的理想，且 $R/N$ 不含非零的幂零元。",
+  "hints": [
+   "若 $a^m=0,b^n=0$，用 $(a+b)^{m+n}$ 的二项式展开证明 $a+b$ 幂零。",
+   "商环中 $\\bar a^n=\\bar0$ 等价于某个 $a^m=0$。"
+  ],
+  "steps": [
+   {
+    "text": "若 $a^m=0,b^n=0$，在 $(a+b)^{m+n}$ 的展开式中，每一项含 $a^k$ 或 $b^{m+n-k}$，至少一个指数足够大使该项为 $0$，故 $a+b$ 幂零。",
+    "points": 7
+   },
+   {
+    "text": "对 $r\\in R$，$(ra)^m=r^m a^m=0$，故 $ra\\in N$；又 $(-a)^m=(-1)^m a^m=0$，所以 $N$ 对加法、加法逆元和 $R$ 乘法封闭，是理想。",
+    "points": 7
+   },
+   {
+    "text": "若 $\\bar a\\in R/N$ 幂零，则存在 $n$ 使 $a^n\\in N$，从而存在 $m$ 使 $(a^n)^m=a^{nm}=0$，故 $a\\in N$，即 $\\bar a=0$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $a,b\\in N$，$a^m=0,b^n=0$。在 $(a+b)^{m+n}$ 的每一项 $\\binom{m+n}{k}a^k b^{m+n-k}$ 中，若 $k\\geqslant m$ 则 $a^k=0$；若 $k<m$，则 $m+n-k>n$，从而 $b^{m+n-k}=0$。故 $(a+b)^{m+n}=0$，即 $a+b\\in N$。又 $(-a)^m=0$，所以 $N$ 对加法成群。对 $r\\in R$，$(ra)^m=r^m a^m=0$，故 $ra\\in N$，所以 $N$ 是理想。若 $\\bar a\\in R/N$ 幂零，则存在 $n$ 使 $\\bar a^n=0$，即 $a^n\\in N$，于是存在 $m$ 使 $(a^n)^m=a^{nm}=0$，故 $a\\in N$，从而 $\\bar a=0$。因此 $R/N$ 无任何非零幂零元。"
+ },
+ {
+  "num": "5",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $\\phi:R\\to R'$ 是环的满同态，$K=\\operatorname{Ker}\\phi$。证明：$$R[x]/K[x]\\cong R'[x].$$",
+  "hints": [
+   "对多项式逐项应用 $\\phi$。",
+   "核恰好是系数全在 $K$ 中的多项式集合 $K[x]$。"
+  ],
+  "steps": [
+   {
+    "text": "定义 $\\Phi:R[x]\\to R'[x]$，$\\sum a_ix^i\\mapsto\\sum\\phi(a_i)x^i$。由 $\\phi$ 为环同态知 $\\Phi$ 为环同态。",
+    "points": 7
+   },
+   {
+    "text": "因 $\\phi$ 满射，任意 $R'[x]$ 中多项式的各系数都有原像，故 $\\Phi$ 满射。",
+    "points": 6
+   },
+   {
+    "text": "$\\Phi(\\sum a_ix^i)=0$ 当且仅当所有 $\\phi(a_i)=0$，即所有 $a_i\\in K$，所以 $\\ker\\Phi=K[x]$。由第一同构定理得 $R[x]/K[x]\\cong R'[x]$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：考虑映射 $\\Phi:R[x]\\to R'[x]$，$\\Phi\\left(\\sum_{i=0}^n a_ix^i\\right)=\\sum_{i=0}^n\\phi(a_i)x^i$。由 $\\phi$ 保加法、乘法及 $\\phi(1)=1$ 可知 $\\Phi$ 是环同态。由于 $\\phi$ 满射，任意 $R'[x]$ 中多项式都可逐系数取原像，故 $\\Phi$ 满射。其核为所有系数均属于 $\\ker\\phi=K$ 的多项式，即 $K[x]$。由环的第一同构定理，$R[x]/K[x]\\cong R'[x]$。"
+ },
+ {
+  "num": "6",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $H$ 是四元数代数，$\\{1,i,j,k\\}$ 是 $H$ 的一组 $\\mathbb R$ 基（如例 3.2.2 所述）。1) 求证：$H$ 中元素可写为 $\\alpha+\\beta j$，其中 $\\alpha=a+bi,\\ \\beta=c+di,\\ a,b,c,d\\in\\mathbb R$，且 $j\\alpha=\\overline{\\alpha}j$；2) 令 $D=\\left\\{\\begin{pmatrix}\\alpha&\\beta\\\\-\\overline{\\beta}&\\overline{\\alpha}\\end{pmatrix}\\mid \\alpha,\\beta\\in\\mathbb C\\right\\}$，证明：$D$ 是 $M_2(\\mathbb C)$ 的子环，且有环同构 $H\\cong D$；3) $H$ 中由 $1,j$ 生成的子环记为 $\\langle1,j\\rangle$。求证：存在域同构 $\\langle1,j\\rangle\\cong\\mathbb C$；4) $x^2+1$ 在 $H$ 中有无穷多个根。",
+  "hints": [
+   "四元数乘法满足 $ij=k=-ji$、$j^2=-1$，用这些关系计算矩阵表示。",
+   "第 4) 可取单位纯虚四元数 $q=\\cos\\theta\\,i+\\sin\\theta\\,j$。"
+  ],
+  "steps": [
+   {
+    "text": "1) $a+bi+cj+dk=(a+bi)+(c+di)j=\\alpha+\\beta j$，且 $j\\alpha=aj+bji=aj-bk=\\overline{\\alpha}j$。",
+    "points": 5
+   },
+   {
+    "text": "2) 矩阵乘法给出 $\\begin{pmatrix}\\alpha&\\beta\\\\-\\overline{\\beta}&\\overline{\\alpha}\\end{pmatrix}\\begin{pmatrix}\\gamma&\\delta\\\\-\\overline{\\delta}&\\overline{\\gamma}\\end{pmatrix}=\\begin{pmatrix}\\alpha\\gamma-\\beta\\overline{\\delta}&\\alpha\\delta+\\beta\\overline{\\gamma}\\\\-\\overline{(\\alpha\\delta+\\beta\\overline{\\gamma})}&\\overline{(\\alpha\\gamma-\\beta\\overline{\\delta})}\\end{pmatrix}\\in D$，故 $D$ 为子环；映射 $\\alpha+\\beta j\\mapsto\\begin{pmatrix}\\alpha&\\beta\\\\-\\overline{\\beta}&\\overline{\\alpha}\\end{pmatrix}$ 是双射，且由 $(\\alpha+\\beta j)(\\gamma+\\delta j)=(\\alpha\\gamma-\\beta\\overline{\\delta})+(\\alpha\\delta+\\beta\\overline{\\gamma})j$ 知它保乘法。",
+    "points": 7
+   },
+   {
+    "text": "3) 在实子代数意义下 $\\langle1,j\\rangle=\\{a+bj\\mid a,b\\in\\mathbb R\\}$。映射 $\\mathbb C\\to\\langle1,j\\rangle,\\ a+b\\mathrm i\\mapsto a+bj$ 是双射；因 $j^2=-1$，它保加法和乘法，故为域同构。",
+    "points": 4
+   },
+   {
+    "text": "4) 对任意 $\\theta\\in\\mathbb R$，令 $q_\\theta=\\cos\\theta\\,i+\\sin\\theta\\,j$。则 $q_\\theta^2=-\\cos^2\\theta-\\sin^2\\theta+(\\cos\\theta\\sin\\theta)(ij+ji)=-1$，故 $x^2+1$ 有无穷多个根。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：1) 任意元素 $a+bi+cj+dk=(a+bi)+(c+di)j=\\alpha+\\beta j$，其中 $\\alpha=a+bi,\\beta=c+di$。又 $j\\alpha=j(a+bi)=aj+bji=aj-bk$，而 $\\overline{\\alpha}j=(a-bi)j=aj-bij=aj-bk$，故 $j\\alpha=\\overline{\\alpha}j$。2) 由矩阵乘法可得积仍属于 $D$（上面已验证形式），且零矩阵、单位矩阵均在 $D$ 中，对减法显然封闭，故 $D$ 是子环。定义 $\\Psi(\\alpha+\\beta j)=\\begin{pmatrix}\\alpha&\\beta\\\\-\\overline{\\beta}&\\overline{\\alpha}\\end{pmatrix}$。这是双射，并且 $(\\alpha+\\beta j)(\\gamma+\\delta j)=\\alpha\\gamma+\\alpha\\delta j+\\beta j\\gamma+\\beta j\\delta j=(\\alpha\\gamma-\\beta\\overline{\\delta})+(\\alpha\\delta+\\beta\\overline{\\gamma})j$。矩阵乘法恰好给出同样的乘法公式，所以 $\\Psi$ 是环同构。3) 作为 $H$ 的实子代数，$\\langle1,j\\rangle=\\{a+bj\\mid a,b\\in\\mathbb R\\}$。定义 $\\mathbb C\\to\\langle1,j\\rangle$，$a+b\\mathrm i\\mapsto a+bj$。因 $j^2=-1$，这是双射且保持加法和乘法，故 $\\langle1,j\\rangle\\cong\\mathbb C$。4) 对每个实数 $\\theta$，$q_\\theta=\\cos\\theta\\,i+\\sin\\theta\\,j$ 满足 $q_\\theta^2=-\\cos^2\\theta-\\sin^2\\theta+\\cos\\theta\\sin\\theta(ij+ji)=-1$，故 $q_\\theta$ 是 $x^2+1$ 的根。$\\theta$ 取不同值时得到无穷多个不同的四元数，因此 $x^2+1$ 在 $H$ 中有无穷多个根。"
+ }
+]

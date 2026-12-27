@@ -1,0 +1,398 @@
+[
+ {
+  "num": "1",
+  "sec": "习题5.1",
+  "difficulty": 1,
+  "question": "给定方程组 $$\\boldsymbol{x}'=\\begin{bmatrix}0&1\\\\-1&0\\end{bmatrix}\\boldsymbol{x},\\qquad \\boldsymbol{x}=\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}.$$ 将此方程组记为 (*)。(1) 验证 $\\boldsymbol{u}(t)=\\begin{bmatrix}\\cos t\\\\-\\sin t\\end{bmatrix}$、$\\boldsymbol{v}(t)=\\begin{bmatrix}\\sin t\\\\\\cos t\\end{bmatrix}$ 分别是方程组 (*) 的满足初值条件 $\\boldsymbol{u}(0)=\\begin{bmatrix}1\\\\0\\end{bmatrix}$、$\\boldsymbol{v}(0)=\\begin{bmatrix}0\\\\1\\end{bmatrix}$ 的解；(2) 验证 $\\boldsymbol{w}(t)=c_1\\boldsymbol{u}(t)+c_2\\boldsymbol{v}(t)$ 是方程组 (*) 的满足初值条件 $\\boldsymbol{w}(0)=\\begin{bmatrix}c_1\\\\c_2\\end{bmatrix}$ 的解，其中 $c_1,c_2$ 是任意常数。",
+  "hints": [
+   "按分量求导，再验证结果等于右端矩阵作用后的向量；同时检查初值。",
+   "利用线性方程组解的叠加原理说明 $c_1\\boldsymbol{u}+c_2\\boldsymbol{v}$ 仍是解。"
+  ],
+  "steps": [
+   {
+    "text": "$\\boldsymbol{u}'=(-\\sin t,-\\cos t)^{\\mathrm T}$，而 $A\\boldsymbol{u}=(u_2,-u_1)^{\\mathrm T}=(-\\sin t,-\\cos t)^{\\mathrm T}$，且 $\\boldsymbol{u}(0)=(1,0)^{\\mathrm T}$。",
+    "points": 7
+   },
+   {
+    "text": "$\\boldsymbol{v}'=(\\cos t,-\\sin t)^{\\mathrm T}$，而 $A\\boldsymbol{v}=(v_2,-v_1)^{\\mathrm T}=(\\cos t,-\\sin t)^{\\mathrm T}$，且 $\\boldsymbol{v}(0)=(0,1)^{\\mathrm T}$。",
+    "points": 7
+   },
+   {
+    "text": "由线性性，$\\boldsymbol{w}'=c_1\\boldsymbol{u}'+c_2\\boldsymbol{v}'=c_1A\\boldsymbol{u}+c_2A\\boldsymbol{v}=A\\boldsymbol{w}$，且 $\\boldsymbol{w}(0)=c_1(1,0)^{\\mathrm T}+c_2(0,1)^{\\mathrm T}=(c_1,c_2)^{\\mathrm T}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) 直接计算得 $\\boldsymbol{u}'=(-\\sin t,-\\cos t)^{\\mathrm T}$，$A\\boldsymbol{u}=(u_2,-u_1)^{\\mathrm T}=(-\\sin t,-\\cos t)^{\\mathrm T}$，且 $\\boldsymbol{u}(0)=(1,0)^{\\mathrm T}$，故 $\\boldsymbol{u}$ 是满足初值条件的解。同理 $\\boldsymbol{v}'=(\\cos t,-\\sin t)^{\\mathrm T}=A\\boldsymbol{v}$，且 $\\boldsymbol{v}(0)=(0,1)^{\\mathrm T}$。 (2) 由线性性，$\\boldsymbol{w}'=c_1\\boldsymbol{u}'+c_2\\boldsymbol{v}'=A(c_1\\boldsymbol{u}+c_2\\boldsymbol{v})=A\\boldsymbol{w}$，并且 $\\boldsymbol{w}(0)=c_1\\boldsymbol{u}(0)+c_2\\boldsymbol{v}(0)=(c_1,c_2)^{\\mathrm T}$，故 $\\boldsymbol{w}$ 是满足所给初值条件的解。"
+ },
+ {
+  "num": "2",
+  "sec": "习题5.1",
+  "difficulty": 2,
+  "question": "将下面的初值问题化为与之等价的一阶微分方程组的初值问题：(1) $x''+2x'+7tx=e^{-t}$，$x(1)=7$，$x'(1)=-2$；(2) $x^{(4)}+x=te^t$，$x(0)=1$，$x'(0)=-1$，$x''(0)=2$，$x'''(0)=0$；(3) $\\begin{cases}x''+5y'-7x+6y=e^t,\\\\ y''-2y+13y'-15x=\\cos t,\\end{cases}$ $x(0)=1$，$x'(0)=0$，$y(0)=0$，$y'(0)=1$。",
+  "hints": [
+   "一般地，令 $x_1=x,x_2=x',\\ldots$，把高阶导数解成最高阶导数的表达式。",
+   "第(3)小题令 $w_1=x,w_2=x',w_3=y,w_4=y'$，再分别写出 $w_i'$。"
+  ],
+  "steps": [
+   {
+    "text": "第(1)小题令 $x_1=x,x_2=x'$，则 $x_1'=x_2$，$x_2'=-7tx_1-2x_2+e^{-t}$，初值为 $x_1(1)=7,x_2(1)=-2$。",
+    "points": 6
+   },
+   {
+    "text": "第(2)小题令 $x_1=x,x_2=x',x_3=x'',x_4=x'''$，则 $x_1'=x_2,x_2'=x_3,x_3'=x_4,x_4'=-x_1+te^t$，初值为 $(1,-1,2,0)$。",
+    "points": 6
+   },
+   {
+    "text": "第(3)小题令 $w_1=x,w_2=x',w_3=y,w_4=y'$，写出 $w_1'=w_2$，$w_2'=7w_1-6w_3-5w_4+e^t$，$w_3'=w_4$，$w_4'=15w_1+2w_3-13w_4+\\cos t$，初值为 $(1,0,0,1)$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：(1) 令 $x_1=x,x_2=x'$，得 $\\begin{cases}x_1'=x_2,\\\\ x_2'=-7tx_1-2x_2+e^{-t},\\end{cases}$ $x_1(1)=7,\\ x_2(1)=-2$。 (2) 令 $x_1=x,x_2=x',x_3=x'',x_4=x'''$，得 $\\begin{cases}x_1'=x_2,\\\\ x_2'=x_3,\\\\ x_3'=x_4,\\\\ x_4'=-x_1+te^t,\\end{cases}$ $x_1(0)=1,x_2(0)=-1,x_3(0)=2,x_4(0)=0$。 (3) 令 $w_1=x,w_2=x',w_3=y,w_4=y'$，则 $$\\boldsymbol{w}'=\\begin{bmatrix}0&1&0&0\\\\7&0&-6&-5\\\\0&0&0&1\\\\15&0&2&-13\\end{bmatrix}\\boldsymbol{w}+\\begin{bmatrix}0\\\\e^t\\\\0\\\\\\cos t\\end{bmatrix},\\qquad \\boldsymbol{w}(0)=\\begin{bmatrix}1\\\\0\\\\0\\\\1\\end{bmatrix}.$$"
+ },
+ {
+  "num": "3",
+  "sec": "习题5.1",
+  "difficulty": 2,
+  "question": "试用逐步逼近法求方程组 $\\boldsymbol{x}'=\\begin{bmatrix}0&1\\\\-1&0\\end{bmatrix}\\boldsymbol{x}$ 满足初值条件 $\\boldsymbol{x}(0)=\\begin{bmatrix}0\\\\1\\end{bmatrix}$ 的第三次近似解。",
+  "hints": [
+   "取零次近似 $\\boldsymbol{\\varphi}_0(t)=\\boldsymbol{\\eta}$，按 Picard 迭代 $\\boldsymbol{\\varphi}_{n+1}(t)=\\boldsymbol{\\eta}+\\int_0^t A\\boldsymbol{\\varphi}_n(s)\\,\\mathrm ds$ 计算。",
+   "注意本题右端只含一次矩阵乘法，逐次积分即可。"
+  ],
+  "steps": [
+   {
+    "text": "$\\boldsymbol{\\varphi}_0=(0,1)^{\\mathrm T}$，$A\\boldsymbol{\\varphi}_0=(1,0)^{\\mathrm T}$，故 $\\boldsymbol{\\varphi}_1=(0,1)^{\\mathrm T}+\\int_0^t(1,0)^{\\mathrm T}\\,\\mathrm ds=(t,1)^{\\mathrm T}$。",
+    "points": 6
+   },
+   {
+    "text": "$A\\boldsymbol{\\varphi}_1(s)=(1,-s)^{\\mathrm T}$，积分得 $\\boldsymbol{\\varphi}_2=(0,1)^{\\mathrm T}+\\int_0^t(1,-s)^{\\mathrm T}\\,\\mathrm ds=(t,1-\\frac{t^2}{2})^{\\mathrm T}$。",
+    "points": 7
+   },
+   {
+    "text": "$A\\boldsymbol{\\varphi}_2(s)=(1-\\frac{s^2}{2},-s)^{\\mathrm T}$，再积分得 $\\boldsymbol{\\varphi}_3=(0,1)^{\\mathrm T}+\\int_0^t(1-\\frac{s^2}{2},-s)^{\\mathrm T}\\,\\mathrm ds=(t-\\frac{t^3}{6},1-\\frac{t^2}{2})^{\\mathrm T}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：取 $\\boldsymbol{\\varphi}_0(t)=\\boldsymbol{x}(0)=(0,1)^{\\mathrm T}$，则 $\\boldsymbol{\\varphi}_1(t)=(t,1)^{\\mathrm T}$，$\\boldsymbol{\\varphi}_2(t)=(t,1-\\frac{t^2}{2})^{\\mathrm T}$，$\\boldsymbol{\\varphi}_3(t)=(t-\\frac{t^3}{6},1-\\frac{t^2}{2})^{\\mathrm T}$。故第三次近似解为 $$\\boldsymbol{x}_3(t)=\\begin{bmatrix}t-\\frac{t^3}{6}\\\\1-\\frac{t^2}{2}\\end{bmatrix}.$$"
+ },
+ {
+  "num": "4",
+  "sec": "习题5.1",
+  "difficulty": 1,
+  "question": "试验证 $\\Phi(t)=\\begin{bmatrix}t^2&t\\\\2t&1\\end{bmatrix}$ 是方程组 $x'=\\begin{bmatrix}0&1\\\\-\\frac{2}{t^2}&\\frac{2}{t}\\end{bmatrix}x$ 在任何不包含原点的区间 $[a,b]$ 上的基解矩阵。",
+  "hints": [
+   "基解矩阵需满足 $\\Phi'(t)=A(t)\\Phi(t)$，且 $\\det\\Phi(t)\\neq 0$。",
+   "直接计算 $\\Phi'$ 与 $A\\Phi$ 并比较即可。"
+  ],
+  "steps": [
+   {
+    "text": "计算 $\\Phi'(t)=\\begin{bmatrix}2t&1\\\\2&0\\end{bmatrix}$。",
+    "points": 6
+   },
+   {
+    "text": "计算 $A(t)\\Phi(t)=\\begin{bmatrix}0&1\\\\-\\frac{2}{t^2}&\\frac{2}{t}\\end{bmatrix}\\begin{bmatrix}t^2&t\\\\2t&1\\end{bmatrix}=\\begin{bmatrix}2t&1\\\\2&0\\end{bmatrix}=\\Phi'(t)$。",
+    "points": 8
+   },
+   {
+    "text": "$\\det\\Phi(t)=t^2-2t^2=-t^2$，在 $0\\notin[a,b]$ 时恒不为零，故两列线性无关。",
+    "points": 6
+   }
+  ],
+  "answer": "解：$$\\Phi'(t)=\\begin{bmatrix}2t&1\\\\2&0\\end{bmatrix},\\qquad A(t)\\Phi(t)=\\begin{bmatrix}0&1\\\\-\\frac{2}{t^2}&\\frac{2}{t}\\end{bmatrix}\\begin{bmatrix}t^2&t\\\\2t&1\\end{bmatrix}=\\begin{bmatrix}2t&1\\\\2&0\\end{bmatrix},$$ 故 $\\Phi'=A\\Phi$。又 $\\det\\Phi(t)=t^2\\cdot1-t\\cdot2t=-t^2$，当区间 $[a,b]$ 不含原点时 $t\\neq0$，从而 $\\det\\Phi(t)\\neq0$。因此 $\\Phi(t)$ 是该方程组在 $[a,b]$ 上的基解矩阵。"
+ },
+ {
+  "num": "5",
+  "sec": "习题5.1",
+  "difficulty": 2,
+  "question": "考虑方程组 $$\\boldsymbol{x}'=A(t)\\boldsymbol{x},\\tag{5.8}$$ 其中 $A(t)$ 是 $a\\leqslant t\\leqslant b$ 上的连续 $n\\times n$ 矩阵，它的元为 $a_{ij}(t)\\ (i,j=1,2,\\cdots,n)$。(1) 如果 $x_1(t),x_2(t),\\cdots,x_n(t)$ 是 (5.8) 的任意 $n$ 个解，那么它们的朗斯基行列式 $W[x_1(t),x_2(t),\\cdots,x_n(t)]\\equiv W(t)$ 满足一阶线性微分方程 $$W'=\\big[a_{11}(t)+a_{22}(t)+\\cdots+a_{nn}(t)\\big]W.$$ (2) 解上面的一阶线性微分方程，证明公式 $$W(t)=W(t_0)\\exp\\left(\\int_{t_0}^t\\big[a_{11}(s)+a_{22}(s)+\\cdots+a_{nn}(s)\\big]\\,\\mathrm ds\\right),\\qquad t_0,t\\in[a,b].$$",
+  "hints": [
+   "把 $x_1,\\cdots,x_n$ 作为行列式的列，利用行列式对每列求导的公式，并注意 $x_j'=Ax_j$ 的列线性组合。",
+   "出现相同列的行列式为零，只剩对角元对应的项。"
+  ],
+  "steps": [
+   {
+    "text": "记 $W=\\det(x_1,\\cdots,x_n)$。由行列式微分公式，$W'=\\sum_{j=1}^n\\det(x_1,\\cdots,x_j',\\cdots,x_n)$，其中 $x_j'=Ax_j=\\sum_{i=1}^n a_{ij}x_i$。",
+    "points": 8
+   },
+   {
+    "text": "在第 $j$ 个行列式中展开 $x_j'$，当 $i\\neq j$ 时出现两列相同，行列式为零；只有 $i=j$ 的项留下，等于 $a_{jj}W$。故 $W'=\\big(\\sum_{j=1}^n a_{jj}(t)\\big)W$。",
+    "points": 7
+   },
+   {
+    "text": "解一阶线性齐次方程 $W'=\\operatorname{tr}A(t)\\,W$，由 $W(t)=W(t_0)\\exp\\big(\\int_{t_0}^t\\operatorname{tr}A(s)\\,\\mathrm ds\\big)$ 即得所证公式。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：(1) 将 $x_1(t),\\cdots,x_n(t)$ 作为列组成 $n\\times n$ 矩阵，则 $W(t)$ 为其行列式。由行列式微分公式及 $x_j'=A(t)x_j=\\sum_{i=1}^n a_{ij}(t)x_i$，得 $$W'=\\sum_{j=1}^n\\det(x_1,\\cdots,x_j',\\cdots,x_n) =\\sum_{j=1}^n\\sum_{i=1}^n a_{ij}(t)\\det(x_1,\\cdots,x_i,\\cdots,x_n),$$ 其中第 $j$ 列被替换。当 $i\\neq j$ 时行列式有两列相同而为零；当 $i=j$ 时该项为 $a_{jj}(t)W$。因此 $$W'=\\left(\\sum_{j=1}^n a_{jj}(t)\\right)W.$$ (2) 这是关于 $W$ 的一阶线性齐次方程，其解为 $$W(t)=W(t_0)\\exp\\left(\\int_{t_0}^t\\sum_{j=1}^n a_{jj}(s)\\,\\mathrm ds\\right),$$ 即 $$W(t)=W(t_0)\\exp\\left(\\int_{t_0}^t\\big[a_{11}(s)+a_{22}(s)+\\cdots+a_{nn}(s)\\big]\\,\\mathrm ds\\right).$$"
+ },
+ {
+  "num": "6",
+  "sec": "习题5.1",
+  "difficulty": 2,
+  "question": "设 $A(t)$ 为 $a\\leqslant t\\leqslant b$ 上的连续 $n\\times n$ 实矩阵，$\\Phi(t)$ 为方程 $x'=A(t)x$ 的基解矩阵，而 $x=\\varphi(t)$ 为其一解。试证：对任意固定的 $t_0\\in[a,b]$，恒有 $\\varphi(t)=\\Phi(t)\\Phi^{-1}(t_0)\\varphi(t_0)$。",
+  "hints": [
+   "说明 $\\Phi(t)\\Phi^{-1}(t_0)\\varphi(t_0)$ 仍是方程的解，并与 $\\varphi(t)$ 比较初值。",
+   "利用线性微分方程组初值问题解的唯一性。"
+  ],
+  "steps": [
+   {
+    "text": "令 $c=\\Phi^{-1}(t_0)\\varphi(t_0)$，则 $\\psi(t)=\\Phi(t)c$ 满足 $\\psi'=A(t)\\Phi(t)c=A(t)\\psi$。",
+    "points": 10
+   },
+   {
+    "text": "在 $t=t_0$ 时，$\\psi(t_0)=\\Phi(t_0)c=\\varphi(t_0)$。$\\psi$ 与 $\\varphi$ 满足同一方程组及同一初值条件，由解的唯一性得 $\\psi(t)\\equiv\\varphi(t)$。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：设 $c=\\Phi^{-1}(t_0)\\varphi(t_0)$，$\\psi(t)=\\Phi(t)c$。因为 $\\Phi'=A(t)\\Phi$，所以 $$\\psi'=A(t)\\Phi(t)c=A(t)\\psi,$$ 且 $\\psi(t_0)=\\Phi(t_0)\\Phi^{-1}(t_0)\\varphi(t_0)=\\varphi(t_0)$。于是 $\\psi$ 与 $\\varphi$ 都是 $x'=A(t)x$ 满足同一初值条件 $x(t_0)=\\varphi(t_0)$ 的解，由初值问题解的唯一性，$\\psi(t)\\equiv\\varphi(t)$。故 $\\varphi(t)=\\Phi(t)\\Phi^{-1}(t_0)\\varphi(t_0)$。"
+ },
+ {
+  "num": "1",
+  "sec": "习题5.2",
+  "difficulty": 2,
+  "question": "假设 $A$ 是 $n\\times n$ 矩阵，试证：(1) 对任意的常数 $c_1,c_2$ 都有 $\\exp(c_1A+c_2A)=\\exp(c_1A)\\exp(c_2A)$；(2) 对任意整数 $k$，都有 $(\\exp A)^k=\\exp(kA)$。（当 $k$ 是负整数时，规定 $(\\exp A)^k=[(\\exp A)^{-1}]^{-k}$。）",
+  "hints": [
+   "用矩阵指数级数展开，注意 $(c_1A)(c_2A)=(c_2A)(c_1A)$，可以按二项式定理合并。",
+   "非负整数用前一小问及归纳法；负整数先取 $m=-k>0$，再用 $\\exp(mA)\\exp(-mA)=I$。"
+  ],
+  "steps": [
+   {
+    "text": "由级数展开，$\\exp(c_1A+c_2A)=\\sum_{n=0}^\\infty\\frac{(c_1+c_2)^nA^n}{n!}$。",
+    "points": 5
+   },
+   {
+    "text": "利用二项式展开 $(c_1+c_2)^n=\\sum_{j=0}^n\\binom nj c_1^jc_2^{n-j}$ 并交换求和次序，得 $\\sum_{j,k\\ge0}\\frac{c_1^jA^j}{j!}\\frac{c_2^kA^k}{k!}=\\exp(c_1A)\\exp(c_2A)$。",
+    "points": 10
+   },
+   {
+    "text": "对 $k=0$ 显然；$k>0$ 时反复用 $\\exp(c_1A)\\exp(c_2A)=\\exp((c_1+c_2)A)$ 或归纳得 $(\\exp A)^k=\\exp(kA)$；$k=-m<0$ 时 $(\\exp A)^{-m}=[\\exp(mA)]^{-1}=\\exp(-mA)=\\exp(kA)$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：(1) 由矩阵指数级数，$$\\exp(c_1A+c_2A)=\\sum_{n=0}^{\\infty}\\frac{(c_1+c_2)^nA^n}{n!}.$$ 因为 $c_1A$ 与 $c_2A$ 可交换，$(c_1A)^j(c_2A)^k=(c_2A)^k(c_1A)^j$，所以按二项式定理展开并重排绝对收敛级数，得 $$\\exp(c_1A+c_2A)=\\left(\\sum_{j=0}^{\\infty}\\frac{(c_1A)^j}{j!}\\right)\\left(\\sum_{k=0}^{\\infty}\\frac{(c_2A)^k}{k!}\\right)=\\exp(c_1A)\\exp(c_2A).$$ (2) 当 $k\\ge0$ 时，由(1)及归纳法即得 $(\\exp A)^k=\\exp(kA)$。当 $k=0$ 时两边均为 $I$。当 $k=-m<0$ 时，$m>0$，由 $\\exp(mA)\\exp(-mA)=\\exp0=I$ 知 $[\\exp(mA)]^{-1}=\\exp(-mA)$，于是 $$(\\exp A)^k=(\\exp A)^{-m}=[(\\exp A)^m]^{-1}=[\\exp(mA)]^{-1}=\\exp(-mA)=\\exp(kA).$$"
+ },
+ {
+  "num": "2",
+  "sec": "习题5.2",
+  "difficulty": 1,
+  "question": "试证：如果 $\\varphi(t)$ 是 $x'=Ax$ 满足初值条件 $\\varphi(t_0)=\\eta$ 的解，那么 $\\varphi(t)=[\\exp A(t-t_0)]\\eta$。",
+  "hints": [
+   "验证 $\\psi(t)=[\\exp A(t-t_0)]\\eta$ 也满足同一方程组和同一初值条件。",
+   "利用线性方程组初值问题解的唯一性。"
+  ],
+  "steps": [
+   {
+    "text": "由矩阵指数求导公式，$\\frac{\\mathrm d}{\\mathrm dt}\\exp A(t-t_0)=A\\exp A(t-t_0)$，故 $\\psi(t)=[\\exp A(t-t_0)]\\eta$ 满足 $\\psi'=A\\psi$。",
+    "points": 10
+   },
+   {
+    "text": "$\\psi(t_0)=\\exp0\\,\\eta=\\eta=\\varphi(t_0)$。由初值问题解的唯一性，$\\varphi(t)\\equiv\\psi(t)$。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：令 $\\psi(t)=[\\exp A(t-t_0)]\\eta$。由矩阵指数函数求导公式，$\\psi'(t)=A\\exp A(t-t_0)\\eta=A\\psi(t)$，且 $\\psi(t_0)=\\eta$。因此 $\\psi(t)$ 与 $\\varphi(t)$ 都满足方程组 $x'=Ax$ 及同一初值条件 $\\varphi(t_0)=\\eta$。由解的唯一性，$\\varphi(t)=\\psi(t)=[\\exp A(t-t_0)]\\eta$。"
+ },
+ {
+  "num": "3",
+  "sec": "习题5.2",
+  "difficulty": 2,
+  "question": "试计算下面矩阵的特征值及对应的特征向量：(1) $\\begin{bmatrix}1&2\\\\4&3\\end{bmatrix}$；(2) $\\begin{bmatrix}2&-3&3\\\\4&-5&3\\\\4&-4&2\\end{bmatrix}$；(3) $\\begin{bmatrix}1&2&1\\\\1&-1&1\\\\2&0&1\\end{bmatrix}$；(4) $\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-6&-11&-6\\end{bmatrix}$。",
+  "hints": [
+   "先解特征方程 $\\det(\\lambda I-A)=0$，再对每个特征值解齐次方程组 $(\\lambda I-A)v=0$。",
+   "注意重特征值可能只有一个线性无关的特征向量。"
+  ],
+  "steps": [
+   {
+    "text": "第(1)小题特征方程 $\\lambda^2-4\\lambda-5=0$，得 $\\lambda_1=5,\\lambda_2=-1$，对应特征向量可分别取 $(1,2)^{\\mathrm T},(1,-1)^{\\mathrm T}$。",
+    "points": 5
+   },
+   {
+    "text": "第(2)小题特征多项式 $(\\lambda-2)(\\lambda+2)(\\lambda+1)$，对应特征向量可取 $(1,1,1)^{\\mathrm T},(1,1,0)^{\\mathrm T},(0,1,1)^{\\mathrm T}$。",
+    "points": 5
+   },
+   {
+    "text": "第(3)小题特征多项式 $(\\lambda-3)(\\lambda+1)^2$，$\\lambda=3$ 对应向量可取 $(2,1,2)^{\\mathrm T}$；$\\lambda=-1$ 只有一个线性无关特征向量 $(2,-1,-2)^{\\mathrm T}$。",
+    "points": 5
+   },
+   {
+    "text": "第(4)小题特征多项式 $(\\lambda+1)(\\lambda+2)(\\lambda+3)$，对应特征向量可分别取 $(1,-1,1)^{\\mathrm T},(1,-2,4)^{\\mathrm T},(1,-3,9)^{\\mathrm T}$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) 特征值为 $\\lambda=5,-1$。$\\lambda=5$ 时 $v=(1,2)^{\\mathrm T}$；$\\lambda=-1$ 时 $v=(1,-1)^{\\mathrm T}$。 (2) 特征多项式 $\\det(\\lambda I-A)=(\\lambda-2)(\\lambda+2)(\\lambda+1)$，特征值为 $2,-2,-1$；对应特征向量可分别取 $(1,1,1)^{\\mathrm T},(0,1,1)^{\\mathrm T},(1,1,0)^{\\mathrm T}$。 (3) 特征多项式 $\\det(\\lambda I-A)=(\\lambda-3)(\\lambda+1)^2$，特征值为 $3,-1$（二重）；$\\lambda=3$ 的特征向量为 $(2,1,2)^{\\mathrm T}$，$\\lambda=-1$ 的线性无关特征向量只有 $(2,-1,-2)^{\\mathrm T}$。 (4) 特征多项式为 $\\lambda^3+6\\lambda^2+11\\lambda+6=(\\lambda+1)(\\lambda+2)(\\lambda+3)$，特征值为 $-1,-2,-3$；对应的特征向量可分别取 $(1,-1,1)^{\\mathrm T},(1,-2,4)^{\\mathrm T},(1,-3,9)^{\\mathrm T}$。"
+ },
+ {
+  "num": "4",
+  "sec": "习题5.2",
+  "difficulty": 3,
+  "question": "试求方程组 $x'=Ax$ 的一个基解矩阵，并计算 $\\exp At$，其中 $A$ 为 (1) $\\begin{bmatrix}-2&1\\\\-1&2\\end{bmatrix}$；(2) $\\begin{bmatrix}1&2\\\\4&3\\end{bmatrix}$；(3) $\\begin{bmatrix}2&-3&3\\\\4&-5&3\\\\4&-4&2\\end{bmatrix}$；(4) $\\begin{bmatrix}1&0&3\\\\8&1&-1\\\\5&1&-1\\end{bmatrix}$。",
+  "hints": [
+   "若 $A$ 可对角化，$A=P\\operatorname{diag}(\\lambda_i)P^{-1}$，则 $\\exp(At)=P\\operatorname{diag}(e^{\\lambda_i t})P^{-1}$。",
+   "第(1)题可利用 $A^2=3I$ 写成 $\\cosh$ 与 $\\sinh$ 的组合；第(4)题特征值为 $-3,2\\pm\\sqrt7$。"
+  ],
+  "steps": [
+   {
+    "text": "第(1)题求出 $A^2=3I$，故 $\\exp(At)=\\cosh(\\sqrt3 t)I+\\frac{\\sinh(\\sqrt3 t)}{\\sqrt3}A$。",
+    "points": 5
+   },
+   {
+    "text": "第(2)题特征值 $5,-1$，取特征向量组成 $P=\\begin{bmatrix}1&1\\\\2&-1\\end{bmatrix}$，则 $\\exp(At)=P\\operatorname{diag}(e^{5t},e^{-t})P^{-1}$。",
+    "points": 5
+   },
+   {
+    "text": "第(3)题特征值 $2,-2,-1$，取特征向量组成 $P=\\begin{bmatrix}1&0&1\\\\1&1&1\\\\1&1&0\\end{bmatrix}$，则 $\\exp(At)=P\\operatorname{diag}(e^{2t},e^{-2t},e^{-t})P^{-1}$。",
+    "points": 5
+   },
+   {
+    "text": "第(4)题令 $r=\\sqrt7$，特征值为 $-3,2+r,2-r$，分别取特征向量 $(3,-7,-4)^{\\mathrm T},(3,4r-5,1+r)^{\\mathrm T},(3,-4r-5,1-r)^{\\mathrm T}$，按 $P\\operatorname{diag}(e^{\\lambda_i t})P^{-1}$ 计算。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) $A=\\begin{bmatrix}-2&1\\\\-1&2\\end{bmatrix}$，$A^2=3I$。令 $r=\\sqrt3$，取基解矩阵 $$\\Phi(t)=\\exp(At)=\\cosh(rt)I+\\frac{\\sinh(rt)}rA=\\begin{bmatrix}\\cosh(rt)-\\frac2r\\sinh(rt)&\\frac1r\\sinh(rt)\\\\-\\frac1r\\sinh(rt)&\\cosh(rt)+\\frac2r\\sinh(rt)\\end{bmatrix}.$$ (2) 特征值为 $5,-1$，$P=\\begin{bmatrix}1&1\\\\2&-1\\end{bmatrix}$，$P^{-1}=\\frac13\\begin{bmatrix}1&1\\\\2&-1\\end{bmatrix}$，故 $$\\Phi(t)=\\exp(At)=\\frac13\\begin{bmatrix}e^{5t}+2e^{-t}&e^{5t}-e^{-t}\\\\2e^{5t}-2e^{-t}&2e^{5t}+e^{-t}\\end{bmatrix}.$$ (3) 令 $a=e^{2t},b=e^{-2t},c=e^{-t}$，取 $P=\\begin{bmatrix}1&0&1\\\\1&1&1\\\\1&1&0\\end{bmatrix}$，则 $P^{-1}=\\begin{bmatrix}1&-1&1\\\\-1&1&0\\\\0&1&-1\\end{bmatrix}$，故 $$\\Phi(t)=\\exp(At)=P\\operatorname{diag}(a,b,c)P^{-1}=\\begin{bmatrix}a&c-a&a-c\\\\a-b&-a+b+c&a-c\\\\a-b&-a+b&a\\end{bmatrix}.$$ (4) 令 $r=\\sqrt7$，$\\lambda_\\pm=2\\pm r$。取 $$P=\\begin{bmatrix}3&3&3\\\\-7&4r-5&-4r-5\\\\-4&1+r&1-r\\end{bmatrix},$$ 则一个基解矩阵为 $$\\Psi(t)=P\\operatorname{diag}\\big(e^{-3t},e^{\\lambda_+t},e^{\\lambda_-t}\\big),$$ 且 $$\\exp(At)=P\\operatorname{diag}\\big(e^{-3t},e^{\\lambda_+t},e^{\\lambda_-t}\\big)P^{-1},\\qquad P^{-1}=\\frac1{36}\\begin{bmatrix}6&2&-8\\\\\\frac{9+3r}{r}&\\frac{5-r}{r}&\\frac{4r-2}{r}\\\\\\frac{3r-9}{r}&\\frac{-5-r}{r}&\\frac{4r+2}{r}\\end{bmatrix}.$$"
+ },
+ {
+  "num": "5",
+  "sec": "习题5.2",
+  "difficulty": 3,
+  "question": "试求方程组 $x'=Ax$ 的基解矩阵，并求满足初值条件 $\\varphi(0)=\\eta$ 的解 $\\varphi(t)$：(1) $A=\\begin{bmatrix}1&2\\\\4&3\\end{bmatrix}$，$\\eta=\\begin{bmatrix}3\\\\3\\end{bmatrix}$；(2) $A=\\begin{bmatrix}1&0&3\\\\8&1&-1\\\\5&1&-1\\end{bmatrix}$，$\\eta=\\begin{bmatrix}0\\\\-2\\\\-7\\end{bmatrix}$；(3) $A=\\begin{bmatrix}1&2&1\\\\1&-1&1\\\\2&0&1\\end{bmatrix}$，$\\eta=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$。",
+  "hints": [
+   "先求基解矩阵 $\\Phi(t)$（可用 $\\exp(At)$），再代入 $\\varphi(t)=\\Phi(t)\\eta$。",
+   "第(2)题含根式特征值 $2\\pm\\sqrt7$；第(3)题 $\\lambda=-1$ 为二重特征值且只有一个特征向量，需用广义特征向量。"
+  ],
+  "steps": [
+   {
+    "text": "第(1)题基解矩阵取 $\\exp(At)$，并将 $\\eta=(3,3)^{\\mathrm T}$ 表示成特征向量组合，得到 $\\varphi=(2e^{5t}+e^{-t},4e^{5t}-e^{-t})^{\\mathrm T}$。",
+    "points": 6
+   },
+   {
+    "text": "第(2)题求特征值 $-3,2\\pm\\sqrt7$ 及相应特征向量，写出基解矩阵，再代入 $\\eta=(0,-2,-7)^{\\mathrm T}$ 确定组合系数。",
+    "points": 8
+   },
+   {
+    "text": "第(3)题对 $\\lambda=-1$ 取广义特征向量，构造基解矩阵，再代入 $\\eta=(1,0,0)^{\\mathrm T}$ 得解。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) 取基解矩阵 $$\\Phi(t)=\\exp(At)=\\frac13\\begin{bmatrix}e^{5t}+2e^{-t}&e^{5t}-e^{-t}\\\\2e^{5t}-2e^{-t}&2e^{5t}+e^{-t}\\end{bmatrix},$$ 则 $$\\varphi(t)=\\Phi(t)\\eta=\\begin{bmatrix}2e^{5t}+e^{-t}\\\\4e^{5t}-e^{-t}\\end{bmatrix}.$$ (2) 令 $r=\\sqrt7$，$\\lambda_\\pm=2\\pm r$。取 $$P=\\begin{bmatrix}3&3&3\\\\-7&4r-5&-4r-5\\\\-4&1+r&1-r\\end{bmatrix},$$ 则基解矩阵可取 $\\Phi(t)=P\\operatorname{diag}(e^{-3t},e^{\\lambda_+t},e^{\\lambda_-t})$。代入 $\\eta=(0,-2,-7)^{\\mathrm T}$ 得 $$\\varphi(t)=\\frac{13}{9}e^{-3t}\\begin{bmatrix}3\\\\-7\\\\-4\\end{bmatrix}+\\frac{2-13r}{18r}e^{\\lambda_+t}\\begin{bmatrix}3\\\\4r-5\\\\1+r\\end{bmatrix}-\\frac{2+13r}{18r}e^{\\lambda_-t}\\begin{bmatrix}3\\\\-4r-5\\\\1-r\\end{bmatrix}.$$ (3) $A$ 的特征值为 $3,-1,-1$。取 $v_1=(2,1,2)^{\\mathrm T}$，$v_2=(2,-1,-2)^{\\mathrm T}$，广义特征向量 $v_3=(1,1,-2)^{\\mathrm T}$，满足 $(A+I)v_3=v_2$。基解矩阵可取 $$\\Phi(t)=\\big[e^{3t}v_1,\\ e^{-t}v_2,\\ e^{-t}(v_3+tv_2)\\big].$$ 因 $\\eta=(1,0,0)^{\\mathrm T}=\\frac14v_1+\\frac14v_2$，故 $$\\varphi(t)=\\frac14e^{3t}v_1+\\frac14e^{-t}v_2=\\begin{bmatrix}\\frac12(e^{3t}+e^{-t})\\\\\\frac14(e^{3t}-e^{-t})\\\\\\frac12(e^{3t}-e^{-t})\\end{bmatrix}.$$"
+ },
+ {
+  "num": "6",
+  "sec": "习题5.2",
+  "difficulty": 3,
+  "question": "试求方程组 $x'=Ax+f(t)$ 的解 $\\varphi(t)$：(1) $\\varphi(0)=\\begin{bmatrix}-1\\\\1\\end{bmatrix}$，$A=\\begin{bmatrix}1&2\\\\4&3\\end{bmatrix}$，$f(t)=\\begin{bmatrix}e^t\\\\1\\end{bmatrix}$；(2) $\\varphi(0)=\\mathbf{0}$，$A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-6&-11&-6\\end{bmatrix}$，$f(t)=\\begin{bmatrix}0\\\\0\\\\e^{-t}\\end{bmatrix}$；(3) $\\varphi(0)=\\begin{bmatrix}\\eta_1\\\\\\eta_2\\end{bmatrix}$，$A=\\begin{bmatrix}4&-3\\\\2&-1\\end{bmatrix}$，$f(t)=\\begin{bmatrix}\\sin t\\\\-2\\cos t\\end{bmatrix}$。",
+  "hints": [
+   "用常数变易公式 $\\varphi(t)=\\exp(At)\\eta+\\int_0^t\\exp(A(t-s))f(s)\\,\\mathrm ds$，或对解作对角化/拉普拉斯变换。",
+   "第(2)题可令 $x_1=x$，化为三阶方程 $x'''+6x''+11x'+6x=e^{-t}$，注意右端与特征根 $-1$ 共振。"
+  ],
+  "steps": [
+   {
+    "text": "第(1)题对角化后解两个一阶线性方程，或按常数变易公式积分，得 $\\varphi(t)$。",
+    "points": 6
+   },
+   {
+    "text": "第(2)题先解标量方程 $x'''+6x''+11x'+6x=e^{-t}$，特解取 $\\frac12te^{-t}$，再取 $x_2=x',x_3=x''$。",
+    "points": 8
+   },
+   {
+    "text": "第(3)题对角化 $A$ 或直接用常数变易公式，注意初值含 $\\eta_1,\\eta_2$，积分三角函数项。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) 代入常数变易公式或对角化计算，得 $$\\varphi(t)=\\begin{bmatrix}\\frac{3}{20}e^{5t}+\\frac14e^t-\\frac25-e^{-t}\\\\\\frac{3}{10}e^{5t}-\\frac12e^t+\\frac15+e^{-t}\\end{bmatrix}.$$ (2) 令 $x_1=x$，则 $x'''+6x''+11x'+6x=e^{-t}$，且 $x_1(0)=x_1'(0)=x_1''(0)=0$。特解为 $\\frac12te^{-t}$，故 $$x_1(t)=\\frac12te^{-t}-\\frac34e^{-t}+e^{-2t}-\\frac14e^{-3t}.$$ 于是 $$\\varphi(t)=\\begin{bmatrix}x_1\\\\x_1'\\\\x_1''\\end{bmatrix}=\\begin{bmatrix}\\frac12te^{-t}-\\frac34e^{-t}+e^{-2t}-\\frac14e^{-3t}\\\\-\\frac12te^{-t}+\\frac54e^{-t}-2e^{-2t}+\\frac34e^{-3t}\\\\\\frac12te^{-t}-\\frac74e^{-t}+4e^{-2t}-\\frac94e^{-3t}\\end{bmatrix}.$$ (3) 令 $a=-2\\eta_1+3\\eta_2-4$，$b=\\eta_1-\\eta_2+1$，则 $$\\varphi(t)=\\begin{bmatrix}ae^t+3be^{2t}-2\\sin t+\\cos t\\\\ae^t+2be^{2t}-2\\sin t+2\\cos t\\end{bmatrix}.$$"
+ },
+ {
+  "num": "1",
+  "sec": "习题5.3",
+  "difficulty": 2,
+  "question": "求下列初值问题的解：(1) $x''+9x=6e^{3t}$，$x(0)=x'(0)=0$；(2) $x^{(4)}+x=2e^t$，$x(0)=x'(0)=x''(0)=x'''(0)=1$。",
+  "hints": [
+   "第(1)题可用拉普拉斯变换：$(s^2+9)X=\\frac6{s-3}$，再部分分式反演。",
+   "第(2)题观察 $e^t$ 是特解，且四个初值都等于 $1$。"
+  ],
+  "steps": [
+   {
+    "text": "第(1)题取拉氏变换得 $X(s)=\\frac{6}{(s-3)(s^2+9)}$，部分分式分解为 $\\frac{1/3}{s-3}-\\frac{s/3+1}{s^2+9}$。",
+    "points": 10
+   },
+   {
+    "text": "反演得 $x(t)=\\frac13(e^{3t}-\\cos3t-\\sin3t)$。第(2)题 $x=e^t$ 满足方程及全部初值，由唯一性即为解。",
+    "points": 10
+   }
+  ],
+  "answer": "解：(1) 取拉普拉斯变换得 $$(s^2+9)X=\\frac6{s-3},\\qquad X=\\frac{6}{(s-3)(s^2+9)}=\\frac{1/3}{s-3}-\\frac{s/3+1}{s^2+9}.$$ 反演得 $$x(t)=\\frac13\\big(e^{3t}-\\cos3t-\\sin3t\\big).$$ (2) 取 $x(t)=e^t$，则 $x^{(4)}+x=e^t+e^t=2e^t$，且 $x(0)=x'(0)=x''(0)=x'''(0)=1$。由初值问题解的唯一性，解为 $$x(t)=e^t.$$"
+ },
+ {
+  "num": "2",
+  "sec": "习题5.3",
+  "difficulty": 2,
+  "question": "火车沿水平的道路运动。火车的质量是 $m$，机车的牵引力是 $F$，运动时的阻力 $W=a+bv$，其中 $a,b$ 是常数，而 $v$ 是火车的速度；$s$ 是走过的路程。试确定火车的运动规律，设 $t=0$ 时 $s=0,v=0$。",
+  "hints": [
+   "由牛顿第二定律列方程 $m\\frac{\\mathrm dv}{\\mathrm dt}=F-a-bv$。",
+   "先解一阶线性方程求 $v(t)$，再由 $\\frac{\\mathrm ds}{\\mathrm dt}=v$ 积分求 $s(t)$。"
+  ],
+  "steps": [
+   {
+    "text": "设火车可启动（$F>a$），由牛顿第二定律得 $m\\frac{\\mathrm dv}{\\mathrm dt}=F-a-bv$，即 $\\frac{\\mathrm dv}{\\mathrm dt}+\\frac bm v=\\frac{F-a}{m}$，$v(0)=0$。",
+    "points": 7
+   },
+   {
+    "text": "当 $b\\neq0$ 时解得 $v(t)=\\frac{F-a}{b}\\left(1-e^{-bt/m}\\right)$。",
+    "points": 6
+   },
+   {
+    "text": "由 $s' =v$ 及 $s(0)=0$ 积分得 $s(t)=\\frac{F-a}{b}\\left[t-\\frac{m}{b}\\left(1-e^{-bt/m}\\right)\\right]$；$b=0$ 时取极限得 $s=\\frac{F-a}{2m}t^2$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：设 $F>a$。运动方程为 $$m\\frac{\\mathrm dv}{\\mathrm dt}=F-(a+bv),\\qquad v(0)=0,\\qquad \\frac{\\mathrm ds}{\\mathrm dt}=v,\\qquad s(0)=0.$$ 当 $b>0$ 时，$$v(t)=\\frac{F-a}{b}\\left(1-e^{-\\frac bm t}\\right),$$ $$s(t)=\\frac{F-a}{b}\\left[t-\\frac{m}{b}\\left(1-e^{-\\frac bm t}\\right)\\right].$$ 当 $b=0$ 时，$v(t)=\\frac{F-a}{m}t$，$s(t)=\\frac{F-a}{2m}t^2$。若 $F=a$ 且 $b>0$，则 $v(t)\\equiv0,s(t)\\equiv0$。"
+ },
+ {
+  "num": "3",
+  "sec": "习题5.3",
+  "difficulty": 3,
+  "question": "试用拉普拉斯变换法解习题 5.2 的第 5 题和第 6 题，也可以利用计算机软件求解之。",
+  "hints": [
+   "对 $x'=Ax+f(t),\\ x(0)=\\eta$ 取拉普拉斯变换，得 $X(s)=(sI-A)^{-1}[\\eta+F(s)]$。",
+   "先求 $(sI-A)^{-1}$，再按部分分式展开并逐项反演。"
+  ],
+  "steps": [
+   {
+    "text": "写出拉普拉斯变换公式 $X(s)=(sI-A)^{-1}[\\eta+F(s)]$，其中 $F(s)=\\mathcal L[f]$。",
+    "points": 7
+   },
+   {
+    "text": "齐次情形 $F=0$ 时，$X(s)=(sI-A)^{-1}\\eta$，反演得 $\\varphi(t)=e^{At}\\eta$，基解矩阵为 $e^{At}$。",
+    "points": 6
+   },
+   {
+    "text": "非齐次情形先求 $(sI-A)^{-1}F(s)$，再反演；对重根或共振项按部分分式处理。",
+    "points": 7
+   }
+  ],
+  "answer": "解：对 $x'=Ax+f(t),\\ x(0)=\\eta$ 取拉普拉斯变换，得 $$X(s)=(sI-A)^{-1}\\big[\\eta+F(s)\\big],$$ 其中 $F(s)=\\mathcal L[f(t)]$。齐次时 $X=(sI-A)^{-1}\\eta$，基解矩阵为 $\\mathcal L^{-1}[(sI-A)^{-1}]=\\exp(At)$。习题5.2第5题（即本卷第11题）反演结果与第11题一致：(1) $\\varphi(t)=\\begin{bmatrix}2e^{5t}+e^{-t}\\\\4e^{5t}-e^{-t}\\end{bmatrix}$；(2) 令 $r=\\sqrt7,\\lambda_\\pm=2\\pm r$，则 $\\varphi(t)=\\frac{13}{9}e^{-3t}(3,-7,-4)^{\\mathrm T}+\\frac{2-13r}{18r}e^{\\lambda_+t}(3,4r-5,1+r)^{\\mathrm T}-\\frac{2+13r}{18r}e^{\\lambda_-t}(3,-4r-5,1-r)^{\\mathrm T}$；(3) $\\varphi(t)=\\big(\\frac12(e^{3t}+e^{-t}),\\frac14(e^{3t}-e^{-t}),\\frac12(e^{3t}-e^{-t})\\big)^{\\mathrm T}$。习题5.2第6题（即本卷第12题）反演结果与第12题一致：(1) $\\varphi(t)=\\big(\\frac3{20}e^{5t}+\\frac14e^t-\\frac25-e^{-t},\\ \\frac3{10}e^{5t}-\\frac12e^t+\\frac15+e^{-t}\\big)^{\\mathrm T}$；(2) $x_1=\\frac12te^{-t}-\\frac34e^{-t}+e^{-2t}-\\frac14e^{-3t}$，$\\varphi=(x_1,x_1',x_1'')^{\\mathrm T}$；(3) 令 $a=-2\\eta_1+3\\eta_2-4,\\ b=\\eta_1-\\eta_2+1$，则 $\\varphi(t)=(ae^t+3be^{2t}-2\\sin t+\\cos t,\\ ae^t+2be^{2t}-2\\sin t+2\\cos t)^{\\mathrm T}$。"
+ },
+ {
+  "num": "4",
+  "sec": "习题5.3",
+  "difficulty": 3,
+  "question": "求下列初值问题的解：(1) $\\begin{cases}x_1'+x_2'=0,\\\\ x_1'-x_2'=1,\\end{cases}$ $x_1(0)=1,x_2(0)=0$；(2) $\\begin{cases}x_1''+3x_1'+2x_1+x_2'+x_2=0,\\\\ x_1'+2x_1+x_2'-x_2=0,\\end{cases}$ $x_1(0)=1,x_1'(0)=-1,x_2(0)=0$；(3) $\\begin{cases}x_1''-m^2x_2=0,\\\\ x_2''+m^2x_1=0,\\end{cases}$ $x_1(0)=\\eta_1,x_1'(0)=\\eta_2,x_2(0)=\\eta_3,x_2'(0)=\\eta_4$。",
+  "hints": [
+   "第(1)题把 $x_1',x_2'$ 看成未知量直接解代数方程；第(2)题由第二式得 $x_2'$，消去 $x_2$ 得四阶常系数方程。",
+   "第(3)题先由第一式得 $x_1''=m^2x_2$，再求 $x_1$ 的四阶方程 $x_1^{(4)}+m^4x_1=0$，或用复数化为 $z''+im^2z=0$。"
+  ],
+  "steps": [
+   {
+    "text": "第(1)题解出 $x_1'=\\frac12,x_2'=-\\frac12$，积分并代入初值得解。",
+    "points": 5
+   },
+   {
+    "text": "第(2)题消去 $x_2$ 得 $x_1'''+x_1''-4x_1'-4x_1=0$，特征根为 $-1,2,-2$，由初值确定系数。",
+    "points": 7
+   },
+   {
+    "text": "第(3)题令 $\\alpha=\\frac m{\\sqrt2}$，用 $\\cos(\\alpha t)\\cosh(\\alpha t)$ 等四个基本解构造 $x_1$，再由 $x_2=x_1''/m^2$ 求 $x_2$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：(1) 由方程组解得 $x_1'=\\frac12,\\ x_2'=-\\frac12$，故 $x_1=\\frac t2+C_1,\\ x_2=-\\frac t2+C_2$。代入初值得 $$x_1(t)=1+\\frac t2,\\qquad x_2(t)=-\\frac t2.$$ (2) 由第二式 $x_2'=x_2-x_1'-2x_1$，结合第一式消去 $x_2$，得 $x_1'''+x_1''-4x_1'-4x_1=0$，即特征方程 $(r+1)(r-2)(r+2)=0$。由初值条件确定系数，得 $$x_1(t)=\\frac23e^{-t}+\\frac1{12}e^{2t}+\\frac14e^{-2t},$$ $$x_2(t)=\\frac13\\big(e^{-t}-e^{2t}\\big).$$ (3) 设 $m\\neq0$，令 $\\alpha=\\frac{m}{\\sqrt2}$。由 $x_1''=m^2x_2$ 得 $x_1^{(4)}+m^4x_1=0$，且 $$x_1(0)=\\eta_1,\\quad x_1'(0)=\\eta_2,\\quad x_1''(0)=m^2\\eta_3,\\quad x_1'''(0)=m^2\\eta_4.$$ 取基本解 $$u_0=\\cos(\\alpha t)\\cosh(\\alpha t),\\qquad u_1=\\frac{\\cos(\\alpha t)\\sinh(\\alpha t)+\\sin(\\alpha t)\\cosh(\\alpha t)}{2\\alpha},$$ $$u_2=\\frac1{m^2}\\sin(\\alpha t)\\sinh(\\alpha t),\\qquad u_3=\\frac{\\sin(\\alpha t)\\cosh(\\alpha t)-\\cos(\\alpha t)\\sinh(\\alpha t)}{4\\alpha^3},$$ 则 $$x_1(t)=\\eta_1u_0(t)+\\eta_2u_1(t)+m^2\\eta_3u_2(t)+m^2\\eta_4u_3(t),\\qquad x_2(t)=\\frac1{m^2}x_1''(t).$$ 当 $m=0$ 时，$x_1=\\eta_1+\\eta_2t$，$x_2=\\eta_3+\\eta_4t$。"
+ }
+]

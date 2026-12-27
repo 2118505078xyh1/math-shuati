@@ -1,0 +1,519 @@
+[
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 2,
+  "question": "利用法曲率公式 $k_n=\\frac{\\mathrm{II}}{\\mathrm{I}}$，证明在球面上对于任何曲纹坐标第一、第二类基本量成比例。",
+  "hints": [
+   "球面上位置向量与单位法向量平行，可对 $\\boldsymbol r\\cdot\\boldsymbol r_u=0$ 等关系求导。",
+   "比较 $L,M,N$ 与 $E,F,G$ 的表达式即可。"
+  ],
+  "steps": [
+   {
+    "text": "设球面半径为 $R$，取单位法向量 $\\boldsymbol n=\\frac{\\boldsymbol r}{R}$，则 $\\boldsymbol r\\cdot\\boldsymbol r_u=\\boldsymbol r\\cdot\\boldsymbol r_v=0$。",
+    "points": 6
+   },
+   {
+    "text": "求导得 $\\boldsymbol r\\cdot\\boldsymbol r_{uu}=-E$，$\\boldsymbol r\\cdot\\boldsymbol r_{uv}=-F$，$\\boldsymbol r\\cdot\\boldsymbol r_{vv}=-G$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $L=-\\frac{E}{R},\\ M=-\\frac{F}{R},\\ N=-\\frac{G}{R}$，即 $\\mathrm{II}=-\\frac1R\\mathrm{I}$，第一、第二类基本量成比例。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设球面半径为 $R$，取单位法向量 $\\boldsymbol n=\\frac{\\boldsymbol r}{R}$。由 $\\boldsymbol r\\cdot\\boldsymbol r_u=0$ 求导得 $\\boldsymbol r\\cdot\\boldsymbol r_{uu}=-E$，同理 $\\boldsymbol r\\cdot\\boldsymbol r_{uv}=-F$，$\\boldsymbol r\\cdot\\boldsymbol r_{vv}=-G$。故 $L=\\boldsymbol r_{uu}\\cdot\\boldsymbol n=-\\frac{E}{R}$，$M=-\\frac{F}{R}$，$N=-\\frac{G}{R}$，从而 $\\mathrm{II}=-\\frac1R\\mathrm{I}$。因此球面上任何曲纹坐标的第一、第二类基本量成比例。"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求证在正螺面上有一族渐近曲线是直线，另一族是螺旋线。",
+  "hints": [
+   "写出正螺面的第一、第二基本形式，渐近曲线满足 $\\mathrm{II}=0$。",
+   "注意 $L=N=0$，方程化为 $\\mathrm{d}u\\,\\mathrm{d}v=0$。"
+  ],
+  "steps": [
+   {
+    "text": "取正螺面 $\\boldsymbol r=(u\\cos v,u\\sin v,cv)$，算得 $E=1,F=0,G=u^2+c^2$。",
+    "points": 6
+   },
+   {
+    "text": "第二基本形式为 $L=0,N=0,M=-\\frac{c}{\\sqrt{u^2+c^2}}$，故渐近曲线方程为 $2M\\,\\mathrm{d}u\\,\\mathrm{d}v=0$。",
+    "points": 8
+   },
+   {
+    "text": "$u=\\text{常数}$ 时 $\\boldsymbol r=(u_0\\cos v,u_0\\sin v,cv)$ 为螺旋线；$v=\\text{常数}$ 时 $\\boldsymbol r=(u\\cos v_0,u\\sin v_0,cv_0)$ 为直线。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：正螺面 $\\boldsymbol r=(u\\cos v,u\\sin v,cv)$ 的基本量为 $E=1,F=0,G=u^2+c^2$，$L=0,N=0,M=-\\frac{c}{\\sqrt{u^2+c^2}}$。渐近曲线满足 $\\mathrm{II}=0$，即 $2M\\,\\mathrm{d}u\\,\\mathrm{d}v=0$，从而 $\\mathrm{d}u=0$ 或 $\\mathrm{d}v=0$。\n当 $v=v_0$ 时，曲线为 $\\boldsymbol r=(u\\cos v_0,u\\sin v_0,cv_0)$，是直线；当 $u=u_0$ 时，曲线为 $\\boldsymbol r=(u_0\\cos v,u_0\\sin v,cv)$，是螺旋线。故一族渐近曲线是直线，另一族是螺旋线。"
+ },
+ {
+  "num": "8",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求曲面 $z=xy^2$ 的渐近曲线。",
+  "hints": [
+   "令 $\\boldsymbol r=(x,y,xy^2)$，求第二基本形式。",
+   "渐近曲线满足 $L\\,\\mathrm{d}x^2+2M\\,\\mathrm{d}x\\,\\mathrm{d}y+N\\,\\mathrm{d}y^2=0$。"
+  ],
+  "steps": [
+   {
+    "text": "算得 $L=0,\\ M=\\frac{2y}{\\sqrt{1+y^4+4x^2y^2}},\\ N=\\frac{2x}{\\sqrt{1+y^4+4x^2y^2}}$。",
+    "points": 8
+   },
+   {
+    "text": "渐近曲线方程化为 $4y\\,\\mathrm{d}x\\,\\mathrm{d}y+2x\\,\\mathrm{d}y^2=0$，即 $\\mathrm{d}y(2y\\,\\mathrm{d}x+x\\,\\mathrm{d}y)=0$。",
+    "points": 8
+   },
+   {
+    "text": "积分得两族渐近曲线 $y=C$ 与 $x^2y=C$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：令 $\\boldsymbol r=(x,y,xy^2)$。计算得 $L=0,\\ M=\\frac{2y}{\\sqrt{1+y^4+4x^2y^2}},\\ N=\\frac{2x}{\\sqrt{1+y^4+4x^2y^2}}$。渐近曲线方程为\n$$2M\\,\\mathrm{d}x\\,\\mathrm{d}y+N\\,\\mathrm{d}y^2=0,$$\n约去公因子得 $2y\\,\\mathrm{d}x\\,\\mathrm{d}y+x\\,\\mathrm{d}y^2=0$，即 $\\mathrm{d}y(2y\\,\\mathrm{d}x+x\\,\\mathrm{d}y)=0$。故 $\\mathrm{d}y=0$ 给出 $y=C$；$2y\\,\\mathrm{d}x+x\\,\\mathrm{d}y=0$ 等价于 $\\mathrm{d}(x^2y)=0$，给出 $x^2y=C$。因此渐近曲线为 $y=C$ 与 $x^2y=C$（$C$ 为常数）。"
+ },
+ {
+  "num": "9",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明每一条曲线在它的主法线曲面上是渐近曲线。",
+  "hints": [
+   "设原曲线为 $\\Gamma:\\boldsymbol r(s)$，主法线曲面为 $\\boldsymbol R(s,v)=\\boldsymbol r(s)+v\\boldsymbol N(s)$。",
+   "只需证原曲线处法曲率为零。"
+  ],
+  "steps": [
+   {
+    "text": "取 $\\Gamma$ 的弧长参数，Frenet 标架为 $\\boldsymbol T,\\boldsymbol N,\\boldsymbol B$，主法线曲面为 $\\boldsymbol R(s,v)=\\boldsymbol r(s)+v\\boldsymbol N(s)$。",
+    "points": 6
+   },
+   {
+    "text": "$\\boldsymbol R_s|_{v=0}=\\boldsymbol T,\\ \\boldsymbol R_v=\\boldsymbol N$，故曲面单位法向量沿 $\\Gamma$ 为 $\\pm\\boldsymbol B$。",
+    "points": 7
+   },
+   {
+    "text": "$\\boldsymbol R_{ss}|_{v=0}=\\kappa\\boldsymbol N$，于是 $\\mathrm{II}(\\boldsymbol T,\\boldsymbol T)=\\boldsymbol R_{ss}\\cdot\\boldsymbol B=0$，法曲率为零，所以 $\\Gamma$ 是渐近曲线。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设原曲线为 $\\Gamma:\\boldsymbol r(s)$，$s$ 为弧长参数，Frenet 标架为 $\\boldsymbol T,\\boldsymbol N,\\boldsymbol B$。它的主法线曲面可写成 $\\boldsymbol R(s,v)=\\boldsymbol r(s)+v\\boldsymbol N(s)$。在 $\\Gamma$ 上 $v=0$，有 $\\boldsymbol R_s=\\boldsymbol T,\\ \\boldsymbol R_v=\\boldsymbol N$，故曲面法向量平行于 $\\boldsymbol B$。又 $\\boldsymbol R_{ss}|_{v=0}=\\kappa\\boldsymbol N$，所以 $\\mathrm{II}(\\boldsymbol T,\\boldsymbol T)=\\kappa\\boldsymbol N\\cdot\\boldsymbol B=0$。因此 $\\Gamma$ 在主法线曲面上的法曲率为零，即它是渐近曲线。"
+ },
+ {
+  "num": "10",
+  "sec": "",
+  "difficulty": 1,
+  "question": "证明在曲面 $z=f(x)+g(y)$ 上，曲线族 $x=\\text{常数}$，$y=\\text{常数}$ 构成共轭网。",
+  "hints": [
+   "坐标曲线构成共轭网的充要条件是第二基本量 $M=0$。",
+   "对参数 $(x,y)$ 计算 $\\boldsymbol r_{xy}$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\boldsymbol r=(x,y,f(x)+g(y))$，则 $\\boldsymbol r_x=(1,0,f'),\\ \\boldsymbol r_y=(0,1,g')$。",
+    "points": 7
+   },
+   {
+    "text": "$\\boldsymbol r_{xy}=(0,0,0)$，故 $M=\\boldsymbol r_{xy}\\cdot\\boldsymbol n=0$。",
+    "points": 7
+   },
+   {
+    "text": "坐标曲线共轭的条件为 $M=0$，故两族坐标曲线构成共轭网。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：令 $\\boldsymbol r(x,y)=(x,y,f(x)+g(y))$。则 $\\boldsymbol r_x=(1,0,f'(x))$，$\\boldsymbol r_y=(0,1,g'(y))$，从而 $\\boldsymbol r_{xy}=(0,0,0)$。因此第二基本量 $M=\\boldsymbol r_{xy}\\cdot\\boldsymbol n=0$。而坐标曲线 $x=\\text{常数}$ 与 $y=\\text{常数}$ 构成共轭网的充要条件正是 $M=0$，故它们构成共轭网。"
+ },
+ {
+  "num": "11",
+  "sec": "",
+  "difficulty": 2,
+  "question": "确定螺旋面 $x=u\\cos v,\\ y=u\\sin v,\\ z=cv$ 上的曲率线。",
+  "hints": [
+   "先求两类基本量，再代入曲率线微分方程。",
+   "本题 $F=L=N=0$，方程简化为 $E\\,\\mathrm{d}u^2-G\\,\\mathrm{d}v^2=0$。"
+  ],
+  "steps": [
+   {
+    "text": "算得 $E=1,F=0,G=u^2+c^2$，$L=0,N=0,M=-\\frac{c}{\\sqrt{u^2+c^2}}$。",
+    "points": 7
+   },
+   {
+    "text": "曲率线方程 $(EM-FL)\\mathrm{d}u^2+(EN-GL)\\mathrm{d}u\\mathrm{d}v+(FN-GM)\\mathrm{d}v^2=0$ 化为 $\\mathrm{d}u^2-(u^2+c^2)\\mathrm{d}v^2=0$。",
+    "points": 7
+   },
+   {
+    "text": "积分得 $v=\\pm\\ln\\left(u+\\sqrt{u^2+c^2}\\right)+C$（或 $v=\\pm\\operatorname{arsinh}\\frac{u}{|c|}+C$）。",
+    "points": 6
+   }
+  ],
+  "answer": "解：螺旋面 $\\boldsymbol r=(u\\cos v,u\\sin v,cv)$ 的基本量为 $E=1,F=0,G=u^2+c^2$，$L=0,N=0,M=-\\frac{c}{\\sqrt{u^2+c^2}}$。曲率线方程为\n$$(EM-FL)\\mathrm{d}u^2+(EN-GL)\\mathrm{d}u\\mathrm{d}v+(FN-GM)\\mathrm{d}v^2=0,$$\n化为 $\\mathrm{d}u^2-(u^2+c^2)\\mathrm{d}v^2=0$，即\n$$\\mathrm{d}v=\\pm\\frac{\\mathrm{d}u}{\\sqrt{u^2+c^2}}.$$\n积分得曲率线\n$$v=\\pm\\ln\\left(u+\\sqrt{u^2+c^2}\\right)+C,$$\n亦即 $v\\mp\\ln\\left(u+\\sqrt{u^2+c^2}\\right)=C$。"
+ },
+ {
+  "num": "12",
+  "sec": "",
+  "difficulty": 2,
+  "question": "找出双曲面 $z=axy$ 上的曲率线。",
+  "hints": [
+   "令 $\\boldsymbol r=(x,y,axy)$，计算第一、第二基本量。",
+   "本题 $L=N=0$，曲率线方程简化为 $E\\,\\mathrm{d}x^2-G\\,\\mathrm{d}y^2=0$。"
+  ],
+  "steps": [
+   {
+    "text": "算得 $E=1+a^2y^2,\\ F=a^2xy,\\ G=1+a^2x^2$，且 $L=N=0$，$M=\\frac{a}{\\sqrt{1+a^2(x^2+y^2)}}$。",
+    "points": 8
+   },
+   {
+    "text": "曲率线方程为 $(1+a^2y^2)\\mathrm{d}x^2-(1+a^2x^2)\\mathrm{d}y^2=0$。",
+    "points": 7
+   },
+   {
+    "text": "分离变量并积分得 $\\operatorname{arsinh}(ay)=\\pm\\operatorname{arsinh}(ax)+C$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：令 $\\boldsymbol r=(x,y,axy)$。计算得 $E=1+a^2y^2,\\ F=a^2xy,\\ G=1+a^2x^2$，$L=N=0$，$M=\\frac{a}{\\sqrt{1+a^2(x^2+y^2)}}$。曲率线方程为\n$$(1+a^2y^2)\\mathrm{d}x^2-(1+a^2x^2)\\mathrm{d}y^2=0,$$\n即\n$$\\frac{\\mathrm{d}y}{\\sqrt{1+a^2y^2}}=\\pm\\frac{\\mathrm{d}x}{\\sqrt{1+a^2x^2}}.$$\n积分得 $\\operatorname{arsinh}(ay)=\\pm\\operatorname{arsinh}(ax)+C$，即曲率线为\n$$\\operatorname{arsinh}(ay)\\mp\\operatorname{arsinh}(ax)=C.$$"
+ },
+ {
+  "num": "13",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求曲面 $\\boldsymbol r=\\left\\{\\frac a2(u-v),\\frac b2(u+v),\\frac{uv}{2}\\right\\}$ 上的曲率线的方程。",
+  "hints": [
+   "计算基本量，注意 $L=N=0$。",
+   "曲率线方程仍简化为 $E\\,\\mathrm{d}u^2-G\\,\\mathrm{d}v^2=0$。"
+  ],
+  "steps": [
+   {
+    "text": "算得 $E=\\frac{a^2+b^2+v^2}{4},\\ F=\\frac{-a^2+b^2+uv}{4},\\ G=\\frac{a^2+b^2+u^2}{4}$，且 $L=N=0$。",
+    "points": 8
+   },
+   {
+    "text": "曲率线方程化为 $(a^2+b^2+v^2)\\mathrm{d}u^2-(a^2+b^2+u^2)\\mathrm{d}v^2=0$。",
+    "points": 7
+   },
+   {
+    "text": "分离变量得 $\\frac{\\mathrm{d}u}{\\sqrt{a^2+b^2+u^2}}=\\pm\\frac{\\mathrm{d}v}{\\sqrt{a^2+b^2+v^2}}$，积分得 $\\operatorname{arsinh}\\frac{u}{\\sqrt{a^2+b^2}}=\\pm\\operatorname{arsinh}\\frac{v}{\\sqrt{a^2+b^2}}+C$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：对曲面 $\\boldsymbol r=\\left\\{\\frac a2(u-v),\\frac b2(u+v),\\frac{uv}{2}\\right\\}$，计算得\n$$E=\\frac{a^2+b^2+v^2}{4},\\quad F=\\frac{-a^2+b^2+uv}{4},\\quad G=\\frac{a^2+b^2+u^2}{4},$$\n且 $L=N=0$。曲率线方程为 $E\\,\\mathrm{d}u^2-G\\,\\mathrm{d}v^2=0$，即\n$$(a^2+b^2+v^2)\\mathrm{d}u^2-(a^2+b^2+u^2)\\mathrm{d}v^2=0.$$\n分离变量得\n$$\\frac{\\mathrm{d}u}{\\sqrt{a^2+b^2+u^2}}=\\pm\\frac{\\mathrm{d}v}{\\sqrt{a^2+b^2+v^2}}.$$\n积分得曲率线方程\n$$\\operatorname{arsinh}\\frac{u}{\\sqrt{a^2+b^2}}\\mp\\operatorname{arsinh}\\frac{v}{\\sqrt{a^2+b^2}}=C.$$"
+ },
+ {
+  "num": "14",
+  "sec": "",
+  "difficulty": 2,
+  "question": "给出曲面上一条曲率线 $\\Gamma$，设 $\\Gamma$ 上每一点处的副法向量和曲面在该点处的法向量成定角。求证 $\\Gamma$ 是一平面曲线。",
+  "hints": [
+   "设曲面沿 $\\Gamma$ 的单位法向量为 $\\boldsymbol n$，利用曲率线条件：$\\boldsymbol n'(s)$ 平行于切线。",
+   "将 $\\boldsymbol n$ 在 Frenet 标架中分解，比较 $\\boldsymbol n'$ 的分量。"
+  ],
+  "steps": [
+   {
+    "text": "取 $\\Gamma$ 的弧长参数，Frenet 标架为 $\\boldsymbol T,\\boldsymbol N,\\boldsymbol B$，设曲面单位法向量 $\\boldsymbol n=\\cos\\alpha\\,\\boldsymbol N+\\sin\\alpha\\,\\boldsymbol B$，其中 $\\alpha$ 为常数。",
+    "points": 7
+   },
+   {
+    "text": "由曲率线条件，$\\boldsymbol n'$ 平行于 $\\boldsymbol T$。计算 $\\boldsymbol n'=-\\kappa\\cos\\alpha\\,\\boldsymbol T-\\tau\\sin\\alpha\\,\\boldsymbol N+\\tau\\cos\\alpha\\,\\boldsymbol B$。",
+    "points": 8
+   },
+   {
+    "text": "$\\boldsymbol N,\\boldsymbol B$ 分量必须为零，故 $\\tau\\sin\\alpha=0,\\ \\tau\\cos\\alpha=0$，从而 $\\tau=0$，$\\Gamma$ 为平面曲线。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：取 $\\Gamma$ 的弧长参数 $s$，Frenet 标架为 $\\boldsymbol T,\\boldsymbol N,\\boldsymbol B$，曲面沿 $\\Gamma$ 的单位法向量为 $\\boldsymbol n$。由于 $\\boldsymbol n\\perp\\boldsymbol T$，可写成 $\\boldsymbol n=\\cos\\alpha\\,\\boldsymbol N+\\sin\\alpha\\,\\boldsymbol B$。题设 $\\boldsymbol n$ 与 $\\boldsymbol B$ 成定角，故 $\\alpha$ 为常数。又 $\\Gamma$ 是曲率线，故 $\\boldsymbol n'$ 平行于 $\\boldsymbol T$。由 Frenet 公式\n$$\\boldsymbol n'=-\\kappa\\cos\\alpha\\,\\boldsymbol T-\\tau\\sin\\alpha\\,\\boldsymbol N+\\tau\\cos\\alpha\\,\\boldsymbol B.$$\n因 $\\boldsymbol n'$ 无 $\\boldsymbol N,\\boldsymbol B$ 分量，得 $\\tau\\sin\\alpha=0$ 与 $\\tau\\cos\\alpha=0$。两式联立得 $\\tau=0$，所以 $\\Gamma$ 是平面曲线。"
+ },
+ {
+  "num": "15",
+  "sec": "",
+  "difficulty": 2,
+  "question": "如果一曲面的曲率线的密切平面与切平面交成定角，则它是平面曲线。",
+  "hints": [
+   "密切平面的法向量是副法向量 $\\boldsymbol B$，切平面的法向量是曲面法向量 $\\boldsymbol n$。",
+   "把问题转化为上题：$\\boldsymbol n$ 与 $\\boldsymbol B$ 成定角。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\Gamma$ 为曲率线，沿 $\\Gamma$ 的 Frenet 标架为 $\\boldsymbol T,\\boldsymbol N,\\boldsymbol B$，曲面单位法向量为 $\\boldsymbol n$。",
+    "points": 6
+   },
+   {
+    "text": "密切平面与切平面的夹角等于 $\\boldsymbol B$ 与 $\\boldsymbol n$ 的夹角；题设说明 $\\boldsymbol n\\cdot\\boldsymbol B$ 为常数。",
+    "points": 7
+   },
+   {
+    "text": "由曲率线条件 $\\boldsymbol n'\\parallel\\boldsymbol T$，与上题同样计算得挠率 $\\tau=0$，故 $\\Gamma$ 是平面曲线。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $\\Gamma$ 为该曲面上的一条曲率线，沿 $\\Gamma$ 取 Frenet 标架 $\\boldsymbol T,\\boldsymbol N,\\boldsymbol B$，曲面单位法向量为 $\\boldsymbol n$。密切平面的法向量是 $\\boldsymbol B$，切平面的法向量是 $\\boldsymbol n$，两平面交成定角等价于 $\\boldsymbol n\\cdot\\boldsymbol B$ 为常数。将 $\\boldsymbol n$ 写成 $\\boldsymbol n=\\cos\\alpha\\,\\boldsymbol N+\\sin\\alpha\\,\\boldsymbol B$，则 $\\alpha$ 为常数。由 $\\Gamma$ 是曲率线，$\\boldsymbol n'$ 平行于 $\\boldsymbol T$。计算\n$$\\boldsymbol n'=-\\kappa\\cos\\alpha\\,\\boldsymbol T-\\tau\\sin\\alpha\\,\\boldsymbol N+\\tau\\cos\\alpha\\,\\boldsymbol B.$$\n比较 $\\boldsymbol N,\\boldsymbol B$ 分量得 $\\tau=0$，所以 $\\Gamma$ 是平面曲线。"
+ },
+ {
+  "num": "16",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求正螺面的主曲率。",
+  "hints": [
+   "写出第一、第二基本形式，解特征方程 $\\det(\\mathrm{II}-k\\mathrm{I})=0$。",
+   "正螺面有 $L=N=F=0$，计算较简。"
+  ],
+  "steps": [
+   {
+    "text": "正螺面 $\\boldsymbol r=(u\\cos v,u\\sin v,cv)$ 的基本量为 $E=1,F=0,G=u^2+c^2$，$L=0,N=0,M=-\\frac{c}{\\sqrt{u^2+c^2}}$。",
+    "points": 8
+   },
+   {
+    "text": "主曲率满足 $\\det\\begin{pmatrix}-k&M\\\\M&-kG\\end{pmatrix}=0$，即 $Gk^2-M^2=0$。",
+    "points": 7
+   },
+   {
+    "text": "解得 $k_{1,2}=\\pm\\frac{c}{u^2+c^2}$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：正螺面 $\\boldsymbol r=(u\\cos v,u\\sin v,cv)$ 的第一、第二基本量为\n$$E=1,\\quad F=0,\\quad G=u^2+c^2;\\qquad L=0,\\quad M=-\\frac{c}{\\sqrt{u^2+c^2}},\\quad N=0.$$\n主曲率 $k$ 满足 $\\det(\\mathrm{II}-k\\mathrm{I})=0$，即\n$$Gk^2-M^2=0.$$\n故\n$$k_{1,2}=\\pm\\frac{|c|}{u^2+c^2}.$$\n若按有向法向量计，可写成 $k_1=\\frac{c}{u^2+c^2},\\ k_2=-\\frac{c}{u^2+c^2}$；法向量反向时两主曲率同时变号。"
+ },
+ {
+  "num": "17",
+  "sec": "",
+  "difficulty": 1,
+  "question": "确定抛物面 $z=a(x^2+y^2)$ 在 $(0,0)$ 点的主曲率。",
+  "hints": [
+   "在原点切平面为 $z=0$，取参数 $(x,y)$ 计算基本量。",
+   "原点处 $E=G=1,F=0$，第二基本量由 $z$ 的二阶导数给出。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\boldsymbol r=(x,y,a(x^2+y^2))$，在 $(0,0)$ 处 $E=1,F=0,G=1$。",
+    "points": 7
+   },
+   {
+    "text": "在原点 $L=2a,\\ M=0,\\ N=2a$。",
+    "points": 7
+   },
+   {
+    "text": "特征方程为 $(2a-k)^2=0$，故 $k_1=k_2=2a$，原点为脐点。",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $\\boldsymbol r=(x,y,a(x^2+y^2))$。在 $(0,0)$ 处，$\\boldsymbol r_x=(1,0,0),\\ \\boldsymbol r_y=(0,1,0)$，故 $E=1,F=0,G=1$。又 $\\boldsymbol r_{xx}=(0,0,2a)$，$\\boldsymbol r_{xy}=(0,0,0)$，$\\boldsymbol r_{yy}=(0,0,2a)$，取法向量 $(0,0,1)$，得 $L=2a,\\ M=0,\\ N=2a$。主曲率满足 $(2a-k)^2=0$，所以\n$$k_1=k_2=2a.$$\n原点为脐点。若法向量反向，则同时变号。"
+ },
+ {
+  "num": "18",
+  "sec": "",
+  "difficulty": 1,
+  "question": "证明在曲面上给定点处，沿相互成为直角的方向的法曲率之和为常数。",
+  "hints": [
+   "用 Euler 公式把法曲率写成主曲率与方向角的关系。",
+   "两垂直方向的方向角相差 $\\frac\\pi2$。"
+  ],
+  "steps": [
+   {
+    "text": "设主曲率为 $k_1,k_2$，任意方向与第一主方向夹角为 $\\theta$，则 $k_n(\\theta)=k_1\\cos^2\\theta+k_2\\sin^2\\theta$。",
+    "points": 8
+   },
+   {
+    "text": "与其垂直的方向对应 $\\theta+\\frac\\pi2$，法曲率为 $k_n\\left(\\theta+\\frac\\pi2\\right)=k_1\\sin^2\\theta+k_2\\cos^2\\theta$。",
+    "points": 7
+   },
+   {
+    "text": "两式相加得 $k_n(\\theta)+k_n\\left(\\theta+\\frac\\pi2\\right)=k_1+k_2=2H$，与 $\\theta$ 无关。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：设给定点处两主曲率为 $k_1,k_2$。由 Euler 公式，与第一主方向成角 $\\theta$ 的方向的法曲率为\n$$k_n(\\theta)=k_1\\cos^2\\theta+k_2\\sin^2\\theta.$$\n与该方向垂直的方向对应角 $\\theta+\\frac\\pi2$，其法曲率为\n$$k_n\\left(\\theta+\\frac\\pi2\\right)=k_1\\sin^2\\theta+k_2\\cos^2\\theta.$$\n两式相加得\n$$k_n(\\theta)+k_n\\left(\\theta+\\frac\\pi2\\right)=k_1+k_2=2H,$$\n为与方向无关的常数。"
+ },
+ {
+  "num": "19",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明若曲面的两族渐近曲线交于定角，则主曲率之比为一个常数。",
+  "hints": [
+   "在非脐点取主方向为坐标方向，用 Euler 公式表示渐近方向。",
+   "两渐近方向关于主方向对称，其夹角由 $|k_1/k_2|$ 决定。"
+  ],
+  "steps": [
+   {
+    "text": "设主曲率为 $k_1,k_2$，渐近方向与第一主方向的夹角为 $\\varphi$，则 $k_1\\cos^2\\varphi+k_2\\sin^2\\varphi=0$。",
+    "points": 8
+   },
+   {
+    "text": "两族渐近方向分别为 $\\pm\\varphi$，其夹角为 $2\\varphi$，故 $\\tan^2\\varphi=-\\frac{k_1}{k_2}$。",
+    "points": 7
+   },
+   {
+    "text": "若夹角为定值，则 $\\tan^2\\varphi$ 为常数，从而 $\\frac{k_1}{k_2}$ 为常数；抛物点处可由连续性理解。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：在非抛物点处，设主曲率为 $k_1,k_2$。取第一主方向为基准，设某一渐近方向与其夹角为 $\\varphi$，则渐近条件为\n$$k_1\\cos^2\\varphi+k_2\\sin^2\\varphi=0,$$\n故\n$$\\tan^2\\varphi=-\\frac{k_1}{k_2}.$$\n两族渐近方向关于主方向对称，分别为 $\\pm\\varphi$，它们的夹角为 $2\\varphi$。若两族渐近曲线交于定角，则 $2\\varphi$ 为常数，从而 $\\tan^2\\varphi$ 为常数，于是 $\\frac{k_1}{k_2}$ 为常数。抛物点处可作为极限情形理解。"
+ },
+ {
+  "num": "20",
+  "sec": "",
+  "difficulty": 1,
+  "question": "求证正螺面的平均曲率为零。",
+  "hints": [
+   "可直接用平均曲率公式 $H=\\frac{EN+GL-2FM}{2(EG-F^2)}$。",
+   "正螺面的第二基本量只有 $M\\neq0$。"
+  ],
+  "steps": [
+   {
+    "text": "正螺面的基本量为 $E=1,F=0,G=u^2+c^2$，$L=0,N=0,M=-\\frac{c}{\\sqrt{u^2+c^2}}$。",
+    "points": 10
+   },
+   {
+    "text": "代入 $H=\\frac{EN+GL-2FM}{2(EG-F^2)}$ 得 $H=0$。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：正螺面 $\\boldsymbol r=(u\\cos v,u\\sin v,cv)$ 的基本量为 $E=1,F=0,G=u^2+c^2$，$L=0,N=0,M=-\\frac{c}{\\sqrt{u^2+c^2}}$。代入平均曲率公式\n$$H=\\frac{EN+GL-2FM}{2(EG-F^2)},$$\n得 $H=0$。故正螺面的平均曲率为零。"
+ },
+ {
+  "num": "21",
+  "sec": "",
+  "difficulty": 1,
+  "question": "找出双曲面 $z=axy$ 在点 $x=y=0$ 的平均曲率和高斯曲率。",
+  "hints": [
+   "在原点取参数 $(x,y)$，算基本量。",
+   "原点处 $L=N=0,\\ M=a$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\boldsymbol r=(x,y,axy)$，在 $x=y=0$ 处 $E=1,F=0,G=1$，且 $L=N=0,M=a$。",
+    "points": 10
+   },
+   {
+    "text": "故 $H=\\frac{EN+GL-2FM}{2(EG-F^2)}=0$，$K=\\frac{LN-M^2}{EG-F^2}=-a^2$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：令 $\\boldsymbol r=(x,y,axy)$。在 $(0,0)$ 处，$E=1,F=0,G=1$，且 $L=N=0,\\ M=a$。于是\n$$H=\\frac{EN+GL-2FM}{2(EG-F^2)}=0,$$\n$$K=\\frac{LN-M^2}{EG-F^2}=-a^2.$$\n故该点的平均曲率为 $0$，高斯曲率为 $-a^2$。"
+ },
+ {
+  "num": "22",
+  "sec": "",
+  "difficulty": 1,
+  "question": "证明极小曲面上的点都是双曲点或平点。",
+  "hints": [
+   "极小曲面满足 $H=0$，即两主曲率之和为零。",
+   "考察高斯曲率 $K=k_1k_2$ 的符号。"
+  ],
+  "steps": [
+   {
+    "text": "设主曲率为 $k_1,k_2$，极小曲面有 $H=\\frac{k_1+k_2}{2}=0$，故 $k_2=-k_1$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $K=k_1k_2=-k_1^2\\leqslant0$。",
+    "points": 7
+   },
+   {
+    "text": "若 $K<0$ 为双曲点；若 $K=0$，则 $k_1=k_2=0$，为平点。故不存在椭圆点。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：设极小曲面上一点的主曲率为 $k_1,k_2$。极小条件为 $H=\\frac{k_1+k_2}{2}=0$，即 $k_2=-k_1$。于是高斯曲率\n$$K=k_1k_2=-k_1^2\\leqslant0.$$\n当 $K<0$ 时该点为双曲点；当 $K=0$ 时 $k_1=k_2=0$，该点为平点。故极小曲面上的点都是双曲点或平点。"
+ },
+ {
+  "num": "23",
+  "sec": "",
+  "difficulty": 1,
+  "question": "求证如果曲面的平均曲率为零，则渐近曲线构成正交网。",
+  "hints": [
+   "$H=0$ 时主曲率满足 $k_2=-k_1$。",
+   "求渐近方向与主方向的夹角。"
+  ],
+  "steps": [
+   {
+    "text": "设主曲率为 $k_1,k_2$，由 $H=0$ 得 $k_2=-k_1$。",
+    "points": 7
+   },
+   {
+    "text": "渐近方向满足 $k_1\\cos^2\\theta+k_2\\sin^2\\theta=0$，即 $k_1\\cos2\\theta=0$。",
+    "points": 8
+   },
+   {
+    "text": "在 $k_1\\neq0$ 处 $\\theta=\\pm\\frac\\pi4$，两方向夹角为 $\\frac\\pi2$；$k_1=0$ 为平点，结论平凡。故渐近曲线构成正交网。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：设主曲率为 $k_1,k_2$。平均曲率为零给出 $H=\\frac{k_1+k_2}{2}=0$，故 $k_2=-k_1$。若渐近方向与第一主方向夹角为 $\\theta$，则\n$$k_1\\cos^2\\theta+k_2\\sin^2\\theta=0,$$\n即 $k_1\\cos2\\theta=0$。在 $k_1\\neq0$ 处，$\\theta=\\pm\\frac\\pi4$，两渐近方向夹角为 $\\frac\\pi2$，故渐近曲线构成正交网；$k_1=0$ 时为平点，结论平凡。"
+ },
+ {
+  "num": "24",
+  "sec": "",
+  "difficulty": 2,
+  "question": "在 $xOz$ 平面上取圆周 $y=0,\\ (x-b)^2+z^2=a^2\\ (b>a)$，并令其绕 $z$ 轴旋转得圆环面。圆环面的参数方程是\n$$\\boldsymbol r=\\{(b+a\\cos\\varphi)\\cos\\theta,(b+a\\cos\\varphi)\\sin\\theta,a\\sin\\varphi\\},$$\n$(0\\leqslant\\varphi<2\\pi,\\ 0\\leqslant\\theta<2\\pi)$，求圆环面上的椭圆点、双曲点和抛物点。",
+  "hints": [
+   "计算主曲率或高斯曲率，按 $K$ 的符号判断点的类型。",
+   "令 $R=b+a\\cos\\varphi$，注意 $K=\\frac{\\cos\\varphi}{a(b+a\\cos\\varphi)}$。"
+  ],
+  "steps": [
+   {
+    "text": "计算得 $E=a^2,\\ F=0,\\ G=(b+a\\cos\\varphi)^2$，主曲率为 $k_1=-\\frac1a,\\ k_2=-\\frac{\\cos\\varphi}{b+a\\cos\\varphi}$（取外法向）。",
+    "points": 8
+   },
+   {
+    "text": "高斯曲率 $K=k_1k_2=\\frac{\\cos\\varphi}{a(b+a\\cos\\varphi)}$，符号由 $\\cos\\varphi$ 决定。",
+    "points": 7
+   },
+   {
+    "text": "$\\cos\\varphi>0$ 为椭圆点；$\\cos\\varphi<0$ 为双曲点；$\\cos\\varphi=0$ 为抛物点。",
+    "points": 5
+   }
+  ],
+  "answer": "解：令 $R=b+a\\cos\\varphi$。圆环面的基本量为\n$$E=a^2,\\quad F=0,\\quad G=R^2.$$\n取外法向，可得主曲率\n$$k_1=-\\frac1a,\\qquad k_2=-\\frac{\\cos\\varphi}{b+a\\cos\\varphi}.$$\n故高斯曲率\n$$K=k_1k_2=\\frac{\\cos\\varphi}{a(b+a\\cos\\varphi)}.$$\n因 $b>a$，分母恒正，故 $K$ 的符号由 $\\cos\\varphi$ 决定。\n(1) 椭圆点：$\\cos\\varphi>0$，即 $\\varphi\\in(0,\\frac\\pi2)\\cup(\\frac{3\\pi}2,2\\pi)$，$\\theta$ 任意；\n(2) 双曲点：$\\cos\\varphi<0$，即 $\\varphi\\in(\\frac\\pi2,\\frac{3\\pi}2)$，$\\theta$ 任意；\n(3) 抛物点：$\\cos\\varphi=0$，即 $\\varphi=\\frac\\pi2$ 或 $\\varphi=\\frac{3\\pi}2$，对应圆环面的上、下两个纬圆。"
+ },
+ {
+  "num": "25",
+  "sec": "",
+  "difficulty": 2,
+  "question": "若曲面的第一基本形式可表示为 $\\mathrm{I}=\\lambda^2(u,v)(\\mathrm{d}u^2+\\mathrm{d}v^2)$ 的形式，则称这个曲面的坐标曲线网为等温网，试证：旋转曲面 $\\boldsymbol r=\\{g(t)\\cos\\theta,g(t)\\sin\\theta,f(t)\\}$ 上存在等温网。",
+  "hints": [
+   "先写出旋转曲面的第一基本形式。",
+   "作参数变换，使两个坐标方向的尺度因子相等。"
+  ],
+  "steps": [
+   {
+    "text": "计算 $E=g'^2+f'^2,\\ F=0,\\ G=g^2$，故 $\\mathrm{I}=(g'^2+f'^2)\\mathrm{d}t^2+g^2\\mathrm{d}\\theta^2$。",
+    "points": 8
+   },
+   {
+    "text": "在 $g\\neq0$ 处令 $\\mathrm{d}u=\\frac{\\sqrt{g'^2+f'^2}}{g}\\mathrm{d}t$，即 $u=\\int\\frac{\\sqrt{g'^2+f'^2}}{g}\\mathrm{d}t$。",
+    "points": 7
+   },
+   {
+    "text": "则 $\\mathrm{I}=g^2(\\mathrm{d}u^2+\\mathrm{d}\\theta^2)$，取 $\\lambda=g$，所得 $(u,\\theta)$ 坐标网为等温网。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：旋转曲面 $\\boldsymbol r=\\{g(t)\\cos\\theta,g(t)\\sin\\theta,f(t)\\}$ 的第一基本形式为\n$$\\mathrm{I}=(g'^2+f'^2)\\mathrm{d}t^2+g^2\\mathrm{d}\\theta^2.$$\n在 $g\\neq0$ 处作参数变换\n$$u=\\int\\frac{\\sqrt{g'^2+f'^2}}{g}\\mathrm{d}t,$$\n即 $\\mathrm{d}u=\\frac{\\sqrt{g'^2+f'^2}}{g}\\mathrm{d}t$。于是\n$$\\mathrm{I}=g^2(\\mathrm{d}u^2+\\mathrm{d}\\theta^2).$$\n取 $\\lambda=g$，则第一基本形式化为 $\\lambda^2(\\mathrm{d}u^2+\\mathrm{d}\\theta^2)$，故 $(u,\\theta)$ 坐标曲线网是等温网。"
+ },
+ {
+  "num": "26",
+  "sec": "",
+  "difficulty": 3,
+  "question": "若两个曲面 $S_1,S_2$ 交于一条曲线 $(C)$，而且 $(C)$ 是 $S_1$ 的一条曲率线，证明 $(C)$ 也是 $S_2$ 的曲率线的充要条件是 $S_1,S_2$ 沿着 $(C)$ 相交成固定角。",
+  "hints": [
+   "沿交线取弧长参数，利用曲率线条件：曲面法向量沿曲线的导数平行于切线。",
+   "固定角等价于两曲面单位法向量的点积为常数。"
+  ],
+  "steps": [
+   {
+    "text": "沿 $(C)$ 取弧长 $s$，设两曲面单位法向量为 $\\boldsymbol n_1,\\boldsymbol n_2$，切向量为 $\\boldsymbol T$。$(C)$ 是 $S_i$ 的曲率线当且仅当 $\\boldsymbol n_i'\\parallel\\boldsymbol T$。",
+    "points": 8
+   },
+   {
+    "text": "若 $\\boldsymbol n_1'\\parallel\\boldsymbol T$，则 $(\\boldsymbol n_1\\cdot\\boldsymbol n_2)'=\\boldsymbol n_1'\\cdot\\boldsymbol n_2+\\boldsymbol n_1\\cdot\\boldsymbol n_2'=\\boldsymbol n_1\\cdot\\boldsymbol n_2'$。",
+    "points": 6
+   },
+   {
+    "text": "由 $\\boldsymbol n_1\\cdot\\boldsymbol n_2'=0$ 及 $\\boldsymbol n_2'$ 在 $S_2$ 切平面内可推出 $\\boldsymbol n_2'\\parallel\\boldsymbol T$（相切情形直接由 $\\boldsymbol n_2=\\pm\\boldsymbol n_1$ 得）；反向同理。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：沿交线 $(C)$ 取弧长参数 $s$，设其单位切向量为 $\\boldsymbol T$，两曲面的单位法向量为 $\\boldsymbol n_1,\\boldsymbol n_2$。由 Weingarten 公式，$(C)$ 是 $S_i$ 的曲率线等价于 $\\boldsymbol n_i'(s)\\parallel\\boldsymbol T$。两曲面沿 $(C)$ 交成固定角等价于 $\\boldsymbol n_1\\cdot\\boldsymbol n_2$ 为常数。\n若 $(C)$ 也是 $S_2$ 的曲率线，则 $\\boldsymbol n_1',\\boldsymbol n_2'$ 都平行于 $\\boldsymbol T$，而 $\\boldsymbol n_i\\perp\\boldsymbol T$，故\n$$(\\boldsymbol n_1\\cdot\\boldsymbol n_2)'=\\boldsymbol n_1'\\cdot\\boldsymbol n_2+\\boldsymbol n_1\\cdot\\boldsymbol n_2'=0,$$\n夹角固定。\n反之，若夹角固定，则\n$$\\boldsymbol n_1'\\cdot\\boldsymbol n_2+\\boldsymbol n_1\\cdot\\boldsymbol n_2'=0.$$\n因 $\\boldsymbol n_1'\\parallel\\boldsymbol T$ 且 $\\boldsymbol n_2\\perp\\boldsymbol T$，第一项为零，所以 $\\boldsymbol n_1\\cdot\\boldsymbol n_2'=0$。在 $S_2$ 的切平面内取正交基 $\\boldsymbol T,\\boldsymbol m_2$，写 $\\boldsymbol n_2'=a\\boldsymbol T+b\\boldsymbol m_2$。若两曲面不沿 $(C)$ 相切，则 $\\boldsymbol n_1\\cdot\\boldsymbol m_2\\neq0$，由 $\\boldsymbol n_1\\cdot\\boldsymbol n_2'=0$ 得 $b=0$，故 $\\boldsymbol n_2'\\parallel\\boldsymbol T$；若相切，则 $\\boldsymbol n_2=\\pm\\boldsymbol n_1$，由 $\\boldsymbol n_1'\\parallel\\boldsymbol T$ 直接得 $\\boldsymbol n_2'\\parallel\\boldsymbol T$。因此 $(C)$ 也是 $S_2$ 的曲率线。"
+ }
+]

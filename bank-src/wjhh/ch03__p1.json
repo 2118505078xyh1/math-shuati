@@ -1,0 +1,293 @@
+[
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $V$ 是 $n$ 维实向量空间，$\\{e_1,e_2,\\cdots,e_n\\}$ 是它的一组基，命 $\\alpha=e_1\\wedge\\cdots\\wedge e_p\\ (0<p<n)$。设 $V$ 中一向量 $v$ 满足 $v\\wedge\\alpha=0$。求证：$v$ 是 $e_1,\\cdots,e_p$ 的线性组合。",
+  "hints": [
+   "把 $v$ 按基 $e_1,\\cdots,e_n$ 展开，比较 $v\\wedge\\alpha$ 中出现的基 $p+1$-向量。"
+  ],
+  "steps": [
+   {
+    "text": "令 $v=\\sum_{i=1}^n a_i e_i$。当 $i\\leqslant p$ 时 $e_i\\wedge\\alpha=0$；当 $i>p$ 时，$e_i\\wedge e_1\\wedge\\cdots\\wedge e_p$ 是 $p+1$ 个基向量的楔积。",
+    "points": 8
+   },
+   {
+    "text": "故 $v\\wedge\\alpha=\\sum_{i=p+1}^n a_i e_i\\wedge e_1\\wedge\\cdots\\wedge e_p$。",
+    "points": 6
+   },
+   {
+    "text": "这些基 $p+1$-向量线性无关，由 $v\\wedge\\alpha=0$ 得 $a_{p+1}=\\cdots=a_n=0$，即 $v\\in\\operatorname{span}\\{e_1,\\cdots,e_p\\}$。",
+    "points": 6
+   }
+  ],
+  "answer": "证：令 $v=\\sum_{i=1}^n a_i e_i$。当 $i\\leqslant p$ 时 $e_i\\wedge\\alpha=0$；当 $i>p$ 时，$v\\wedge\\alpha=\\sum_{i=p+1}^n a_i e_i\\wedge e_1\\wedge\\cdots\\wedge e_p$。这些 $e_i\\wedge e_1\\wedge\\cdots\\wedge e_p$ 是线性无关的基 $p+1$-向量，故所有 $a_i=0\\ (i>p)$，即 $v\\in\\operatorname{span}\\{e_1,\\cdots,e_p\\}$。"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $V$ 是 $n$ 维实向量空间，$\\{e_1,\\cdots,e_n\\}$ 是它的一组基，命 $\\alpha=e_1\\wedge e_2+\\cdots+e_{2r-1}\\wedge e_{2r}$。求证：$\\alpha^r=\\underbrace{\\alpha\\wedge\\cdots\\wedge\\alpha}_{r\\text{个}}\\neq0$，$\\alpha^{r+1}=0$。",
+  "hints": [
+   "把 $\\alpha^r$ 展开；只有从每一对 $e_{2j-1}\\wedge e_{2j}$ 中恰取一项的项才可能非零。"
+  ],
+  "steps": [
+   {
+    "text": "展开 $\\alpha^r$，同一对基向量中取两次的项为零，只剩每对恰取一次，共 $r!$ 项。",
+    "points": 8
+   },
+   {
+    "text": "由楔积的反交换性得 $\\alpha^r=r!\\,e_1\\wedge e_2\\wedge\\cdots\\wedge e_{2r}\\neq0$。",
+    "points": 6
+   },
+   {
+    "text": "$\\alpha$ 只含 $e_1,\\cdots,e_{2r}$，而 $\\alpha^{r+1}$ 的阶数为 $2r+2$，超过该子空间外代数的最高阶，故 $\\alpha^{r+1}=0$。",
+    "points": 6
+   }
+  ],
+  "answer": "证：展开 $\\alpha^r$。由于同一对基向量中取两次的楔积为零，只有每对 $e_{2j-1}\\wedge e_{2j}$ 恰取一次，共 $r!$ 项，且这些项相等，因此 $\\alpha^r=r!\\,e_1\\wedge e_2\\wedge\\cdots\\wedge e_{2r}\\neq0$。又 $\\alpha$ 只含 $e_1,\\cdots,e_{2r}$，而 $\\alpha^{r+1}$ 是 $2r+2$ 次形式，在该 $2r$ 维子空间的外代数中为零，故 $\\alpha^{r+1}=0$。"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\omega=\\sum_{1\\leqslant i<j\\leqslant n}a_{ij}\\,\\mathrm{d}x^i\\wedge\\mathrm{d}x^j$，$a_{ij}+a_{ji}=0$。求证：$$\\mathrm{d}\\omega=\\sum_{1\\leqslant i<j<k\\leqslant n}\\left(\\frac{\\partial a_{ij}}{\\partial x^k}+\\frac{\\partial a_{jk}}{\\partial x^i}+\\frac{\\partial a_{ki}}{\\partial x^j}\\right)\\mathrm{d}x^i\\wedge\\mathrm{d}x^j\\wedge\\mathrm{d}x^k.$$",
+  "hints": [
+   "先按外微分定义展开，再按有序三元组 $i<j<k$ 合并同类项，注意 $a_{ij}=-a_{ji}$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\mathrm{d}(a_{ij}\\mathrm{d}x^i\\wedge\\mathrm{d}x^j)=\\sum_k\\frac{\\partial a_{ij}}{\\partial x^k}\\mathrm{d}x^k\\wedge\\mathrm{d}x^i\\wedge\\mathrm{d}x^j$。",
+    "points": 6
+   },
+   {
+    "text": "固定 $i<j<k$，合并来自 $(i,j)$、$(j,k)$、$(i,k)$ 的三项；其中 $(i,k)$ 项用 $a_{ik}=-a_{ki}$ 并注意 $\\mathrm{d}x^j\\wedge\\mathrm{d}x^i\\wedge\\mathrm{d}x^k=-\\mathrm{d}x^i\\wedge\\mathrm{d}x^j\\wedge\\mathrm{d}x^k$。",
+    "points": 8
+   },
+   {
+    "text": "得到 $\\mathrm{d}x^i\\wedge\\mathrm{d}x^j\\wedge\\mathrm{d}x^k$ 的系数为 $\\frac{\\partial a_{ij}}{\\partial x^k}+\\frac{\\partial a_{jk}}{\\partial x^i}+\\frac{\\partial a_{ki}}{\\partial x^j}$，即欲证公式。",
+    "points": 6
+   }
+  ],
+  "answer": "证：由外微分定义，$\\mathrm{d}\\omega=\\sum_{i<j}\\sum_k\\frac{\\partial a_{ij}}{\\partial x^k}\\mathrm{d}x^k\\wedge\\mathrm{d}x^i\\wedge\\mathrm{d}x^j$。固定 $i<j<k$，合并来自 $(i,j),(j,k),(i,k)$ 的项，并利用 $a_{ik}=-a_{ki}$ 以及 $\\mathrm{d}x^j\\wedge\\mathrm{d}x^i\\wedge\\mathrm{d}x^k=-\\mathrm{d}x^i\\wedge\\mathrm{d}x^j\\wedge\\mathrm{d}x^k$，得到 $\\mathrm{d}x^i\\wedge\\mathrm{d}x^j\\wedge\\mathrm{d}x^k$ 的系数为 $\\frac{\\partial a_{ij}}{\\partial x^k}+\\frac{\\partial a_{jk}}{\\partial x^i}+\\frac{\\partial a_{ki}}{\\partial x^j}$。按 $i<j<k$ 求和即得所证公式。"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 1,
+  "question": "寻找一个 $(n-1)$-形式 $\\varphi$，使得 $$\\mathrm{d}\\varphi=\\mathrm{d}x^1\\wedge\\mathrm{d}x^2\\wedge\\cdots\\wedge\\mathrm{d}x^n.$$",
+  "hints": [
+   "让 $\\varphi$ 的系数只含 $x^1$，并只保留除 $\\mathrm{d}x^1$ 外的其余坐标微分。"
+  ],
+  "steps": [
+   {
+    "text": "取 $\\varphi=x^1\\mathrm{d}x^2\\wedge\\cdots\\wedge\\mathrm{d}x^n$（当 $n=1$ 时取 $\\varphi=x^1$）。",
+    "points": 10
+   },
+   {
+    "text": "于是 $\\mathrm{d}\\varphi=\\mathrm{d}x^1\\wedge\\mathrm{d}x^2\\wedge\\cdots\\wedge\\mathrm{d}x^n$，满足要求。",
+    "points": 10
+   }
+  ],
+  "answer": "解：取 $\\varphi=x^1\\mathrm{d}x^2\\wedge\\cdots\\wedge\\mathrm{d}x^n$（$n=1$ 时取 $\\varphi=x^1$）。则 $\\mathrm{d}\\varphi=\\mathrm{d}x^1\\wedge\\mathrm{d}x^2\\wedge\\cdots\\wedge\\mathrm{d}x^n$。"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 2,
+  "question": "给出普法夫形式 $\\omega=yz\\,\\mathrm{d}x+zx\\,\\mathrm{d}y+xy\\,\\mathrm{d}z$，求证它满足弗罗贝尼乌斯条件，并求普法夫方程 $\\omega=0$ 的通解。",
+  "hints": [
+   "注意 $\\omega$ 可写成某个三元函数的全微分；弗罗贝尼乌斯条件可验证 $\\omega\\wedge\\mathrm{d}\\omega=0$。"
+  ],
+  "steps": [
+   {
+    "text": "观察 $\\mathrm{d}(xyz)=yz\\mathrm{d}x+zx\\mathrm{d}y+xy\\mathrm{d}z=\\omega$。",
+    "points": 5
+   },
+   {
+    "text": "于是 $\\mathrm{d}\\omega=\\mathrm{d}^2(xyz)=0$，从而 $\\omega\\wedge\\mathrm{d}\\omega=0$，满足弗罗贝尼乌斯条件。",
+    "points": 7
+   },
+   {
+    "text": "$\\omega=0$ 即 $\\mathrm{d}(xyz)=0$，其积分曲面族为 $xyz=C$（$C$ 为常数）。",
+    "points": 8
+   }
+  ],
+  "answer": "解：$\\omega=\\mathrm{d}(xyz)$，故 $\\mathrm{d}\\omega=0$，于是 $\\omega\\wedge\\mathrm{d}\\omega=0$，满足弗罗贝尼乌斯条件。方程 $\\omega=0$ 等价于 $\\mathrm{d}(xyz)=0$，在连通区域内其通解（积分曲面族）为 $xyz=C$，其中 $C$ 为任意常数。"
+ },
+ {
+  "num": "1",
+  "sec": "§ 3 用活动标架法研究曲面",
+  "difficulty": 2,
+  "question": "设曲面的第一基本形式是 $$\\mathrm{d}s^2=E\\,\\mathrm{d}u^2+G\\,\\mathrm{d}v^2,$$ 具体计算相对分量 $\\omega_1^2$，并求高斯曲率 $K$。特别地，如果 $$\\mathrm{d}s^2=4\\frac{\\mathrm{d}u^2+\\mathrm{d}v^2}{[1-(u^2+v^2)]^2}\\quad\\text{或}\\quad \\mathrm{d}s^2=\\frac{\\mathrm{d}u^2+\\mathrm{d}v^2}{v^2},$$ 求证：$K=-1$。",
+  "hints": [
+   "取正交余标架 $\\theta^1=\\sqrt E\\,\\mathrm{d}u,\\ \\theta^2=\\sqrt G\\,\\mathrm{d}v$，用嘉当结构方程求 $\\omega_1^2$。",
+   "对共形度量 $A(\\mathrm{d}u^2+\\mathrm{d}v^2)$ 可用 $K=-\\frac{1}{2A}\\Delta\\log A$ 简化计算。"
+  ],
+  "steps": [
+   {
+    "text": "令 $F=\\sqrt{EG}$，$\\theta^1=\\sqrt E\\mathrm{d}u,\\ \\theta^2=\\sqrt G\\mathrm{d}v$。由 $\\mathrm{d}\\theta^1=\\omega_1^2\\wedge\\theta^2,\\ \\mathrm{d}\\theta^2=-\\omega_1^2\\wedge\\theta^1$ 得 $\\omega_1^2=-\\frac{E_v}{2F}\\mathrm{d}u+\\frac{G_u}{2F}\\mathrm{d}v$。",
+    "points": 5
+   },
+   {
+    "text": "由 $\\mathrm{d}\\omega_1^2=-K\\theta^1\\wedge\\theta^2$ 得 $K=-\\frac{1}{2F}\\left[\\left(\\frac{G_u}{F}\\right)_u+\\left(\\frac{E_v}{F}\\right)_v\\right]$。",
+    "points": 5
+   },
+   {
+    "text": "对 $\\mathrm{d}s^2=A(\\mathrm{d}u^2+\\mathrm{d}v^2)$，有 $K=-\\frac{1}{2A}\\Delta\\log A$。取 $A=\\frac{4}{[1-(u^2+v^2)]^2}$，得 $\\Delta\\log A=\\frac{8}{[1-(u^2+v^2)]^2}$，故 $K=-1$。",
+    "points": 5
+   },
+   {
+    "text": "取 $A=\\frac1{v^2}$，得 $\\Delta\\log A=\\frac{2}{v^2}$，故 $K=-1$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：令 $F=\\sqrt{EG}$，取 $\\theta^1=\\sqrt E\\mathrm{d}u,\\ \\theta^2=\\sqrt G\\mathrm{d}v$。由结构方程得 $$\\omega_1^2=-\\frac{E_v}{2F}\\mathrm{d}u+\\frac{G_u}{2F}\\mathrm{d}v,$$ 且 $$K=-\\frac{1}{2F}\\left[\\left(\\frac{G_u}{F}\\right)_u+\\left(\\frac{E_v}{F}\\right)_v\\right].$$ 对共形度量 $\\mathrm{d}s^2=A(\\mathrm{d}u^2+\\mathrm{d}v^2)$，有 $K=-\\frac{1}{2A}\\Delta\\log A$。对于 $A=\\frac{4}{[1-(u^2+v^2)]^2}$，$\\Delta\\log A=\\frac{8}{[1-(u^2+v^2)]^2}$，故 $K=-1$；对于 $A=\\frac1{v^2}$，$\\Delta\\log A=\\frac{2}{v^2}$，故 $K=-1$。"
+ },
+ {
+  "num": "2",
+  "sec": "§ 3 用活动标架法研究曲面",
+  "difficulty": 2,
+  "question": "设曲面的第一基本形式是 $$\\mathrm{d}s^2=[U(u)+V(v)](\\mathrm{d}u^2+\\mathrm{d}v^2),$$ 计算相对分量 $\\omega^1,\\ \\omega^2,\\ \\omega_1^2$ 和高斯曲率 $K$。",
+  "hints": [
+   "令 $A=U+V$，取 $\\omega^1=\\sqrt A\\mathrm{d}u,\\ \\omega^2=\\sqrt A\\mathrm{d}v$。",
+   "用嘉当方程求 $\\omega_1^2$，再由 $\\mathrm{d}\\omega_1^2=-K\\omega^1\\wedge\\omega^2$ 求 $K$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $A=U+V$，取 $\\omega^1=\\sqrt A\\,\\mathrm{d}u,\\ \\omega^2=\\sqrt A\\,\\mathrm{d}v$。",
+    "points": 4
+   },
+   {
+    "text": "由结构方程得 $\\omega_1^2=-\\frac{V'}{2A}\\mathrm{d}u+\\frac{U'}{2A}\\mathrm{d}v=-\\frac{V'}{2A^{3/2}}\\omega^1+\\frac{U'}{2A^{3/2}}\\omega^2$。",
+    "points": 6
+   },
+   {
+    "text": "计算 $\\mathrm{d}\\omega_1^2=-K\\omega^1\\wedge\\omega^2$，得 $K=\\frac{U'^2+V'^2-(U+V)(U''+V'')}{2(U+V)^3}$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：令 $A=U+V$，取 $\\omega^1=\\sqrt A\\,\\mathrm{d}u,\\ \\omega^2=\\sqrt A\\,\\mathrm{d}v$。由结构方程得 $$\\omega_1^2=-\\frac{V'}{2A}\\mathrm{d}u+\\frac{U'}{2A}\\mathrm{d}v=-\\frac{V'}{2A^{3/2}}\\omega^1+\\frac{U'}{2A^{3/2}}\\omega^2.$$ 又 $\\mathrm{d}\\omega_1^2=-K\\omega^1\\wedge\\omega^2$，计算得 $$K=\\frac{U'^2+V'^2-(U+V)(U''+V'')}{2(U+V)^3}.$$"
+ },
+ {
+  "num": "3",
+  "sec": "§ 3 用活动标架法研究曲面",
+  "difficulty": 2,
+  "question": "设曲面的第一基本形式是 $$\\mathrm{d}s^2=\\frac{\\mathrm{d}u^2-4v\\,\\mathrm{d}u\\,\\mathrm{d}v+4u\\,\\mathrm{d}v^2}{4(u-v^2)}\\quad (u>v^2),$$ 计算相对分量 $\\omega^1,\\ \\omega^2,\\ \\omega_1^2$ 和高斯曲率 $K$。",
+  "hints": [
+   "把分子配方为 $(\\mathrm{d}u-2v\\mathrm{d}v)^2+4(u-v^2)\\mathrm{d}v^2$。",
+   "令 $x=\\sqrt{u-v^2}$，可化为平面度量。"
+  ],
+  "steps": [
+   {
+    "text": "配方：$\\mathrm{d}u^2-4v\\mathrm{d}u\\mathrm{d}v+4u\\mathrm{d}v^2=(\\mathrm{d}u-2v\\mathrm{d}v)^2+4(u-v^2)\\mathrm{d}v^2$。",
+    "points": 6
+   },
+   {
+    "text": "取正交余标架 $\\omega^1=\\frac{\\mathrm{d}u-2v\\mathrm{d}v}{2\\sqrt{u-v^2}},\\ \\omega^2=\\mathrm{d}v$，则 $\\mathrm{d}s^2=(\\omega^1)^2+(\\omega^2)^2$。",
+    "points": 8
+   },
+   {
+    "text": "令 $x=\\sqrt{u-v^2},\\ y=v$，则 $\\omega^1=\\mathrm{d}x,\\ \\omega^2=\\mathrm{d}y$，故 $\\mathrm{d}\\omega^1=\\mathrm{d}\\omega^2=0$，可取 $\\omega_1^2=0$，于是 $K=0$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：配方得 $$\\mathrm{d}u^2-4v\\mathrm{d}u\\mathrm{d}v+4u\\mathrm{d}v^2=(\\mathrm{d}u-2v\\mathrm{d}v)^2+4(u-v^2)\\mathrm{d}v^2.$$ 取 $$\\omega^1=\\frac{\\mathrm{d}u-2v\\mathrm{d}v}{2\\sqrt{u-v^2}},\\qquad \\omega^2=\\mathrm{d}v,$$ 则 $\\mathrm{d}s^2=(\\omega^1)^2+(\\omega^2)^2$。令 $x=\\sqrt{u-v^2},\\ y=v$，有 $\\omega^1=\\mathrm{d}x,\\ \\omega^2=\\mathrm{d}y$。故 $\\mathrm{d}\\omega^1=\\mathrm{d}\\omega^2=0$，可取 $\\omega_1^2=0$，由 $\\mathrm{d}\\omega_1^2=-K\\omega^1\\wedge\\omega^2$ 得 $K=0$。"
+ },
+ {
+  "num": "4",
+  "sec": "§ 3 用活动标架法研究曲面",
+  "difficulty": 3,
+  "question": "在曲面域中，设其高斯曲率为负或零，试用高斯-波涅公式证明：不能有两条测地线交于两点 $P,Q$。",
+  "hints": [
+   "取相邻交点 $P,Q$ 间的两段测地线围成区域，应用高斯-波涅公式；测地线的 $k_g=0$。"
+  ],
+  "steps": [
+   {
+    "text": "反设两条不同测地线 $\\gamma_1,\\gamma_2$ 交于 $P,Q$。取相邻交点之间的弧段，它们围成单连通区域 $D$。",
+    "points": 6
+   },
+   {
+    "text": "在 $D$ 上用高斯-波涅公式。因边界为测地线，$k_g=0$；设 $P,Q$ 处内角为 $\\alpha,\\beta$，则 $\\int_D K\\,\\mathrm{d}A+(\\pi-\\alpha)+(\\pi-\\beta)=2\\pi$。",
+    "points": 8
+   },
+   {
+    "text": "化简得 $\\int_D K\\,\\mathrm{d}A=\\alpha+\\beta>0$，这与 $K\\leqslant0$ 矛盾。",
+    "points": 6
+   }
+  ],
+  "answer": "证：反设两条不同测地线 $\\gamma_1,\\gamma_2$ 有两个交点 $P,Q$。取相邻两交点之间的两段测地线围成一个简单区域 $D$，设 $D$ 在 $P,Q$ 的内角为 $\\alpha,\\beta$。对 $D$ 用高斯-波涅公式。边界为测地线，故 $k_g=0$，于是 $$\\int_D K\\,\\mathrm{d}A+(\\pi-\\alpha)+(\\pi-\\beta)=2\\pi,$$ 即 $\\int_D K\\,\\mathrm{d}A=\\alpha+\\beta$。但 $\\alpha,\\beta>0$，而题设 $K\\leqslant0$ 给出 $\\int_D K\\,\\mathrm{d}A\\leqslant0$，矛盾。故不能有两条测地线交于两点。"
+ },
+ {
+  "num": "5",
+  "sec": "§ 3 用活动标架法研究曲面",
+  "difficulty": 2,
+  "question": "曲面域 $A$ 为四边形，在顶点 $P_1,P_2,P_3,P_4$ 的内角设为 $l_1,l_2,l_3,l_4$，试证：$$\\int_A K\\,\\omega^1\\wedge\\omega^2+\\int_{\\partial A}k_g\\,\\mathrm{d}s=l_1+l_2+l_3+l_4-2\\pi.$$",
+  "hints": [
+   "对四边形区域直接使用高斯-波涅公式，外角为 $\\pi-l_i$。"
+  ],
+  "steps": [
+   {
+    "text": "区域 $A$ 与圆盘同胚，$\\chi(A)=1$，对 $A$ 应用高斯-波涅公式。",
+    "points": 5
+   },
+   {
+    "text": "$\\int_A K\\omega^1\\wedge\\omega^2+\\int_{\\partial A}k_g\\,\\mathrm{d}s+\\sum_{i=1}^4(\\pi-l_i)=2\\pi$。",
+    "points": 10
+   },
+   {
+    "text": "移项得 $\\int_A K\\omega^1\\wedge\\omega^2+\\int_{\\partial A}k_g\\,\\mathrm{d}s=l_1+l_2+l_3+l_4-2\\pi$。",
+    "points": 5
+   }
+  ],
+  "answer": "证：四边形区域 $A$ 同胚于圆盘，$\\chi(A)=1$。在 $A$ 上用高斯-波涅公式：$$\\int_A K\\,\\omega^1\\wedge\\omega^2+\\int_{\\partial A}k_g\\,\\mathrm{d}s+\\sum_{i=1}^4(\\pi-l_i)=2\\pi.$$ 移项即得 $$\\int_A K\\,\\omega^1\\wedge\\omega^2+\\int_{\\partial A}k_g\\,\\mathrm{d}s=l_1+l_2+l_3+l_4-2\\pi.$$"
+ },
+ {
+  "num": "6",
+  "sec": "§ 3 用活动标架法研究曲面",
+  "difficulty": 3,
+  "question": "设定向闭曲面 $S$ 被剖分成几个四边形，而且各顶点正好集聚四个四边形，试证这时有 $$\\int_S K\\,\\omega^1\\wedge\\omega^2=0.$$",
+  "hints": [
+   "对每个四边形用高斯-波涅公式并求和；内边上的 $k_g$ 积分成对抵消。"
+  ],
+  "steps": [
+   {
+    "text": "设剖分有 $F$ 个四边形、$V$ 个顶点。对每个四边形 $Q_j$ 有 $\\int_{Q_j}K\\,\\mathrm{d}A+\\int_{\\partial Q_j}k_g\\,\\mathrm{d}s=\\sum_{v\\in Q_j}\\alpha_{jv}-2\\pi$。",
+    "points": 6
+   },
+   {
+    "text": "对所有面对求和，内部边界的 $k_g$ 积分因定向相反相消，$S$ 无边界，故 $\\int_S K\\,\\mathrm{d}A=\\sum_{\\text{所有角}}\\alpha-2\\pi F$。",
+    "points": 7
+   },
+   {
+    "text": "每顶点聚四个四边形，故每顶点四角和为 $2\\pi$，总角和为 $2\\pi V$；又 $4F=4V$，即 $F=V$，故积分为 $2\\pi V-2\\pi F=0$。",
+    "points": 7
+   }
+  ],
+  "answer": "证：设剖分有 $F$ 个四边形、$V$ 个顶点。对每个四边形 $Q_j$ 应用高斯-波涅公式：$$\\int_{Q_j}K\\,\\mathrm{d}A+\\int_{\\partial Q_j}k_g\\,\\mathrm{d}s=\\sum_{v\\in Q_j}\\alpha_{jv}-2\\pi.$$ 对 $j$ 求和，内部边上的 $k_g$ 积分因定向相反相消，且 $S$ 无边界，故 $$\\int_S K\\,\\omega^1\\wedge\\omega^2=\\sum_{\\text{所有角}}\\alpha-2\\pi F.$$ 每个顶点恰有四个四边形相会，四角之和为 $2\\pi$，所以总角和为 $2\\pi V$。又每面四个顶点、每顶点四个面，故 $4F=4V$，即 $F=V$。于是积分为 $2\\pi V-2\\pi F=0$。"
+ },
+ {
+  "num": "7",
+  "sec": "§ 3 用活动标架法研究曲面",
+  "difficulty": 1,
+  "question": "对于定向闭曲面 $S$ 上定义的一次微分形式 $\\varphi$，试证：$$\\int_S\\mathrm{d}\\varphi=0.$$",
+  "hints": [
+   "使用斯托克斯定理；闭曲面没有边界。"
+  ],
+  "steps": [
+   {
+    "text": "$\\mathrm{d}\\varphi$ 是 $S$ 上的二次形式，可直接在 $S$ 上积分。",
+    "points": 5
+   },
+   {
+    "text": "由斯托克斯定理 $\\int_S\\mathrm{d}\\varphi=\\int_{\\partial S}\\varphi$。",
+    "points": 10
+   },
+   {
+    "text": "因 $S$ 闭，$\\partial S=\\varnothing$，故积分为 $0$。",
+    "points": 5
+   }
+  ],
+  "answer": "证：由斯托克斯定理，$$\\int_S\\mathrm{d}\\varphi=\\int_{\\partial S}\\varphi.$$ 因为 $S$ 是定向闭曲面，$\\partial S=\\varnothing$，所以 $$\\int_S\\mathrm{d}\\varphi=0.$$"
+ }
+]

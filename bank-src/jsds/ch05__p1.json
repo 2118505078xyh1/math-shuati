@@ -1,0 +1,181 @@
+[
+ {
+  "num": "1",
+  "sec": "§5.1 有限交换群的结构定理",
+  "difficulty": 3,
+  "question": "设 \\(G\\) 是群（未必交换），\\(H_1,H_2,\\cdots,H_n\\) 是 \\(G\\) 的子群。如果满足：1) \\(G=H_1H_2\\cdots H_n\\)；2) 对任意 \\(h_i,h_i'\\in H_i\\)，有 \\((h_1\\cdots h_n)(h_1'\\cdots h_n')=(h_1h_1')\\cdots(h_nh_n')\\)；3) 若 \\(g=g_1g_2\\cdots g_n=g_1'g_2'\\cdots g_n'\\)，其中 \\(g_i,g_i'\\in H_i\\)，则 \\(g_i=g_i'\\)。此时称 \\(G\\) 是子群 \\(H_1,H_2,\\cdots,H_n\\) 的内直积。证明：如果 \\(G\\) 是 \\(H_1,H_2,\\cdots,H_n\\) 的内直积，那么\n(a) 对任意 \\(h_i\\in H_i\\) 和 \\(h_j\\in H_j\\)，若 \\(i\\ne j\\)，则 \\(h_ih_j=h_jh_i\\)；\n(b) \\(H_i\\) 是 \\(G\\) 的正规子群；\n(c) 若 \\(i_1,i_2,\\cdots,i_n\\) 是 \\(1,2,\\cdots,n\\) 的一个排列，则 \\(G\\) 也是 \\(H_{i_1},H_{i_2},\\cdots,H_{i_n}\\) 的内直积；\n(d) 定义 \\(\\phi_i:G\\to H_i,\\ g\\mapsto g_i\\)（\\(g_i\\) 是 \\(g\\) 在 \\(H_i\\) 中的分量），证明投影 \\(\\phi_i\\) 是群的满同态且 \\(\\ker\\phi_i=H_1\\cdots H_{i-1}H_{i+1}\\cdots H_n\\)。",
+  "hints": [
+   "把 \\(h_i\\) 看作只有第 \\(i\\) 个分量非单位元的元素，用唯一分解比较。",
+   "核由唯一分解中第 \\(i\\) 个分量为 \\(e\\) 来刻画。"
+  ],
+  "steps": [
+   {
+    "text": "（a）由条件(2)，\\((e,\\cdots,h_i,\\cdots,e)(e,\\cdots,h_j,\\cdots,e)\\) 与反序相乘得到的分量组相同，故 \\(h_ih_j=h_jh_i\\)。",
+    "points": 5
+   },
+   {
+    "text": "（b）对 \\(g=g_1\\cdots g_n\\)，利用(a)有 \\(gh_ig^{-1}=g_ih_ig_i^{-1}\\in H_i\\)，故 \\(H_i\\) 正规。",
+    "points": 5
+   },
+   {
+    "text": "（c）由(a)可交换各因子，任意重排不改变乘积；若重排后有两种分解，换回原次序即由唯一性得分量相等。",
+    "points": 5
+   },
+   {
+    "text": "（d）由条件(2)知 \\(\\phi_i\\) 保持乘法；取 \\(g=h_i\\) 得满射；\\(\\ker\\phi_i\\) 由第 \\(i\\) 个分量为 \\(e\\) 的元素组成，即 \\(H_1\\cdots H_{i-1}H_{i+1}\\cdots H_n\\)。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：\n(a) 设 \\(i\\ne j\\)。将 \\(h_i\\) 写成内直积分解 \\(h_i=e\\cdots e h_i e\\cdots e\\)，将 \\(h_j\\) 写成 \\(h_j=e\\cdots e h_j e\\cdots e\\)（非单位元分别在第 \\(i\\)、第 \\(j\\) 个位置）。由条件(2)，先把 \\(h_i\\) 与 \\(h_j\\) 按一种顺序相乘、再按相反顺序相乘，所得分量组相同，故 \\(h_ih_j=h_jh_i\\)。\n(b) 任取 \\(h_i\\in H_i\\) 及 \\(g=g_1\\cdots g_n\\)。由(a)，\\(h_i\\) 与 \\(g_k\\ (k\\ne i)\\) 交换，于是 \\(gh_ig^{-1}=g_ih_ig_i^{-1}\\in H_i\\)。故 \\(H_i\\) 是 \\(G\\) 的正规子群。\n(c) 由(a)各因子两两交换，故重排后乘积仍为 \\(G\\)，且乘法仍按分量进行。若重排后某元素有两种分解，把两种分解按原次序排列，由原内直积的唯一性知对应分量相等，故重排后分解唯一。\n(d) 设 \\(g=g_1\\cdots g_n,\\ g'=g_1'\\cdots g_n'\\)。由条件(2)，\\(gg'=(g_1g_1')\\cdots(g_ng_n')\\)，故 \\(\\phi_i(gg')=g_ig_i'=\\phi_i(g)\\phi_i(g')\\)，即 \\(\\phi_i\\) 为同态。任取 \\(h\\in H_i\\)，取第 \\(i\\) 个分量为 \\(h\\)、其余分量为 \\(e\\) 的元素 \\(g\\)，则 \\(\\phi_i(g)=h\\)，故为满射。又 \\(\\phi_i(g)=e\\) 当且仅当 \\(g_i=e\\)，由唯一分解这正是 \\(g\\in H_1\\cdots H_{i-1}H_{i+1}\\cdots H_n\\)。证毕。"
+ },
+ {
+  "num": "2",
+  "sec": "§5.1 有限交换群的结构定理",
+  "difficulty": 2,
+  "question": "设群 \\(G\\) 是子群 \\(H_1,H_2,\\cdots,H_n\\) 的内直积。记 \\(\\overline{G}=H_1\\otimes H_2\\otimes\\cdots\\otimes H_n\\) 是群 \\(H_1,\\cdots,H_n\\) 的外直积。令 \\(\\phi:\\overline{G}\\to G,\\ (h_1,\\cdots,h_n)\\mapsto h_1\\cdots h_n\\)。证明：\\(\\phi\\) 是群同构。",
+  "hints": [
+   "先用内直积的乘法公式验证 \\(\\phi\\) 保持乘法。",
+   "满射来自 \\(G=H_1\\cdots H_n\\)，单射来自分解唯一性。"
+  ],
+  "steps": [
+   {
+    "text": "设 \\(h=(h_1,\\cdots,h_n),h'=(h_1',\\cdots,h_n')\\)。由内直积条件(2)，\\(\\phi(hh')=\\phi(h)\\phi(h')\\)，故 \\(\\phi\\) 为同态。",
+    "points": 7
+   },
+   {
+    "text": "任取 \\(g\\in G\\)，由 \\(G=H_1\\cdots H_n\\) 可写 \\(g=h_1\\cdots h_n\\)，于是 \\(\\phi((h_1,\\cdots,h_n))=g\\)，故为满射。",
+    "points": 6
+   },
+   {
+    "text": "若 \\(\\phi((h_1,\\cdots,h_n))=e\\)，则 \\(h_1\\cdots h_n=e=e\\cdots e\\)，由唯一分解得 \\(h_i=e\\)，故核平凡，\\(\\phi\\) 为单射。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 \\(h=(h_1,\\cdots,h_n),h'=(h_1',\\cdots,h_n')\\in\\overline{G}\\)。由内直积的条件(2)，\n\\[\\phi(hh')=h_1h_1'\\cdots h_nh_n'=(h_1\\cdots h_n)(h_1'\\cdots h_n')=\\phi(h)\\phi(h')\\]\n故 \\(\\phi\\) 为同态。任取 \\(g\\in G\\)，由 \\(G=H_1\\cdots H_n\\)，可写 \\(g=h_1\\cdots h_n\\)，于是 \\(\\phi((h_1,\\cdots,h_n))=g\\)，故满射。若 \\(\\phi((h_1,\\cdots,h_n))=e\\)，则 \\(h_1\\cdots h_n=e=e\\cdots e\\)，由内直积分解的唯一性得 \\(h_i=e\\ (i=1,\\cdots,n)\\)，故核平凡，\\(\\phi\\) 为单射。因此 \\(\\phi\\) 是群同构。"
+ },
+ {
+  "num": "3",
+  "sec": "§5.1 有限交换群的结构定理",
+  "difficulty": 2,
+  "question": "设 \\(G\\) 是群，\\(H_1,H_1',H_2\\) 是 \\(G\\) 的子群。如果 \\(G\\) 是 \\(H_1\\) 和 \\(H_2\\) 的内直积，也是 \\(H_1'\\) 和 \\(H_2\\) 的内直积。证明：有群同构 \\(H_1\\cong H_1'\\)。试举反例说明，一般 \\(H_1=H_1'\\) 不成立。",
+  "hints": [
+   "比较两个商群 \\(G/H_2\\)。",
+   "内直积给出 \\(G=H_1H_2\\) 且 \\(H_1\\cap H_2=\\{e\\}\\)。"
+  ],
+  "steps": [
+   {
+    "text": "由内直积，\\(H_2\\) 正规且 \\(G=H_1H_2,\\ H_1\\cap H_2=\\{e\\}\\)，故 \\(H_1\\cong H_1H_2/H_2=G/H_2\\)。",
+    "points": 7
+   },
+   {
+    "text": "同理，由 \\(G\\) 是 \\(H_1'\\) 与 \\(H_2\\) 的内直积，得 \\(H_1'\\cong G/H_2\\)。",
+    "points": 7
+   },
+   {
+    "text": "取 \\(G=\\mathbb{Z}_2\\oplus\\mathbb{Z}_2\\)，\\(H_2=\\langle(1,0)\\rangle\\)，\\(H_1=\\langle(0,1)\\rangle\\)，\\(H_1'=\\langle(1,1)\\rangle\\)，则均为补子群但 \\(H_1\\ne H_1'\\)。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由 \\(G\\) 是 \\(H_1\\) 与 \\(H_2\\) 的内直积，\\(H_2\\) 正规且 \\(G=H_1H_2,\\ H_1\\cap H_2=\\{e\\}\\)。因此有群同构\n\\[H_1\\cong H_1H_2/H_2=G/H_2.\\]\n同理，由 \\(G\\) 是 \\(H_1'\\) 与 \\(H_2\\) 的内直积，得 \\(H_1'\\cong G/H_2\\)。故 \\(H_1\\cong H_1'\\)。\n反例：取 \\(G=\\mathbb{Z}_2\\oplus\\mathbb{Z}_2\\)，\n\\[H_2=\\{(0,0),(1,0)\\},\\quad H_1=\\{(0,0),(0,1)\\},\\quad H_1'=\\{(0,0),(1,1)\\}.\\]\n则 \\(G=H_1\\oplus H_2=H_1'\\oplus H_2\\)，且 \\(H_1\\cong H_1'\\cong\\mathbb{Z}_2\\)，但 \\(H_1\\ne H_1'\\)。"
+ },
+ {
+  "num": "4",
+  "sec": "§5.1 有限交换群的结构定理",
+  "difficulty": 2,
+  "question": "设群 \\(G\\) 是循环子群 \\(\\langle a_1\\rangle,\\cdots,\\langle a_n\\rangle\\) 的内直积。如果每个 \\(a_i\\) 的周期 \\(m_i\\ne\\infty\\) 且 \\(m_1,m_2,\\cdots,m_n\\) 两两互素。证明：\\(G\\) 是循环群。",
+  "hints": [
+   "考察元素 \\(a_1a_2\\cdots a_n\\) 的周期。",
+   "利用唯一分解：\\((a_1\\cdots a_n)^k=e\\) 当且仅当每个 \\(a_i^k=e\\)。"
+  ],
+  "steps": [
+   {
+    "text": "令 \\(a=a_1a_2\\cdots a_n\\)。由不同因子交换，\\(a^k=a_1^k\\cdots a_n^k\\)；由唯一分解，\\(a^k=e\\) 当且仅当所有 \\(a_i^k=e\\)。",
+    "points": 7
+   },
+   {
+    "text": "因此 \\(a^k=e\\iff m_i\\mid k\\ (i=1,\\cdots,n)\\)。因 \\(m_i\\) 两两互素，故 \\(\\operatorname{ord}(a)=m_1m_2\\cdots m_n\\)。",
+    "points": 7
+   },
+   {
+    "text": "内直积给出 \\(|G|=\\prod_i|\\langle a_i\\rangle|=\\prod_i m_i\\)，故 \\(\\operatorname{ord}(a)=|G|\\)，从而 \\(G=\\langle a\\rangle\\)。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：令 \\(a=a_1a_2\\cdots a_n\\)。由不同 \\(H_i\\) 中元素两两交换，\\(a^k=a_1^k\\cdots a_n^k\\)。又由内直积分解的唯一性，\\(a^k=e\\) 当且仅当每个 \\(a_i^k=e\\)，即所有 \\(m_i\\mid k\\)。由于 \\(m_1,\\cdots,m_n\\) 两两互素，这等价于 \\(m_1m_2\\cdots m_n\\mid k\\)。故 \\(\\operatorname{ord}(a)=m_1m_2\\cdots m_n\\)。另一方面\n\\[|G|=\\prod_{i=1}^n|\\langle a_i\\rangle|=\\prod_{i=1}^nm_i.\\]\n于是 \\(\\operatorname{ord}(a)=|G|\\)，从而 \\(\\langle a\\rangle=G\\)，即 \\(G\\) 是循环群。"
+ },
+ {
+  "num": "5",
+  "sec": "§5.1 有限交换群的结构定理",
+  "difficulty": 2,
+  "question": "给出所有（彼此互不同构的）1500 阶交换群。",
+  "hints": [
+   "分解 \\(1500=2^2\\cdot3\\cdot5^3\\)，分别分类 Sylow 子群。",
+   "有限交换群结构定理把每个素数幂部分化成一个整数分拆。"
+  ],
+  "steps": [
+   {
+    "text": "分解 \\(1500=2^2\\cdot3\\cdot5^3\\)，交换群同构于其 Sylow 子群的直积。",
+    "points": 5
+   },
+   {
+    "text": "\\(2\\) 部分有 \\(C_4,C_2\\times C_2\\)；\\(3\\) 部分只有 \\(C_3\\)；\\(5\\) 部分有 \\(C_{125},C_{25}\\times C_5,C_5^3\\)。",
+    "points": 8
+   },
+   {
+    "text": "独立组合得 \\(2\\cdot1\\cdot3=6\\) 个，分别为各 Sylow 部分的直积。",
+    "points": 7
+   }
+  ],
+  "answer": "解：\\(1500=2^2\\cdot3\\cdot5^3\\)。有限交换群的 Sylow \\(p\\) 子群分解是唯一的，因此只需分别取 2、3、5 部分的结构再组合。阶为 \\(2^2\\) 的交换群有 \\(C_4,C_2\\times C_2\\)；阶为 3 的只有 \\(C_3\\)；阶为 \\(5^3=125\\) 的交换群对应分拆 \\(3,2+1,1+1+1\\)，即 \\(C_{125},C_{25}\\times C_5,C_5^3\\)。共有 \\(2\\cdot1\\cdot3=6\\) 个：\n(1) \\(C_4\\times C_3\\times C_{125}\\)；\n(2) \\(C_4\\times C_3\\times C_{25}\\times C_5\\)；\n(3) \\(C_4\\times C_3\\times C_5\\times C_5\\times C_5\\)；\n(4) \\(C_2\\times C_2\\times C_3\\times C_{125}\\)；\n(5) \\(C_2\\times C_2\\times C_3\\times C_{25}\\times C_5\\)；\n(6) \\(C_2\\times C_2\\times C_3\\times C_5\\times C_5\\times C_5\\)。"
+ },
+ {
+  "num": "1",
+  "sec": "§5.2 群的构造, 自由群",
+  "difficulty": 3,
+  "question": "设 \\(G\\) 是由元素 \\(a,b\\) 生成的群，其中 \\(a,b\\) 的定义关系为 \\(a^2=b^3=e\\) 和 \\((ab)^3=e\\)。写出 \\(G\\) 中元素，并证明：\\(G\\) 与交代群 \\(A_4\\) 同构。",
+  "hints": [
+   "先在 \\(A_4\\) 中取 \\(a=(12)(34),\\ b=(123)\\)，验证关系。",
+   "用关系把任意字化成 \\(b^i\\) 或 \\(b^ia b^j\\)（\\(0\\le i,j\\le2\\)），得到至多 12 个元素。"
+  ],
+  "steps": [
+   {
+    "text": "在 \\(A_4\\) 中取 \\(\\alpha=(12)(34),\\beta=(123)\\)，验证 \\(\\alpha^2=\\beta^3=(\\alpha\\beta)^3=e\\)，且它们生成 \\(A_4\\)，故有满同态 \\(G\\to A_4\\)。",
+    "points": 7
+   },
+   {
+    "text": "由关系得 \\(aba=b^2ab^2\\) 与 \\(ab^2a=bab\\)，从而任一字可化为 \\(b^i\\) 或 \\(b^ia b^j\\ (0\\le i,j\\le2)\\)。",
+    "points": 8
+   },
+   {
+    "text": "这些形式至多 12 个；满同态到 12 阶群 \\(A_4\\) 迫使 \\(|G|=12\\) 且同构，元素正是 \\(b^i,b^ia b^j\\)。",
+    "points": 5
+   }
+  ],
+  "answer": "解：由 \\(a^2=b^3=e\\) 及 \\((ab)^3=e\\)，得 \\(a b a b a b=e\\)。左乘 \\(a\\) 得 \\(b a b a b=a\\)，再左乘 \\(b^2\\) 得 \\(a b a b=b^2a\\)。由 \\(a b a b=b^2a\\) 右乘 \\(b^2\\) 得 \\(a b a=b^2ab^2\\)；左乘 \\(a\\) 得 \\(bab=ab^2a\\)，即 \\(ab^2a=bab\\)。利用 \\(a^2=e\\)、\\(b^3=e\\) 及这两个关系，任意由 \\(a,b\\) 构成的字均可化为形如\n\\[b^i\\quad\\text{或}\\quad b^i a b^j\\qquad(0\\le i,j\\le2)\\]\n的元素。因此\n\\[G=\\{b^i\\mid i=0,1,2\\}\\cup\\{b^i a b^j\\mid i,j=0,1,2\\},\\]\n至多 12 个元素；具体为\n\\[e,b,b^2;\\quad a,ab,ab^2,ba,bab,bab^2,b^2a,b^2ab,b^2ab^2.\\]\n在 \\(A_4\\) 中取 \\(\\alpha=(12)(34),\\ \\beta=(123)\\)。则 \\(\\alpha^2=e,\\ \\beta^3=e\\)，且 \\(\\alpha\\beta=(243)\\) 的阶为 3，故 \\((\\alpha\\beta)^3=e\\)。由 \\(\\alpha,\\beta\\) 生成 \\(A_4\\)（\\(\\alpha\\) 及其共轭给出 \\(V_4\\)，再与 \\(\\beta\\) 合成即得整个 \\(A_4\\)）。于是由定义关系得到满同态\n\\[\\theta:G\\to A_4,\\quad \\theta(a)=\\alpha,\\quad \\theta(b)=\\beta.\\]\n因前面已知 \\(|G|\\le12=|A_4|\\)，满同态 \\(\\theta\\) 必为同构。故 \\(G\\cong A_4\\)，上面列出的 12 个元素正是 \\(G\\) 的全部元素。"
+ },
+ {
+  "num": "2",
+  "sec": "§5.2 群的构造, 自由群",
+  "difficulty": 2,
+  "question": "设 \\(G\\) 是由元素 \\(a,b\\) 生成的群，其定义关系为 \\(a^2=b^3=e\\) 和 \\(ab=b^2a\\)。又设 \\(\\overline{G}\\) 是由元素 \\(x,y\\) 生成的群，其定义关系为 \\(x^2=y^2=(xy)^3=e\\)。证明：\\(G\\) 与 \\(\\overline{G}\\) 是群同构。",
+  "hints": [
+   "从 \\(G\\) 的关系看出 \\(ab\\) 的周期为 2，可尝试 \\(a\\mapsto x,\\ b\\mapsto xy\\)。",
+   "反向令 \\(x\\mapsto a,\\ y\\mapsto ab\\)，验证双方定义关系。"
+  ],
+  "steps": [
+   {
+    "text": "在 \\(G\\) 中，由 \\(ab=b^2a\\) 得 \\(aba=b^2\\)，从而 \\((ab)^2=abab=(aba)b=b^3=e\\)。",
+    "points": 6
+   },
+   {
+    "text": "定义 \\(\\varphi:G\\to\\overline{G}\\)，令 \\(\\varphi(a)=x,\\varphi(b)=xy\\)。验证 \\(x^2=e,(xy)^3=e\\)，且由 \\((xy)^3=e,y^2=e\\) 得 \\(x(xy)=(xy)^2x\\)，故保持 \\(ab=b^2a\\)。",
+    "points": 7
+   },
+   {
+    "text": "定义 \\(\\psi:\\overline{G}\\to G\\)，令 \\(\\psi(x)=a,\\psi(y)=ab\\)。由 \\((ab)^2=e\\) 得 \\(y^2=e\\)，且 \\(\\psi(xy)=b\\)，故保持 \\((xy)^3=e\\)；且 \\(\\varphi,\\psi\\) 互为逆映射。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：在 \\(G\\) 中，由 \\(ab=b^2a\\) 右乘 \\(a\\) 得 \\(aba=b^2\\)（因 \\(a^2=e\\)），于是\n\\[(ab)^2=abab=(aba)b=b^2b=b^3=e.\\]\n定义\n\\[\\varphi:G\\to\\overline{G},\\quad \\varphi(a)=x,\\quad \\varphi(b)=xy.\\]\n验证 \\(G\\) 的定义关系在 \\(\\overline{G}\\) 中成立：\\(x^2=e\\)；\\((xy)^3=e\\)；又由 \\((xy)^3=e\\) 及 \\(y^2=e\\) 得\n\\[x(xy)=x^2y=y,\\qquad (xy)^2x=xyxyx=y,\\]\n故 \\(\\varphi(a)\\varphi(b)=\\varphi(b)^2\\varphi(a)\\)。由泛性质得同态 \\(\\varphi\\)。\n反过来定义\n\\[\\psi:\\overline{G}\\to G,\\quad \\psi(x)=a,\\quad \\psi(y)=ab.\\]\n在 \\(G\\) 中已验证 \\((ab)^2=e\\)，且 \\(\\psi(xy)=a(ab)=b\\)，所以 \\((xy)^3\\mapsto b^3=e\\)。故 \\(\\psi\\) 也是同态。并且\n\\[\\varphi\\psi(x)=x,\\quad \\varphi\\psi(y)=x(xy)=y,\\]\n\\[\\psi\\varphi(a)=a,\\quad \\psi\\varphi(b)=\\psi(xy)=a(ab)=b.\\]\n故 \\(\\varphi,\\psi\\) 互为逆同构，\\(G\\cong\\overline{G}\\)。"
+ }
+]

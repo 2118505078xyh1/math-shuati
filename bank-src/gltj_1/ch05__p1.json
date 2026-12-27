@@ -1,0 +1,306 @@
+[
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明下列各式：\n(1) 若 $\\xi_n\\xrightarrow{P}\\xi$，则 $\\xi_n-\\xi\\xrightarrow{P}0$；\n(2) 若 $\\xi_n\\xrightarrow{P}\\xi$ 且 $\\xi_n\\xrightarrow{P}\\eta$，则 $P\\{\\xi=\\eta\\}=1$；\n(3) 若 $\\xi_n\\xrightarrow{P}\\xi$，则 $\\xi_n-\\xi_m\\xrightarrow{P}0\\ (n,m\\to\\infty)$；\n(4) 若 $\\xi_n\\xrightarrow{P}\\xi$ 且 $\\eta_n\\xrightarrow{P}\\eta$，则 $\\xi_n\\pm\\eta_n\\xrightarrow{P}\\xi\\pm\\eta$；\n(5) 若 $\\xi_n\\xrightarrow{P}\\xi$，则 $k\\xi_n\\xrightarrow{P}k\\xi$（其中 $k$ 为常数）；\n(6) 若 $\\xi_n\\xrightarrow{P}\\xi$，则 $\\xi_n^2\\xrightarrow{P}\\xi^2$；\n(7) 若 $\\xi_n\\xrightarrow{P}a$ 且 $\\eta_n\\xrightarrow{P}b$，则 $\\xi_n\\eta_n\\xrightarrow{P}ab$；\n(8) 若 $\\xi_n\\xrightarrow{P}1$，则 $\\frac{1}{\\xi_n}\\xrightarrow{P}1$；\n(9) 若 $\\xi_n\\xrightarrow{P}a$ 且 $\\eta_n\\xrightarrow{P}b$（$a,b$ 为常数且 $b\\neq0$），则 $\\xi_n/\\eta_n\\xrightarrow{P}a/b$；\n(10) 若 $\\xi_n\\xrightarrow{P}\\xi$ 且 $\\eta$ 为随机变量，则 $\\xi_n\\eta\\xrightarrow{P}\\xi\\eta$。",
+  "hints": [
+   "按依概率收敛的定义，把目标事件用三角不等式或“截断有界”的方法分解为若干概率趋于零的事件。",
+   "处理乘积、商和连续函数时，先用一个趋于无穷的常数 $M$ 控制无界随机变量，再令 $M\\to\\infty$。"
+  ],
+  "steps": [
+   {
+    "text": "用定义证明 (1)—(5)：对任意 $\\varepsilon>0$，由三角不等式把 $P(|\\cdot|\\ge\\varepsilon)$ 控制为 $\\xi_n-\\xi$ 的相应概率。",
+    "points": 5
+   },
+   {
+    "text": "(6)(7) 需先截断：取 $M$ 控制 $|\\xi|$、$|\\xi_n|$ 或 $|\\eta_n|$，再令 $M\\to\\infty$。",
+    "points": 5
+   },
+   {
+    "text": "(8)(9) 先由 $\\xi_n\\xrightarrow{P}1$ 或 $\\eta_n\\xrightarrow{P}b$ 保证分母以高概率远离 $0$，再作差估计。",
+    "points": 5
+   },
+   {
+    "text": "(10) 对 $\\eta$ 截断：$P(|\\xi_n\\eta-\\xi\\eta|\\ge\\varepsilon)\\le P(|\\eta|>M)+P(|\\xi_n-\\xi|\\ge\\varepsilon/M)$，先令 $n\\to\\infty$ 再令 $M\\to\\infty$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：以下均设 $\\varepsilon>0$。\n(1) $|(\\xi_n-\\xi)-0|=|\\xi_n-\\xi|$，故 $P(|\\xi_n-\\xi|\\ge\\varepsilon)\\to0$。\n(2) 对任意 $\\varepsilon>0$，\n$$P(|\\xi-\\eta|\\ge\\varepsilon)\\le P(|\\xi_n-\\xi|\\ge\\varepsilon/2)+P(|\\xi_n-\\eta|\\ge\\varepsilon/2)\\to0,$$\n故 $P(|\\xi-\\eta|>0)=\\lim_{k\\to\\infty}P(|\\xi-\\eta|\\ge1/k)=0$，即 $P(\\xi=\\eta)=1$。\n(3) $P(|\\xi_n-\\xi_m|\\ge\\varepsilon)\\le P(|\\xi_n-\\xi|\\ge\\varepsilon/2)+P(|\\xi_m-\\xi|\\ge\\varepsilon/2)\\to0\\ (n,m\\to\\infty)$。\n(4) $P(|(\\xi_n\\pm\\eta_n)-(\\xi\\pm\\eta)|\\ge\\varepsilon)\\le P(|\\xi_n-\\xi|\\ge\\varepsilon/2)+P(|\\eta_n-\\eta|\\ge\\varepsilon/2)\\to0$。\n(5) $k=0$ 显然；$k\\ne0$ 时 $P(|k\\xi_n-k\\xi|\\ge\\varepsilon)=P(|\\xi_n-\\xi|\\ge\\varepsilon/|k|)\\to0$。\n(6) 任取 $M>0$，取 $\\delta>0$ 使 $\\delta(2M+\\delta)<\\varepsilon$。在 $|\\xi|\\le M$ 且 $|\\xi_n-\\xi|<\\delta$ 时，\n$$|\\xi_n^2-\\xi^2|=|\\xi_n-\\xi||\\xi_n+\\xi|<\\delta(2M+\\delta)<\\varepsilon.$$\n故 $P(|\\xi_n^2-\\xi^2|\\ge\\varepsilon)\\le P(|\\xi|>M)+P(|\\xi_n-\\xi|\\ge\\delta)$。先令 $n\\to\\infty$，再令 $M\\to\\infty$ 即得。\n(7) 先取 $M>|a|+1$。由 $\\eta_n\\xrightarrow{P}b$，$P(|\\eta_n|>M)\\to0$。在 $|\\eta_n|\\le M$ 上，\n$$|\\xi_n\\eta_n-ab|\\le M|\\xi_n-a|+|a||\\eta_n-b|.$$\n故把 $P(|\\xi_n\\eta_n-ab|\\ge\\varepsilon)$ 分解为 $P(|\\eta_n|>M)$、$P(|\\xi_n-a|\\ge\\varepsilon/(2M))$ 及 $P(|\\eta_n-b|\\ge\\varepsilon/(2|a|))$（$a=0$ 时最后一项去掉），先令 $n\\to\\infty$ 再令 $M\\to\\infty$ 得结论。\n(8) 当 $|\\xi_n-1|<1/2$ 时，$|1/\\xi_n-1|=|1-\\xi_n|/|\\xi_n|\\le2|\\xi_n-1|$，故\n$$P(|1/\\xi_n-1|\\ge\\varepsilon)\\le P(|\\xi_n-1|\\ge1/2)+P(|\\xi_n-1|\\ge\\varepsilon/2)\\to0.$$\n(9) 因 $b\\ne0$，$P(|\\eta_n|\\le |b|/2)\\to0$。在 $|\\eta_n|>|b|/2$ 上，\n$$\\left|\\frac{\\xi_n}{\\eta_n}-\\frac ab\\right|=\\frac{|b(\\xi_n-a)-a(\\eta_n-b)|}{|b||\\eta_n|}\\le \\frac{2|\\xi_n-a|}{|b|}+\\frac{2|a||\\eta_n-b|}{|b|^2},$$\n故相应概率趋于 $0$。\n(10) 对任意 $M>0$，\n$$P(|\\xi_n\\eta-\\xi\\eta|\\ge\\varepsilon)\\le P(|\\eta|>M)+P(|\\xi_n-\\xi|\\ge\\varepsilon/M).$$\n先令 $n\\to\\infty$，再令 $M\\to\\infty$，由 $P(|\\eta|>M)\\to0$ 得结论。"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\xi_n\\xrightarrow{P}\\xi$，$g$ 是 $\\mathbb R$ 上的连续函数，证明 $g(\\xi_n)\\xrightarrow{P}g(\\xi)$。",
+  "hints": [
+   "利用连续函数在紧区间上的一致连续性。",
+   "先用 $M$ 截断 $|\\xi|$，再让 $M\\to\\infty$。"
+  ],
+  "steps": [
+   {
+    "text": "任取 $\\varepsilon>0$ 与 $M>0$，由 $g$ 在 $[-M-1,M+1]$ 上一致连续，取 $\\delta>0$ 使 $|x-y|<\\delta$ 时 $|g(x)-g(y)|<\\varepsilon$。",
+    "points": 7
+   },
+   {
+    "text": "在 $|\\xi|\\le M$ 且 $|\\xi_n-\\xi|<\\min(\\delta,1)$ 时，$|g(\\xi_n)-g(\\xi)|<\\varepsilon$。",
+    "points": 6
+   },
+   {
+    "text": "于是 $P(|g(\\xi_n)-g(\\xi)|\\ge\\varepsilon)\\le P(|\\xi|>M)+P(|\\xi_n-\\xi|\\ge\\min(\\delta,1))$，先令 $n\\to\\infty$ 再令 $M\\to\\infty$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：任取 $\\varepsilon>0$ 和 $M>0$。由于 $g$ 在紧区间 $[-M-1,M+1]$ 上一致连续，存在 $\\delta\\in(0,1)$，使得当 $x,y\\in[-M-1,M+1]$ 且 $|x-y|<\\delta$ 时，$|g(x)-g(y)|<\\varepsilon$。\n若 $|\\xi|\\le M$ 且 $|\\xi_n-\\xi|<\\delta$，则 $|\\xi_n|\\le M+1$，从而 $|g(\\xi_n)-g(\\xi)|<\\varepsilon$。因此\n$$P(|g(\\xi_n)-g(\\xi)|\\ge\\varepsilon)\\le P(|\\xi|>M)+P(|\\xi_n-\\xi|\\ge\\delta).$$\n先令 $n\\to\\infty$，由 $\\xi_n\\xrightarrow{P}\\xi$ 得 $\\limsup_{n\\to\\infty}P(|g(\\xi_n)-g(\\xi)|\\ge\\varepsilon)\\le P(|\\xi|>M)$。再令 $M\\to\\infty$，因 $\\xi$ 几乎处处有限，$P(|\\xi|>M)\\to0$，故 $g(\\xi_n)\\xrightarrow{P}g(\\xi)$。"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\{\\xi_n\\}$ 是单调下降且非负的随机变量序列。证明：若 $\\xi_n\\xrightarrow{P}0$，则 $\\xi_n\\xrightarrow{\\text{a.s.}}0$。",
+  "hints": [
+   "单调下降序列几乎处处有极限，记为 $\\xi_\\infty$。",
+   "事件 $\\{\\xi_\\infty>\\varepsilon\\}$ 包含于每个 $\\{\\xi_n>\\varepsilon\\}$。"
+  ],
+  "steps": [
+   {
+    "text": "由单调下降且非负，$\\xi_\\infty=\\lim_{n\\to\\infty}\\xi_n$ 几乎处处存在。",
+    "points": 6
+   },
+   {
+    "text": "对任意 $\\varepsilon>0$，$\\{\\xi_\\infty>\\varepsilon\\}\\subset\\{\\xi_n>\\varepsilon\\}$，故 $P(\\xi_\\infty>\\varepsilon)\\le \\lim_{n\\to\\infty}P(\\xi_n>\\varepsilon)=0$。",
+    "points": 8
+   },
+   {
+    "text": "对 $\\varepsilon=1/k$ 取并集，得 $P(\\xi_\\infty>0)=0$，即 $\\xi_n\\to0$ a.s.。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由于 $\\xi_n$ 单调下降且非负，极限 $\\xi_\\infty=\\lim_{n\\to\\infty}\\xi_n$ 几乎处处存在（可取为有限或 $+\\infty$，但由 $\\xi_1$ 有限可知极限有限）。对任意 $\\varepsilon>0$，由单调性有\n$$\\{\\xi_\\infty>\\varepsilon\\}\\subset\\{\\xi_n>\\varepsilon\\}\\quad(\\forall n).$$\n因此 $P(\\xi_\\infty>\\varepsilon)\\le P(\\xi_n>\\varepsilon)$。令 $n\\to\\infty$，由 $\\xi_n\\xrightarrow{P}0$ 得 $P(\\xi_\\infty>\\varepsilon)=0$。再对 $\\varepsilon=1/k$ 取可数并，得\n$$P(\\xi_\\infty>0)=P\\left(\\bigcup_{k=1}^\\infty\\{\\xi_\\infty>1/k\\}\\right)=0.$$\n故 $\\xi_\\infty=0$ a.s.，即 $\\xi_n\\xrightarrow{\\text{a.s.}}0$。"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 2,
+  "question": "将标有号码 $1$ 至 $n$ 的球随机投入编有号码 $1$ 至 $n$ 的匣子内，规定每个匣子只能装一个球。设球与匣子号码相一致的个数为 $S_n$，试证\n$$\\frac{S_n-E(S_n)}{n}\\xrightarrow{P}0.$$",
+  "hints": [
+   "把 $S_n$ 写成 $n$ 个示性变量之和，计算 $E S_n$ 与 $D S_n$。",
+   "用切比雪夫不等式估计偏离 $n\\varepsilon$ 的概率。"
+  ],
+  "steps": [
+   {
+    "text": "令 $I_i$ 表示第 $i$ 号球落入第 $i$ 号匣子，则 $S_n=\\sum I_i$，$E I_i=1/n$，$E S_n=1$。",
+    "points": 6
+   },
+   {
+    "text": "计算 $P(I_i=1,I_j=1)=1/[n(n-1)]$，得 $D S_n=\\sum D I_i+2\\sum_{i<j}\\operatorname{Cov}(I_i,I_j)=1$（$n\\ge2$）。",
+    "points": 8
+   },
+   {
+    "text": "由切比雪夫不等式，$P(|S_n-1|\\ge n\\varepsilon)\\le D S_n/(n^2\\varepsilon^2)=1/(n^2\\varepsilon^2)\\to0$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：令 $I_i$ 表示第 $i$ 号球落入第 $i$ 号匣子的示性变量，则 $S_n=\\sum_{i=1}^n I_i$。由对称性，$P(I_i=1)=1/n$，故\n$$E S_n=\\sum_{i=1}^n E I_i=n\\cdot\\frac1n=1.$$\n对 $i\\ne j$，$P(I_i=1,I_j=1)=\\frac{1}{n(n-1)}$，于是\n$$\\operatorname{Cov}(I_i,I_j)=\\frac{1}{n(n-1)}-\\frac1{n^2}=\\frac{1}{n^2(n-1)}.$$\n因此（$n\\ge2$）\n$$D S_n=\\sum_{i=1}^n D I_i+2\\sum_{i<j}\\operatorname{Cov}(I_i,I_j)\n=n\\cdot\\frac1n\\left(1-\\frac1n\\right)+2\\cdot\\frac{n(n-1)}2\\cdot\\frac{1}{n^2(n-1)}=1.$$\n由切比雪夫不等式，对任意 $\\varepsilon>0$，\n$$P\\left(\\left|\\frac{S_n-E S_n}{n}\\right|\\ge\\varepsilon\\right)=P(|S_n-1|\\ge n\\varepsilon)\\le\\frac{D S_n}{n^2\\varepsilon^2}=\\frac{1}{n^2\\varepsilon^2}\\to0.$$\n故 $(S_n-E(S_n))/n\\xrightarrow{P}0$。$n=1$ 时显然。"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明（马尔可夫大数定律）：若随机变量序列 $\\{\\xi_n\\}$ 满足：对任意 $n\\ge1$，$E\\xi_n$ 存在且有限，$D\\left(\\sum_{k=1}^n\\xi_k\\right)<\\infty$，且\n$$\\lim_{n\\to\\infty}\\frac{1}{n^2}D\\left(\\sum_{k=1}^n\\xi_k\\right)=0,$$\n则 $\\{\\xi_n\\}$ 服从大数定律。",
+  "hints": [
+   "对平均值 $\\frac1n\\sum_{k=1}^n\\xi_k$ 用切比雪夫不等式。",
+   "题设条件正是保证该平均值方差趋于 $0$。"
+  ],
+  "steps": [
+   {
+    "text": "记 $\\bar\\xi_n=\\frac1n\\sum_{k=1}^n\\xi_k$，则 $E\\bar\\xi_n=\\frac1n\\sum E\\xi_k$，$D\\bar\\xi_n=\\frac1{n^2}D(\\sum\\xi_k)$。",
+    "points": 7
+   },
+   {
+    "text": "由切比雪夫不等式，对任意 $\\varepsilon>0$，$P(|\\bar\\xi_n-E\\bar\\xi_n|\\ge\\varepsilon)\\le \\frac{1}{n^2\\varepsilon^2}D(\\sum\\xi_k)$。",
+    "points": 7
+   },
+   {
+    "text": "由给定条件，右端趋于 $0$，故 $\\bar\\xi_n-E\\bar\\xi_n\\xrightarrow{P}0$，即序列服从大数定律。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：记 $\\bar\\xi_n=\\frac1n\\sum_{k=1}^n\\xi_k$。由期望的线性性，\n$$E\\bar\\xi_n=\\frac1n\\sum_{k=1}^n E\\xi_k,\\qquad D\\bar\\xi_n=\\frac1{n^2}D\\left(\\sum_{k=1}^n\\xi_k\\right).$$\n对任意 $\\varepsilon>0$，由切比雪夫不等式，\n$$P(|\\bar\\xi_n-E\\bar\\xi_n|\\ge\\varepsilon)\\le\\frac{D\\bar\\xi_n}{\\varepsilon^2}=\\frac{1}{n^2\\varepsilon^2}D\\left(\\sum_{k=1}^n\\xi_k\\right).$$\n由假设 $\\frac1{n^2}D(\\sum_{k=1}^n\\xi_k)\\to0$，上式右端趋于 $0$。故\n$$\\frac1n\\sum_{k=1}^n\\xi_k-\\frac1n\\sum_{k=1}^n E\\xi_k\\xrightarrow{P}0,$$\n即 $\\{\\xi_n\\}$ 服从大数定律。"
+ },
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明定理 5.1.3，并说明它是马尔可夫定理的特殊情形，而定理 5.1.2 又是定理 5.1.3 的特殊情形。",
+  "hints": [
+   "定理 5.1.3 是切比雪夫大数定律，关键是方差一致有界推出马尔可夫条件。",
+   "定理 5.1.2 是伯努利（或泊松）大数定律，令 $\\xi_k$ 为示性变量即可。"
+  ],
+  "steps": [
+   {
+    "text": "写出定理 5.1.3：若 $\\{\\xi_n\\}$ 两两独立（或两两不相关）且 $D\\xi_n\\le C$，则 $\\frac1n\\sum(\\xi_k-E\\xi_k)\\xrightarrow{P}0$。",
+    "points": 6
+   },
+   {
+    "text": "由两两不相关，$D(\\sum_{k=1}^n\\xi_k)=\\sum D\\xi_k\\le nC$，故 $\\frac1{n^2}D(\\sum\\xi_k)\\le C/n\\to0$，满足马尔可夫条件。",
+    "points": 7
+   },
+   {
+    "text": "对伯努利试验，令 $\\xi_k$ 为第 $k$ 次试验中事件 $A$ 的示性变量，则独立且 $D\\xi_k=p(1-p)\\le1/4$，满足定理 5.1.3，故定理 5.1.2 是其特殊情形。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：按教材，定理 5.1.3 为切比雪夫大数定律：设 $\\{\\xi_n\\}$ 两两独立（或两两不相关），且存在常数 $C$ 使 $D\\xi_n\\le C$，则对任意 $\\varepsilon>0$，\n$$P\\left(\\left|\\frac1n\\sum_{k=1}^n\\xi_k-\\frac1n\\sum_{k=1}^n E\\xi_k\\right|\\ge\\varepsilon\\right)\\to0.$$\n事实上，由两两不相关，\n$$D\\left(\\sum_{k=1}^n\\xi_k\\right)=\\sum_{k=1}^n D\\xi_k\\le nC,$$\n于是\n$$\\frac1{n^2}D\\left(\\sum_{k=1}^n\\xi_k\\right)\\le\\frac{C}{n}\\to0,$$\n满足马尔可夫条件。由第5题的马尔可夫大数定律即得结论，因此定理 5.1.3 是马尔可夫定理的特殊情形。\n再设 $\\xi_k$ 为第 $k$ 次独立试验中事件 $A$ 出现的示性变量，$P(A)=p$（或第 $k$ 次概率为 $p_k$）。则 $\\xi_k$ 相互独立，且\n$$D\\xi_k=p_k(1-p_k)\\le\\frac14.$$\n由定理 5.1.3，\n$$\\frac1n\\sum_{k=1}^n\\xi_k-\\frac1n\\sum_{k=1}^n p_k\\xrightarrow{P}0.$$\n当 $p_k\\equiv p$ 时即为伯努利大数定律（$p_k$ 不全相同时为泊松大数定律）。故定理 5.1.2 是定理 5.1.3 的特殊情形。"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\{\\xi_n\\}$，$\\{\\eta_n\\}$ 均服从大数定律，证明 $\\{\\xi_n\\pm\\eta_n\\}$ 也服从大数定律。",
+  "hints": [
+   "把 $\\xi_k\\pm\\eta_k$ 的平均值拆成两个平均值之和差。",
+   "利用依概率收敛对线性运算的封闭性。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\{\\xi_n\\}$ 服从大数定律，$\\frac1n\\sum_{k=1}^n(\\xi_k-E\\xi_k)\\xrightarrow{P}0$；同理对 $\\eta_n$。",
+    "points": 7
+   },
+   {
+    "text": "注意 $\\frac1n\\sum_{k=1}^n[(\\xi_k\\pm\\eta_k)-(E\\xi_k\\pm E\\eta_k)]$ 等于上述两项之和或差。",
+    "points": 7
+   },
+   {
+    "text": "由依概率收敛的线性性质，该和或差 $\\xrightarrow{P}0$，故 $\\{\\xi_n\\pm\\eta_n\\}$ 服从大数定律。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由 $\\{\\xi_n\\}$ 服从大数定律，\n$$\\frac1n\\sum_{k=1}^n(\\xi_k-E\\xi_k)\\xrightarrow{P}0;$$\n由 $\\{\\eta_n\\}$ 服从大数定律，\n$$\\frac1n\\sum_{k=1}^n(\\eta_k-E\\eta_k)\\xrightarrow{P}0.$$\n而\n$$\\frac1n\\sum_{k=1}^n\\big[(\\xi_k\\pm\\eta_k)-(E\\xi_k\\pm E\\eta_k)\\big]\n=\\frac1n\\sum_{k=1}^n(\\xi_k-E\\xi_k)\\pm\\frac1n\\sum_{k=1}^n(\\eta_k-E\\eta_k).$$\n由依概率收敛的线性性质，右端两项之和或差仍依概率收敛于 $0$。故 $\\{\\xi_n\\pm\\eta_n\\}$ 也服从大数定律。"
+ },
+ {
+  "num": "8",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\{\\xi_n\\}$ 是相互独立随机变量序列，且\n$$\\xi_n=\\begin{cases}n^\\lambda,&\\text{概率为 }\\frac12,\\\\-n^\\lambda,&\\text{概率为 }\\frac12,\\end{cases}\\quad(n=1,2,\\dots).$$\n证明：当 $\\lambda<\\frac12$ 时 $\\{\\xi_n\\}$ 服从大数定律。",
+  "hints": [
+   "先算 $E\\xi_n=0$ 与 $D\\xi_n=n^{2\\lambda}$。",
+   "验证马尔可夫条件 $\\frac1{n^2}D(\\sum_{k=1}^n\\xi_k)\\to0$。"
+  ],
+  "steps": [
+   {
+    "text": "$E\\xi_n=0$，$D\\xi_n=E\\xi_n^2=n^{2\\lambda}$。",
+    "points": 6
+   },
+   {
+    "text": "由独立性，$D(\\sum_{k=1}^n\\xi_k)=\\sum_{k=1}^n k^{2\\lambda}$。当 $\\lambda\\ge0$ 时 $\\le n^{2\\lambda+1}$；当 $\\lambda<0$ 时 $\\le n$。",
+    "points": 7
+   },
+   {
+    "text": "故 $\\frac1{n^2}D(\\sum\\xi_k)$ 在 $\\lambda\\ge0$ 时 $\\le n^{2\\lambda-1}\\to0$，在 $\\lambda<0$ 时 $\\le1/n\\to0$，由马尔可夫大数定律得证。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：由对称性，$E\\xi_n=0$，且\n$$D\\xi_n=E\\xi_n^2=(n^\\lambda)^2=n^{2\\lambda}.$$\n由于 $\\{\\xi_n\\}$ 相互独立，\n$$D\\left(\\sum_{k=1}^n\\xi_k\\right)=\\sum_{k=1}^n k^{2\\lambda}.$$\n若 $\\lambda\\ge0$，则 $k^{2\\lambda}\\le n^{2\\lambda}$，从而\n$$\\frac1{n^2}D\\left(\\sum_{k=1}^n\\xi_k\\right)\\le\\frac{n\\cdot n^{2\\lambda}}{n^2}=n^{2\\lambda-1}\\to0$$\n（因 $2\\lambda-1<0$）。若 $\\lambda<0$，则 $k^{2\\lambda}\\le1$，故\n$$\\frac1{n^2}D\\left(\\sum_{k=1}^n\\xi_k\\right)\\le\\frac{n}{n^2}=\\frac1n\\to0.$$\n两种情形都满足马尔可夫条件，故由马尔可夫大数定律，$\\{\\xi_n\\}$ 服从大数定律。"
+ },
+ {
+  "num": "9",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量序列 $\\{\\xi_n\\}$ 有相同方差，且对任意 $i\\ne k$，$\\operatorname{Cov}(\\xi_i,\\xi_k)<0$（即相关系数为负）。试问 $\\{\\xi_n\\}$ 是否服从大数定律？",
+  "hints": [
+   "用方差公式 $D(\\sum\\xi_k)=\\sum D\\xi_k+2\\sum_{i<k}\\operatorname{Cov}(\\xi_i,\\xi_k)$。",
+   "负协方差使方差和不超过 $n\\sigma^2$，从而满足马尔可夫条件。"
+  ],
+  "steps": [
+   {
+    "text": "设 $D\\xi_n=\\sigma^2<\\infty$。由协方差为负，$D(\\sum_{k=1}^n\\xi_k)=n\\sigma^2+2\\sum_{i<k}\\operatorname{Cov}(\\xi_i,\\xi_k)\\le n\\sigma^2$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $\\frac1{n^2}D(\\sum\\xi_k)\\le\\frac{\\sigma^2}{n}\\to0$，满足马尔可夫条件。",
+    "points": 7
+   },
+   {
+    "text": "由马尔可夫大数定律，$\\{\\xi_n\\}$ 服从大数定律。",
+    "points": 5
+   }
+  ],
+  "answer": "答：服从大数定律。\n证明：设 $D\\xi_n=\\sigma^2<\\infty$。由题设，对任意 $i\\ne k$，$\\operatorname{Cov}(\\xi_i,\\xi_k)<0$（若题意为相关系数为负，因方差相同，也同样推出协方差为负）。于是\n$$D\\left(\\sum_{k=1}^n\\xi_k\\right)=\\sum_{k=1}^n D\\xi_k+2\\sum_{i<k}\\operatorname{Cov}(\\xi_i,\\xi_k)\n\\le n\\sigma^2.$$\n因此\n$$\\frac1{n^2}D\\left(\\sum_{k=1}^n\\xi_k\\right)\\le\\frac{\\sigma^2}{n}\\to0.$$\n满足马尔可夫条件，故由马尔可夫大数定律，$\\{\\xi_n\\}$ 服从大数定律。"
+ },
+ {
+  "num": "10",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设相互独立随机变量序列 $\\{\\xi_n\\}$ 有相同密度函数如下：\n$$f(x)=\\begin{cases}0,&|x|<1,\\\\|x|^{-3},&|x|\\ge1.\\end{cases}$$\n证明 $\\{\\xi_n\\}$ 服从大数定律，但不满足马尔可夫条件。",
+  "hints": [
+   "先算 $E|\\xi_1|$ 与 $E\\xi_1^2$：一阶矩有限，二阶矩发散。",
+   "一阶矩有限可用辛钦大数定律；马尔可夫条件要求方差和有限且除以 $n^2$ 后趋于零。"
+  ],
+  "steps": [
+   {
+    "text": "验证密度归一：$2\\int_1^\\infty x^{-3}dx=1$；$E|\\xi_1|=2\\int_1^\\infty x^{-2}dx=2<\\infty$，由对称性 $E\\xi_1=0$。",
+    "points": 6
+   },
+   {
+    "text": "二阶矩 $E\\xi_1^2=2\\int_1^\\infty x^{-1}dx=\\infty$，故 $D\\xi_1=\\infty$；独立性给出 $D(\\sum_{k=1}^n\\xi_k)=\\infty$。",
+    "points": 7
+   },
+   {
+    "text": "由辛钦大数定律（或特征函数法），独立同分布且 $E|\\xi_1|<\\infty$，故 $\\frac1n\\sum\\xi_k\\xrightarrow{P}0$，即服从大数定律。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：该密度关于原点对称，且\n$$2\\int_1^\\infty x^{-3}dx=1,$$\n故确为密度。计算一阶绝对矩：\n$$E|\\xi_1|=2\\int_1^\\infty x\\cdot x^{-3}dx=2\\int_1^\\infty x^{-2}dx=2<\\infty,$$\n由对称性 $E\\xi_1=0$。因为 $\\{\\xi_n\\}$ 独立同分布且一阶矩有限，由辛钦大数定律，\n$$\\frac1n\\sum_{k=1}^n\\xi_k\\xrightarrow{P}E\\xi_1=0,$$\n故 $\\{\\xi_n\\}$ 服从大数定律。（也可用特征函数：因 $E|\\xi_1|<\\infty$，$\\varphi(t)=1+o(t)$，故 $[\\varphi(t/n)]^n\\to1$，从而平均依分布收敛于 $0$，即依概率收敛于 $0$。）\n但二阶矩\n$$E\\xi_1^2=2\\int_1^\\infty x^2\\cdot x^{-3}dx=2\\int_1^\\infty\\frac1x\\,dx=\\infty,$$\n故 $D\\xi_1=\\infty$。由于各 $\\xi_k$ 独立且同分布，\n$$D\\left(\\sum_{k=1}^n\\xi_k\\right)=\\sum_{k=1}^n D\\xi_k=\\infty,$$\n连马尔可夫条件中的 $D(\\sum_{k=1}^n\\xi_k)<\\infty$ 都不成立，更不可能有\n$$\\frac1{n^2}D\\left(\\sum_{k=1}^n\\xi_k\\right)\\to0.$$\n所以 $\\{\\xi_n\\}$ 不满足马尔可夫条件。"
+ },
+ {
+  "num": "11",
+  "sec": "",
+  "difficulty": 3,
+  "question": "用特征函数方法，证明定理 2.1.1。",
+  "hints": [
+   "把标准化和写成独立同分布零均值、单位方差变量之和，写出其特征函数。",
+   "利用 $\\varphi(t)=1-\\frac{t^2}{2}+o(t^2)$ 与 $\\lim(1+u_n/n)^n=e^{\\lim u_n}$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\eta_k=(\\xi_k-a)/\\sigma$，则 $E\\eta_k=0$，$D\\eta_k=1$，标准化和 $Z_n=\\frac1{\\sqrt n}\\sum\\eta_k$。",
+    "points": 6
+   },
+   {
+    "text": "设 $\\varphi(t)=E e^{\\mathrm{i}t\\eta_1}$，由二阶矩有限得 $\\varphi(t)=1-\\frac{t^2}{2}+o(t^2)$。",
+    "points": 7
+   },
+   {
+    "text": "由独立性，$\\varphi_{Z_n}(t)=[\\varphi(t/\\sqrt n)]^n=[1-\\frac{t^2}{2n}+o(\\frac1n)]^n\\to e^{-t^2/2}$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明（按独立同分布中心极限定理，即通常编号的定理 5.2.1）：设 $\\{\\xi_n\\}$ 独立同分布，$E\\xi_n=a$，$D\\xi_n=\\sigma^2\\in(0,\\infty)$。令\n$$\\eta_k=\\frac{\\xi_k-a}{\\sigma},\\qquad Z_n=\\frac1{\\sqrt n}\\sum_{k=1}^n\\eta_k=\\frac{\\sum_{k=1}^n\\xi_k-na}{\\sigma\\sqrt n}.$$\n则 $E\\eta_k=0$，$D\\eta_k=1$。设 $\\varphi(t)=E e^{\\mathrm{i}t\\eta_1}$。由 $E\\eta_1=0$、$E\\eta_1^2=1$，Taylor 展开得\n$$\\varphi(t)=1-\\frac{t^2}{2}+o(t^2)\\qquad(t\\to0).$$\n由独立性，$Z_n$ 的特征函数为\n$$\\varphi_{Z_n}(t)=\\left[\\varphi\\left(\\frac{t}{\\sqrt n}\\right)\\right]^n\n=\\left[1-\\frac{t^2}{2n}+o\\left(\\frac1n\\right)\\right]^n\\to e^{-t^2/2}.$$\n而 $e^{-t^2/2}$ 是标准正态分布 $N(0,1)$ 的特征函数。由特征函数的连续性定理，\n$$Z_n\\xrightarrow{d}N(0,1),$$\n即\n$$\\frac{\\sum_{k=1}^n\\xi_k-na}{\\sigma\\sqrt n}\\xrightarrow{d}N(0,1).$$"
+ },
+ {
+  "num": "12",
+  "sec": "",
+  "difficulty": 3,
+  "question": "用特征函数方法，证明定理 2.1.5。",
+  "hints": [
+   "写出三角阵列的标准化和及其特征函数乘积。",
+   "林德伯格条件保证尾部二阶矩一致小，从而可对每个特征函数作二阶 Taylor 展开。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\sigma_{nk}^2=D\\xi_{nk}$，$s_n^2=\\sum_k\\sigma_{nk}^2$，$Z_n=\\frac1{s_n}\\sum_{k=1}^n\\xi_{nk}$。",
+    "points": 5
+   },
+   {
+    "text": "由林德伯格条件，尾部二阶矩一致小，从而对固定 $t$ 有 $\\varphi_{nk}(t/s_n)=1-\\frac{t^2\\sigma_{nk}^2}{2s_n^2}+o(\\sigma_{nk}^2/s_n^2)$，且余项求和趋于 $0$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $\\varphi_{Z_n}(t)=\\prod_k\\varphi_{nk}(t/s_n)\\to\\exp(-\\frac{t^2}{2s_n^2}\\sum\\sigma_{nk}^2)=e^{-t^2/2}$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明（按林德伯格–费勒中心极限定理，即教材相应定理；若教材表述为李雅普诺夫定理，可由李雅普诺夫条件推出林德伯格条件，以下证明同样适用）：设对每个 $n$，$\\xi_{n1},\\dots,\\xi_{nn}$ 相互独立，$E\\xi_{nk}=0$，$D\\xi_{nk}=\\sigma_{nk}^2$，$s_n^2=\\sum_{k=1}^n\\sigma_{nk}^2>0$。林德伯格条件为：对任意 $\\varepsilon>0$，\n$$\\frac1{s_n^2}\\sum_{k=1}^n E\\left[\\xi_{nk}^2\\mathbf 1_{\\{|\\xi_{nk}|>\\varepsilon s_n\\}}\\right]\\to0.$$\n要证\n$$Z_n=\\frac1{s_n}\\sum_{k=1}^n\\xi_{nk}\\xrightarrow{d}N(0,1).$$\n令 $\\varphi_{nk}(t)=E e^{\\mathrm{i}t\\xi_{nk}/s_n}$。林德伯格条件蕴含尾部二阶矩一致小，故对固定 $t\\in\\mathbb R$，当 $n$ 充分大时，对每个 $k$ 有\n$$\\varphi_{nk}(t)=1-\\frac{t^2\\sigma_{nk}^2}{2s_n^2}+r_{nk}(t),$$\n其中余项满足 $\\sum_{k=1}^n|r_{nk}(t)|\\to0$。由独立性，\n$$\\varphi_{Z_n}(t)=\\prod_{k=1}^n\\varphi_{nk}(t)\n=\\prod_{k=1}^n\\left(1-\\frac{t^2\\sigma_{nk}^2}{2s_n^2}+r_{nk}(t)\\right).$$\n取对数并利用 $\\sum_k\\sigma_{nk}^2/s_n^2=1$ 及 $\\sum_k|r_{nk}(t)|\\to0$，得\n$$\\log\\varphi_{Z_n}(t)\\to-\\frac{t^2}{2}.$$\n故\n$$\\varphi_{Z_n}(t)\\to e^{-t^2/2}.$$\n由特征函数的连续性定理，$Z_n\\xrightarrow{d}N(0,1)$，即林德伯格–费勒中心极限定理成立。"
+ }
+]

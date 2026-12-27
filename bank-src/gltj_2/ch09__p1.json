@@ -1,0 +1,401 @@
+[
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 2,
+  "question": "今有 10 组观测数据：\n$x$：$0.5,-0.8,0.9,-2.8,6.5,2.3,1.6,5.1,-1.9,-1.5$\n$y$：$-0.3,-1.2,1.1,-3.5,4.6,1.8,0.5,3.8,-2.8,0.5$\n应用线性模型 $y=\\beta_0+\\beta_1x+\\varepsilon$，假定误差项 $\\varepsilon\\sim N(0,\\sigma^2)$，$\\varepsilon_1,\\varepsilon_2,\\cdots,\\varepsilon_{10}$ 为其样本。\n(1) 求 $\\beta_0$ 及 $\\beta_1$ 的最小二乘法估计；\n(2) 求 $\\beta_1$ 的置信水平为 0.95 的区间估计；\n(3) 在显著性水平 $\\alpha=0.05$ 下检验假设 $H_0:\\beta_1=0$；\n(4) 计算剩余方差 $\\hat{\\sigma}_e^2$；\n(5) 求 $\\hat y=\\beta_0+\\beta_1x$ 的置信水平为 0.95 的预测区域。",
+  "hints": [
+   "先计算 $\\sum x_i,\\sum y_i,\\sum x_i^2,\\sum x_iy_i,\\sum y_i^2$，再求 $S_{xx},S_{xy},S_{yy}$。",
+   "区间估计与检验均以 $s_e/\\sqrt{S_{xx}}$ 为 $\\hat\\beta_1$ 的标准误；预测区间还要加上新观测的随机误差。"
+  ],
+  "steps": [
+   {
+    "text": "计算 $\\sum x_i=9.9,\\ \\sum y_i=4.5,\\ \\sum x_i^2=91.51,\\ \\sum x_iy_i=70.39,\\ \\sum y_i^2=62.17$，得 $S_{xx}=81.709,\\ S_{xy}=65.935,\\ S_{yy}=60.145$",
+    "points": 5
+   },
+   {
+    "text": "$\\hat\\beta_1=S_{xy}/S_{xx}\\approx0.80695$，$\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x\\approx-0.3489$",
+    "points": 5
+   },
+   {
+    "text": "$Q_e=S_{yy}-\\hat\\beta_1S_{xy}\\approx6.939$，$s_e^2=Q_e/(n-2)\\approx0.8674$，$s_e\\approx0.9313$，从而 $\\hat\\beta_1$ 的标准误约为 $0.1030$",
+    "points": 5
+   },
+   {
+    "text": "用 $t_{0.025}(8)=2.306$ 作区间估计与检验；对给定 $x_0$，预测区间为 $\\hat y_0\\pm t_{0.025}(8)s_e\\sqrt{1+\\frac1n+\\frac{(x_0-\\bar x)^2}{S_{xx}}}$",
+    "points": 5
+   }
+  ],
+  "answer": "解：$n=10$，$\\sum x_i=9.9,\\ \\sum y_i=4.5,\\ \\sum x_i^2=91.51,\\ \\sum x_iy_i=70.39,\\ \\sum y_i^2=62.17$。\n(1) $S_{xx}=91.51-\\frac{9.9^2}{10}=81.709$，$S_{xy}=70.39-\\frac{9.9\\times4.5}{10}=65.935$。故\n$$\\hat\\beta_1=\\frac{65.935}{81.709}\\approx0.80695,\\qquad \\hat\\beta_0=0.45-0.80695\\times0.99\\approx-0.3489.$$\n回归方程为 $\\hat y=-0.3489+0.80695x$。\n(2) $S_{yy}=62.17-\\frac{4.5^2}{10}=60.145$，$Q_e=S_{yy}-\\hat\\beta_1S_{xy}\\approx6.939$，$s_e^2=Q_e/(10-2)\\approx0.8674$，$s_e\\approx0.9313$。$\\hat\\beta_1$ 的 0.95 置信区间为\n$$0.80695\\pm t_{0.025}(8)\\frac{s_e}{\\sqrt{S_{xx}}}\\approx0.80695\\pm2.306\\times0.1030\\approx(0.569,\\ 1.045).$$\n(3) $t=\\frac{\\hat\\beta_1}{s_e/\\sqrt{S_{xx}}}\\approx7.83>t_{0.025}(8)=2.306$，故拒绝 $H_0:\\beta_1=0$。\n(4) 剩余方差 $\\hat\\sigma_e^2=Q_e/(n-2)\\approx0.8674$。\n(5) 对给定 $x_0$，$y$ 的 0.95 预测区间为\n$$\\hat y_0\\pm t_{0.025}(8)s_e\\sqrt{1+\\frac1{10}+\\frac{(x_0-0.99)^2}{81.709}},$$\n其中 $\\hat y_0=-0.3489+0.80695x_0$，即\n$$\\hat y_0\\pm2.306\\times0.9313\\sqrt{1.1+\\frac{(x_0-0.99)^2}{81.709}}.$$"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "在维尼纶醛化试验中，固定其他因素，考虑醛浓度与反应时间对醛化度的关系，试验数据如下表（列标题为反应时间 $x_1$，行首为甲醛浓度 $x_2$，表中数值为醛化度 $y$）：\n$x_1$：$3,5,7,12,20,30$\n$x_2=32.10$ 时 $y$：$17.8,22.9,25.9,29.9,32.9,35.4$\n$x_2=33.00$ 时 $y$：$18.2,22.9,25.1,28.6,31.2,34.1$\n$x_2=27.60$ 时 $y$：$16.8,20.0,23.6,28.0,30.0,33.1$\n记醛化度为 $y$，反应时间为 $x_1$，甲醛浓度为 $x_2$。由经验知道，$y$ 与 $x_2$ 成正比，而与 $x_1$ 成反比，并有\n$$\\hat y=b_0+b_1\\frac1{x_1}+b_2x_2.$$\n试求 $b_0,b_1,b_2$ 的最小二乘法估计值。",
+  "hints": [
+   "令 $u=1/x_1$，则模型化为多元线性回归 $y=b_0+b_1u+b_2x_2$。",
+   "数据是平衡的：每个 $u$ 值对应全部三个 $x_2$ 值，且每个 $x_2$ 对应全部六个 $u$ 值，故中心化后 $\\sum(u-\\bar u)(x_2-\\bar x_2)=0$，可分别求 $b_1,b_2$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $u=1/x_1$，计算 $\\bar u=\\frac{59}{420}\\approx0.140476,\\ \\bar x_2=30.9,\\ \\bar y=26.4667$，并算得 $\\sum u_iy_i\\approx56.75048$",
+    "points": 7
+   },
+   {
+    "text": "利用平衡性 $S_{ux_2}=0$，算得 $S_{uu}\\approx0.191020,\\ S_{uy}\\approx-10.17238$，故 $\\hat b_1=S_{uy}/S_{uu}\\approx-53.25$",
+    "points": 7
+   },
+   {
+    "text": "$S_{x_2x_2}=100.44,\\ S_{x_2y}=34.02$，故 $\\hat b_2\\approx0.3387$；再由 $\\hat b_0=\\bar y-\\hat b_1\\bar u-\\hat b_2\\bar x_2$ 求得截距",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $u=1/x_1$，模型化为 $y=b_0+b_1u+b_2x_2+\\varepsilon$。数据共 $18$ 组，算得\n$$\\bar u=0.140476,\\quad \\bar x_2=30.9,\\quad \\bar y=26.4667.$$\n由于试验设计平衡，$\\sum(u_i-\\bar u)(x_{2i}-\\bar x_2)=0$。又\n$$S_{uu}=\\sum(u_i-\\bar u)^2\\approx0.191020,\\qquad S_{uy}=\\sum(u_i-\\bar u)(y_i-\\bar y)\\approx-10.17238,$$\n故\n$$\\hat b_1=\\frac{S_{uy}}{S_{uu}}\\approx-53.25.$$\n同理\n$$S_{x_2x_2}=100.44,\\qquad S_{x_2y}=34.02,\\qquad \\hat b_2=\\frac{S_{x_2y}}{S_{x_2x_2}}\\approx0.3387.$$\n最后\n$$\\hat b_0=\\bar y-\\hat b_1\\bar u-\\hat b_2\\bar x_2\\approx26.4667-(-53.25)(0.140476)-0.3387(30.9)\\approx23.48.$$\n因此最小二乘估计为\n$$\\hat b_0\\approx23.48,\\qquad \\hat b_1\\approx-53.25,\\qquad \\hat b_2\\approx0.3387.$$"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 3,
+  "question": "物体降落的距离 $s$ 与时间 $t$ 的关系由下式确定：\n$$\\hat s=\\beta_0+\\beta_1t+\\beta_2t^2.$$\n测得数据如下（$t_i=i/30\\ \\mathrm{s}$，$s_i/\\mathrm{cm}$）：\n$i=1,\\cdots,15$ 对应的 $s_i$ 为\n$11.86,15.67,20.60,26.69,33.71,41.93,51.13,61.49,72.90,85.44,99.08,113.77,129.54,146.48,165.06$。\n假定 $s_i\\sim N(\\beta_0+\\beta_1t_i+\\beta_2t_i^2,\\sigma^2)\\ (i=1,2,\\cdots,15)$。\n(1) 试确定 $\\beta_0,\\beta_1,\\beta_2$ 及 $\\sigma^2$ 的极大似然估计；\n(2) 检验原假设 $H_0:\\beta_2=0$；\n(3) 给出 $s$ 的置信水平 0.95 的预测区域。",
+  "hints": [
+   "令 $i=30t$，并把 $i$ 中心化为 $x=i-8$，可使二次回归的正规方程解耦。",
+   "正态误差下 $\\beta$ 的极大似然估计就是最小二乘估计，而 $\\sigma^2$ 的极大似然估计为 $Q_e/n$。"
+  ],
+  "steps": [
+   {
+    "text": "记 $i=30t$，$x=i-8$，则 $\\sum x=0,\\ \\sum x^2=280,\\ \\sum x^4=9352$；拟合 $s=a_0+a_1x+a_2x^2$",
+    "points": 5
+   },
+   {
+    "text": "由 $a_1=\\frac{\\sum xs}{280}$ 及 $\\begin{cases}15a_0+280a_2=\\sum s\\\\280a_0+9352a_2=\\sum x^2s\\end{cases}$ 解得 $a_0\\approx61.4513,\\ a_1\\approx10.9114,\\ a_2\\approx0.548504$",
+    "points": 5
+   },
+   {
+    "text": "换回 $t$：$\\hat\\beta_0\\approx9.265,\\ \\hat\\beta_1\\approx64.06,\\ \\hat\\beta_2\\approx493.65$；并算得 $Q_e\\approx0.1856$，故 $\\hat\\sigma^2=Q_e/15\\approx0.01237$",
+    "points": 5
+   },
+   {
+    "text": "对 $H_0:\\beta_2=0$，取 $s_e^2=Q_e/12\\approx0.01546$，$t=\\frac{\\hat\\beta_2}{s_e\\sqrt{(X'X)^{-1}_{33}}}\\approx283$；预测区间用 $\\hat s_0\\pm t_{0.025}(12)s_e\\sqrt{1+h_0}$",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) 令 $i=30t$，并取 $x=i-8$，则模型为\n$$s=a_0+a_1x+a_2x^2+\\varepsilon.$$\n由数据算得\n$$\\sum s_i=1075.35,\\quad \\sum x_is_i=3055.18,\\quad \\sum x_i^2s_i=22335.96,$$\n且 $\\sum x_i=0,\\ \\sum x_i^2=280,\\ \\sum x_i^4=9352$。正规方程给出\n$$a_1=\\frac{3055.18}{280}\\approx10.9114,$$\n$$15a_0+280a_2=1075.35,\\qquad 280a_0+9352a_2=22335.96,$$\n解得 $a_0\\approx61.4513,\\ a_2\\approx0.548504$。换回 $t$ 得\n$$\\hat\\beta_0\\approx9.265,\\qquad \\hat\\beta_1\\approx64.06,\\qquad \\hat\\beta_2\\approx493.65.$$\n残差平方和 $Q_e=\\sum(s_i-\\hat s_i)^2\\approx0.1856$，故 $\\sigma^2$ 的极大似然估计为\n$$\\hat\\sigma^2=\\frac{Q_e}{15}\\approx0.01237.$$\n(2) 取无偏方差估计 $s_e^2=Q_e/(15-3)\\approx0.01546$。在二次模型中 $\\operatorname{Var}(\\hat a_2)=s_e^2\\cdot\\frac{15}{61880}$，而 $\\hat\\beta_2=900\\hat a_2$，于是 $s_{\\hat\\beta_2}\\approx1.74$，\n$$t=\\frac{\\hat\\beta_2}{s_{\\hat\\beta_2}}\\approx283>t_{0.025}(12)=2.179,$$\n故拒绝 $H_0:\\beta_2=0$，二次项显著。\n(3) 对给定 $t_0$，令 $x_0=30t_0-8$，则 $\\hat s_0=61.4513+10.9114x_0+0.548504x_0^2$。记\n$$h_0=\\frac{x_0^2}{280}+\\frac{9352-560x_0^2+15x_0^4}{61880},$$\n则 $s$ 的 0.95 预测区间为\n$$\\hat s_0\\pm t_{0.025}(12)s_e\\sqrt{1+h_0}\\approx\\hat s_0\\pm2.179\\sqrt{0.01546}\\sqrt{1+h_0}.$$"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 1,
+  "question": "试作变量变换，将 §9.3 之二的 1~7 各曲线方程化为线性方程。",
+  "hints": [
+   "可线性化的曲线通常通过取对数、取倒数或把 $x$ 的已知函数视为新变量。",
+   "变换后仍用最小二乘法估计新模型中的参数，必要时再反变换回原参数。"
+  ],
+  "steps": [
+   {
+    "text": "对幂函数、指数函数取对数，把乘积关系化为加法关系",
+    "points": 7
+   },
+   {
+    "text": "对双曲型、对数型取倒数或令 $X=\\ln x$，化为 $Y=a+bX$",
+    "points": 7
+   },
+   {
+    "text": "对 Logistic 型先作 $Y=\\ln\\frac{K-y}{y}$ 或 $Y=\\ln\\frac{y}{K-y}$，化为关于 $x$ 的线性方程",
+    "points": 6
+   }
+  ],
+  "answer": "解：按教材 §9.3 常见的七类曲线，可作如下变换（$X,Y$ 为变换后的变量）：\n(1) $y=a+\\dfrac{b}{x}$：令 $X=\\dfrac1x,\\ Y=y$，得 $Y=a+bX$。\n(2) $y=a+b\\ln x$：令 $X=\\ln x,\\ Y=y$，得 $Y=a+bX$。\n(3) $y=ax^b\\ (a>0)$：令 $Y=\\ln y,\\ X=\\ln x,\\ A=\\ln a$，得 $Y=A+bX$。\n(4) $y=ae^{bx}\\ (a>0)$：令 $Y=\\ln y,\\ X=x,\\ A=\\ln a$，得 $Y=A+bX$。\n(5) $y=ab^x\\ (a>0,b>0)$：令 $Y=\\ln y,\\ X=x,\\ A=\\ln a,\\ B=\\ln b$，得 $Y=A+BX$。\n(6) $\\dfrac1y=a+\\dfrac{b}{x}$：令 $Y=\\dfrac1y,\\ X=\\dfrac1x$，得 $Y=a+bX$。\n(7) Logistic 型 $y=\\dfrac{K}{1+ae^{-bx}}$（$K$ 已知）：令 $Y=\\ln\\dfrac{K-y}{y}$，则 $Y=\\ln a-bx$；若采用 $Y=\\ln\\dfrac{y}{K-y}$，则 $Y=-\\ln a+bx$。\n（若教材所列个别曲线形式与此略异，按同一原则取对数或取倒数即可。）"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设 $\\xi_1$ 与 $\\xi_2$ 为独立的随机变量，数学期望分别为 $\\theta$ 与 $2\\theta$，试求 $\\theta$ 的最小二乘法估计与剩余平方和。",
+  "hints": [
+   "把两个观测写成线性模型 $y=X\\theta+\\varepsilon$，其中 $y=(\\xi_1,\\xi_2)'$，$X=(1,2)'$。",
+   "最小二乘估计为 $\\hat\\theta=(X'X)^{-1}X'y$，剩余平方和为 $\\|y-X\\hat\\theta\\|^2$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $E\\xi_1=\\theta,\\ E\\xi_2=2\\theta$ 得设计向量 $X=(1,2)'$，故 $X'X=1^2+2^2=5$",
+    "points": 10
+   },
+   {
+    "text": "$\\hat\\theta=(X'X)^{-1}X'y=\\frac{\\xi_1+2\\xi_2}{5}$，剩余平方和 $Q_e=\\xi_1^2+\\xi_2^2-\\frac{(\\xi_1+2\\xi_2)^2}{5}$",
+    "points": 10
+   }
+  ],
+  "answer": "解：写成模型\n$$y=\\begin{pmatrix}\\xi_1\\\\\\xi_2\\end{pmatrix}=\\begin{pmatrix}1\\\\2\\end{pmatrix}\\theta+\\varepsilon=X\\theta+\\varepsilon.$$\n于是\n$$\\hat\\theta=(X'X)^{-1}X'y=\\frac{1}{1^2+2^2}(1,2)\\begin{pmatrix}\\xi_1\\\\\\xi_2\\end{pmatrix}=\\frac{\\xi_1+2\\xi_2}{5}.$$\n剩余平方和为\n$$Q_e=\\|y-X\\hat\\theta\\|^2=\\xi_1^2+\\xi_2^2-\\frac{(\\xi_1+2\\xi_2)^2}{5}\n=\\frac{(2\\xi_1-\\xi_2)^2}{5}.$$"
+ },
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $y'=(y_1,y_2,y_3)$ 服从线性模型 $(y,X\\beta,\\sigma^2I_3)$，其中\n$$E(y_i)=\\beta_0+\\beta_1x_i+\\beta_2(3x_i^2-2),\\qquad i=1,2,3,$$\n$x_1=-1,\\ x_2=0,\\ x_3=1$。试写出矩阵 $X$，并求出 $\\beta_0,\\beta_1,\\beta_2$ 的最小二乘法估计，且证明当 $\\beta_2=0$ 时，$\\beta_0$ 与 $\\beta_1$ 的最小二乘法估计量不变。",
+  "hints": [
+   "分别把 $1,x_i,3x_i^2-2$ 作为设计矩阵的三列。",
+   "注意三列两两正交，故 $X'X$ 为对角矩阵。"
+  ],
+  "steps": [
+   {
+    "text": "代入 $x_i=-1,0,1$，写出 $X=\\begin{pmatrix}1&-1&1\\\\1&0&-2\\\\1&1&1\\end{pmatrix}$",
+    "points": 6
+   },
+   {
+    "text": "计算 $X'X=\\operatorname{diag}(3,2,6)$，故 $\\hat\\beta=(X'X)^{-1}X'y$",
+    "points": 7
+   },
+   {
+    "text": "去掉第三列后，前两列仍正交，且 $X_0'X_0=\\operatorname{diag}(3,2)$，故 $\\hat\\beta_0,\\hat\\beta_1$ 不变",
+    "points": 7
+   }
+  ],
+  "answer": "解：由 $x_1=-1,x_2=0,x_3=1$，得\n$$X=\\begin{pmatrix}\n1&-1&1\\\\\n1&0&-2\\\\\n1&1&1\n\\end{pmatrix}.$$\n三列两两正交：\n$$X'X=\\begin{pmatrix}3&0&0\\\\0&2&0\\\\0&0&6\\end{pmatrix}.$$\n因此\n$$\\hat\\beta=(X'X)^{-1}X'y=\\begin{pmatrix}\n\\dfrac{y_1+y_2+y_3}{3}\\\\[4pt]\n\\dfrac{-y_1+y_3}{2}\\\\[4pt]\n\\dfrac{y_1-2y_2+y_3}{6}\n\\end{pmatrix}.$$\n即\n$$\\hat\\beta_0=\\frac{y_1+y_2+y_3}{3},\\quad \\hat\\beta_1=\\frac{y_3-y_1}{2},\\quad \\hat\\beta_2=\\frac{y_1-2y_2+y_3}{6}.$$\n当 $\\beta_2=0$ 时，模型只保留前两列，记设计矩阵为 $X_0$。由于前两列仍正交，$X_0'X_0=\\operatorname{diag}(3,2)$，故\n$$\\hat\\beta_0^{(0)}=\\frac{y_1+y_2+y_3}{3}=\\hat\\beta_0,\\qquad \\hat\\beta_1^{(0)}=\\frac{y_3-y_1}{2}=\\hat\\beta_1.$$\n所以 $\\beta_0,\\beta_1$ 的最小二乘估计量不变。"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设\n$$\\begin{cases}\ny_i=\\theta+\\varepsilon_i,&i=1,2,\\cdots,m;\\\\\ny_{m+i}=\\theta+\\phi+\\varepsilon_{m+i},&i=1,2,\\cdots,m;\\\\\ny_{2m+i}=\\theta-2\\phi+\\varepsilon_{2m+i},&i=1,2,\\cdots,n.\n\\end{cases}$$\n假定 $\\varepsilon_i$ 之间互不相关，且有\n$$E(\\varepsilon_i)=0,\\quad D(\\varepsilon_i)=\\sigma^2,\\quad i=1,2,\\cdots,2m+n.$$\n试求 $\\theta$ 及 $\\phi$ 的最小二乘法估计。试证当 $m=2n$ 时，$\\hat\\theta$ 与 $\\hat\\phi$ 互不相关。",
+  "hints": [
+   "把三组观测的和分别记为 $Y_1,Y_2,Y_3$，写出 $\\theta,\\phi$ 的正规方程。",
+   "最小二乘估计的协方差矩阵为 $\\sigma^2(X'X)^{-1}$，只需考察 $X'X$ 的非对角元。"
+  ],
+  "steps": [
+   {
+    "text": "记 $Y_1=\\sum_{i=1}^m y_i,\\ Y_2=\\sum_{i=m+1}^{2m}y_i,\\ Y_3=\\sum_{i=2m+1}^{2m+n}y_i$，写出正规方程",
+    "points": 5
+   },
+   {
+    "text": "正规方程为 $\\begin{cases}(2m+n)\\theta+(m-2n)\\phi=Y_1+Y_2+Y_3\\\\ (m-2n)\\theta+(m+4n)\\phi=Y_2-2Y_3\\end{cases}$，系数矩阵行列式为 $m(m+13n)$",
+    "points": 5
+   },
+   {
+    "text": "解得 $\\hat\\theta=\\frac{(m+4n)Y_1+6nY_2+3mY_3}{m(m+13n)}$，$\\hat\\phi=\\frac{(2n-m)Y_1+(m+3n)Y_2-5mY_3}{m(m+13n)}$",
+    "points": 5
+   },
+   {
+    "text": "$\\operatorname{Cov}(\\hat\\theta,\\hat\\phi)=-\\sigma^2\\frac{m-2n}{m(m+13n)}$，当 $m=2n$ 时协方差为 $0$，故互不相关",
+    "points": 5
+   }
+  ],
+  "answer": "解：记\n$$Y_1=\\sum_{i=1}^m y_i,\\qquad Y_2=\\sum_{i=1}^m y_{m+i},\\qquad Y_3=\\sum_{i=1}^n y_{2m+i}.$$\n设计矩阵对应的正规方程为\n$$\\begin{cases}\n(2m+n)\\theta+(m-2n)\\phi=Y_1+Y_2+Y_3,\\\\\n(m-2n)\\theta+(m+4n)\\phi=Y_2-2Y_3.\n\\end{cases}$$\n系数矩阵的行列式为\n$$D=(2m+n)(m+4n)-(m-2n)^2=m(m+13n).$$\n由 Cramer 法则得\n$$\\hat\\theta=\\frac{(m+4n)Y_1+6nY_2+3mY_3}{m(m+13n)},$$\n$$\\hat\\phi=\\frac{(2n-m)Y_1+(m+3n)Y_2-5mY_3}{m(m+13n)}.$$\n又最小二乘估计的协方差矩阵为 $\\sigma^2(X'X)^{-1}$，而\n$$X'X=\\begin{pmatrix}2m+n&m-2n\\\\m-2n&m+4n\\end{pmatrix},$$\n故\n$$\\operatorname{Cov}(\\hat\\theta,\\hat\\phi)=\\sigma^2\\frac{-(m-2n)}{m(m+13n)}=-\\sigma^2\\frac{m-2n}{m(m+13n)}.$$\n当 $m=2n$ 时，$m-2n=0$，从而 $\\operatorname{Cov}(\\hat\\theta,\\hat\\phi)=0$，即 $\\hat\\theta$ 与 $\\hat\\phi$ 互不相关。"
+ },
+ {
+  "num": "8",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设\n$$\\begin{cases}\ny_1=a+\\varepsilon_1,\\\\\ny_2=2a-b+\\varepsilon_2,\\\\\ny_3=a+2b+\\varepsilon_3,\n\\end{cases}$$\n其中 $\\varepsilon_1,\\varepsilon_2,\\varepsilon_3$ 相互独立，且有\n$$E(\\varepsilon_i)=0,\\quad D(\\varepsilon_i)=\\sigma^2,\\quad i=1,2,3.$$\n试求 $a$ 及 $b$ 的最小二乘法估计量。",
+  "hints": [
+   "设计矩阵为 $X=\\begin{pmatrix}1&0\\\\2&-1\\\\1&2\\end{pmatrix}$。",
+   "计算 $X'X$，注意两列正交。"
+  ],
+  "steps": [
+   {
+    "text": "由模型写出 $X=\\begin{pmatrix}1&0\\\\2&-1\\\\1&2\\end{pmatrix}$，算得 $X'X=\\begin{pmatrix}6&0\\\\0&5\\end{pmatrix}$",
+    "points": 10
+   },
+   {
+    "text": "由 $\\hat\\beta=(X'X)^{-1}X'y$ 得 $\\hat a=\\frac{y_1+2y_2+y_3}{6}$，$\\hat b=\\frac{-y_2+2y_3}{5}$",
+    "points": 10
+   }
+  ],
+  "answer": "解：记 $\\beta=(a,b)'$，则设计矩阵为\n$$X=\\begin{pmatrix}1&0\\\\2&-1\\\\1&2\\end{pmatrix}.$$\n计算得\n$$X'X=\\begin{pmatrix}1^2+2^2+1^2&1\\cdot0+2(-1)+1\\cdot2\\\\1\\cdot0+2(-1)+1\\cdot2&0^2+(-1)^2+2^2\\end{pmatrix}\n=\\begin{pmatrix}6&0\\\\0&5\\end{pmatrix}.$$\n因此\n$$\\begin{pmatrix}\\hat a\\\\\\hat b\\end{pmatrix}=(X'X)^{-1}X'y\n=\\begin{pmatrix}1/6&0\\\\0&1/5\\end{pmatrix}\n\\begin{pmatrix}y_1+2y_2+y_3\\\\-y_2+2y_3\\end{pmatrix}.$$\n即\n$$\\hat a=\\frac{y_1+2y_2+y_3}{6},\\qquad \\hat b=\\frac{-y_2+2y_3}{5}.$$"
+ },
+ {
+  "num": "9",
+  "sec": "",
+  "difficulty": 2,
+  "question": "某医院用光电比色计检尿汞时，获得尿汞含量 $x$（mg/l）与消光系数 $y$ 的数据如下：\n$x_i$：$2,4,6,8,10$\n$y_i$：$64,138,205,285,360$\n已知它们之间服从线性模型\n$$E(y_i)=\\beta_0+\\beta_1x_i.$$\n试求 $\\beta_0$ 和 $\\beta_1$ 的最小二乘法估计，并在显著性水平 $\\alpha=0.05$ 下检验原假设 $H_0:\\beta_1=0$ 是否成立。",
+  "hints": [
+   "先算 $\\sum x_i,\\sum y_i,\\sum x_i^2,\\sum x_iy_i,\\sum y_i^2$，再求 $S_{xx},S_{xy},S_{yy}$。",
+   "检验统计量为 $t=\\hat\\beta_1\\sqrt{S_{xx}}/s_e$，自由度 $n-2=3$。"
+  ],
+  "steps": [
+   {
+    "text": "计算得 $\\sum x_i=30,\\sum y_i=1052,\\sum x_i^2=220,\\sum x_iy_i=7790,\\sum y_i^2=275990$",
+    "points": 5
+   },
+   {
+    "text": "$S_{xx}=40,\\ S_{xy}=1478,\\ S_{yy}=54649.2$，故 $\\hat\\beta_1=36.95,\\ \\hat\\beta_0=-11.3$",
+    "points": 5
+   },
+   {
+    "text": "$Q_e=S_{yy}-\\hat\\beta_1S_{xy}=37.1$，$s_e^2=37.1/3\\approx12.37$，$t=36.95\\sqrt{40}/\\sqrt{12.37}\\approx66.5$",
+    "points": 5
+   },
+   {
+    "text": "与 $t_{0.025}(3)=3.182$ 比较，$t>3.182$，故拒绝 $H_0$",
+    "points": 5
+   }
+  ],
+  "answer": "解：$n=5$。算得\n$$\\sum x_i=30,\\quad \\sum y_i=1052,\\quad \\sum x_i^2=220,\\quad \\sum x_iy_i=7790,\\quad \\sum y_i^2=275990.$$\n于是\n$$S_{xx}=220-\\frac{30^2}{5}=40,$$\n$$S_{xy}=7790-\\frac{30\\times1052}{5}=1478,$$\n$$S_{yy}=275990-\\frac{1052^2}{5}=54649.2.$$\n故\n$$\\hat\\beta_1=\\frac{S_{xy}}{S_{xx}}=\\frac{1478}{40}=36.95,$$\n$$\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=210.4-36.95\\times6=-11.3.$$\n残差平方和\n$$Q_e=S_{yy}-\\hat\\beta_1S_{xy}=54649.2-36.95\\times1478=37.1,$$\n$$s_e^2=\\frac{Q_e}{n-2}=\\frac{37.1}{3}\\approx12.3667.$$\n检验 $H_0:\\beta_1=0$：\n$$t=\\frac{\\hat\\beta_1}{s_e/\\sqrt{S_{xx}}}=\\frac{36.95}{\\sqrt{12.3667/40}}\\approx66.46.$$\n查表 $t_{0.025}(3)=3.182$。因为 $66.46>3.182$，故在 $\\alpha=0.05$ 下拒绝 $H_0:\\beta_1=0$，回归关系显著。"
+ },
+ {
+  "num": "10",
+  "sec": "",
+  "difficulty": 1,
+  "question": "今有四个物体，按下面方法称，得到数据如下表：\n第 1 次：$x_1=1,x_2=1,x_3=1,x_4=1,\\ y=20.2$\n第 2 次：$x_1=1,x_2=-1,x_3=1,x_4=-1,\\ y=8.0$\n第 3 次：$x_1=1,x_2=1,x_3=-1,x_4=-1,\\ y=9.2$\n第 4 次：$x_1=1,x_2=-1,x_3=-1,x_4=1,\\ y=1.4$\n其中 $1$ 表示该物体放在天平左边，$-1$ 表示放在天平的右边，$y$ 是使天平达到平衡时，在右边所加砝码的重量。试估计这四个物体的重量 $\\beta_i,\\ i=1,2,3,4$。",
+  "hints": [
+   "把每次称量看成线性模型 $y=\\beta_1x_1+\\beta_2x_2+\\beta_3x_3+\\beta_4x_4+\\varepsilon$。",
+   "四列设计向量两两正交，且每列平方和为 4，故 $\\hat\\beta=X'y/4$。"
+  ],
+  "steps": [
+   {
+    "text": "写出设计矩阵 $X$，验证 $X'X=4I_4$",
+    "points": 8
+   },
+   {
+    "text": "由 $\\hat\\beta=(X'X)^{-1}X'y=\\frac14X'y$ 计算四个分量",
+    "points": 12
+   }
+  ],
+  "answer": "解：设四个物体的重量为 $\\beta_1,\\beta_2,\\beta_3,\\beta_4$。根据称量方式，模型为\n$$y=\\beta_1x_1+\\beta_2x_2+\\beta_3x_3+\\beta_4x_4+\\varepsilon.$$\n设计矩阵为\n$$X=\\begin{pmatrix}\n1&1&1&1\\\\\n1&-1&1&-1\\\\\n1&1&-1&-1\\\\\n1&-1&-1&1\n\\end{pmatrix}.$$\n四列两两正交且每列平方和为 $4$，故 $X'X=4I_4$，从而\n$$\\hat\\beta=\\frac14X'y.$$\n逐分量计算：\n$$\\hat\\beta_1=\\frac{20.2+8.0+9.2+1.4}{4}=9.7,$$\n$$\\hat\\beta_2=\\frac{20.2-8.0+9.2-1.4}{4}=5.0,$$\n$$\\hat\\beta_3=\\frac{20.2+8.0-9.2-1.4}{4}=4.4,$$\n$$\\hat\\beta_4=\\frac{20.2-8.0-9.2+1.4}{4}=1.1.$$\n因此四个物体的重量估计分别为\n$$9.7,\\quad 5.0,\\quad 4.4,\\quad 1.1.$$"
+ },
+ {
+  "num": "11",
+  "sec": "",
+  "difficulty": 2,
+  "question": "粮食加工厂用四种不同的方法贮藏粮食，贮藏一段时间后，分别抽样化验，得到粮食含水率如下：\nA：$7.3,8.3,7.6,8.4,8.3$\nB：$5.8,7.4,7.1$\nC：$8.1,6.4,7.0$\nD：$7.9,9.0$\n检验这四种不同的贮藏方法对粮食的含水率是否有显著影响。",
+  "hints": [
+   "这是单因素方差分析，计算组间平方和 $S_A$ 与组内平方和 $S_E$。",
+   "检验统计量 $F=\\frac{S_A/(k-1)}{S_E/(N-k)}$，自由度 $(3,9)$。"
+  ],
+  "steps": [
+   {
+    "text": "计算各组和及总和：$T_A=39.9,T_B=20.3,T_C=21.5,T_D=16.9$，总和 $T=98.6$，$N=13$",
+    "points": 5
+   },
+   {
+    "text": "计算总平方和 $S_T=\\sum y_{ij}^2-T^2/N\\approx9.3369$",
+    "points": 5
+   },
+   {
+    "text": "组间平方和 $S_A=\\sum T_j^2/n_j-T^2/N\\approx4.8106$，组内平方和 $S_E=S_T-S_A\\approx4.5263$",
+    "points": 5
+   },
+   {
+    "text": "$F=\\frac{4.8106/3}{4.5263/9}\\approx3.19$，与 $F_{0.05}(3,9)=3.86$ 比较",
+    "points": 5
+   }
+  ],
+  "answer": "解：这是单因素方差分析。各组样本量为 $n_A=5,n_B=3,n_C=3,n_D=2$，总样本量 $N=13$。各组和分别为\n$$T_A=39.9,\\quad T_B=20.3,\\quad T_C=21.5,\\quad T_D=16.9,$$\n总和 $T=98.6$。又\n$$\\sum y_{ij}^2=757.18,\\qquad \\frac{T^2}{N}=\\frac{98.6^2}{13}\\approx747.8431.$$\n故总平方和\n$$S_T=757.18-747.8431=9.3369.$$\n组间平方和\n$$S_A=\\frac{39.9^2}{5}+\\frac{20.3^2}{3}+\\frac{21.5^2}{3}+\\frac{16.9^2}{2}-747.8431\\approx4.8106.$$\n组内平方和\n$$S_E=S_T-S_A\\approx9.3369-4.8106=4.5263.$$\n自由度分别为 $3$ 和 $9$，故\n$$MS_A=\\frac{4.8106}{3}\\approx1.6035,\\qquad MS_E=\\frac{4.5263}{9}\\approx0.5029,$$\n$$F=\\frac{MS_A}{MS_E}\\approx3.19.$$\n查表 $F_{0.05}(3,9)=3.86$。因为 $F\\approx3.19<3.86$，所以在显著性水平 $0.05$ 下不能认为四种贮藏方法对含水率有显著影响。"
+ },
+ {
+  "num": "12",
+  "sec": "",
+  "difficulty": 2,
+  "question": "小车产量 $x$（万辆）与薄钢板的需求量 $y$（万吨）有关，某汽车厂前五个月份的数据资料如下：\n$i$：$1,2,3,4,5$\n$x_i$：$13.98,13.52,12.54,14.91,18.60$\n$y_i$：$191.90,199.37,217.19,302.62,303.99$\n试用线性回归分析 $y=\\beta_0+\\beta_1x+\\varepsilon$，其中 $\\varepsilon\\sim N(0,\\sigma^2)$。求 $\\beta_0$ 及 $\\beta_1$ 的最小二乘法估计；在显著性水平 $\\alpha=0.05$ 下，检验假设 $H_0:\\beta_1=0$。",
+  "hints": [
+   "先求 $\\bar x,\\bar y,S_{xx},S_{xy},S_{yy}$。",
+   "检验统计量 $t=\\hat\\beta_1\\sqrt{S_{xx}}/s_e$，自由度 $3$。"
+  ],
+  "steps": [
+   {
+    "text": "计算得 $\\sum x_i=73.55,\\sum y_i=1215.07,\\sum x_i^2=1103.7505,\\sum x_iy_i=18268.0852,\\sum y_i^2=307734.2875$",
+    "points": 5
+   },
+   {
+    "text": "$S_{xx}=21.83,\\ S_{xy}=394.4055,\\ S_{yy}=12455.2665$，故 $\\hat\\beta_1\\approx18.067,\\ \\hat\\beta_0\\approx-22.754$",
+    "points": 5
+   },
+   {
+    "text": "$Q_e=S_{yy}-\\hat\\beta_1S_{xy}\\approx5329.5$，$s_e^2=Q_e/3\\approx1776.5$",
+    "points": 5
+   },
+   {
+    "text": "$t=\\hat\\beta_1\\sqrt{S_{xx}}/s_e\\approx2.00$，与 $t_{0.025}(3)=3.182$ 比较",
+    "points": 5
+   }
+  ],
+  "answer": "解：$n=5$。计算得\n$$\\sum x_i=73.55,\\quad \\sum y_i=1215.07,\\quad \\sum x_i^2=1103.7505,$$\n$$\\sum x_iy_i=18268.0852,\\quad \\sum y_i^2=307734.2875.$$\n于是\n$$S_{xx}=1103.7505-\\frac{73.55^2}{5}=21.83,$$\n$$S_{xy}=18268.0852-\\frac{73.55\\times1215.07}{5}=394.4055,$$\n$$S_{yy}=307734.2875-\\frac{1215.07^2}{5}=12455.2665.$$\n故\n$$\\hat\\beta_1=\\frac{394.4055}{21.83}\\approx18.067,$$\n$$\\hat\\beta_0=\\frac{1215.07}{5}-18.067\\times\\frac{73.55}{5}\\approx-22.754.$$\n残差平方和\n$$Q_e=S_{yy}-\\hat\\beta_1S_{xy}\\approx12455.2665-18.067\\times394.4055\\approx5329.5,$$\n$$s_e^2=\\frac{Q_e}{5-2}\\approx1776.5,\\qquad s_e\\approx42.15.$$\n检验 $H_0:\\beta_1=0$：\n$$t=\\frac{\\hat\\beta_1}{s_e/\\sqrt{S_{xx}}}\\approx\\frac{18.067}{42.15/\\sqrt{21.83}}\\approx2.00.$$\n查表 $t_{0.025}(3)=3.182$。因为 $2.00<3.182$，故在 $\\alpha=0.05$ 下不拒绝 $H_0:\\beta_1=0$，即回归系数不显著。"
+ },
+ {
+  "num": "13",
+  "sec": "",
+  "difficulty": 2,
+  "question": "某地区对服务性工作人员需求量的预测。用 $x$ 表示平均国民收入（百美元），用 $y$ 表示每千人口所需要的服务性工作人员数量（个）。现记录了 $n=12$ 组数据资料，试建立指数曲线方程\n$$y=ab^x,\\quad a>0,\\ b>0.$$\n注：记 $Z=\\lg y,\\ A=\\lg a,\\ B=\\lg b$，建立线性回归方程\n$$Z=A+Bx+\\varepsilon,\\qquad \\varepsilon\\sim N(0,\\sigma^2).$$\n求 $A,B$ 的最小二乘法估计；在显著性水平 $\\alpha=0.05$ 下检验假设 $H_0:B=0$。\n数据：\n$(x_i,y_i)$ 依次为\n$(1.2,8.0),(2.0,12.0),(3.0,10.0),(4.8,12.5),(8.3,17.0),(8.4,21.3),$\n$(11.5,25.0),(14.0,47.3),(14.2,38.6),(14.8,76.4),(15.6,97.3),(16.1,88.0)$。",
+  "hints": [
+   "先对 $y_i$ 取常用对数得 $Z_i=\\lg y_i$，再对 $(x_i,Z_i)$ 作一元线性回归。",
+   "检验 $H_0:B=0$ 可用 $t=\\hat B\\sqrt{S_{xx}}/s_e$，自由度 $10$。"
+  ],
+  "steps": [
+   {
+    "text": "计算 $Z_i=\\lg y_i$，得 $\\sum x_i=113.9,\\sum Z_i\\approx17.1131,\\sum x_i^2=1428.43,\\sum x_iZ_i\\approx185.1228$",
+    "points": 5
+   },
+   {
+    "text": "$S_{xx}\\approx347.329,\\ S_{xZ}\\approx22.6911$，故 $\\hat B=S_{xZ}/S_{xx}\\approx0.06533$，$\\hat A=\\bar Z-\\hat B\\bar x\\approx0.8060$",
+    "points": 5
+   },
+   {
+    "text": "算得 $S_{ZZ}\\approx1.6135$，$Q_e=S_{ZZ}-\\hat B S_{xZ}\\approx0.1311$，$s_e^2=Q_e/10\\approx0.01311$",
+    "points": 5
+   },
+   {
+    "text": "$t=\\hat B\\sqrt{S_{xx}}/s_e\\approx10.64$，与 $t_{0.025}(10)=2.228$ 比较",
+    "points": 5
+   }
+  ],
+  "answer": "解：令 $Z_i=\\lg y_i$。计算得\n$$\\sum x_i=113.9,\\quad \\sum Z_i\\approx17.1131,\\quad \\sum x_i^2=1428.43,\\quad \\sum x_iZ_i\\approx185.1228.$$\n于是\n$$S_{xx}=1428.43-\\frac{113.9^2}{12}\\approx347.329,$$\n$$S_{xZ}=185.1228-\\frac{113.9\\times17.1131}{12}\\approx22.6911.$$\n故\n$$\\hat B=\\frac{S_{xZ}}{S_{xx}}\\approx\\frac{22.6911}{347.329}\\approx0.06533,$$\n$$\\hat A=\\bar Z-\\hat B\\bar x\\approx1.42609-0.06533\\times9.49167\\approx0.8060.$$\n因此线性回归方程为\n$$\\hat Z\\approx0.8060+0.06533x.$$\n相应地 $\\hat a=10^{\\hat A}\\approx6.40,\\ \\hat b=10^{\\hat B}\\approx1.163$。\n又 $S_{ZZ}=\\sum Z_i^2-\\frac{(\\sum Z_i)^2}{12}\\approx1.6135$，故\n$$Q_e=S_{ZZ}-\\hat B S_{xZ}\\approx1.6135-0.06533\\times22.6911\\approx0.1311,$$\n$$s_e^2=\\frac{Q_e}{12-2}\\approx0.01311,\\qquad s_e\\approx0.1145.$$\n检验 $H_0:B=0$：\n$$t=\\frac{\\hat B}{s_e/\\sqrt{S_{xx}}}\\approx\\frac{0.06533}{0.1145/\\sqrt{347.329}}\\approx10.64.$$\n查表 $t_{0.025}(10)=2.228$。因为 $10.64>2.228$，故在 $\\alpha=0.05$ 下拒绝 $H_0:B=0$，回归关系显著。"
+ },
+ {
+  "num": "14",
+  "sec": "",
+  "difficulty": 3,
+  "question": "某地百货商店的销售额（万元）用 $y_t$ 表示，$t$ 为年份序号，记录了 $n=10$ 年的数据资料：\n$t$：$0,1,2,3,4,5,6,7,8,9$\n$y_t$：$2239,2760,3206,3417,3200,3308,4182,4381,5610,6510$\n试建立 Gompertz 曲线回归方程，预测未来两年的销售额：\n$$y_t=ka^{b^t},\\quad k>0,\\ a>0,\\ a\\ne1,\\ b>0,\\ b\\ne1.$$\n注：用三和值法确定参数的估计值。记 $Z_t=\\ln y_t,\\ K=\\ln k,\\ A=\\ln a$，则 $Z_t=K+Ab^t$。将时间数列按时间顺序等分三组，分组求和后利用\n$$b^m=\\frac{\\mathrm{III}-\\mathrm{II}}{\\mathrm{II}-\\mathrm{I}},$$\n$$A=\\frac{b-1}{(b^m-1)^2}(\\mathrm{II}-\\mathrm{I}),\\qquad\nK=\\frac1m\\left[\\mathrm{I}-\\frac{b^m-1}{b-1}A\\right]$$\n确定参数估计值。",
+  "hints": [
+   "先取自然对数 $Z_t=\\ln y_t$，再按三和值法分组求 I、II、III。",
+   "本题 $n=10$，三和值法要求三组等长，可按教材常用做法取 $m=3$（用前 9 个数据 $t=0\\sim8$）估计参数，再作预测。"
+  ],
+  "steps": [
+   {
+    "text": "计算 $Z_t=\\ln y_t$，取 $m=3$ 分组：$\\mathrm I=\\sum_{t=0}^2Z_t\\approx23.70955,\\ \\mathrm{II}\\approx24.31152,\\ \\mathrm{III}\\approx25.35588$",
+    "points": 5
+   },
+   {
+    "text": "由 $b^3=(\\mathrm{III}-\\mathrm{II})/(\\mathrm{II}-\\mathrm{I})\\approx1.7349$ 得 $\\hat b\\approx1.2016$",
+    "points": 5
+   },
+   {
+    "text": "由 $\\hat A=\\frac{b-1}{(b^3-1)^2}(\\mathrm{II}-\\mathrm{I})\\approx0.2247$，$\\hat K=\\frac13[\\mathrm I-\\frac{b^3-1}{b-1}\\hat A]\\approx7.6301$，得 $\\hat k\\approx2059,\\ \\hat a\\approx1.252$",
+    "points": 5
+   },
+   {
+    "text": "预测：$\\hat y_{10}=\\hat k\\hat a^{\\hat b^{10}}\\approx8.43\\times10^3$，$\\hat y_{11}=\\hat k\\hat a^{\\hat b^{11}}\\approx1.12\\times10^4$",
+    "points": 5
+   }
+  ],
+  "answer": "解：令 $Z_t=\\ln y_t$，得\n$$Z_0\\approx7.71378,\\ Z_1\\approx7.92299,\\ Z_2\\approx8.07278,\\ Z_3\\approx8.13652,$$\n$$Z_4\\approx8.07091,\\ Z_5\\approx8.10410,\\ Z_6\\approx8.33855,\\ Z_7\\approx8.38503,\\ Z_8\\approx8.63231.$$\n按 $m=3$ 分为三组：\n$$\\mathrm I=\\sum_{t=0}^2Z_t\\approx23.70955,$$\n$$\\mathrm{II}=\\sum_{t=3}^5Z_t\\approx24.31152,$$\n$$\\mathrm{III}=\\sum_{t=6}^8Z_t\\approx25.35588.$$\n于是\n$$b^3=\\frac{\\mathrm{III}-\\mathrm{II}}{\\mathrm{II}-\\mathrm{I}}\\approx\\frac{25.35588-24.31152}{24.31152-23.70955}\\approx1.7349,$$\n故\n$$\\hat b\\approx1.2016.$$\n再由\n$$\\hat A=\\frac{b-1}{(b^3-1)^2}(\\mathrm{II}-\\mathrm{I})\\approx0.2247,$$\n$$\\hat K=\\frac13\\left[\\mathrm I-\\frac{b^3-1}{b-1}\\hat A\\right]\\approx7.6301,$$\n得\n$$\\hat a=e^{\\hat A}\\approx1.252,\\qquad \\hat k=e^{\\hat K}\\approx2059.$$\n所以 Gompertz 曲线回归方程约为\n$$\\hat y_t=2059\\times(1.252)^{(1.2016)^t}.$$\n预测未来两年（$t=10,11$）：\n$$\\hat b^{10}\\approx6.2745,\\quad \\hat y_{10}\\approx2059\\times e^{0.2247\\times6.2745}\\approx8.43\\times10^3,$$\n$$\\hat b^{11}\\approx7.5394,\\quad \\hat y_{11}\\approx2059\\times e^{0.2247\\times7.5394}\\approx1.12\\times10^4.$$\n即未来两年销售额约为 $8430$ 万元和 $11200$ 万元。（按三和值法取前 9 个数据估计；若将第 10 个数据并入最后一组，数值会略有变化。）"
+ },
+ {
+  "num": "15",
+  "sec": "",
+  "difficulty": 3,
+  "question": "柯布-道格拉斯生产函数\n$$Q_t=AK_t^{\\alpha}L_t^{\\beta},\\quad A>0,\\ K_t>0,\\ L_t>0.$$\n认为生产总值 $Q_t$ 同劳力 $L_t$ 及资本 $K_t$ 有关，同技术进步 $A$ 的贡献也有关。某地制造业记录了 $n=12$ 个年份的数据资料：\n$t$：$1,2,\\cdots,12$\n$Q_t$：$144336,176397,241911,311551,371024,479744,568366,646235,927999,1028315,1135466,1280389$\n$K_t$：$47729,46172,46850,57929,74475,122995,149694,186251,250220,295506,327464,365835$\n$L_t$：$37392,40818,48222,54773,61045,63128,60087,61570,76248,78070,68980,81845$\n记 $y_t=\\ln Q_t,\\ x_{t1}=\\ln K_t,\\ x_{t2}=\\ln L_t$，\n$$\\beta_0=\\ln A,\\quad \\beta_1=\\alpha,\\quad \\beta_2=\\beta,$$\n则有\n$$y_t=\\beta_0+\\beta_1x_{t1}+\\beta_2x_{t2}+\\varepsilon_t,\\quad \\varepsilon_t\\sim N(0,\\sigma^2).$$\n试求 $\\beta_0,\\beta_1,\\beta_2$ 的最小二乘法估计。",
+  "hints": [
+   "先对 $Q_t,K_t,L_t$ 取自然对数，建立二元线性回归模型。",
+   "用中心化形式计算 $S_{11},S_{22},S_{12},S_{1y},S_{2y}$，再解二元正规方程。"
+  ],
+  "steps": [
+   {
+    "text": "计算 $y_t=\\ln Q_t,\\ x_{t1}=\\ln K_t,\\ x_{t2}=\\ln L_t$，得均值 $\\bar y\\approx13.09416,\\ \\bar x_1\\approx11.73000,\\ \\bar x_2\\approx10.99214$",
+    "points": 5
+   },
+   {
+    "text": "计算中心化平方和与交叉积：$S_{11}\\approx7.2355,\\ S_{22}\\approx0.6730,\\ S_{12}\\approx1.9841,\\ S_{1y}\\approx6.4380,\\ S_{2y}\\approx1.9312$",
+    "points": 5
+   },
+   {
+    "text": "解正规方程 $\\begin{cases}S_{11}\\beta_1+S_{12}\\beta_2=S_{1y}\\\\S_{12}\\beta_1+S_{22}\\beta_2=S_{2y}\\end{cases}$，得 $\\hat\\beta_1\\approx0.537,\\ \\hat\\beta_2\\approx1.286$",
+    "points": 5
+   },
+   {
+    "text": "由 $\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x_1-\\hat\\beta_2\\bar x_2$ 得 $\\hat\\beta_0\\approx-7.342$，进而 $\\hat A=e^{\\hat\\beta_0}\\approx6.5\\times10^{-4}$",
+    "points": 5
+   }
+  ],
+  "answer": "解：令 $y_t=\\ln Q_t,\\ x_{t1}=\\ln K_t,\\ x_{t2}=\\ln L_t$，则模型为\n$$y_t=\\beta_0+\\beta_1x_{t1}+\\beta_2x_{t2}+\\varepsilon_t.$$\n由 12 组数据算得\n$$\\bar y\\approx13.09416,\\qquad \\bar x_1\\approx11.73000,\\qquad \\bar x_2\\approx10.99214.$$\n中心化后的平方和与交叉积为\n$$S_{11}=\\sum(x_{t1}-\\bar x_1)^2\\approx7.2355,$$\n$$S_{22}=\\sum(x_{t2}-\\bar x_2)^2\\approx0.6730,$$\n$$S_{12}=\\sum(x_{t1}-\\bar x_1)(x_{t2}-\\bar x_2)\\approx1.9841,$$\n$$S_{1y}=\\sum(x_{t1}-\\bar x_1)(y_t-\\bar y)\\approx6.4380,$$\n$$S_{2y}=\\sum(x_{t2}-\\bar x_2)(y_t-\\bar y)\\approx1.9312.$$\n正规方程为\n$$\\begin{cases}\n7.2355\\beta_1+1.9841\\beta_2=6.4380,\\\\\n1.9841\\beta_1+0.6730\\beta_2=1.9312.\n\\end{cases}$$\n解得\n$$\\hat\\beta_1\\approx0.537,\\qquad \\hat\\beta_2\\approx1.286.$$\n于是\n$$\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x_1-\\hat\\beta_2\\bar x_2\\approx13.09416-0.537\\times11.7300-1.286\\times10.99214\\approx-7.342.$$\n因此最小二乘估计约为\n$$\\hat\\beta_0\\approx-7.342,\\qquad \\hat\\beta_1\\approx0.537,\\qquad \\hat\\beta_2\\approx1.286.$$\n相应地 $\\hat A=e^{\\hat\\beta_0}\\approx6.5\\times10^{-4}$，$\\hat\\alpha\\approx0.537$，$\\hat\\beta\\approx1.286$。"
+ }
+]

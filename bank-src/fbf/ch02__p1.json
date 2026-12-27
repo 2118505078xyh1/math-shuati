@@ -1,0 +1,426 @@
+[
+ {
+  "num": "1（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设连续曲线 $C:z=z(t),\\ t\\in[\\alpha,\\beta]$，且 $z'(t_0)\\neq 0\\ (t_0\\in[\\alpha,\\beta])$，试证曲线 $C$ 在点 $z(t_0)$ 有切线。",
+  "hints": [
+   "考察参数增量趋于零时割线方向的极限。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\Delta t\\to0$，考察过 $z(t_0)$ 与 $z(t_0+\\Delta t)$ 的割线方向。",
+    "points": 6
+   },
+   {
+    "text": "割线方向由差商 $\\frac{z(t_0+\\Delta t)-z(t_0)}{\\Delta t}$ 描述。",
+    "points": 8
+   },
+   {
+    "text": "该差商趋于 $z'(t_0)\\neq0$，故割线有确定极限方向，曲线在该点有切线。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由 $z(t)$ 在 $t_0$ 可导且 $z'(t_0)\\neq0$，有 $$\\frac{z(t_0+\\Delta t)-z(t_0)}{\\Delta t}\\to z'(t_0)\\quad(\\Delta t\\to0).$$ 因而割线方向趋于固定方向 $z'(t_0)$，所以曲线 $C$ 在 $z(t_0)$ 处有切线。"
+ },
+ {
+  "num": "2（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证洛必达法则：若 $f(z)$ 和 $g(z)$ 在点 $z_0$ 解析，且 $f(z_0)=g(z_0)=0,\\ g'(z_0)\\neq0$，则 $$\\lim_{z\\to z_0}\\frac{f(z)}{g(z)}=\\frac{f'(z_0)}{g'(z_0)}.$$",
+  "hints": [
+   "把 $f,g$ 在 $z_0$ 处按可微性写成线性主部加高阶小量。"
+  ],
+  "steps": [
+   {
+    "text": "由解析性，$f(z)=f'(z_0)(z-z_0)+o(z-z_0)$，$g(z)=g'(z_0)(z-z_0)+o(z-z_0)$。",
+    "points": 8
+   },
+   {
+    "text": "作商并约去因子 $z-z_0$，得 $$\\frac{f(z)}{g(z)}=\\frac{f'(z_0)+o(1)}{g'(z_0)+o(1)}.$$",
+    "points": 8
+   },
+   {
+    "text": "令 $z\\to z_0$，因 $g'(z_0)\\neq0$，即得所需极限。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：由于 $f,g$ 在 $z_0$ 解析且 $f(z_0)=g(z_0)=0$，有 $$f(z)=f'(z_0)(z-z_0)+o(z-z_0),$$ $$g(z)=g'(z_0)(z-z_0)+o(z-z_0).$$ 当 $z\\to z_0$ 且 $z\\neq z_0$ 时，$$\\frac{f(z)}{g(z)}=\\frac{f'(z_0)+o(1)}{g'(z_0)+o(1)}\\to\\frac{f'(z_0)}{g'(z_0)}.$$"
+ },
+ {
+  "num": "3（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $$f(z)=\\begin{cases}\\frac{x^3-y^3+\\mathrm{i}(x^3+y^3)}{x^2+y^2},&z=x+\\mathrm{i}y\\neq0,\\\\0,&z=0,\\end{cases}$$ 试证 $f(z)$ 在原点满足 C.-R. 方程，但却不可微。",
+  "hints": [
+   "先写出原点处各偏导数，再沿不同路径比较差商。"
+  ],
+  "steps": [
+   {
+    "text": "在坐标轴上求偏导，得 $u_x(0,0)=1,\\ u_y(0,0)=-1,\\ v_x(0,0)=1,\\ v_y(0,0)=1$。",
+    "points": 7
+   },
+   {
+    "text": "代入 C.-R. 方程 $u_x=v_y,\\ u_y=-v_x$，在原点均成立。",
+    "points": 6
+   },
+   {
+    "text": "沿 $y=0$ 有 $f(z)/z\\to1+\\mathrm{i}$，沿 $y=x$ 有 $f(z)/z\\to\\frac{1+\\mathrm{i}}2$，极限不唯一。",
+    "points": 7
+   }
+  ],
+  "answer": "解：记 $f=u+\\mathrm{i}v$。在 $y=0$ 上，$f(x)=x+\\mathrm{i}x$，故 $u(x,0)=x,\\ v(x,0)=x$；在 $x=0$ 上，$f(\\mathrm{i}y)=-y+\\mathrm{i}y$，故 $u(0,y)=-y,\\ v(0,y)=y$。于是 $$u_x(0,0)=1,\\quad u_y(0,0)=-1,\\quad v_x(0,0)=1,\\quad v_y(0,0)=1,$$ 因而 $u_x=v_y,\\ u_y=-v_x$，C.-R. 方程成立。但沿 $y=0$，$$\\frac{f(z)-f(0)}{z}=\\frac{x+\\mathrm{i}x}{x}\\to1+\\mathrm{i};$$ 沿 $y=x$，$f(z)=\\mathrm{i}x$，$z=(1+\\mathrm{i})x$，$$\\frac{f(z)-f(0)}{z}=\\frac{\\mathrm{i}}{1+\\mathrm{i}}=\\frac{1+\\mathrm{i}}2.$$ 两个极限不同，故 $f$ 在原点不可微。"
+ },
+ {
+  "num": "4（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证下列函数在 $z$ 平面上任何点都不解析：(1) $|z|$；(2) $x+y$；(3) $\\operatorname{Re}z$；(4) $\\frac1{\\overline z}$。",
+  "hints": [
+   "对可化为 $u+\\mathrm{i}v$ 的函数直接检验 C.-R. 方程。"
+  ],
+  "steps": [
+   {
+    "text": "对前三个函数分别写出实部、虚部并检验 $u_x=v_y,\\ u_y=-v_x$。",
+    "points": 8
+   },
+   {
+    "text": "对 $1/\\overline z=z/|z|^2$，在 $z\\neq0$ 时检验 C.-R. 方程，等式不能成立。",
+    "points": 8
+   },
+   {
+    "text": "解析性要求在一个开邻域内处处可微，而上述函数没有这样的点，故均不解析。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：(1) $|z|=\\sqrt{x^2+y^2}$，$v=0$。在 $z\\neq0$ 处 $u_x=x/\\sqrt{x^2+y^2},\\ u_y=y/\\sqrt{x^2+y^2}$，而 $v_x=v_y=0$，C.-R. 方程不成立；在 $0$ 点也无解析邻域，故不解析。\n(2) $u=x+y,\\ v=0$，$u_x=1\\neq v_y=0$，故不解析。\n(3) $u=x,\\ v=0$，$u_x=1\\neq v_y=0$，故不解析。\n(4) 当 $z\\neq0$ 时，$$\\frac1{\\overline z}=\\frac{x}{x^2+y^2}+\\mathrm{i}\\frac{y}{x^2+y^2}.$$ 若满足 C.-R. 方程，则同时要求 $x^2=y^2$ 与 $xy=0$，只能有 $x=y=0$，与 $z\\neq0$ 矛盾。故在定义域内处处不解析，$z=0$ 处无定义，更不解析。"
+ },
+ {
+  "num": "5（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试判断下列函数的可微性和解析性：(1) $f(z)=xy^2+\\mathrm{i}x^2y$；(2) $f(z)=x^2+\\mathrm{i}y^2$；(3) $f(z)=2x^3+3\\mathrm{i}y^3$；(4) $f(z)=x^3-3xy^2+\\mathrm{i}(3x^2y-y^3)$。",
+  "hints": [
+   "用 C.-R. 方程确定可能可微的点集，再看它是否含开集。"
+  ],
+  "steps": [
+   {
+    "text": "分别写出 $u,v$，由 $u_x=v_y,\\ u_y=-v_x$ 求出可能可微的点集。",
+    "points": 10
+   },
+   {
+    "text": "解析性要求在一个区域内处处可微，故仅在点或曲线上可微的函数不解析。",
+    "points": 5
+   },
+   {
+    "text": "第(4)小题恰为 $z^3$，可由 C.-R. 方程或直接由多项式恒等判断其解析性。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) $u=xy^2,\\ v=x^2y$。C.-R. 条件为 $y^2=x^2$ 且 $-2xy=2xy$，即 $x=y=0$。故只在原点可微，处处不解析。\n(2) $u=x^2,\\ v=y^2$。C.-R. 条件为 $2x=2y$，即 $x=y$。故在直线 $y=x$ 上可微，处处不解析。\n(3) $u=2x^3,\\ v=3y^3$。C.-R. 条件为 $6x^2=9y^2$，即 $2x^2=3y^2$。故仅在该曲线上可微，处处不解析。\n(4) 该函数为 $f(z)=z^3$，在 $z$ 平面上处处可微且解析，导数为 $f'(z)=3z^2$。"
+ },
+ {
+  "num": "6（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明：如果函数 $f(z)=u+\\mathrm{i}v$ 在区域 $D$ 内解析，并满足下列条件之一，那么 $f(z)$ 是常数。(1) $f(z)$ 恒取实值；(2) 在 $D$ 内 $f'(z)=0$；(3) $\\overline{f(z)}$ 在 $D$ 内解析；(4) $|f(z)|$ 在 $D$ 内是一个常数；(5) $\\operatorname{Re}f(z)$ 或 $\\operatorname{Im}f(z)$ 在 $D$ 内为常数；(6) $au+bv=c$，其中 $a,b,c$ 为实常数且 $a,b$ 不全为零。",
+  "hints": [
+   "核心工具是 C.-R. 方程；证明一阶偏导数全为零即可推出常数。"
+  ],
+  "steps": [
+   {
+    "text": "由 $f$ 解析得 $u_x=v_y,\\ u_y=-v_x$。对各个附加条件分别再得到一个偏导关系。",
+    "points": 8
+   },
+   {
+    "text": "把两组关系联立，推出 $u_x=u_y=v_x=v_y=0$。",
+    "points": 8
+   },
+   {
+    "text": "在区域 $D$ 上偏导数恒为零，故 $u,v$ 均为常数，从而 $f$ 为常数。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：由 $f$ 在 $D$ 内解析，恒有 C.-R. 方程 $u_x=v_y,\\ u_y=-v_x$。\n(1) $v\\equiv0$，故 $v_x=v_y=0$，由 C.-R. 得 $u_x=u_y=0$，于是 $u$ 为常数。\n(2) $f'(z)=u_x+\\mathrm{i}v_x=0$，故 $u_x=v_x=0$，再由 C.-R. 得 $u_y=v_y=0$，所以 $f$ 为常数。\n(3) $\\overline f=u-\\mathrm{i}v$ 解析，给出 $u_x=-v_y,\\ u_y=v_x$。与 $u_x=v_y,\\ u_y=-v_x$ 联立得各偏导为零。\n(4) 若 $|f|=0$，则 $f\\equiv0$。否则 $u^2+v^2=C^2>0$，求偏导得 $$u u_x+v v_x=0,\\quad u u_y+v v_y=0.$$ 用 C.-R. 消去 $v_x,v_y$，得到以 $u_x,u_y$ 为未知量的齐次线性方程组，其行列式为 $u^2+v^2=C^2\\neq0$，故 $u_x=u_y=0$，进而 $v_x=v_y=0$。\n(5) 若 $u\\equiv C$，则 $u_x=u_y=0$，由 C.-R. 得 $v_x=v_y=0$，故 $v$ 为常数；若 $v\\equiv C$ 同理。\n(6) 对 $au+bv=c$ 求偏导，得 $$a u_x+b v_x=0,\\quad a u_y+b v_y=0.$$ 利用 $v_x=-u_y,\\ v_y=u_x$，得 $$a u_x-b u_y=0,\\quad b u_x+a u_y=0.$$ 其系数行列式为 $a^2+b^2\\neq0$，故 $u_x=u_y=0$，再由 C.-R. 得 $v_x=v_y=0$，所以 $f$ 为常数。"
+ },
+ {
+  "num": "7（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "如果 $f(z)$ 在区域 $D$ 内解析，试证 $\\overline{f(\\bar z)}$ 在区域 $D$ 内也解析。（注：若题面按 OCR 写成 $\\mathrm{i}\\overline{f(z)}$，该命题一般不真；此处按教材常见版本整理。）",
+  "hints": [
+   "把反射后的函数写成实部、虚部，检验 C.-R. 方程。"
+  ],
+  "steps": [
+   {
+    "text": "设 $f(z)=u(x,y)+\\mathrm{i}v(x,y)$，则 $F(z)=\\overline{f(\\bar z)}$ 的实部为 $u(x,-y)$，虚部为 $-v(x,-y)$。",
+    "points": 8
+   },
+   {
+    "text": "分别对 $F$ 的实部、虚部求偏导，并利用 $f$ 的 C.-R. 方程。",
+    "points": 8
+   },
+   {
+    "text": "验证 $F$ 满足 C.-R. 方程，故在区域 $D$ 内解析。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：设 $f(z)=u(x,y)+\\mathrm{i}v(x,y)$，且 $u_x=v_y,\\ u_y=-v_x$。令 $$F(z)=\\overline{f(\\bar z)}=u(x,-y)-\\mathrm{i}v(x,-y)=U+\\mathrm{i}V.$$ 则 $$U_x=u_x(x,-y),\\quad U_y=-u_y(x,-y),$$ $$V_x=-v_x(x,-y),\\quad V_y=v_y(x,-y).$$ 于是 $$U_x=v_y(x,-y)=V_y,$$ $$U_y=-u_y(x,-y)=v_x(x,-y)=-V_x.$$ 即 $F$ 满足 C.-R. 方程，且偏导连续，所以 $F$ 在 $D$ 内解析。若题面确为 $\\mathrm{i}\\overline{f(z)}$，取 $f(z)=z$ 可见其不解析。"
+ },
+ {
+  "num": "8（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证下列函数在 $z$ 平面上解析，并分别求出其导函数。(1) $f(z)=x^3+3x^2y\\mathrm{i}-3xy^2-y^3\\mathrm{i}$；(2) $f(z)=\\mathrm{e}^x(x\\cos y-y\\sin y)+\\mathrm{i}\\mathrm{e}^x(y\\cos y+x\\sin y)$；(3) $f(z)=\\sin x\\cosh y+\\mathrm{i}\\cos x\\sinh y$；(4) $f(z)=\\cos x\\cosh y-\\mathrm{i}\\sin x\\sinh y$。",
+  "hints": [
+   "先识别各函数对应的初等解析函数，再用初等函数求导公式。"
+  ],
+  "steps": [
+   {
+    "text": "把各函数的实部、虚部与 $z^3$、$z\\mathrm{e}^z$、$\\sin z$、$\\cos z$ 的展开式比较。",
+    "points": 10
+   },
+   {
+    "text": "确认对应关系后，由初等函数的解析性和求导公式直接求出导函数。",
+    "points": 10
+   }
+  ],
+  "answer": "解：(1) $f(z)=(x+\\mathrm{i}y)^3=z^3$，故解析，$f'(z)=3z^2$。\n(2) 比较 $z\\mathrm{e}^z=(x+\\mathrm{i}y)\\mathrm{e}^{x+\\mathrm{i}y}$ 的实虚部，得 $f(z)=z\\mathrm{e}^z$，故解析，$f'(z)=\\mathrm{e}^z(1+z)$。\n(3) 由 $\\sin(x+\\mathrm{i}y)=\\sin x\\cosh y+\\mathrm{i}\\cos x\\sinh y$，得 $f(z)=\\sin z$，故解析，$f'(z)=\\cos z$。\n(4) 由 $\\cos(x+\\mathrm{i}y)=\\cos x\\cosh y-\\mathrm{i}\\sin x\\sinh y$，得 $f(z)=\\cos z$，故解析，$f'(z)=-\\sin z$。"
+ },
+ {
+  "num": "9（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明下面的定理。(1) 复合函数的求导法则：若函数 $\\zeta=f(z)$ 在区域 $D$ 内解析，函数 $g(\\zeta)$ 在区域 $E$ 内解析，$f(D)\\subset E$，则函数 $\\varphi(z)=g[f(z)]$ 在区域 $D$ 内解析，且 $$\\varphi'(z)=g'[f(z)]f'(z).$$ (2) 反函数的求导法则：若函数 $\\omega=f(z)$ 在区域 $D$ 内是单叶解析的，其反函数 $z=g(\\omega)$ 在区域 $E=f(D)$ 内连续，则 $g(\\omega)$ 在 $E$ 内解析，且 $$g'(\\omega)=\\frac1{f'[g(\\omega)]}.$$",
+  "hints": [
+   "用可微的定义把差商分解为两个差商的乘积；反函数则令自变量增量对应反函数增量。"
+  ],
+  "steps": [
+   {
+    "text": "对复合函数，考察差商 $$\\frac{g(f(z))-g(f(z_0))}{z-z_0}=\\frac{g(f(z))-g(f(z_0))}{f(z)-f(z_0)}\\cdot\\frac{f(z)-f(z_0)}{z-z_0}.$$",
+    "points": 7
+   },
+   {
+    "text": "令 $z\\to z_0$，由 $f$ 连续得 $f(z)\\to f(z_0)$，两个差商分别趋于 $g'[f(z_0)]$ 与 $f'(z_0)$。",
+    "points": 7
+   },
+   {
+    "text": "对反函数，令 $h=f(z+k)-f(z)$，由 $g$ 连续得 $k\\to0$，从而 $$\\frac{g(\\omega+h)-g(\\omega)}h=\\frac{k}{f(z+k)-f(z)}\\to\\frac1{f'(z)}.$$",
+    "points": 6
+   }
+  ],
+  "answer": "证明：(1) 在 $D$ 内任取 $z_0$，令 $\\zeta_0=f(z_0)$。因为 $g$ 在 $\\zeta_0$ 可微，$f$ 在 $z_0$ 可微，有 $$g(f(z))-g(f(z_0))=g'(\\zeta_0)(f(z)-f(z_0))+o(f(z)-f(z_0)),$$ $$f(z)-f(z_0)=f'(z_0)(z-z_0)+o(z-z_0).$$ 相除并令 $z\\to z_0$，得 $$\\varphi'(z_0)=g'(f(z_0))f'(z_0).$$ 因 $z_0$ 任意，$\\varphi$ 在 $D$ 内解析。\n(2) 设 $\\omega=f(z)$，$z=g(\\omega)$。当 $h\\to0$ 时，由 $g$ 的连续性，$k=g(\\omega+h)-g(\\omega)\\to0$，且 $h=f(z+k)-f(z)$。于是 $$\\frac{g(\\omega+h)-g(\\omega)}h=\\frac{k}{f(z+k)-f(z)}\\to\\frac1{f'(z)}=\\frac1{f'[g(\\omega)]}.$$ 故 $g$ 在 $E$ 内解析，且反函数求导公式成立。"
+ },
+ {
+  "num": "10（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设 $z=x+\\mathrm{i}y$，试求：(1) $\\left|\\mathrm{e}^{\\mathrm{i}-2z}\\right|$；(2) $\\left|\\mathrm{e}^{z^2}\\right|$；(3) $\\operatorname{Re}\\left(\\mathrm{e}^{\\frac1z}\\right)$。",
+  "hints": [
+   "利用 $|\\mathrm{e}^{w}|=\\mathrm{e}^{\\operatorname{Re}w}$，并计算相应的实部。"
+  ],
+  "steps": [
+   {
+    "text": "对(1)写出 $\\mathrm{i}-2z=-2x+\\mathrm{i}(1-2y)$，故模为 $\\mathrm{e}^{-2x}$。",
+    "points": 6
+   },
+   {
+    "text": "对(2)，$z^2=x^2-y^2+2xy\\mathrm{i}$，故模为 $\\mathrm{e}^{x^2-y^2}$。",
+    "points": 8
+   },
+   {
+    "text": "对(3)，$1/z=(x-\\mathrm{i}y)/(x^2+y^2)$，取指数函数的实部即得。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) $\\mathrm{i}-2z=(-2x)+\\mathrm{i}(1-2y)$，故 $$\\left|\\mathrm{e}^{\\mathrm{i}-2z}\\right|=\\mathrm{e}^{-2x}.$$ (2) $z^2=(x^2-y^2)+2xy\\mathrm{i}$，故 $$\\left|\\mathrm{e}^{z^2}\\right|=\\mathrm{e}^{x^2-y^2}.$$ (3) 当 $z\\neq0$ 时，$$\\frac1z=\\frac{x-\\mathrm{i}y}{x^2+y^2},$$ 因而 $$\\operatorname{Re}\\left(\\mathrm{e}^{\\frac1z}\\right)=\\mathrm{e}^{\\frac{x}{x^2+y^2}}\\cos\\frac{y}{x^2+y^2}.$$"
+ },
+ {
+  "num": "11（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求下列值及其主值：(1) $\\operatorname{Ln}(3-\\sqrt3\\mathrm{i})$；(2) $(2\\mathrm{i})^{\\mathrm{i}}$。",
+  "hints": [
+   "利用 $\\operatorname{Ln}z=\\ln|z|+\\mathrm{i}\\operatorname{Arg}z$ 以及 $a^b=\\mathrm{e}^{b\\operatorname{Ln}a}$。"
+  ],
+  "steps": [
+   {
+    "text": "对(1)求 $|3-\\sqrt3\\mathrm{i}|=2\\sqrt3$，主辐角为 $-\\pi/6$。",
+    "points": 8
+   },
+   {
+    "text": "写出 $\\operatorname{Ln}(3-\\sqrt3\\mathrm{i})=\\ln(2\\sqrt3)+\\mathrm{i}(-\\pi/6+2k\\pi)$。",
+    "points": 6
+   },
+   {
+    "text": "对(2)先求 $\\operatorname{Ln}(2\\mathrm{i})=\\ln2+\\mathrm{i}(\\pi/2+2k\\pi)$，再乘以 $\\mathrm{i}$ 并取指数。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) $|3-\\sqrt3\\mathrm{i}|=2\\sqrt3$，$\\arg(3-\\sqrt3\\mathrm{i})=-\\pi/6$。故 $$\\operatorname{Ln}(3-\\sqrt3\\mathrm{i})=\\ln(2\\sqrt3)+\\mathrm{i}\\left(-\\frac{\\pi}{6}+2k\\pi\\right),\\quad k\\in\\mathbb Z,$$ 主值为 $\\ln(2\\sqrt3)-\\frac{\\pi}{6}\\mathrm{i}$。\n(2) $$(2\\mathrm{i})^{\\mathrm{i}}=\\mathrm{e}^{\\mathrm{i}\\operatorname{Ln}(2\\mathrm{i})}=\\mathrm{e}^{-(\\frac{\\pi}{2}+2k\\pi)}\\left(\\cos\\ln2+\\mathrm{i}\\sin\\ln2\\right),\\quad k\\in\\mathbb Z.$$ 主值（取 $k=0$）为 $$\\mathrm{e}^{-\\frac{\\pi}{2}}\\left(\\cos\\ln2+\\mathrm{i}\\sin\\ln2\\right).$$"
+ },
+ {
+  "num": "12（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "试证对任意的复数 $z$ 及整数 $m$，$$\\left(\\mathrm{e}^z\\right)^m=\\mathrm{e}^{mz}.$$",
+  "hints": [
+   "对非负整数用归纳法，再利用负整数幂的定义。"
+  ],
+  "steps": [
+   {
+    "text": "当 $m=0$ 时显然成立；当 $m>0$ 时由指数函数加法公式归纳得 $(\\mathrm{e}^z)^m=\\mathrm{e}^{mz}$。",
+    "points": 10
+   },
+   {
+    "text": "当 $m<0$ 时，令 $n=-m>0$，则 $(\\mathrm{e}^z)^m=1/(\\mathrm{e}^z)^n=\\mathrm{e}^{-nz}=\\mathrm{e}^{mz}$。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：对 $m\\ge0$ 用数学归纳法。$m=0$ 时 $(\\mathrm{e}^z)^0=1=\\mathrm{e}^0$。若 $(\\mathrm{e}^z)^k=\\mathrm{e}^{kz}$，则 $$(\\mathrm{e}^z)^{k+1}=(\\mathrm{e}^z)^k\\mathrm{e}^z=\\mathrm{e}^{kz}\\mathrm{e}^z=\\mathrm{e}^{(k+1)z}.$$ 故对一切非负整数成立。若 $m<0$，令 $m=-n$，$n>0$，则 $$(\\mathrm{e}^z)^m=\\frac1{(\\mathrm{e}^z)^n}=\\frac1{\\mathrm{e}^{nz}}=\\mathrm{e}^{-nz}=\\mathrm{e}^{mz}.$$ 综上，对任意整数 $m$ 有 $(\\mathrm{e}^z)^m=\\mathrm{e}^{mz}$。"
+ },
+ {
+  "num": "13（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "研究下列各式的正确性，其中 $a,\\alpha,\\beta$ 为复常数。(1) $(z_1z_2)^\\alpha=z_1^\\alpha z_2^\\alpha$；(2) $a^\\alpha a^\\beta=a^{\\alpha+\\beta}$；(3) $(a^\\alpha)^\\beta=a^{\\alpha\\beta}$。",
+  "hints": [
+   "把复幂理解为多值函数，用 $a^b=\\mathrm{e}^{b\\operatorname{Ln}a}$ 考察分支。"
+  ],
+  "steps": [
+   {
+    "text": "对(1)，利用 $\\operatorname{Ln}(z_1z_2)=\\operatorname{Ln}z_1+\\operatorname{Ln}z_2$ 的多值集合关系。",
+    "points": 6
+   },
+   {
+    "text": "对(2)写出两边多值集合：左边含有相互独立的两个 $2k\\pi\\mathrm{i}$ 项，右边只有一个。",
+    "points": 7
+   },
+   {
+    "text": "对(3)先取 $a^\\alpha$ 的多重对数，再取 $\\beta$ 次幂，分支数一般会改变。",
+    "points": 7
+   }
+  ],
+  "answer": "解：复幂一般应理解为多值函数 $a^b=\\mathrm{e}^{b\\operatorname{Ln}a}$。\n(1) 按多值集合意义成立。因为 $\\operatorname{Ln}(z_1z_2)$ 与 $\\operatorname{Ln}z_1+\\operatorname{Ln}z_2$ 相差 $2k\\pi\\mathrm{i}$，乘 $\\alpha$ 后仍给出同一多值集合，所以 $(z_1z_2)^\\alpha=z_1^\\alpha z_2^\\alpha$。若限定取主值，则等式一般需另行选择相容分支。\n(2) 一般不正确。例如取 $a=1,\\alpha=\\beta=\\frac12$，左边为 $1^{1/2}\\cdot1^{1/2}=\\{\\pm1\\}$，右边为 $1^1=1$，二者不相等。若固定同一个对数分支，则成立。\n(3) 一般不正确。取 $a=\\mathrm{e},\\alpha=2\\pi\\mathrm{i},\\beta=\\frac1{2\\pi\\mathrm{i}}$，则 $$a^\\alpha=(\\mathrm{e})^{2\\pi\\mathrm{i}}=\\mathrm{e}^{-4\\pi^2k}\\quad(k\\in\\mathbb Z),$$ 再取 $\\beta$ 次幂得 $(a^\\alpha)^\\beta=\\{\\mathrm{e}^l:l\\in\\mathbb Z\\}$，而 $a^{\\alpha\\beta}=\\mathrm{e}^1=\\mathrm{e}$，两者不相等。"
+ },
+ {
+  "num": "14（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "试验证：(1) $\\lim_{z\\to0}\\frac{\\sin z}{z}=1$；(2) $\\lim_{z\\to0}\\frac{\\mathrm{e}^z-1}{z}=1$；(3) $\\lim_{z\\to0}\\frac{z-z\\cos z}{z-\\sin z}=3$。",
+  "hints": [
+   "利用 $\\sin z$、$\\cos z$、$\\mathrm{e}^z$ 在 $0$ 处的泰勒展开。"
+  ],
+  "steps": [
+   {
+    "text": "展开 $\\sin z=z-\\frac{z^3}{3!}+\\cdots$，$\\mathrm{e}^z=1+z+\\frac{z^2}{2!}+\\cdots$。",
+    "points": 8
+   },
+   {
+    "text": "分别约去因子 $z$，令 $z\\to0$ 即得(1)(2)。",
+    "points": 6
+   },
+   {
+    "text": "对(3)，分子 $z(1-\\cos z)\\sim\\frac{z^3}{2}$，分母 $z-\\sin z\\sim\\frac{z^3}{6}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) $$\\sin z=z-\\frac{z^3}{3!}+\\frac{z^5}{5!}-\\cdots,$$ 故 $\\frac{\\sin z}{z}=1-\\frac{z^2}{3!}+\\cdots\\to1$。\n(2) $$\\mathrm{e}^z=1+z+\\frac{z^2}{2!}+\\cdots,$$ 故 $\\frac{\\mathrm{e}^z-1}{z}=1+\\frac z2+\\cdots\\to1$。\n(3) $$1-\\cos z=\\frac{z^2}{2!}-\\frac{z^4}{4!}+\\cdots,$$ $$z-\\sin z=\\frac{z^3}{3!}-\\frac{z^5}{5!}+\\cdots.$$ 因此 $$\\frac{z-z\\cos z}{z-\\sin z}=\\frac{z(1-\\cos z)}{z-\\sin z}\\to\\frac{1/2}{1/6}=3.$$"
+ },
+ {
+  "num": "15（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $a,b$ 为复常数，$b\\neq0$，试证 $$\\cos a+\\cos(a+b)+\\cdots+\\cos(a+nb)=\\frac{\\sin\\frac{n+1}{2}b}{\\sin\\frac b2}\\cos\\left(a+\\frac{nb}{2}\\right),\\tag{2.36}$$ $$\\sin a+\\sin(a+b)+\\cdots+\\sin(a+nb)=\\frac{\\sin\\frac{n+1}{2}b}{\\sin\\frac b2}\\sin\\left(a+\\frac{nb}{2}\\right).\\tag{2.37}$$ 注：由于 $a,b$ 是复数，不能由 $(2.36)+\\mathrm{i}(2.37)$ 后比较实虚部来证明。",
+  "hints": [
+   "直接用欧拉公式把 $\\cos$、$\\sin$ 写成指数函数，再分别求等比数列的和。"
+  ],
+  "steps": [
+   {
+    "text": "令 $q=\\mathrm{e}^{\\mathrm{i}b}$，计算等比和 $$1+q+\\cdots+q^n=\\frac{1-q^{n+1}}{1-q}=\\mathrm{e}^{\\mathrm{i}nb/2}\\frac{\\sin\\frac{n+1}{2}b}{\\sin\\frac b2}.$$",
+    "points": 8
+   },
+   {
+    "text": "对余弦和，将其写成 $\\frac12[\\mathrm{e}^{\\mathrm{i}a}(1+q+\\cdots+q^n)+\\mathrm{e}^{-\\mathrm{i}a}(1+q^{-1}+\\cdots+q^{-n})]$。",
+    "points": 6
+   },
+   {
+    "text": "利用共轭对称的等比和化简即得(2.36)；对正弦和同理但用差 $\\frac{1}{2\\mathrm{i}}[\\cdots]$ 得(2.37)。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：令 $q=\\mathrm{e}^{\\mathrm{i}b}$。当 $q\\neq1$ 时，$$1+q+\\cdots+q^n=\\frac{1-q^{n+1}}{1-q}.$$ 由 $1-\\mathrm{e}^{\\mathrm{i}x}=-2\\mathrm{i}\\mathrm{e}^{\\mathrm{i}x/2}\\sin\\frac x2$，得 $$1+q+\\cdots+q^n=\\mathrm{e}^{\\mathrm{i}nb/2}\\frac{\\sin\\frac{n+1}{2}b}{\\sin\\frac b2}.$$ 记 $S=\\frac{\\sin\\frac{n+1}{2}b}{\\sin\\frac b2}$。于是 $$\\sum_{k=0}^n\\cos(a+kb)=\\frac12\\left[\\mathrm{e}^{\\mathrm{i}a}\\sum_{k=0}^nq^k+\\mathrm{e}^{-\\mathrm{i}a}\\sum_{k=0}^nq^{-k}\\right]$$ $$=\\frac12 S\\left[\\mathrm{e}^{\\mathrm{i}(a+nb/2)}+\\mathrm{e}^{-\\mathrm{i}(a+nb/2)}\\right]=S\\cos\\left(a+\\frac{nb}{2}\\right).$$ 同理，$$\\sum_{k=0}^n\\sin(a+kb)=\\frac1{2\\mathrm{i}}\\left[\\mathrm{e}^{\\mathrm{i}a}\\sum_{k=0}^nq^k-\\mathrm{e}^{-\\mathrm{i}a}\\sum_{k=0}^nq^{-k}\\right]$$ $$=\\frac1{2\\mathrm{i}}S\\left[\\mathrm{e}^{\\mathrm{i}(a+nb/2)}-\\mathrm{e}^{-\\mathrm{i}(a+nb/2)}\\right]=S\\sin\\left(a+\\frac{nb}{2}\\right).$$ 当 $\\sin\\frac b2=0$ 时，可对上述结果取极限，公式仍成立。"
+ },
+ {
+  "num": "16（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "试证：(1) $\\sin(\\mathrm{i}z)=\\mathrm{i}\\sinh z$；(2) $\\cos(\\mathrm{i}z)=\\cosh z$；(3) $\\sinh(\\mathrm{i}z)=\\mathrm{i}\\sin z$；(4) $\\cosh(\\mathrm{i}z)=\\cos z$；(5) $\\tan(\\mathrm{i}z)=\\mathrm{i}\\tanh z$；(6) $\\tanh(\\mathrm{i}z)=\\mathrm{i}\\tan z$。",
+  "hints": [
+   "由 $\\sin z,\\cos z,\\sinh z,\\cosh z$ 的指数定义直接代入。"
+  ],
+  "steps": [
+   {
+    "text": "利用 $\\sin w=\\frac{\\mathrm{e}^{\\mathrm{i}w}-\\mathrm{e}^{-\\mathrm{i}w}}{2\\mathrm{i}}$，$\\sinh w=\\frac{\\mathrm{e}^{w}-\\mathrm{e}^{-w}}{2}$ 验证(1)(3)。",
+    "points": 8
+   },
+   {
+    "text": "利用 $\\cos w=\\frac{\\mathrm{e}^{\\mathrm{i}w}+\\mathrm{e}^{-\\mathrm{i}w}}{2}$，$\\cosh w=\\frac{\\mathrm{e}^{w}+\\mathrm{e}^{-w}}{2}$ 验证(2)(4)。",
+    "points": 6
+   },
+   {
+    "text": "由 $\\tan=\\sin/\\cos$、$\\tanh=\\sinh/\\cosh$ 及前四式推出(5)(6)。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由定义 $$\\sin(\\mathrm{i}z)=\\frac{\\mathrm{e}^{-z}-\\mathrm{e}^{z}}{2\\mathrm{i}}=\\mathrm{i}\\frac{\\mathrm{e}^{z}-\\mathrm{e}^{-z}}2=\\mathrm{i}\\sinh z,$$ $$\\cos(\\mathrm{i}z)=\\frac{\\mathrm{e}^{-z}+\\mathrm{e}^{z}}2=\\cosh z,$$ $$\\sinh(\\mathrm{i}z)=\\frac{\\mathrm{e}^{\\mathrm{i}z}-\\mathrm{e}^{-\\mathrm{i}z}}2=\\mathrm{i}\\frac{\\mathrm{e}^{\\mathrm{i}z}-\\mathrm{e}^{-\\mathrm{i}z}}{2\\mathrm{i}}=\\mathrm{i}\\sin z,$$ $$\\cosh(\\mathrm{i}z)=\\frac{\\mathrm{e}^{\\mathrm{i}z}+\\mathrm{e}^{-\\mathrm{i}z}}2=\\cos z.$$ 又 $$\\tan(\\mathrm{i}z)=\\frac{\\sin(\\mathrm{i}z)}{\\cos(\\mathrm{i}z)}=\\frac{\\mathrm{i}\\sinh z}{\\cosh z}=\\mathrm{i}\\tanh z,$$ $$\\tanh(\\mathrm{i}z)=\\frac{\\sinh(\\mathrm{i}z)}{\\cosh(\\mathrm{i}z)}=\\frac{\\mathrm{i}\\sin z}{\\cos z}=\\mathrm{i}\\tan z.$$"
+ },
+ {
+  "num": "17（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "试证：(1) $\\cosh^2z-\\sinh^2z=1$；(2) $\\operatorname{sech}^2z+\\tanh^2z=1$；(3) $\\cosh(z_1+z_2)=\\cosh z_1\\cosh z_2+\\sinh z_1\\sinh z_2$。",
+  "hints": [
+   "用双曲函数的指数定义展开即可，注意 $\\mathrm{e}^z\\mathrm{e}^{-z}=1$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\cosh z=\\frac{\\mathrm{e}^z+\\mathrm{e}^{-z}}2$，$\\sinh z=\\frac{\\mathrm{e}^z-\\mathrm{e}^{-z}}2$ 验证(1)。",
+    "points": 8
+   },
+   {
+    "text": "由 $\\operatorname{sech}z=1/\\cosh z$，$\\tanh z=\\sinh z/\\cosh z$ 推出(2)。",
+    "points": 6
+   },
+   {
+    "text": "展开 $\\cosh z_1\\cosh z_2+\\sinh z_1\\sinh z_2$，合并同类项即得(3)。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：(1) $$\\cosh^2z-\\sinh^2z=\\left(\\frac{\\mathrm{e}^z+\\mathrm{e}^{-z}}2\\right)^2-\\left(\\frac{\\mathrm{e}^z-\\mathrm{e}^{-z}}2\\right)^2=1.$$ (2) $$\\operatorname{sech}^2z+\\tanh^2z=\\frac1{\\cosh^2z}+\\frac{\\sinh^2z}{\\cosh^2z}=\\frac{1+\\sinh^2z}{\\cosh^2z}=\\frac{\\cosh^2z}{\\cosh^2z}=1.$$ (3) $$\\cosh z_1\\cosh z_2+\\sinh z_1\\sinh z_2$$ $$=\\frac{(\\mathrm{e}^{z_1}+\\mathrm{e}^{-z_1})(\\mathrm{e}^{z_2}+\\mathrm{e}^{-z_2})+(\\mathrm{e}^{z_1}-\\mathrm{e}^{-z_1})(\\mathrm{e}^{z_2}-\\mathrm{e}^{-z_2})}{4}$$ $$=\\frac{2\\mathrm{e}^{z_1+z_2}+2\\mathrm{e}^{-(z_1+z_2)}}4=\\cosh(z_1+z_2).$$"
+ },
+ {
+  "num": "18（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "若 $z=x+\\mathrm{i}y$，试证：(1) $\\sin z=\\sin x\\cosh y+\\mathrm{i}\\cos x\\sinh y$；(2) $\\cos z=\\cos x\\cosh y-\\mathrm{i}\\sin x\\sinh y$；(3) $|\\sin z|^2=\\sin^2x+\\sinh^2y$；(4) $|\\cos z|^2=\\cos^2x+\\sinh^2y$。",
+  "hints": [
+   "用 $\\sin(x+\\mathrm{i}y)$、$\\cos(x+\\mathrm{i}y)$ 的加法公式，并结合 $\\sin(\\mathrm{i}y)$、$\\cos(\\mathrm{i}y)$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\sin(x+\\mathrm{i}y)=\\sin x\\cos(\\mathrm{i}y)+\\cos x\\sin(\\mathrm{i}y)$ 及 $\\cos(\\mathrm{i}y)=\\cosh y$、$\\sin(\\mathrm{i}y)=\\mathrm{i}\\sinh y$ 得(1)。",
+    "points": 7
+   },
+   {
+    "text": "由 $\\cos(x+\\mathrm{i}y)=\\cos x\\cos(\\mathrm{i}y)-\\sin x\\sin(\\mathrm{i}y)$ 得(2)。",
+    "points": 7
+   },
+   {
+    "text": "分别取(1)(2)中实部、虚部的平方和，利用 $\\cosh^2y-\\sinh^2y=1$ 化简得(3)(4)。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：(1) $$\\sin z=\\sin x\\cos(\\mathrm{i}y)+\\cos x\\sin(\\mathrm{i}y)=\\sin x\\cosh y+\\mathrm{i}\\cos x\\sinh y.$$ (2) $$\\cos z=\\cos x\\cos(\\mathrm{i}y)-\\sin x\\sin(\\mathrm{i}y)=\\cos x\\cosh y-\\mathrm{i}\\sin x\\sinh y.$$ (3) 由(1)，$$|\\sin z|^2=\\sin^2x\\cosh^2y+\\cos^2x\\sinh^2y=\\sin^2x(1+\\sinh^2y)+(1-\\sin^2x)\\sinh^2y=\\sin^2x+\\sinh^2y.$$ (4) 由(2)，$$|\\cos z|^2=\\cos^2x\\cosh^2y+\\sin^2x\\sinh^2y=\\cos^2x(1+\\sinh^2y)+(1-\\cos^2x)\\sinh^2y=\\cos^2x+\\sinh^2y.$$"
+ }
+]

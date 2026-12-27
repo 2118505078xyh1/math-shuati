@@ -1,0 +1,318 @@
+[
+ {
+  "num": "5（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证：若 $a$ 为 $f(z)$ 的单值性孤立奇点，则 $a$ 为 $f(z)$ 的 $m$ 阶极点的充要条件是 $$\\lim_{z\\to a}(z-a)^m f(z)=\\alpha\\quad(\\alpha\\ne0,\\infty),$$ 其中 $m$ 是正整数。",
+  "hints": [
+   "写出 $f$ 在 $a$ 去心邻域内的洛朗展式，极点阶数由主部最高负幂项决定。"
+  ],
+  "steps": [
+   {
+    "text": "设 $f$ 在 $a$ 的洛朗展式为 $f(z)=\\sum_{n=-\\infty}^{\\infty}c_n(z-a)^n$。$a$ 为 $m$ 阶极点当且仅当 $c_{-m}\\ne0$ 且对 $k>m$ 有 $c_{-k}=0$。",
+    "points": 6
+   },
+   {
+    "text": "此时 $(z-a)^m f(z)=c_{-m}+c_{-m+1}(z-a)+\\cdots\\to c_{-m}\\ne0,\\infty$。",
+    "points": 7
+   },
+   {
+    "text": "反之，若 $(z-a)^m f(z)\\to\\alpha\\ne0,\\infty$，令 $g(z)=(z-a)^m f(z)$，则 $g$ 在 $a$ 可去且 $g(a)=\\alpha\\ne0$，故 $f=g/(z-a)^m$ 在 $a$ 恰有 $m$ 阶极点。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $f$ 在 $a$ 的去心邻域内的洛朗展式为 $f(z)=\\sum_{n=-\\infty}^{\\infty}c_n(z-a)^n$。$a$ 为 $m$ 阶极点当且仅当 $c_{-m}\\ne0$ 且对 $k>m$ 有 $c_{-k}=0$。此时 $(z-a)^m f(z)=c_{-m}+c_{-m+1}(z-a)+\\cdots\\to c_{-m}\\ne0,\\infty$。反之，若极限为 $\\alpha\\ne0,\\infty$，令 $g(z)=(z-a)^m f(z)$，则 $g$ 在 $a$ 可去且 $g(a)=\\alpha\\ne0$，故 $f=g/(z-a)^m$ 在 $a$ 恰为 $m$ 阶极点。证毕。"
+ },
+ {
+  "num": "6（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "若 $a$ 为 $f(z)$ 的单值性孤立奇点，$(z-a)^k f(z)$（$k$ 为正整数）在点 $a$ 的去心邻域内有界。试证 $a$ 是 $f(z)$ 的不高于 $k$ 阶的极点或可去奇点。",
+  "hints": [
+   "令 $g(z)=(z-a)^k f(z)$，先讨论 $g$ 在 $a$ 的可去奇点性及其零点阶数。"
+  ],
+  "steps": [
+   {
+    "text": "题设说明 $g(z)=(z-a)^k f(z)$ 在 $a$ 的去心邻域内有界，故 $a$ 是 $g$ 的可去奇点。",
+    "points": 7
+   },
+   {
+    "text": "若 $g(a)\\ne0$，则 $f=g/(z-a)^k$ 在 $a$ 为 $k$ 阶极点；若 $g$ 在 $a$ 有 $r$ 阶零点，则 $f$ 在 $a$ 为 $k-r$ 阶极点（当 $r<k$）或可去奇点（当 $r\\ge k$）。",
+    "points": 8
+   },
+   {
+    "text": "因此不可能为本质奇点，且极点阶数不超过 $k$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：令 $g(z)=(z-a)^k f(z)$。题设有界，故 $g$ 在 $a$ 有可去奇点。设 $g(z)=(z-a)^r\\varphi(z)$，其中 $r\\ge0$，$\\varphi(a)\\ne0$（$r=0$ 表示 $g(a)\\ne0$）。于是 $f(z)=(z-a)^{r-k}\\varphi(z)$。当 $r\\ge k$ 时，$a$ 为 $f$ 的可去奇点；当 $r<k$ 时，$a$ 为 $f$ 的 $k-r$ 阶极点，且 $k-r\\le k$。故结论成立。"
+ },
+ {
+  "num": "7（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "考察函数 $$f(z)=\\sin\\left(\\frac{1}{\\sin\\frac{1}{z}}\\right)$$ 的奇点类型。",
+  "hints": [
+   "先找内层 $\\sin(1/z)$ 的零点，再用 $\\sin(1/u)$ 在 $u=0$ 的性质；注意 $z=0$ 可能是奇点的聚点。"
+  ],
+  "steps": [
+   {
+    "text": "内层 $\\sin(1/z)$ 的零点为 $z_n=1/(n\\pi)$（$n\\in\\mathbb Z\\setminus\\{0\\}$），且均为单零点。",
+    "points": 5
+   },
+   {
+    "text": "在 $z_n$ 附近令 $u=\\sin(1/z)$，则 $u$ 是单叶解析函数，而 $\\sin(1/u)$ 在 $u=0$ 有本质奇点，故各 $z_n$ 为本质奇点。",
+    "points": 5
+   },
+   {
+    "text": "因 $z_n\\to0$，奇点 $z_n$ 在 $0$ 处聚积，故 $z=0$ 不是孤立奇点（是非孤立奇点）。",
+    "points": 5
+   },
+   {
+    "text": "令 $z=1/w$，$z=\\infty$ 对应 $w=0$，此时 $\\sin w\\sim w$，函数呈 $\\sin(1/w)$ 型，故 $z=\\infty$ 为本质奇点。",
+    "points": 5
+   }
+  ],
+  "answer": "解：内层 $\\sin(1/z)$ 的零点为 $z_n=1/(n\\pi)$（$n\\in\\mathbb Z\\setminus\\{0\\}$），且为单零点。令 $u=\\sin(1/z)$，在 $z_n$ 附近 $u$ 是单叶解析函数，而 $\\sin(1/u)$ 在 $u=0$ 有本质奇点，故每个 $z_n$ 都是 $f$ 的本质奇点。又 $z_n\\to0$，故 $z=0$ 是这些本质奇点的聚点，不是孤立奇点。令 $z=1/w$，则 $z=\\infty$ 对应 $w=0$，此时 $\\sin w\\sim w$，$f$ 呈 $\\sin(1/w)$ 型，故 $z=\\infty$ 为本质奇点。除此之外无其他奇点。"
+ },
+ {
+  "num": "8（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证在扩充 $z$ 平面上只有一个一阶极点的解析函数 $f(z)$ 必有如下形式：$$f(z)=\\frac{az+b}{cz+d},\\quad ad-bc\\ne0.$$",
+  "hints": [
+   "减去极点处的主部以消去极点，再利用扩充平面上无奇点的整函数为常数；分极点有限或为 $\\infty$ 讨论。"
+  ],
+  "steps": [
+   {
+    "text": "若唯一一阶极点为有限点 $a$，设其主部为 $A/(z-a)$（$A\\ne0$），则 $f(z)-A/(z-a)$ 在扩充平面上解析。",
+    "points": 7
+   },
+   {
+    "text": "扩充平面上处处解析的函数为常数，故 $f(z)=C+A/(z-a)=\\dfrac{Cz+(A-Ca)}{z-a}$，且对应行列式为 $-A\\ne0$。",
+    "points": 7
+   },
+   {
+    "text": "若唯一一阶极点为 $\\infty$，则 $f$ 为一次多项式 $f(z)=az+b$（$a\\ne0$），也可写成 $c=0$ 的上述形式且 $ad-bc\\ne0$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：若唯一一阶极点为有限点 $a$，设其主部为 $A/(z-a)$，$A\\ne0$。则 $f(z)-A/(z-a)$ 在扩充 $z$ 平面上解析，故为常数 $C$。于是 $$f(z)=C+\\frac{A}{z-a}=\\frac{Cz+(A-Ca)}{z-a},$$ 对应行列式 $C(-a)-(A-Ca)=-A\\ne0$。若唯一一阶极点为 $\\infty$，则 $f$ 为一次多项式 $f(z)=az+b$，$a\\ne0$，可写成 $c=0$ 的上述形式且 $ad-bc\\ne0$。证毕。"
+ },
+ {
+  "num": "9（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "（含点 $\\infty$ 的区域的柯西积分定理）设 $C$ 是一条周线，区域 $D$ 是 $C$ 的外部（含点 $\\infty$），$f(z)$ 在 $D$ 内解析且连续到 $C$；又设 $$\\lim_{z\\to\\infty} f(z)=c_0\\ne\\infty,$$ 则 $$\\frac{1}{2\\pi\\mathrm{i}}\\int_{C^-}f(z)\\,\\mathrm{d}z=-c_{-1},$$ 这里 $c_0$ 及 $c_{-1}$ 是 $f(z)$ 在无穷远点去心邻域内的洛朗展式的系数。试证之。",
+  "hints": [
+   "取充分大的圆周 $\\Gamma$ 包围 $C$，先用 $f$ 在无穷远点的洛朗展式算 $\\int_{\\Gamma^-}$，再对 $C$ 与 $\\Gamma$ 之间的圆环域用柯西积分定理。"
+  ],
+  "steps": [
+   {
+    "text": "取 $R$ 充分大，使 $C$ 及其内部含于 $\\Gamma:|z|=R$ 内。无穷远点洛朗展式为 $f(z)=c_0+\\frac{c_{-1}}{z}+\\frac{c_{-2}}{z^2}+\\cdots$。",
+    "points": 5
+   },
+   {
+    "text": "沿 $\\Gamma^-$ 逐项积分：$\\int_{\\Gamma^-}z^n\\mathrm{d}z=0$（除 $n=-1$），而 $\\int_{\\Gamma^-}z^{-1}\\mathrm{d}z=-2\\pi\\mathrm{i}$，故 $\\frac{1}{2\\pi\\mathrm{i}}\\int_{\\Gamma^-}f\\mathrm{d}z=-c_{-1}$。",
+    "points": 8
+   },
+   {
+    "text": "在 $C$ 与 $\\Gamma$ 所围圆环域上用柯西积分定理，按区域正定向有 $\\int_{\\Gamma^+}f\\mathrm{d}z+\\int_{C^-}f\\mathrm{d}z=0$，即 $\\int_{C^-}f\\mathrm{d}z=\\int_{\\Gamma^-}f\\mathrm{d}z$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：取 $R$ 充分大，使 $C$ 及其内部含于 $\\Gamma:|z|=R$ 内。由 $f$ 在 $\\infty$ 的洛朗展式 $$f(z)=c_0+\\frac{c_{-1}}{z}+\\frac{c_{-2}}{z^2}+\\cdots,$$ 逐项积分得 $$\\frac{1}{2\\pi\\mathrm{i}}\\int_{\\Gamma^-}f(z)\\,\\mathrm{d}z=-c_{-1}.$$ 在 $C$ 与 $\\Gamma$ 所围圆环域上用柯西积分定理，按区域正定向有 $$\\int_{\\Gamma^+}f(z)\\,\\mathrm{d}z+\\int_{C^-}f(z)\\,\\mathrm{d}z=0,$$ 故 $\\int_{C^-}f(z)\\,\\mathrm{d}z=\\int_{\\Gamma^-}f(z)\\,\\mathrm{d}z$。代入即得 $$\\frac{1}{2\\pi\\mathrm{i}}\\int_{C^-}f(z)\\,\\mathrm{d}z=-c_{-1}.$$ 证毕。"
+ },
+ {
+  "num": "10（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "若 $f(z)$ 在任何一个包含单位圆周 $z=\\mathrm{e}^{\\mathrm{i}\\theta}(0\\leqslant\\theta\\leqslant2\\pi)$ 的以 $z=0$ 为圆心的圆环域上解析，将 $f(z)=f(\\mathrm{e}^{\\mathrm{i}\\theta})$ 视为 $\\theta$ 的函数时，证明：$f(z)$ 的洛朗级数是 $f(\\mathrm{e}^{\\mathrm{i}\\theta})$ 作为 $\\theta$ 的函数的傅里叶级数。",
+  "hints": [
+   "写出以 $0$ 为中心的洛朗展式并在 $|z|=1$ 上令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$，再用洛朗系数公式与傅里叶系数公式比较。"
+  ],
+  "steps": [
+   {
+    "text": "在包含单位圆周的圆环域内 $f(z)=\\sum_{n=-\\infty}^{\\infty}c_n z^n$，在 $|z|=1$ 上代入 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$ 得 $f(\\mathrm{e}^{\\mathrm{i}\\theta})=\\sum c_n\\mathrm{e}^{\\mathrm{i}n\\theta}$。",
+    "points": 7
+   },
+   {
+    "text": "由洛朗系数公式 $c_n=\\frac{1}{2\\pi\\mathrm{i}}\\int_{|z|=1}\\frac{f(z)}{z^{n+1}}\\mathrm{d}z$，令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$ 得 $c_n=\\frac{1}{2\\pi}\\int_0^{2\\pi}f(\\mathrm{e}^{\\mathrm{i}\\theta})\\mathrm{e}^{-\\mathrm{i}n\\theta}\\mathrm{d}\\theta$。",
+    "points": 8
+   },
+   {
+    "text": "这正是 $\\theta$ 的复傅里叶系数，故该洛朗级数就是 $f(\\mathrm{e}^{\\mathrm{i}\\theta})$ 的傅里叶级数。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：因 $f$ 在包含 $|z|=1$ 的圆环域内解析，它有洛朗展式 $$f(z)=\\sum_{n=-\\infty}^{\\infty}c_n z^n.$$ 在 $|z|=1$ 上令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$，得 $$f(\\mathrm{e}^{\\mathrm{i}\\theta})=\\sum_{n=-\\infty}^{\\infty}c_n\\mathrm{e}^{\\mathrm{i}n\\theta}.$$ 由洛朗系数公式及 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$， $$c_n=\\frac{1}{2\\pi\\mathrm{i}}\\int_{|z|=1}\\frac{f(z)}{z^{n+1}}\\,\\mathrm{d}z=\\frac{1}{2\\pi}\\int_0^{2\\pi}f(\\mathrm{e}^{\\mathrm{i}\\theta})\\mathrm{e}^{-\\mathrm{i}n\\theta}\\,\\mathrm{d}\\theta.$$ 这正是 $f(\\mathrm{e}^{\\mathrm{i}\\theta})$ 的复傅里叶系数，故洛朗级数即傅里叶级数。"
+ },
+ {
+  "num": "11（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "计算积分 $$I=\\frac{1}{2\\pi\\mathrm{i}}\\int_{|z|=99}\\frac{\\mathrm{d}z}{(z-2)(z-4)(z-6)\\cdots(z-98)(z-100)}.$$",
+  "hints": [
+   "被积函数是有理函数；比较 $|z|<99$ 内外的极点，或在扩充平面上用全部留数之和为零。"
+  ],
+  "steps": [
+   {
+    "text": "记 $P(z)=\\prod_{j=1}^{50}(z-2j)$。积分围道内恰有极点 $2,4,\\ldots,98$，即 $2j\\ (j=1,\\ldots,49)$；$100$ 在围道外。",
+    "points": 6
+   },
+   {
+    "text": "由留数定理 $I=\\sum_{j=1}^{49}\\frac{1}{P'(2j)}$，而 $1/P$ 在 $z=100$ 的留数为 $\\frac{1}{\\prod_{j=1}^{49}(100-2j)}=\\frac{1}{2^{49}49!}$。",
+    "points": 7
+   },
+   {
+    "text": "扩充平面上所有留数之和为 $0$，且 $1/P$ 在 $\\infty$ 的留数为 $0$，故 $\\sum_{j=1}^{49}\\frac{1}{P'(2j)}=-\\frac{1}{2^{49}49!}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：记 $P(z)=\\prod_{j=1}^{50}(z-2j)$。圆周 $|z|=99$ 内的极点为 $2,4,\\ldots,98$，即 $2j\\ (j=1,\\ldots,49)$。由留数定理，$$I=\\sum_{j=1}^{49}\\frac{1}{P'(2j)}.$$ 又 $1/P$ 在 $z=100$ 的留数为 $$\\frac{1}{P'(100)}=\\frac{1}{\\prod_{j=1}^{49}(100-2j)}=\\frac{1}{2^{49}49!}.$$ 而 $1/P$ 在 $\\infty$ 的留数为 $0$，故扩充平面上所有有限留数之和为 $0$，从而 $$\\sum_{j=1}^{49}\\frac{1}{P'(2j)}=-\\frac{1}{2^{49}49!}.$$ 因此 $$I=-\\frac{1}{2^{49}49!}.$$"
+ },
+ {
+  "num": "12（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设解析函数 $f(z)$ 在扩充 $z$ 平面上只有孤立奇点，则奇点的个数必为有限个。试证之。",
+  "hints": [
+   "若奇点无限，利用扩充平面（黎曼球面）的紧性取收敛子列，再与孤立性矛盾。"
+  ],
+  "steps": [
+   {
+    "text": "反设奇点有无穷多个，取其中互异序列 $\\{z_n\\}$。扩充平面是紧的，故有子列收敛于某点 $z_0$。",
+    "points": 7
+   },
+   {
+    "text": "若 $z_0$ 是 $f$ 的解析点，则其某邻域内 $f$ 解析，不可能含奇点；若 $z_0$ 是奇点，则由孤立性，其去心邻域内也不应有其他奇点。",
+    "points": 8
+   },
+   {
+    "text": "两种情形均与 $z_n\\to z_0$ 且 $z_n\\ne z_0$（取互异子列）矛盾，故奇点只能有限个。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：反设奇点有无穷多个，取互异序列 $\\{z_n\\}$。扩充平面紧，故有子列收敛于某点 $z_0$。若 $z_0$ 是解析点，则存在邻域使 $f$ 解析，不能含奇点；若 $z_0$ 是奇点，则由孤立性，其某去心邻域内没有其他奇点。两种情形都与该子列中除至多一项外均异于 $z_0$ 且趋于 $z_0$ 矛盾。故奇点个数有限。"
+ },
+ {
+  "num": "13（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "求在扩充 $z$ 平面上只有 $n$ 个一阶极点的解析函数的一般形式。",
+  "hints": [
+   "先写出各有限极点的主部；去掉这些主部后，只剩在 $\\infty$ 处至多一阶极点的整函数。分 $\\infty$ 是否为一阶极点讨论。"
+  ],
+  "steps": [
+   {
+    "text": "设有限一阶极点为 $a_1,\\ldots,a_m$，主部为 $A_k/(z-a_k)$，$A_k\\ne0$。减去这些主部后所得函数在整个有限平面解析。",
+    "points": 7
+   },
+   {
+    "text": "若 $\\infty$ 不是极点，则 $m=n$，减去主部后在 $\\infty$ 有可去奇点，故为常数，得 $f(z)=C+\\sum_{k=1}^{n}\\frac{A_k}{z-a_k}$。",
+    "points": 7
+   },
+   {
+    "text": "若 $\\infty$ 是一阶极点，则 $m=n-1$，减去有限主部后为一次多项式 $Az+B$（$A\\ne0$），得 $f(z)=Az+B+\\sum_{k=1}^{n-1}\\frac{A_k}{z-a_k}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设有限一阶极点为 $a_1,\\ldots,a_m$，对应主部为 $A_k/(z-a_k)$，$A_k\\ne0$。减去这些主部后所得函数在有限平面解析。若 $\\infty$ 不是极点，则 $m=n$，减去主部后为常数 $C$，故 $$f(z)=C+\\sum_{k=1}^{n}\\frac{A_k}{z-a_k}.$$ 若 $\\infty$ 是一阶极点，则 $m=n-1$，减去有限主部后为一次多项式 $Az+B$（$A\\ne0$），故 $$f(z)=Az+B+\\sum_{k=1}^{n-1}\\frac{A_k}{z-a_k}.$$ 其中 $a_k$ 互异，$A_k\\ne0$；第一种情形的 $\\infty$ 为可去奇点，第二种情形的 $\\infty$ 为一阶极点。"
+ },
+ {
+  "num": "14（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 (1) $C$ 是一条周线，$f(z)$ 在 $C$ 的内部是亚纯的，且连续到 $C$；(2) $f(z)$ 沿 $C$ 不为零。试证函数 $f(z)$ 在 $C$ 的内部至多只有有限个零点和极点。",
+  "hints": [
+   "若零极点无限，利用紧性取内部聚点；也可由 $C$ 上非零与连续到边界，说明零极点不能聚到边界。"
+  ],
+  "steps": [
+   {
+    "text": "由 $f$ 在紧集 $C$ 上连续且处处非零，存在正数 $\\delta$，使 $C$ 的 $\\delta$-内邻域内没有零点；极点若任意接近 $C$ 会与连续到 $C$ 矛盾。",
+    "points": 6
+   },
+   {
+    "text": "因此存在仍包含于 $C$ 内部的紧区域 $K$，使所有零点和极点都在 $K$ 中。若零极点有无穷多个，则它们在紧集 $K$ 中有聚点 $z_0$。",
+    "points": 7
+   },
+   {
+    "text": "但亚纯函数的零点与极点是孤立的：$z_0$ 若为解析点且非零，其邻域内无零极点；若为 $\\lambda$ 阶零点或 $m$ 阶极点，也可写成 $(z-z_0)^{\\pm r}\\varphi(z)$（$\\varphi(z_0)\\ne0$），邻域内不再有其他零极点，矛盾。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：先说明零点和极点不能聚到 $C$ 上。若零点 $w_j\\to\\zeta\\in C$，由连续性得 $f(\\zeta)=0$，与题设矛盾；若极点 $p_j\\to\\zeta\\in C$，则 $f$ 在 $p_j$ 附近无界，与 $f$ 在 $\\zeta$ 处有有限连续极限矛盾。因此存在 $C$ 内部的一个紧区域 $K$，包含 $f$ 的全部零点和极点。若零点和极点总数无限，则它们在紧集 $K$ 中有聚点 $z_0$。但亚纯函数的零点与极点是孤立的：若 $z_0$ 为解析点且非零，则其邻域内 $f$ 与 $1/f$ 解析，无零极点；若 $z_0$ 为 $r$ 阶零点，可写 $f=(z-z_0)^r\\varphi$，若为 $m$ 阶极点，可写 $f=(z-z_0)^{-m}\\psi$，其中 $\\varphi(z_0)$ 或 $\\psi(z_0)\\ne0$，其小邻域内不再有其他零极点，矛盾。故零点和极点至多有限个。"
+ },
+ {
+  "num": "15（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "在施瓦茨引理的假设条件下，如果原点是 $f(z)$ 的 $\\lambda$ 阶零点，求证 $$\\left|\\frac{f^{(\\lambda)}(0)}{\\lambda!}\\right|\\leqslant1.$$ 要想这里的等号成立，必需 $f(z)=\\mathrm{e}^{\\mathrm{i}\\alpha}z^{\\lambda}$（$\\alpha$ 为实数，$|z|<1$）。",
+  "hints": [
+   "令 $\\varphi(z)=f(z)/z^{\\lambda}$，在同心圆上先估计 $\\varphi$，再用最大模原理。"
+  ],
+  "steps": [
+   {
+    "text": "因 $0$ 是 $\\lambda$ 阶零点，$f(z)=z^{\\lambda}\\varphi(z)$，其中 $\\varphi$ 在 $|z|<1$ 解析且 $\\varphi(0)=f^{(\\lambda)}(0)/\\lambda!$。",
+    "points": 6
+   },
+   {
+    "text": "对任意 $0<r<1$ 和 $|z|\\le r$，最大模原理给出 $|\\varphi(z)|\\le\\max_{|\\zeta|=r}|f(\\zeta)|/r^{\\lambda}\\le1/r^{\\lambda}$，再令 $r\\to1$ 得 $|\\varphi(z)|\\le1$，故 $|\\varphi(0)|\\le1$。",
+    "points": 7
+   },
+   {
+    "text": "若等号成立，则 $|\\varphi(0)|=1$。由最大模原理，$\\varphi$ 为常数且模为 $1$，即 $\\varphi(z)=\\mathrm{e}^{\\mathrm{i}\\alpha}$，从而 $f(z)=\\mathrm{e}^{\\mathrm{i}\\alpha}z^{\\lambda}$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：因 $0$ 是 $\\lambda$ 阶零点，可写 $f(z)=z^{\\lambda}\\varphi(z)$，其中 $\\varphi$ 在 $|z|<1$ 解析，且 $$\\varphi(0)=\\frac{f^{(\\lambda)}(0)}{\\lambda!}.$$ 对任意 $0<r<1$，由最大模原理，在 $|z|\\le r$ 上 $$|\\varphi(z)|\\le\\max_{|\\zeta|=r}\\frac{|f(\\zeta)|}{r^{\\lambda}}\\le\\frac{1}{r^{\\lambda}}.$$ 令 $r\\to1$ 得 $|\\varphi(z)|\\le1$，特别地 $\\left|\\frac{f^{(\\lambda)}(0)}{\\lambda!}\\right|\\le1$。若等号成立，则 $|\\varphi(0)|=1$，由最大模原理 $\\varphi$ 为常数，且 $|\\varphi|=1$，故 $\\varphi(z)=\\mathrm{e}^{\\mathrm{i}\\alpha}$，即 $f(z)=\\mathrm{e}^{\\mathrm{i}\\alpha}z^{\\lambda}$。"
+ },
+ {
+  "num": "16（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "若 $f(z)$ 在圆 $|z|<R$ 内解析，$f(0)=0$，$|f(z)|\\leqslant M<+\\infty$，试证 (1) $|f(z)|\\leqslant\\frac{M}{R}|z|,\\ |z|<R$，且有 $|f'(0)|\\leqslant\\frac{M}{R}$；(2) 若在圆内存在一点 $z_0$（$0<|z_0|<R$）使 $$|f(z_0)|=\\frac{M}{R}|z_0|,$$ 就有 $$f(z)=\\frac{M}{R}\\mathrm{e}^{\\mathrm{i}\\alpha}z\\quad(\\alpha\\text{为实数},\\ |z|<R).$$",
+  "hints": [
+   "作归一化 $F(\\zeta)=\\frac{1}{M}f(R\\zeta)$，化为单位圆上的施瓦茨引理；等号情形由最大模原理得到。"
+  ],
+  "steps": [
+   {
+    "text": "令 $F(\\zeta)=\\frac{1}{M}f(R\\zeta)$（$|\\zeta|<1$）。则 $F(0)=0$，$|F(\\zeta)|\\le1$。由施瓦茨引理 $|F(\\zeta)|\\le|\\zeta|$ 且 $|F'(0)|\\le1$。",
+    "points": 7
+   },
+   {
+    "text": "代回 $z=R\\zeta$ 得 $|f(z)|\\le\\frac{M}{R}|z|$；又 $F'(0)=\\frac{R}{M}f'(0)$，故 $|f'(0)|\\le\\frac{M}{R}$。",
+    "points": 7
+   },
+   {
+    "text": "若某 $z_0\\ne0$ 使 $|F(\\zeta_0)|=|\\zeta_0|$，令 $g(\\zeta)=F(\\zeta)/\\zeta$（$\\zeta\\ne0$，$g(0)=F'(0)$），则 $|g(\\zeta)|\\le1$ 且 $|g(\\zeta_0)|=1$，最大模原理给出 $g\\equiv\\mathrm{e}^{\\mathrm{i}\\alpha}$，即 $F(\\zeta)=\\mathrm{e}^{\\mathrm{i}\\alpha}\\zeta$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：(1) 令 $F(\\zeta)=\\frac{1}{M}f(R\\zeta)$，$|\\zeta|<1$。则 $F(0)=0$，$|F(\\zeta)|\\le1$。施瓦茨引理给出 $|F(\\zeta)|\\le|\\zeta|$，即 $|f(z)|\\le\\frac{M}{R}|z|$；同时 $|F'(0)|\\le1$，而 $F'(0)=\\frac{R}{M}f'(0)$，故 $|f'(0)|\\le\\frac{M}{R}$。 (2) 若存在 $z_0$（$0<|z_0|<R$）使 $|f(z_0)|=\\frac{M}{R}|z_0|$，令 $\\zeta_0=z_0/R$。定义 $g(\\zeta)=F(\\zeta)/\\zeta\\ (\\zeta\\ne0)$，并令 $g(0)=F'(0)$，则 $g$ 在 $|\\zeta|<1$ 解析且 $|g(\\zeta)|\\le1$。由 $|g(\\zeta_0)|=1$ 及最大模原理，$g\\equiv\\mathrm{e}^{\\mathrm{i}\\alpha}$。于是 $F(\\zeta)=\\mathrm{e}^{\\mathrm{i}\\alpha}\\zeta$，即 $f(z)=\\frac{M}{R}\\mathrm{e}^{\\mathrm{i}\\alpha}z$。"
+ },
+ {
+  "num": "17（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "试证米塔-列夫勒 (Mittag-Leffler) 定理：设 $\\{a_n\\}$ 为满足 $0<|a_1|\\leqslant|a_2|\\leqslant\\cdots\\leqslant|a_n|\\leqslant\\cdots,\\ |a_n|\\to+\\infty\\ (n\\to+\\infty)$ 的点列。任意给定一个函数列 $$H\\left(\\frac{1}{z-a_n}\\right)=\\frac{A_1^{(n)}}{z-a_n}+\\cdots+\\frac{A_{k_n}^{(n)}}{(z-a_n)^{k_n}}\\quad(n=1,2,3,\\ldots),$$ 则总存在函数 $f(z)$，它在 $|z|<+\\infty$ 上是亚纯函数，而在 $z=a_n$ 的主要部分是 $H\\left(\\frac{1}{z-a_n}\\right)$。",
+  "hints": [
+   "对每个主部减去它在 $0$ 处足够高阶的泰勒多项式，使余项在越来越大的圆盘上按 $2^{-n}$ 控制；再用 Weierstrass 判别法求和。"
+  ],
+  "steps": [
+   {
+    "text": "记 $H_n(z)=H\\left(\\frac{1}{z-a_n}\\right)$，它在 $|z|<|a_n|$ 解析。取 $r_n\\to\\infty$ 且 $r_n<|a_n|/2$，选多项式 $P_n$（如 $H_n$ 在 $0$ 的充分高阶泰勒多项式）使 $|H_n(z)-P_n(z)|\\le2^{-n}$ 当 $|z|\\le r_n$。",
+    "points": 7
+   },
+   {
+    "text": "任意紧集 $K\\subset\\mathbb C\\setminus\\{a_n\\}$ 有界，故当 $n$ 充分大时 $K\\subset\\{|z|\\le r_n\\}$，于是 $\\sum(H_n-P_n)$ 在 $K$ 上一致收敛，定义 $f(z)=\\sum_{n=1}^\\infty(H_n(z)-P_n(z))$，它在去掉 $\\{a_n\\}$ 后解析，是亚纯函数。",
+    "points": 8
+   },
+   {
+    "text": "在 $z=a_j$ 附近，只有第 $j$ 项 $H_j-P_j$ 含极点，其余各项及 $P_j$ 均解析，因此 $f$ 在 $a_j$ 的主部恰为 $H_j=H\\left(\\frac{1}{z-a_j}\\right)$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：记 $H_n(z)=H\\left(\\frac{1}{z-a_n}\\right)$，它在 $|z|<|a_n|$ 解析。取 $r_n\\to\\infty$ 满足 $r_n<|a_n|/2$。由于 $H_n$ 在 $|z|\\le r_n$ 上解析，取 $H_n$ 在 $0$ 的足够高阶泰勒多项式 $P_n$，使 $$|H_n(z)-P_n(z)|\\le\\frac1{2^n}\\quad(|z|\\le r_n).$$ 对任意紧集 $K\\subset\\mathbb C\\setminus\\{a_n\\}$，当 $n$ 充分大时 $K\\subset\\{|z|\\le r_n\\}$，故 $$f(z)=\\sum_{n=1}^{\\infty}\\left(H_n(z)-P_n(z)\\right)$$ 在 $K$ 上一致收敛，从而在 $\\mathbb C\\setminus\\{a_n\\}$ 上定义解析函数。对于固定 $a_j$，在 $a_j$ 附近只有第 $j$ 项 $H_j-P_j$ 含有极点，其余项以及 $P_j$ 均解析，故 $f$ 在 $a_j$ 的主部正好是 $H_j=H\\left(\\frac{1}{z-a_j}\\right)$。因此 $f$ 为所求亚纯函数。"
+ }
+]

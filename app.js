@@ -265,7 +265,7 @@
   }
 
   /* ======================= 首页 ======================= */
-  const homeSel = { subject: "全部", mode: "random", count: 10, kind: "all" };
+  const homeSel = { subject: "全部", chapter: "全部", mode: "random", count: 10, kind: "all" };
   const KIND_LABEL = { all: "全部题型", essay: "大题（证明/计算）", objective: "选择填空" };
 
   function renderHome() {
@@ -283,6 +283,25 @@
       const n = s === "全部" ? bank.length : (counts[s] || 0);
       return `<button class="chip ${homeSel.subject === s ? "active" : ""}" data-subject="${escapeHtml(s)}" type="button">${escapeHtml(s)}<span class="chip-count">${n}</span></button>`;
     }).join("");
+
+    // 选中具体科目后，按教材章节进一步筛选
+    const chapterCounts = {};
+    bank.forEach((q) => {
+      if (homeSel.subject !== "全部" && q.subject !== homeSel.subject) return;
+      if (homeSel.kind === "essay" && q.type !== "essay") return;
+      if (homeSel.kind === "objective" && q.type === "essay") return;
+      if (!q.chapter) return;
+      chapterCounts[q.chapter] = (chapterCounts[q.chapter] || 0) + 1;
+    });
+    const chapterNames = Object.keys(chapterCounts);
+    if (homeSel.chapter !== "全部" && !chapterCounts[homeSel.chapter]) homeSel.chapter = "全部";
+    const chapterHtml = homeSel.subject !== "全部" && chapterNames.length
+      ? `<div class="section-title">章节 <span class="sub">${escapeHtml(homeSel.subject)} · ${chapterNames.length} 章</span></div>
+         <div class="chips chips-chapter" id="chapterChips">
+           <button class="chip ${homeSel.chapter === "全部" ? "active" : ""}" data-chapter="全部" type="button">全部章节<span class="chip-count">${homeSel.kind === "all" ? (counts[homeSel.subject] || 0) : chapterNames.reduce((a, c) => a + chapterCounts[c], 0)}</span></button>
+           ${chapterNames.map((c) => `<button class="chip ${homeSel.chapter === c ? "active" : ""}" data-chapter="${escapeHtml(c)}" type="button">${escapeHtml(c)}<span class="chip-count">${chapterCounts[c]}</span></button>`).join("")}
+         </div>`
+      : "";
 
     const kindChips = ["all", "essay", "objective"].map((k) => {
       const n = k === "all" ? bank.length : k === "essay" ? essays : bank.length - essays;
@@ -316,6 +335,7 @@
       ${resumeHtml}
       <div class="section-title">选择科目 <span class="sub">共 ${bank.length} 题 · 大题 ${essays} 道</span></div>
       <div class="chips" id="subjectChips">${subjectChips}</div>
+      ${chapterHtml}
       <div class="section-title">题型</div>
       <div class="chips" id="kindChips">${kindChips}</div>
       <div class="section-title">练习模式 <span class="sub">错题 ${wrongCount} · 收藏 ${starCount} · 待复习 ${dueCount}</span></div>
@@ -332,6 +352,14 @@
       const btn = e.target.closest("[data-subject]");
       if (!btn) return;
       homeSel.subject = btn.dataset.subject;
+      homeSel.chapter = "全部";
+      renderHome();
+    });
+    const chapterBox = $("#chapterChips");
+    if (chapterBox) chapterBox.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-chapter]");
+      if (!btn) return;
+      homeSel.chapter = btn.dataset.chapter;
       renderHome();
     });
     $("#kindChips").addEventListener("click", (e) => {
@@ -354,7 +382,7 @@
       renderHome();
     });
     $("#btnStart").addEventListener("click", () => {
-      startSession({ subject: homeSel.subject, mode: homeSel.mode, count: homeSel.count, kind: homeSel.kind });
+      startSession({ subject: homeSel.subject, chapter: homeSel.chapter, mode: homeSel.mode, count: homeSel.count, kind: homeSel.kind });
     });
     const dueBtn = $("#btnDue");
     if (dueBtn) dueBtn.addEventListener("click", () => startSession({ subject: "全部", mode: "due", count: "all", kind: "all" }));
@@ -379,12 +407,13 @@
   function startSession(opts) {
     const o = opts || {};
     const subject = o.subject || "全部";
+    const chapter = o.chapter || "全部";
     const mode = o.mode || "random";
     const kind = o.kind || "all";
     let count = o.count == null ? 10 : o.count;
     if (mode === "due") count = "all";
 
-    let list = getBank().filter((q) => subject === "全部" || q.subject === subject);
+    let list = getBank().filter((q) => (subject === "全部" || q.subject === subject) && (chapter === "全部" || q.chapter === chapter));
     if (kind === "essay") list = list.filter((q) => q.type === "essay");
     else if (kind === "objective") list = list.filter((q) => q.type !== "essay");
     if (mode === "wrong") list = list.filter((q) => { const r = getRec(q.id); return r && r.inWrong; });
@@ -795,6 +824,7 @@
           ${diff}
           ${q.chapter ? `<span class="tag tag-chapter">${escapeHtml(q.chapter)}</span>` : ""}
         </div>
+        ${q.source ? `<div class="q-source">出处：${escapeHtml(q.source)}</div>` : ""}
         <div class="q-text" id="qText">${escapeHtml(q.question)}</div>
         ${answerHtml}
         ${feedbackHtml}

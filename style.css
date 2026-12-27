@@ -239,6 +239,7 @@ button { cursor: pointer; }
 .subj-4 { background: #d1fae5; color: #047857; }
 .subj-5 { background: #fee2e2; color: #b91c1c; }
 
+.q-source { font-size: 12px; color: var(--muted); margin: -4px 0 12px; overflow-wrap: anywhere; }
 .q-text { font-size: 17px; line-height: 1.8; font-weight: 500; overflow-wrap: anywhere; }
 .q-text .katex-display { margin: .6em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 

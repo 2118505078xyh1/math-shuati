@@ -1,4 +1,4 @@
-const CACHE = "math-shuati-v3";
+const CACHE = "math-shuati-v4";
 const CORE = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const CORE = [
   "./app.js",
   "./questions.js",
   "./essay-bank.js",
+  "./textbook-bank.js",
   "./manifest.json",
   "./icon.svg",
   "./icons/icon-192.png",

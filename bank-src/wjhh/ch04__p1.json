@@ -1,0 +1,375 @@
+[
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设曲线 $(C)$ 是由直线段与两条半径为 $2$ 的圆弧构成的简单闭曲线（按教材第1题图取逆时针方向），计算它的旋转数。",
+  "hints": [
+   "旋转数等于切向量沿曲线一周所转的总角除以 $2\\pi$；直线段不贡献转角。"
+  ],
+  "steps": [
+   {
+    "text": "沿图中逆时针方向行进，直线段上切向量不变，转角为 $0$。",
+    "points": 5
+   },
+   {
+    "text": "两条圆弧依次为半圆，每段使切向量转过 $\\pi$，两段合计转过 $2\\pi$。",
+    "points": 10
+   },
+   {
+    "text": "旋转数 $n=\\frac{1}{2\\pi}\\int_C k\\,\\mathrm{d}s=\\frac{2\\pi}{2\\pi}=1$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：按图中逆时针方向，旋转数为 $1$（若取相反定向则为 $-1$）。直线段不改变切向，两条半圆弧使切向共转过 $2\\pi$，故旋转数 $n=1$。"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设曲线 $(C)$ 是一条闭的凸曲线。证明：如果一条直线 $l$ 与曲线 $(C)$ 交于三点，则连接这些点的线段整个属于曲线 $(C)$；因此当曲线 $(C)$ 的曲率 $k\\neq0$ 时，一条直线最多交曲线 $(C)$ 于两点。",
+  "hints": [
+   "把凸曲线看成某个凸域 $D$ 的边界，研究 $l\\cap D$。",
+   "曲率处处非零说明边界不含直线段，因而曲线是严格凸的。"
+  ],
+  "steps": [
+   {
+    "text": "设 $D$ 为 $(C)$ 所围成的凸域。对任一直线 $l$，交集 $D\\cap l$ 是线段、一点或空集。",
+    "points": 6
+   },
+   {
+    "text": "若 $l$ 与边界 $\\partial D=(C)$ 有三个不同交点，则夹在两端点之间的第三个边界点也属于 $D\\cap l$ 的内部；这只可能在 $D\\cap l\\subset\\partial D$ 时发生，故连接这些点的线段都在 $(C)$ 上。",
+    "points": 7
+   },
+   {
+    "text": "若曲率 $k\\neq0$，则 $(C)$ 上不能含有直线段（直线段上 $k=0$）。因此一条直线不可能与 $(C)$ 交出线段，最多只能有两个交点。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $D$ 为闭凸曲线 $(C)$ 所围的凸域。直线 $l$ 与凸域的交 $D\\cap l$ 是一个线段。若 $l$ 与边界 $\\partial D=(C)$ 有三个不同交点，则中间那个边界点必在线段 $D\\cap l$ 的内部；而线段的内部若属于边界，就迫使整个 $D\\cap l$ 都在边界上。所以这些交点之间的线段整个属于 $(C)$。当 $k\\neq0$ 时，$(C)$ 不含直线段；否则直线段上曲率为零。故直线 $l$ 不可能在 $(C)$ 上截出线段，只能与 $(C)$ 至多交于两点。"
+ },
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 1,
+  "question": "计算 1.4 小节例 6 中椭圆 $\\boldsymbol r(t)=(2\\cos t,\\sin t)$ 的顶点。",
+  "hints": [
+   "先求椭圆曲率 $k(t)$，再令 $k'(t)=0$；也可利用椭圆的对称性判断顶点在长短轴端点。"
+  ],
+  "steps": [
+   {
+    "text": "由 $x=2\\cos t,\\ y=\\sin t$ 得 $x'=-2\\sin t,\\ y'=\\cos t$，曲率 $k(t)=\\frac{|x'y''-y'x''|}{(x'^2+y'^2)^{3/2}}=\\frac{2}{(1+3\\sin^2 t)^{3/2}}$。",
+    "points": 8
+   },
+   {
+    "text": "令 $\\frac{\\mathrm{d}k}{\\mathrm{d}t}=0$，等价于 $\\sin t\\cos t=0$，故 $t=0,\\frac\\pi2,\\pi,\\frac{3\\pi}2$。",
+    "points": 6
+   },
+   {
+    "text": "对应点为 $(2,0),(0,1),(-2,0),(0,-1)$，即椭圆四个顶点。",
+    "points": 6
+   }
+  ],
+  "answer": "解：椭圆的曲率为 $k(t)=\\frac{2}{(1+3\\sin^2t)^{3/2}}$。令 $k'(t)=0$ 得 $\\sin t\\cos t=0$，所以 $t=0,\\frac\\pi2,\\pi,\\frac{3\\pi}2$。因此顶点为 $(2,0),(0,1),(-2,0),(0,-1)$。"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设曲线 $(C)$ 为闭凸曲线，所包围的面积为 $A$。用 $\\sigma$ 表示直线 $l$ 在 $(C)$ 上的弦长，证明\n$$\\int_{l\\cap(C)\\neq\\emptyset}\\sigma\\,\\mathrm{d}p\\wedge\\mathrm{d}\\theta=\\pi A,$$\n其中直线 $l$ 用 $p=x\\cos\\theta+y\\sin\\theta$ 表示，$\\theta$ 取模 $\\pi$。",
+  "hints": [
+   "固定方向 $\\theta$，把区域按法向坐标 $p$ 切片，弦长对 $p$ 的积分就是区域面积。",
+   "再把方向 $\\theta$ 在长度为 $\\pi$ 的区间上积分。"
+  ],
+  "steps": [
+   {
+    "text": "固定 $\\theta$，令 $u=x\\cos\\theta+y\\sin\\theta$，$v=-x\\sin\\theta+y\\cos\\theta$。区域 $D$ 在截线 $u=p$ 上的长度为 $\\sigma(p,\\theta)$，且 $\\mathrm{d}A=\\mathrm{d}u\\,\\mathrm{d}v$。",
+    "points": 7
+   },
+   {
+    "text": "对固定 $\\theta$ 积分得 $\\int_{\\mathbb R}\\sigma(p,\\theta)\\,\\mathrm{d}p=\\int_D\\mathrm{d}A=A$。",
+    "points": 7
+   },
+   {
+    "text": "将 $\\theta$ 在 $[0,\\pi)$ 上积分，得到 $\\int_{l\\cap(C)\\neq\\emptyset}\\sigma\\,\\mathrm{d}p\\wedge\\mathrm{d}\\theta=\\int_0^\\pi A\\,\\mathrm{d}\\theta=\\pi A$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：固定方向 $\\theta$，以 $u=x\\cos\\theta+y\\sin\\theta$ 为法向坐标，则区域 $D$ 被直线 $u=p$ 截得的线段长为 $\\sigma(p,\\theta)$。由富比尼定理，$\\int\\sigma(p,\\theta)\\,\\mathrm{d}p$ 就是 $D$ 的面积 $A$。再将 $\\theta$ 在 $[0,\\pi)$ 上积分，即得 $\\int\\sigma\\,\\mathrm{d}p\\wedge\\mathrm{d}\\theta=\\int_0^\\pi A\\,\\mathrm{d}\\theta=\\pi A$。"
+ },
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $(C):\\boldsymbol r=\\boldsymbol r(s)$ 是空间闭曲线，且 $0\\leqslant k(s)\\leqslant \\frac1R$，其中 $R>0$。求证曲线 $(C)$ 的长度至少是 $2\\pi R$。",
+  "hints": [
+   "用空间闭曲线的 Fenchel 定理：全曲率至少为 $2\\pi$。",
+   "由 $k\\leqslant 1/R$ 把全曲率与曲线长度联系起来。"
+  ],
+  "steps": [
+   {
+    "text": "由 Fenchel 定理，空间闭曲线的全曲率满足 $\\int_C k(s)\\,\\mathrm{d}s\\geqslant2\\pi$。",
+    "points": 8
+   },
+   {
+    "text": "又 $k(s)\\leqslant\\frac1R$，故 $\\int_C k(s)\\,\\mathrm{d}s\\leqslant\\frac{L}{R}$，其中 $L$ 为曲线长度。",
+    "points": 7
+   },
+   {
+    "text": "于是 $\\frac{L}{R}\\geqslant\\int_C k\\,\\mathrm{d}s\\geqslant2\\pi$，即 $L\\geqslant2\\pi R$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：由 Fenchel 定理，空间闭曲线的全曲率 $\\int_C k\\,\\mathrm{d}s\\geqslant2\\pi$。又因 $k\\leqslant\\frac1R$，有 $\\int_C k\\,\\mathrm{d}s\\leqslant\\frac{L}{R}$。因此 $\\frac{L}{R}\\geqslant2\\pi$，即 $L\\geqslant2\\pi R$。"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "（配图见教材第2题图）考虑一条由三个半径均为 $2$ 的圆弧构成的逐段光滑的平面正规非凸闭曲线 $(C)$，计算曲线 $(C)$ 的全曲率。",
+  "hints": [
+   "全曲率为 $\\int_C |k|\\,\\mathrm{d}s$ 与各角点外角绝对值之和；按图数三段圆弧的总转角。",
+   "圆弧半径 $2$ 给出 $|k|=1/2$。"
+  ],
+  "steps": [
+   {
+    "text": "曲线逐段光滑，全曲率为 $K_C=\\sum_i\\int |k|\\,\\mathrm{d}s$（若连接点不相切，再加以角点外角的绝对值）。",
+    "points": 6
+   },
+   {
+    "text": "按教材图示，三段半径为 $2$ 的圆弧的总转角（取绝对值合计）为 $4\\pi$，故其总弧长为 $2\\cdot4\\pi=8\\pi$；每段上 $|k|=1/2$。",
+    "points": 8
+   },
+   {
+    "text": "代入得 $K_C=\\frac12\\cdot8\\pi=4\\pi$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：按教材图中三段圆弧的连接方式，圆弧部分的全曲率为 $\\frac12\\cdot8\\pi=4\\pi$；若按图将连接点外角一并计入，合计仍为 $4\\pi$。故曲线 $(C)$ 的全曲率为 $4\\pi$。"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设 $(C)$ 是单位球面上的曲线，其方程为\n$$\\boldsymbol r(s)=(\\cos s,\\sin s,0),\\quad 0\\leqslant s\\leqslant2\\pi,$$\n其中 $\\tau$ 是曲线的挠率，$k$ 是曲率。求该曲线的 $k,\\tau$，并求全曲率与全挠率。",
+  "hints": [
+   "先验证 $s$ 是弧长参数，再按 Frenet 公式求曲率与挠率。",
+   "曲线位于平面 $z=0$ 内，故其副法向量为常向量。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\boldsymbol r'(s)=(-\\sin s,\\cos s,0)$，得 $|\\boldsymbol r'|=1$，故 $s$ 为弧长参数，$\\boldsymbol T=(-\\sin s,\\cos s,0)$。",
+    "points": 5
+   },
+   {
+    "text": "$\\boldsymbol T'=-\\boldsymbol r$，故 $|\\boldsymbol T'|=1$，曲率 $k=1$，主法向 $\\boldsymbol N=-\\boldsymbol r$。",
+    "points": 6
+   },
+   {
+    "text": "由于曲线在平面 $z=0$ 内，副法向量 $\\boldsymbol B=(0,0,1)$ 为常向量，故挠率 $\\tau=0$。于是 $\\int_Ck\\,\\mathrm{d}s=2\\pi$，$\\int_C\\tau\\,\\mathrm{d}s=0$。",
+    "points": 9
+   }
+  ],
+  "answer": "解：$\\boldsymbol r(s)=(\\cos s,\\sin s,0)$ 为单位圆，$s$ 为弧长参数。$\\boldsymbol T=(-\\sin s,\\cos s,0)$，$\\boldsymbol T'=(-\\cos s,-\\sin s,0)$，故 $k=1$；副法向量为常向量 $(0,0,1)$，故 $\\tau=0$。从而全曲率为 $\\int_Ck\\,\\mathrm{d}s=2\\pi$，全挠率为 $\\int_C\\tau\\,\\mathrm{d}s=0$。"
+ },
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $M$ 为教材所讨论的闭凸曲面。如果点 $P\\in M$，求证存在 $M$ 上唯一一点 $\\bar P$，使得 $P$ 和 $\\bar P$ 的切平面互相平行。",
+  "hints": [
+   "利用 Gauss 映射 $\\boldsymbol n:M\\to S^2$；平行切平面等价于法向量相反。",
+   "闭凸曲面的 Gauss 映射是到单位球面的双射。"
+  ],
+  "steps": [
+   {
+    "text": "取 $M$ 的外向单位法向量场 $\\boldsymbol n$。闭凸曲面的 Gauss 映射 $\\boldsymbol n:M\\to S^2$ 是微分同胚。",
+    "points": 7
+   },
+   {
+    "text": "对点 $P$，令 $\\boldsymbol u=-\\boldsymbol n(P)\\in S^2$。由 Gauss 映射的满射性，存在 $\\bar P\\in M$ 使 $\\boldsymbol n(\\bar P)=\\boldsymbol u=-\\boldsymbol n(P)$，故两点切平面平行。",
+    "points": 7
+   },
+   {
+    "text": "若另有 $\\bar P'$ 满足 $\\boldsymbol n(\\bar P')=-\\boldsymbol n(P)=\\boldsymbol n(\\bar P)$，由 Gauss 映射的单射性得 $\\bar P'=\\bar P$，故唯一。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：闭凸曲面的 Gauss 映射 $\\boldsymbol n:M\\to S^2$ 为双射。对 $P\\in M$，取单位球面上的方向 $-\\boldsymbol n(P)$，存在唯一的 $\\bar P\\in M$ 使 $\\boldsymbol n(\\bar P)=-\\boldsymbol n(P)$。于是 $P$ 与 $\\bar P$ 的法向量相反，切平面互相平行。唯一性由 Gauss 映射的单射性得到。"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $M$ 为等宽曲面，$P$ 与 $\\bar P$ 为相对点，两点处平行切平面间的距离为常数 $d$。证明相对点 $P,\\bar P$ 的连线是 $P$ 点（或 $\\bar P$ 点）的法线。",
+  "hints": [
+   "用支撑函数 $h(\\boldsymbol u)$，等宽条件为 $h(\\boldsymbol u)+h(-\\boldsymbol u)=d$。",
+   "对球面方向作切向微分，说明两支撑点之差平行于法向。"
+  ],
+  "steps": [
+   {
+    "text": "设外向法向为 $\\boldsymbol u$ 的支撑平面在 $P$，则 $P=\\nabla h(\\boldsymbol u)$；相对点 $\\bar P$ 的外向法向为 $-\\boldsymbol u$，且 $\\bar P=\\nabla h(-\\boldsymbol u)$。",
+    "points": 7
+   },
+   {
+    "text": "等宽条件给出 $h(\\boldsymbol u)+h(-\\boldsymbol u)=d$。沿单位球面任一切向 $\\delta\\boldsymbol u$ 微分，得 $(\\nabla h(\\boldsymbol u)-\\nabla h(-\\boldsymbol u))\\cdot\\delta\\boldsymbol u=0$。",
+    "points": 8
+   },
+   {
+    "text": "故 $P-\\bar P=\\nabla h(\\boldsymbol u)-\\nabla h(-\\boldsymbol u)$ 与球面切空间正交，即平行于 $\\boldsymbol u$；所以 $P\\bar P$ 是公共法线。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：设 $h$ 为 $M$ 的支撑函数，$\\boldsymbol u$ 为 $P$ 处的外向单位法向，则 $P=\\nabla h(\\boldsymbol u)$，而相对点 $\\bar P=\\nabla h(-\\boldsymbol u)$。等宽性为 $h(\\boldsymbol u)+h(-\\boldsymbol u)=d$。对球面方向作切向微分得 $(P-\\bar P)\\cdot\\delta\\boldsymbol u=0$，故 $P-\\bar P$ 平行于 $\\boldsymbol u$。因此 $P\\bar P$ 是 $P$ 点（也是 $\\bar P$ 点）的法线。"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明等宽曲面 $M$ 上相对点处的主方向互相平行。",
+  "hints": [
+   "利用相对点连线为法线，写出相对点映射 $\\bar P=P+d\\boldsymbol n(P)$。",
+   "用 Weingarten 公式比较两点的形状算子。"
+  ],
+  "steps": [
+   {
+    "text": "取 $P$ 处主方向 $\\boldsymbol e$，对应主曲率 $k$，即 $S_P\\boldsymbol e=k\\boldsymbol e$，其中形状算子 $S=-\\mathrm d\\boldsymbol n$。",
+    "points": 6
+   },
+   {
+    "text": "相对点映射为 $\\varphi(P)=P+d\\boldsymbol n(P)$，故 $\\mathrm d\\varphi(\\boldsymbol e)=\\boldsymbol e+d\\mathrm d\\boldsymbol n(\\boldsymbol e)=(1-dk)\\boldsymbol e$。",
+    "points": 7
+   },
+   {
+    "text": "在 $\\bar P=\\varphi(P)$ 处由 Weingarten 公式比较得 $S_{\\bar P}(\\mathrm d\\varphi(\\boldsymbol e))=-\\frac{k}{1-dk}\\,\\mathrm d\\varphi(\\boldsymbol e)$，故对应方向仍是主方向，且与 $\\boldsymbol e$ 平行。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $\\boldsymbol e$ 为 $P$ 处主方向，$S_P\\boldsymbol e=k\\boldsymbol e$。相对点映射 $\\varphi(P)=P+d\\boldsymbol n(P)$ 使 $\\mathrm d\\varphi(\\boldsymbol e)=(1-dk)\\boldsymbol e$。由 $\\boldsymbol n(\\varphi(P))=-\\boldsymbol n(P)$ 微分得 $S_{\\bar P}\\mathrm d\\varphi(\\boldsymbol e)=-S_P\\boldsymbol e=-k\\boldsymbol e$，即 $S_{\\bar P}\\mathrm d\\varphi(\\boldsymbol e)=-\\frac{k}{1-dk}\\mathrm d\\varphi(\\boldsymbol e)$。故 $\\mathrm d\\varphi(\\boldsymbol e)$ 是 $\\bar P$ 处主方向，且与 $\\boldsymbol e$ 平行。"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $P$ 和 $\\bar P$ 是等宽曲面 $M$ 上的一对相对点，$r$ 是 $P$ 点的主方向，对应的主曲率是 $k_1$；$\\bar r$ 是 $\\bar P$ 点的主方向，对应的主曲率是 $\\bar k_1$。求证 $\\frac1{k_1}+\\frac1{\\bar k_1}$ 是与 $P$ 点无关的常数。",
+  "hints": [
+   "由第10题，$r$ 与 $\\bar r$ 平行；利用形状算子在相对点的关系。",
+   "相对点连线方向为公共法向，距离为常数 $d$。"
+  ],
+  "steps": [
+   {
+    "text": "设相对点连线方向为公共法向，$P$ 与 $\\bar P$ 的切平面间距离为 $d$。相对点映射 $\\varphi(P)=P+d\\boldsymbol n(P)$ 满足 $\\mathrm d\\varphi(\\boldsymbol r)=(1-dk_1)\\boldsymbol r$。",
+    "points": 7
+   },
+   {
+    "text": "由 Weingarten 公式比较得 $\\bar k_1=-\\frac{k_1}{1-dk_1}$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $\\frac1{k_1}+\\frac1{\\bar k_1}=\\frac1{k_1}-\\frac{1-dk_1}{k_1}=d$，为与 $P$ 无关的常数。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：设相对点处平行切平面间距离为 $d$。由相对点映射 $\\varphi(P)=P+d\\boldsymbol n(P)$ 得 $\\mathrm d\\varphi(\\boldsymbol r)=(1-dk_1)\\boldsymbol r$。比较两点的形状算子可得 $\\bar k_1=-\\frac{k_1}{1-dk_1}$。因此 $\\frac1{k_1}+\\frac1{\\bar k_1}=\\frac1{k_1}-\\frac{1-dk_1}{k_1}=d$，为常数。"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 3,
+  "question": "对于等宽曲面 $M$，证明\n$$\\int_M H\\,\\mathrm{d}A=2\\pi d,$$\n其中 $d$ 是相对点处切平面间的距离，$H=\\frac12(k_1+k_2)$ 为平均曲率。",
+  "hints": [
+   "用支撑函数与 Minkowski 积分公式：$\\int_MH\\,\\mathrm{d}A=\\int_{S^2}h(\\boldsymbol u)\\,\\mathrm{d}\\omega$。",
+   "等宽条件为 $h(\\boldsymbol u)+h(-\\boldsymbol u)=d$。"
+  ],
+  "steps": [
+   {
+    "text": "对闭凸曲面，Minkowski 公式给出 $\\int_MH\\,\\mathrm{d}A=\\int_{S^2}h(\\boldsymbol u)\\,\\mathrm{d}\\omega$，其中 $h(\\boldsymbol u)=\\boldsymbol u\\cdot\\boldsymbol r(\\boldsymbol u)$ 为支撑函数。",
+    "points": 7
+   },
+   {
+    "text": "等宽曲面满足 $h(\\boldsymbol u)+h(-\\boldsymbol u)=d$。将 $\\boldsymbol u$ 与 $-\\boldsymbol u$ 配对积分，得 $\\int_{S^2}h(\\boldsymbol u)\\,\\mathrm{d}\\omega=\\frac d2\\int_{S^2}\\mathrm{d}\\omega$。",
+    "points": 8
+   },
+   {
+    "text": "又 $\\int_{S^2}\\mathrm{d}\\omega=4\\pi$，故 $\\int_MH\\,\\mathrm{d}A=\\frac d2\\cdot4\\pi=2\\pi d$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：由 Minkowski 积分公式，$\\int_MH\\,\\mathrm{d}A=\\int_{S^2}h(\\boldsymbol u)\\,\\mathrm{d}\\omega$。等宽条件为 $h(\\boldsymbol u)+h(-\\boldsymbol u)=d$，故 $\\int_{S^2}h(\\boldsymbol u)\\,\\mathrm{d}\\omega=\\frac d2\\int_{S^2}\\mathrm{d}\\omega=\\frac d2\\cdot4\\pi=2\\pi d$。"
+ },
+ {
+  "num": "1",
+  "sec": "§ 4 完备曲面的比较定理",
+  "difficulty": 3,
+  "question": "完成 4.3 小节命题中第 (3) 部分的证明。",
+  "hints": [
+   "第 (3) 部分为测地圆盘的面积比较；利用测地极坐标中 $f=\\sqrt G$ 的 Jacobi 方程作 Sturm 比较。",
+   "先比较 $f$ 与常曲率模型解，再对 $f$ 关于 $r$ 积分得到面积不等式。"
+  ],
+  "steps": [
+   {
+    "text": "在测地极坐标 $\\mathrm ds^2=\\mathrm dr^2+G(r,\\theta)\\mathrm d\\theta^2$ 中，$f=\\sqrt G$ 满足 $f_{rr}+K(r,\\theta)f=0$，初值 $f(0,\\theta)=0,\\ f_r(0,\\theta)=1$。模型解 $f_{K_0}$ 满足 $f_{K_0}''+K_0f_{K_0}=0$，初值相同。",
+    "points": 6
+   },
+   {
+    "text": "设 $K\\leqslant K_0$，在 $f,f_{K_0}>0$ 的区间考虑 $W=f'f_{K_0}-ff_{K_0}'$。由 $W'=(K_0-K)ff_{K_0}\\geqslant0$ 且 $W(0)=0$，得 $W\\geqslant0$，从而 $(f/f_{K_0})'\\geqslant0$，故 $f\\geqslant f_{K_0}$。",
+    "points": 8
+   },
+   {
+    "text": "测地圆盘面积 $A(r)=\\int_0^r\\!\\!\\int_0^{2\\pi} f(t,\\theta)\\,\\mathrm d\\theta\\,\\mathrm dt\\geqslant2\\pi\\int_0^r f_{K_0}(t)\\,\\mathrm dt$。若 $K\\geqslant K_0$，不等号反向，即完成面积比较部分。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：取测地极坐标，$f=\\sqrt G$ 满足 $f_{rr}+Kf=0$，初值 $f(0)=0,f_r(0)=1$。令 $f_{K_0}$ 为常曲率 $K_0$ 的模型解。若 $K\\leqslant K_0$，对 $W=f'f_{K_0}-ff_{K_0}'$ 有 $W'=(K_0-K)ff_{K_0}\\geqslant0$，且 $W(0)=0$，故 $W\\geqslant0$，于是 $f\\geqslant f_{K_0}$。积分得 $A(r)=\\int_0^r\\!\\!\\int_0^{2\\pi}f(t,\\theta)\\,\\mathrm d\\theta\\,\\mathrm dt\\geqslant2\\pi\\int_0^rf_{K_0}(t)\\,\\mathrm dt$。若 $K\\geqslant K_0$，同理不等号反向。"
+ },
+ {
+  "num": "2",
+  "sec": "§ 4 完备曲面的比较定理",
+  "difficulty": 3,
+  "question": "完成 4.3 小节推论的证明中的第 (3) 部分。",
+  "hints": [
+   "由比较定理得到直径上界，从而得到紧致性。",
+   "对万有覆叠曲面应用同一结论，可证明基本群有限。"
+  ],
+  "steps": [
+   {
+    "text": "设 $K\\geqslant\\delta>0$。模型解在 $r=\\pi/\\sqrt\\delta$ 首次为零，比较定理说明长度超过 $\\pi/\\sqrt\\delta$ 的测地线必含共轭点，不再是极小测地线，故 $\\operatorname{diam}M\\leqslant\\pi/\\sqrt\\delta$。",
+    "points": 7
+   },
+   {
+    "text": "完备曲面 $M$ 有有限直径，因此 $M$ 紧致。",
+    "points": 6
+   },
+   {
+    "text": "万有覆叠 $\\pi:\\tilde M\\to M$ 继承完备度量且曲率仍满足 $K\\geqslant\\delta$，故 $\\tilde M$ 也紧致。覆盖 $\\tilde M\\to M$ 的纤维是紧致离散集，因而有限，所以 $\\pi_1(M)$ 有限。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：若 $K\\geqslant\\delta>0$，比较定理给出任两点的最短测地线长度不超过 $\\pi/\\sqrt\\delta$，即 $\\operatorname{diam}M\\leqslant\\pi/\\sqrt\\delta$。完备性加有限直径推出 $M$ 紧致。其万有覆叠 $\\tilde M$ 仍完备且满足 $K\\geqslant\\delta$，故也紧致；于是覆盖 $\\tilde M\\to M$ 的纤维有限，从而 $\\pi_1(M)$ 有限。"
+ },
+ {
+  "num": "3",
+  "sec": "§ 4 完备曲面的比较定理",
+  "difficulty": 3,
+  "question": "如果我们在完备曲面 $M$ 中取半测地坐标系，这时 $M$ 的度量形式是 $\\mathrm ds^2=\\mathrm du^2+G(u,v)\\mathrm dv^2$，初值条件是 $\\sqrt G(0,v)=1,\\ \\frac{\\partial\\sqrt G}{\\partial u}(0,v)=0$。问：4.1 小节中的定理和 4.2 小节中完备曲面的比较定理应改成什么形式？并给出证明。",
+  "hints": [
+   "令 $f=\\sqrt G$，它满足 Jacobi 方程 $f_{uu}+Kf=0$，但初值改为 $f(0,v)=1,f_u(0,v)=0$。",
+   "与常曲率 $K_0$ 的模型解 $\\cos(\\sqrt{K_0}u)$（或 $1$、$\\cosh(\\sqrt{-K_0}u)$）作 Wronskian 比较。"
+  ],
+  "steps": [
+   {
+    "text": "在半测地坐标 $\\mathrm ds^2=\\mathrm du^2+G\\mathrm dv^2$ 中，$f=\\sqrt G$ 满足 $f_{uu}+K(u,v)f=0$，初值 $f(0,v)=1,\\ f_u(0,v)=0$。",
+    "points": 6
+   },
+   {
+    "text": "取常曲率 $K_0$ 的模型解 $c_{K_0}(u)$：$K_0>0$ 时为 $\\cos(\\sqrt{K_0}u)$，$K_0=0$ 时为 $1$，$K_0<0$ 时为 $\\cosh(\\sqrt{-K_0}u)$。令 $W=f'c_{K_0}-fc_{K_0}'$，得 $W'=(K_0-K)fc_{K_0}$ 且 $W(0)=0$。",
+    "points": 8
+   },
+   {
+    "text": "若 $K\\leqslant K_0$，则在 $c_{K_0}>0$ 的区间上 $W\\geqslant0$，故 $(f/c_{K_0})'\\geqslant0$，由初值 $1$ 得 $f\\geqslant c_{K_0}$；若 $K\\geqslant K_0$，则 $f\\leqslant c_{K_0}$。因此 4.1 与 4.2 的比较结论应分别改为上述初值下的 Jacobi 方程解比较，以及沿法测地线的 $\\sqrt G$、平行线长度和条带面积的相应比较不等式。",
+    "points": 6
+   }
+  ],
+  "answer": "答：半测地坐标下，4.1 的定理应改为：$f=\\sqrt G$ 满足初值问题 $f_{uu}+K(u,v)f=0$，$f(0,v)=1$，$f_u(0,v)=0$。与常曲率 $K_0$ 的模型解 $c_{K_0}(u)$（$\\cos\\sqrt{K_0}u$、$1$、$\\cosh\\sqrt{-K_0}u$）比较：若 $K\\leqslant K_0$，则在 $c_{K_0}>0$ 的区间上 $f\\geqslant c_{K_0}$；若 $K\\geqslant K_0$，则 $f\\leqslant c_{K_0}$。4.2 的完备曲面比较定理相应改为：沿每条法测地线，$\\sqrt G(u,v)$ 与模型 $c_{K_0}(u)$ 有上述不等式，从而测地平行线长度、测地条带面积也按同一方向与模型比较。证明由 Wronskian $W=f'c_{K_0}-fc_{K_0}'$ 得 $W'=(K_0-K)fc_{K_0}$，并注意 $W(0)=0$、$f(0)=c_{K_0}(0)=1$，积分比较即可得到结论。"
+ }
+]

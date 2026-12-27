@@ -1,0 +1,52 @@
+[
+ {
+  "num": "1",
+  "sec": "§6.3 布尔代数",
+  "difficulty": 2,
+  "question": "给出一个“四人控制一灯”的开关电路（要求任意拨动一个开关都能改变灯的亮灭状态）。",
+  "hints": [
+   "用 $x_i$ 表示第 $i$ 个开关的状态；灯亮当且仅当四个开关中处于“开”的个数为奇数。",
+   "先构造两变量的异或开关块，再把两个异或块级联；利用双掷开关同时取得常开与常闭触点。"
+  ],
+  "steps": [
+   {
+    "text": "$L=x_1\\oplus x_2\\oplus x_3\\oplus x_4$，即四个开关状态中 $1$ 的个数为奇数时灯亮。",
+    "points": 6
+   },
+   {
+    "text": "两变量异或 $x\\oplus y=x\\overline{y}+\\overline{x}y$，对应“$x$ 与 $\\overline{y}$ 串联”和“$\\overline{x}$ 与 $y$ 串联”两条支路并联。",
+    "points": 8
+   },
+   {
+    "text": "令 $P=x_1\\oplus x_2,\\ Q=x_3\\oplus x_4$，则 $L=P\\overline{Q}+\\overline{P}Q$；将两个异或块按同型结构连接，取反块用对偶网络（串并联互换、触点取反）实现。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设第 $i$ 个开关的常开触点状态为 $x_i$（$1$ 表示合上，$0$ 表示断开）。任一开关状态改变时灯的状态都翻转，故灯的状态函数为\n$$L=x_1\\oplus x_2\\oplus x_3\\oplus x_4.$$\n两变量异或可写成\n$$x\\oplus y=x\\overline{y}+\\overline{x}y,$$\n其开关电路为：支路“$x$ 与 $\\overline{y}$ 串联”和支路“$\\overline{x}$ 与 $y$ 串联”并联。\n具体地，先用 $x_1,x_2$ 按上述结构组成异或块 $P$，用 $x_3,x_4$ 组成异或块 $Q$；再按\n$$L=P\\overline{Q}+\\overline{P}Q$$\n把“$P$ 与 $\\overline{Q}$ 串联”和“$\\overline{P}$ 与 $Q$ 串联”两条支路并联即可。其中 $\\overline{P}$、$\\overline{Q}$ 可用对偶网络实现（串联改并联、并联改串联，各触点取常闭触点）。这样任意拨动一个开关，都会使 $L$ 翻转，从而实现四人控制一灯。"
+ },
+ {
+  "num": "2",
+  "sec": "§6.3 布尔代数",
+  "difficulty": 1,
+  "question": "把三元布尔多项式 $x_1\\overline{x}_2+x_3$ 化成和积式。",
+  "hints": [
+   "利用布尔代数中加法对乘法的分配律，把单独的 $x_3$ 看作一个加项参与分配。",
+   "也可用恒等式 $(a+c)(b+c)=ab+c$ 反向检验结果。"
+  ],
+  "steps": [
+   {
+    "text": "用布尔分配律 $a+bc=(a+b)(a+c)$，把 $x_1\\overline{x}_2$ 看成乘积 $bc$。",
+    "points": 8
+   },
+   {
+    "text": "取 $a=x_3,\\ b=x_1,\\ c=\\overline{x}_2$，得 $x_3+x_1\\overline{x}_2=(x_3+x_1)(x_3+\\overline{x}_2)$。",
+    "points": 7
+   },
+   {
+    "text": "交换加项次序并展开验证：$(x_1+x_3)(\\overline{x}_2+x_3)=x_1\\overline{x}_2+x_3(x_1+\\overline{x}_2+1)=x_1\\overline{x}_2+x_3$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：在布尔代数中，加法对乘法满足分配律 $a+bc=(a+b)(a+c)$。取 $a=x_3,\\ b=x_1,\\ c=\\overline{x}_2$，得\n$$x_1\\overline{x}_2+x_3=(x_3+x_1)(x_3+\\overline{x}_2)=(x_1+x_3)(\\overline{x}_2+x_3).$$\n验证：\n$$(x_1+x_3)(\\overline{x}_2+x_3)=x_1\\overline{x}_2+x_1x_3+\\overline{x}_2x_3+x_3^2=x_1\\overline{x}_2+x_3,$$\n因为 $x_3^2=x_3$，且 $x_3$ 吸收 $x_1x_3+\\overline{x}_2x_3$。故所求的和积式为\n$$(x_1+x_3)(\\overline{x}_2+x_3).$$"
+ }
+]

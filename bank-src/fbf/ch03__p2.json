@@ -1,0 +1,456 @@
+[
+ {
+  "num": "19（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明：若 $f(z)$ 在由简单闭曲线 $C$ 所围成的闭区域 $\\overline{G}$ 上解析，点 $z_1,z_2,\\cdots,z_n$ 是 $C$ 内部任意 $n$ 个不同的点，且 $$g_n(z)=\\left(z-z_1\\right)\\left(z-z_2\\right)\\cdots\\left(z-z_n\\right),$$ 则 $$p(z)=\\frac{1}{2\\pi\\mathrm{i}}\\int_C \\frac{f(\\xi)[g_n(\\xi)-g_n(z)]}{g_n(\\xi)(\\xi-z)}\\,\\mathrm{d}\\xi$$ 是与 $f(z)$ 在点 $z_1,z_2,\\cdots,z_n$ 相等的次数不超过 $n-1$ 的多项式。",
+  "hints": [
+   "把 $g_n(\\xi)-g_n(z)$ 分解出因子 $\\xi-z$，将积分化为在 $z_k$ 处有简单极点的函数积分。",
+   "用柯西积分公式计算各 $\\frac{1}{\\xi-z_k}$ 项，并检查插值条件与次数。"
+  ],
+  "steps": [
+   {
+    "text": "因 $g_n(\\xi)-g_n(z)=(\\xi-z)h(\\xi,z)$，其中 $h$ 关于 $\\xi$ 为 $n-1$ 次多项式，故被积函数化为 $\\frac{f(\\xi)h(\\xi,z)}{g_n(\\xi)}$。",
+    "points": 6
+   },
+   {
+    "text": "对 $\\frac{h(\\xi,z)}{g_n(\\xi)}$ 作部分分式分解：$\\frac{h(\\xi,z)}{g_n(\\xi)}=\\sum_{k=1}^n\\frac{A_k(z)}{\\xi-z_k}$，其中 $A_k(z)=\\frac{g_n(z)}{(z-z_k)g_n'(z_k)}$。",
+    "points": 8
+   },
+   {
+    "text": "由柯西积分公式得 $p(z)=\\sum_{k=1}^n f(z_k)\\frac{g_n(z)}{(z-z_k)g_n'(z_k)}$，这是次数不超过 $n-1$ 的多项式，且 $p(z_j)=f(z_j)$。",
+    "points": 6
+   }
+  ],
+  "answer": "令 $g_n(\\xi)-g_n(z)=(\\xi-z)h(\\xi,z)$，则 $h(\\xi,z)$ 关于 $\\xi$ 是 $n-1$ 次多项式，且由 $g_n(z_k)=0$ 得 $$h(z_k,z)=\\frac{-g_n(z)}{z_k-z}=\\frac{g_n(z)}{z-z_k}.$$ 于是被积函数为 $\\frac{f(\\xi)h(\\xi,z)}{g_n(\\xi)}$。将其部分分式展开： $$\\frac{h(\\xi,z)}{g_n(\\xi)}=\\sum_{k=1}^{n}\\frac{h(z_k,z)}{g_n'(z_k)(\\xi-z_k)} =\\sum_{k=1}^{n}\\frac{g_n(z)}{(z-z_k)g_n'(z_k)(\\xi-z_k)}.$$ 由柯西积分公式 $\\frac1{2\\pi\\mathrm{i}}\\int_C\\frac{f(\\xi)}{\\xi-z_k}\\,\\mathrm{d}\\xi=f(z_k)$，故 $$p(z)=\\sum_{k=1}^{n}f(z_k)\\frac{g_n(z)}{(z-z_k)g_n'(z_k)}.$$ 记 $L_k(z)=\\frac{g_n(z)}{(z-z_k)g_n'(z_k)}$，它们是拉格朗日插值基函数，满足 $L_k(z_j)=\\delta_{kj}$，因此 $p(z_j)=f(z_j)$，且 $p$ 的次数不超过 $n-1$。"
+ },
+ {
+  "num": "20（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "某流动的复势为 $f(z)=\\frac{1}{z^2-1}$，试分别求出沿圆周 (1) $C_1:|z-1|=\\frac12$；(2) $C_2:|z+1|=\\frac12$；(3) $C_3:|z|=3$ 的流量及环量。",
+  "hints": [
+   "复速度为 $f'(z)$，流量与环量分别由 $\\operatorname{Im}\\oint f'(z)\\,\\mathrm{d}z$ 和 $\\operatorname{Re}\\oint f'(z)\\,\\mathrm{d}z$ 给出。",
+   "先看 $f'(z)$ 在 $\\pm1$ 处的留数；也可用 $f'$ 是单值函数 $f$ 的导数说明闭路积分为零。"
+  ],
+  "steps": [
+   {
+    "text": "$f'(z)=-\\frac{2z}{(z^2-1)^2}$，流量 $Q=\\operatorname{Im}\\oint f'(z)\\,\\mathrm{d}z$，环量 $\\Gamma=\\operatorname{Re}\\oint f'(z)\\,\\mathrm{d}z$。",
+    "points": 6
+   },
+   {
+    "text": "$f'$ 在 $z=\\pm1$ 均为二阶极点且留数为 $0$（因为它是亚纯函数 $f$ 的导数），故沿 $C_1,C_2$ 的积分均为 $0$。",
+    "points": 7
+   },
+   {
+    "text": "在 $|z|>1$ 中 $f'(z)=-2z^{-3}(1-z^{-2})^{-2}$，无 $z^{-1}$ 项，故沿 $C_3$ 的积分也为 $0$。",
+    "points": 7
+   }
+  ],
+  "answer": "取各圆周为正向。复势 $f(z)=\\frac1{z^2-1}$ 的复速度为 $f'(z)=\\frac{-2z}{(z^2-1)^2}$，故流量 $Q=\\operatorname{Im}\\oint_C f'(z)\\,\\mathrm{d}z$，环量 $\\Gamma=\\operatorname{Re}\\oint_C f'(z)\\,\\mathrm{d}z$。在 $z=1$ 附近 $$f'(z)=-\\frac{1}{2(z-1)^2}+O(1),$$ 在 $z=-1$ 附近 $$f'(z)=\\frac{1}{2(z+1)^2}+O(1),$$ 两者的 $z^{-1}$ 项系数均为 $0$，即留数为零；又在 $|z|>1$ 中 $$f'(z)=-\\frac{2}{z^3}-\\frac{4}{z^5}-\\cdots,$$ 也无 $z^{-1}$ 项。因此沿 $C_1,C_2,C_3$ 的积分全为 $0$，从而三者的流量与环量均为 $0$：$$(1)\\ Q=0,\\ \\Gamma=0;\\qquad (2)\\ Q=0,\\ \\Gamma=0;\\qquad (3)\\ Q=0,\\ \\Gamma=0.$$"
+ },
+ {
+  "num": "1（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设函数 $f(z)$ 在 $0<|z|<1$ 内解析，且沿任何圆周 $C:|z|=r,\\ 0<r<1$ 的积分值为零。问 $f(z)$ 是否必须在 $z=0$ 处解析？试举例说明之。",
+  "hints": [
+   "沿圆周积分为零只排除洛朗展开中 $z^{-1}$ 项的系数，不能排除更高阶负幂项。",
+   "取 $f(z)=z^{-2}$ 验证即可。"
+  ],
+  "steps": [
+   {
+    "text": "由柯西定理或洛朗系数公式，$\\int_{|z|=r}f(z)\\,\\mathrm{d}z=2\\pi\\mathrm{i}a_{-1}$，故条件等价于 $a_{-1}=0$。",
+    "points": 6
+   },
+   {
+    "text": "但 $a_{-n}\\ (n\\geqslant2)$ 可以非零；例如 $f(z)=\\frac1{z^2}$ 在 $0<|z|<1$ 内解析。",
+    "points": 7
+   },
+   {
+    "text": "对任意 $0<r<1$，$\\int_{|z|=r}\\frac{\\mathrm{d}z}{z^2}=0$，而 $f$ 在 $z=0$ 不解析。",
+    "points": 7
+   }
+  ],
+  "answer": "不必须。条件是洛朗展开中 $a_{-1}=0$。取 $$f(z)=\\frac{1}{z^2},$$ 它在 $0<|z|<1$ 内解析，但对任意 $0<r<1$， $$\\int_{|z|=r}\\frac{\\mathrm{d}z}{z^2}=0,$$ 因为 $z=0$ 是二阶极点、留数为 $0$；而 $f(z)$ 在 $z=0$ 处不解析（有极点）。故不能推出在 $z=0$ 处解析。"
+ },
+ {
+  "num": "2（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $D$ 为从复平面上去掉 $O$ 点及负实轴后所剩下的区域。$\\Gamma$ 是 $D$ 内以 $z=1$ 为起点、$\\alpha$ 为终点的曲线。试证 $$\\int_{\\Gamma}\\frac{\\mathrm{d}z}{z}=\\ln\\alpha.$$",
+  "hints": [
+   "在 $D$ 上取主值支对数 $\\operatorname{Log}z$。",
+   "验证 $\\operatorname{Log}'z=1/z$ 且 $D$ 单连通，积分与路径无关。"
+  ],
+  "steps": [
+   {
+    "text": "$D=\\mathbb C\\setminus((-\\infty,0]\\cup\\{0\\})$ 是单连通区域，取主值支 $\\operatorname{Log}z=\\ln|z|+\\mathrm{i}\\arg z$，$-\\pi<\\arg z<\\pi$。",
+    "points": 6
+   },
+   {
+    "text": "$\\operatorname{Log}z$ 在 $D$ 内解析且 $\\frac{\\mathrm{d}}{\\mathrm{d}z}\\operatorname{Log}z=\\frac1z$，故它是 $1/z$ 的原函数。",
+    "points": 7
+   },
+   {
+    "text": "由牛顿—莱布尼茨公式，$\\int_\\Gamma\\frac{\\mathrm{d}z}{z}=\\operatorname{Log}\\alpha-\\operatorname{Log}1=\\operatorname{Log}\\alpha=\\ln\\alpha$。",
+    "points": 7
+   }
+  ],
+  "answer": "区域 $D$ 是去掉原点及负实轴后的单连通区域。在 $D$ 内可取主值支对数 $$\\operatorname{Log}z=\\ln|z|+\\mathrm{i}\\arg z,\\qquad -\\pi<\\arg z<\\pi.$$ 它满足 $\\frac{\\mathrm{d}}{\\mathrm{d}z}\\operatorname{Log}z=\\frac1z$，且 $\\operatorname{Log}1=0$。由于 $D$ 单连通，$\\operatorname{Log}z$ 是 $\\frac1z$ 的原函数，因此积分与路径无关， $$\\int_{\\Gamma}\\frac{\\mathrm{d}z}{z}=\\operatorname{Log}\\alpha-\\operatorname{Log}1=\\operatorname{Log}\\alpha=\\ln\\alpha,$$ 这里 $\\ln\\alpha$ 即主值支对数。"
+ },
+ {
+  "num": "3（二）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "试证 $$\\left|\\int_C\\frac{z+1}{z-1}\\,\\mathrm{d}z\\right|\\leqslant 8\\pi,$$ 其中 $C$ 为圆周 $|z-1|=2$。",
+  "hints": [
+   "在 $C$ 上估计被积函数的模，再用积分估值定理。",
+   "注意 $|z-1|=2$，$C$ 的弧长为 $4\\pi$。"
+  ],
+  "steps": [
+   {
+    "text": "在 $C$ 上令 $z-1=2\\mathrm{e}^{\\mathrm{i}\\theta}$，则 $z+1=2+2\\mathrm{e}^{\\mathrm{i}\\theta}$，故 $|z+1|\\leqslant 4$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $\\left|\\frac{z+1}{z-1}\\right|\\leqslant\\frac4{2}=2$。",
+    "points": 6
+   },
+   {
+    "text": "$C$ 的长为 $2\\pi\\cdot2=4\\pi$，由 $ML$ 不等式得积分模 $\\leqslant2\\cdot4\\pi=8\\pi$。",
+    "points": 7
+   }
+  ],
+  "answer": "在 $C:|z-1|=2$ 上，$|z-1|=2$，且 $$|z+1|=|(z-1)+2|\\leqslant |z-1|+2=4,$$ 所以 $$\\left|\\frac{z+1}{z-1}\\right|\\leqslant\\frac42=2.$$ 圆周 $C$ 的长度为 $2\\pi\\cdot2=4\\pi$。由积分估值定理， $$\\left|\\int_C\\frac{z+1}{z-1}\\,\\mathrm{d}z\\right|\\leqslant 2\\cdot4\\pi=8\\pi.$$"
+ },
+ {
+  "num": "4（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "$\\int_0^z\\frac{\\mathrm{d}\\zeta}{\\zeta^2-1}$（积分路径不经过 $\\pm1$）表示怎样一个多值函数？",
+  "hints": [
+   "将被积函数分解为 $\\frac12\\left(\\frac1{\\zeta-1}-\\frac1{\\zeta+1}\\right)$。",
+   "积分归结为对数函数，分析绕 $z=\\pm1$ 一周时对数值的变化。"
+  ],
+  "steps": [
+   {
+    "text": "部分分式：$\\frac1{\\zeta^2-1}=\\frac12\\left(\\frac1{\\zeta-1}-\\frac1{\\zeta+1}\\right)$。",
+    "points": 5
+   },
+   {
+    "text": "取在 $z=0$ 处为 $0$ 的对数支，得 $F(z)=\\frac12\\operatorname{Log}\\frac{1-z}{1+z}$（局部支），满足 $F'(z)=\\frac1{z^2-1}$、$F(0)=0$。",
+    "points": 8
+   },
+   {
+    "text": "绕 $z=1$ 一周积分增加 $\\pi\\mathrm{i}$，绕 $z=-1$ 一周增加 $-\\pi\\mathrm{i}$，故各分支相差 $k\\pi\\mathrm{i}\\ (k\\in\\mathbb Z)$；$z=\\pm1$ 是分支点。",
+    "points": 7
+   }
+  ],
+  "answer": "被积函数有 $$\\frac1{z^2-1}=\\frac12\\left(\\frac1{z-1}-\\frac1{z+1}\\right).$$ 因此可取局部原函数 $$F(z)=\\frac12\\log\\frac{1-z}{1+z},$$ 并取在 $z=0$ 处为 $0$ 的那一支（此时 $F(0)=0$，$F'(z)=\\frac1{z^2-1}$）。于是 $$\\int_0^z\\frac{\\mathrm{d}\\zeta}{\\zeta^2-1}=F(z)$$ 是一个以 $z=\\pm1$ 为分支点的多值函数；沿路径绕 $1$ 一周值增加 $\\pi\\mathrm{i}$，绕 $-1$ 一周值增加 $-\\pi\\mathrm{i}$，所以全部函数值为 $$\\frac12\\log\\frac{1-z}{1+z}+k\\pi\\mathrm{i},\\qquad k\\in\\mathbb Z,$$ 即各分支相差 $\\pi\\mathrm{i}$ 的整数倍。"
+ },
+ {
+  "num": "5（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $f(z)$ 在 $|z|<1$ 内解析，在 $|z|\\leqslant1$ 上连续且 $f(0)=1$，求积分 $$\\frac{1}{2\\pi\\mathrm{i}}\\int_{|z|=1}\\left[2\\pm\\left(z+\\frac1z\\right)\\right]\\frac{f(z)}{z}\\,\\mathrm{d}z,$$ 并由此证明 $$\\frac{2}{\\pi}\\int_0^{2\\pi}f(\\mathrm{e}^{\\mathrm{i}\\theta})\\cos^2\\frac{\\theta}{2}\\,\\mathrm{d}\\theta=2+f'(0),$$ $$\\frac{2}{\\pi}\\int_0^{2\\pi}f(\\mathrm{e}^{\\mathrm{i}\\theta})\\sin^2\\frac{\\theta}{2}\\,\\mathrm{d}\\theta=2-f'(0).$$",
+  "hints": [
+   "把被积函数展开成 $f(z)/z$、$f(z)$、$f(z)/z^2$ 的组合，分别用柯西积分公式。",
+   "在单位圆上令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$，利用 $z+z^{-1}=2\\cos\\theta$ 及半角公式。"
+  ],
+  "steps": [
+   {
+    "text": "展开：$\\left[2\\pm\\left(z+\\frac1z\\right)\\right]\\frac{f(z)}z=2\\frac{f(z)}z\\pm f(z)\\pm\\frac{f(z)}{z^2}$。",
+    "points": 6
+   },
+   {
+    "text": "由柯西积分公式 $\\frac1{2\\pi\\mathrm{i}}\\int_{|z|=1}\\frac{f(z)}z\\,\\mathrm{d}z=f(0)=1$，$\\int_{|z|=1}f(z)\\,\\mathrm{d}z=0$，$\\frac1{2\\pi\\mathrm{i}}\\int_{|z|=1}\\frac{f(z)}{z^2}\\,\\mathrm{d}z=f'(0)$，故积分值为 $2\\pm f'(0)$。",
+    "points": 7
+   },
+   {
+    "text": "在 $|z|=1$ 上写 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$，则 $2\\pm(z+z^{-1})=2(1\\pm\\cos\\theta)=4\\cos^2\\frac\\theta2$（取正号）或 $4\\sin^2\\frac\\theta2$（取负号），代入即得两式。",
+    "points": 7
+   }
+  ],
+  "answer": "记 $I_\\pm$ 为取 $\\pm$ 时的积分。展开得 $$I_\\pm=\\frac1{2\\pi\\mathrm{i}}\\int_{|z|=1}\\left(2\\frac{f(z)}z\\pm f(z)\\pm\\frac{f(z)}{z^2}\\right)\\mathrm{d}z.$$ 由柯西积分公式， $$\\frac1{2\\pi\\mathrm{i}}\\int_{|z|=1}\\frac{f(z)}z\\,\\mathrm{d}z=f(0)=1,\\quad \\int_{|z|=1}f(z)\\,\\mathrm{d}z=0,\\quad \\frac1{2\\pi\\mathrm{i}}\\int_{|z|=1}\\frac{f(z)}{z^2}\\,\\mathrm{d}z=f'(0),$$ 所以 $$I_\\pm=2\\pm f'(0).$$ 另一方面，令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$，有 $\\mathrm{d}z=\\mathrm{i}z\\,\\mathrm{d}\\theta$，从而 $$I_\\pm=\\frac1{2\\pi}\\int_0^{2\\pi}\\left[2\\pm2\\cos\\theta\\right]f(\\mathrm{e}^{\\mathrm{i}\\theta})\\,\\mathrm{d}\\theta.$$ 因 $2+2\\cos\\theta=4\\cos^2\\frac\\theta2$，$2-2\\cos\\theta=4\\sin^2\\frac\\theta2$，故 $$\\frac{2}{\\pi}\\int_0^{2\\pi}f(\\mathrm{e}^{\\mathrm{i}\\theta})\\cos^2\\frac\\theta2\\,\\mathrm{d}\\theta=I_+=2+f'(0),$$ $$\\frac{2}{\\pi}\\int_0^{2\\pi}f(\\mathrm{e}^{\\mathrm{i}\\theta})\\sin^2\\frac\\theta2\\,\\mathrm{d}\\theta=I_-=2-f'(0).$$ 证毕。"
+ },
+ {
+  "num": "6（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证 $$\\left(\\frac{z^n}{n!}\\right)^2=\\frac{1}{2\\pi\\mathrm{i}}\\int_C\\frac{z^n\\mathrm{e}^{z\\xi}}{n!\\xi^n}\\cdot\\frac{\\mathrm{d}\\xi}{\\xi},$$ 其中 $C$ 为含有原点 $\\xi=0$ 的围线，$n$ 为正整数。",
+  "hints": [
+   "把右端看成沿 $C$ 的柯西高阶导数公式，取 $F(\\xi)=\\mathrm{e}^{z\\xi}$。",
+   "计算 $F^{(n)}(0)=z^n$ 后核对系数。"
+  ],
+  "steps": [
+   {
+    "text": "令 $F(\\xi)=\\mathrm{e}^{z\\xi}$，则 $F$ 为整函数且 $F^{(n)}(0)=z^n$。",
+    "points": 7
+   },
+   {
+    "text": "由柯西高阶导数公式，$\\frac1{2\\pi\\mathrm{i}}\\int_C\\frac{F(\\xi)}{\\xi^{n+1}}\\,\\mathrm{d}\\xi=\\frac{F^{(n)}(0)}{n!}=\\frac{z^n}{n!}$。",
+    "points": 8
+   },
+   {
+    "text": "右端等于 $\\frac{z^n}{n!}\\cdot\\frac1{2\\pi\\mathrm{i}}\\int_C\\frac{\\mathrm{e}^{z\\xi}}{\\xi^{n+1}}\\,\\mathrm{d}\\xi=\\left(\\frac{z^n}{n!}\\right)^2$。",
+    "points": 5
+   }
+  ],
+  "answer": "取 $C$ 为正向围线，令 $F(\\xi)=\\mathrm{e}^{z\\xi}$。$F$ 是整函数，且 $$F^{(n)}(0)=z^n.$$ 由柯西高阶导数公式， $$\\frac{1}{2\\pi\\mathrm{i}}\\int_C\\frac{\\mathrm{e}^{z\\xi}}{\\xi^{n+1}}\\,\\mathrm{d}\\xi=\\frac{F^{(n)}(0)}{n!}=\\frac{z^n}{n!}.$$ 因此 $$\\frac{1}{2\\pi\\mathrm{i}}\\int_C\\frac{z^n\\mathrm{e}^{z\\xi}}{n!\\xi^n}\\cdot\\frac{\\mathrm{d}\\xi}{\\xi} =\\frac{z^n}{n!}\\cdot\\frac{1}{2\\pi\\mathrm{i}}\\int_C\\frac{\\mathrm{e}^{z\\xi}}{\\xi^{n+1}}\\,\\mathrm{d}\\xi =\\frac{z^n}{n!}\\cdot\\frac{z^n}{n!} =\\left(\\frac{z^n}{n!}\\right)^2.$$"
+ },
+ {
+  "num": "7（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设(1) $f(z)$ 在 $|z|\\leqslant1$ 上连续；(2) 对任意的 $r\\ (0<r<1)$，$$\\int_{|z|=r}f(z)\\,\\mathrm{d}z=0,$$ 试证 $$\\int_{|z|=1}f(z)\\,\\mathrm{d}z=0.$$",
+  "hints": [
+   "把三个圆周积分都写成参数 $\\theta$ 的积分，用 $f$ 在闭圆盘上的一致连续性取极限。",
+   "无需假设 $f$ 解析，关键是 $r\\to1^-$ 时积分连续变化。"
+  ],
+  "steps": [
+   {
+    "text": "令 $I(r)=\\int_0^{2\\pi}f(r\\mathrm{e}^{\\mathrm{i}\\theta})\\mathrm{i}r\\mathrm{e}^{\\mathrm{i}\\theta}\\,\\mathrm{d}\\theta$，$0<r\\leqslant1$。",
+    "points": 6
+   },
+   {
+    "text": "$f$ 在紧集 $|z|\\leqslant1$ 上连续，故一致连续；当 $r\\to1^-$ 时，被积函数关于 $\\theta$ 一致收敛到 $f(\\mathrm{e}^{\\mathrm{i}\\theta})\\mathrm{i}\\mathrm{e}^{\\mathrm{i}\\theta}$。",
+    "points": 8
+   },
+   {
+    "text": "因此 $I(r)\\to I(1)=\\int_{|z|=1}f(z)\\,\\mathrm{d}z$；而 $0<r<1$ 时 $I(r)=0$，取极限得 $I(1)=0$。",
+    "points": 6
+   }
+  ],
+  "answer": "对 $0<r\\leqslant1$，令 $$I(r)=\\int_{|z|=r}f(z)\\,\\mathrm{d}z=\\int_0^{2\\pi}f(r\\mathrm{e}^{\\mathrm{i}\\theta})\\mathrm{i}r\\mathrm{e}^{\\mathrm{i}\\theta}\\,\\mathrm{d}\\theta.$$ 由于 $f$ 在闭圆盘 $|z|\\leqslant1$ 上连续，从而一致连续，当 $r\\to1^-$ 时，上式中的被积函数关于 $\\theta$ 一致趋于 $f(\\mathrm{e}^{\\mathrm{i}\\theta})\\mathrm{i}\\mathrm{e}^{\\mathrm{i}\\theta}$。因此 $$\\lim_{r\\to1^-}I(r)=I(1)=\\int_{|z|=1}f(z)\\,\\mathrm{d}z.$$ 但已知对一切 $0<r<1$ 有 $I(r)=0$，故取极限得 $$\\int_{|z|=1}f(z)\\,\\mathrm{d}z=0.$$"
+ },
+ {
+  "num": "8（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设(1) 函数 $f(z)$ 当 $|z-z_0|>r_0>0$ 时是连续的；(2) $M(r)$ 表示 $|f(z)|$ 在 $K_r:|z-z_0|=r>r_0$ 上的最大值；(3) $\\lim_{r\\to+\\infty}rM(r)=0$。试证 $$\\lim_{r\\to+\\infty}\\int_{K_r}f(z)\\,\\mathrm{d}z=0.$$",
+  "hints": [
+   "应用积分估值定理。",
+   "用 $\\left|\\int_{K_r}f(z)\\,\\mathrm{d}z\\right|\\leqslant2\\pi rM(r)$，再令 $r\\to+\\infty$。"
+  ],
+  "steps": [
+   {
+    "text": "由最大模定义，在 $K_r$ 上 $|f(z)|\\leqslant M(r)$。",
+    "points": 5
+   },
+   {
+    "text": "圆周 $K_r$ 长为 $2\\pi r$，故由 $ML$ 不等式 $\\left|\\int_{K_r}f(z)\\,\\mathrm{d}z\\right|\\leqslant2\\pi rM(r)$。",
+    "points": 8
+   },
+   {
+    "text": "由 $\\lim_{r\\to+\\infty}rM(r)=0$，得 $\\left|\\int_{K_r}f(z)\\,\\mathrm{d}z\\right|\\to0$，即极限为 $0$。",
+    "points": 7
+   }
+  ],
+  "answer": "在 $K_r:|z-z_0|=r$ 上，$|f(z)|\\leqslant M(r)$，而 $K_r$ 的长度为 $2\\pi r$。由积分估值定理， $$\\left|\\int_{K_r}f(z)\\,\\mathrm{d}z\\right|\\leqslant 2\\pi rM(r).$$ 已知 $\\lim_{r\\to+\\infty}rM(r)=0$，故上式右端当 $r\\to+\\infty$ 时趋于 $0$，从而 $$\\lim_{r\\to+\\infty}\\int_{K_r}f(z)\\,\\mathrm{d}z=0.$$"
+ },
+ {
+  "num": "9（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明：(1) 若函数 $f(z)$ 在点 $z=a$ 的邻域内连续，则 $$\\lim_{r\\to0}\\int_{|z-a|=r}\\frac{f(z)}{z-a}\\,\\mathrm{d}z=2\\pi\\mathrm{i}f(a);$$ (2) 若函数 $f(z)$ 在原点 $z=0$ 的邻域内连续，则 $$\\lim_{r\\to0}\\int_0^{2\\pi}f(r\\mathrm{e}^{\\mathrm{i}\\theta})\\,\\mathrm{d}\\theta=2\\pi f(0).$$",
+  "hints": [
+   "作分解 $f(z)=f(a)+[f(z)-f(a)]$。",
+   "圆周积分的剩余项用 $ML$ 不等式估计；第 (2) 问直接比较被积函数与 $f(0)$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $\\int_{|z-a|=r}\\frac{f(a)}{z-a}\\,\\mathrm{d}z=2\\pi\\mathrm{i}f(a)$。",
+    "points": 5
+   },
+   {
+    "text": "余项估计：$\\left|\\int_{|z-a|=r}\\frac{f(z)-f(a)}{z-a}\\,\\mathrm{d}z\\right|\\leqslant2\\pi\\max_{|z-a|=r}|f(z)-f(a)|\\to0$（$r\\to0$）。",
+    "points": 8
+   },
+   {
+    "text": "(2) $\\left|\\int_0^{2\\pi}f(r\\mathrm{e}^{\\mathrm{i}\\theta})\\mathrm{d}\\theta-2\\pi f(0)\\right|\\leqslant2\\pi\\max_\\theta|f(r\\mathrm{e}^{\\mathrm{i}\\theta})-f(0)|\\to0$。",
+    "points": 7
+   }
+  ],
+  "answer": "(1) 取圆周正向。由 $$\\int_{|z-a|=r}\\frac{\\mathrm{d}z}{z-a}=2\\pi\\mathrm{i}$$ 得 $$\\int_{|z-a|=r}\\frac{f(z)}{z-a}\\,\\mathrm{d}z-2\\pi\\mathrm{i}f(a)=\\int_{|z-a|=r}\\frac{f(z)-f(a)}{z-a}\\,\\mathrm{d}z.$$ 由 $f$ 在 $a$ 连续， $$\\left|\\int_{|z-a|=r}\\frac{f(z)-f(a)}{z-a}\\,\\mathrm{d}z\\right|\\leqslant2\\pi\\max_{|z-a|=r}|f(z)-f(a)|\\to0\\quad(r\\to0),$$ 故极限为 $2\\pi\\mathrm{i}f(a)$。\\n(2) 由 $f$ 在 $0$ 连续， $$\\left|\\int_0^{2\\pi}f(r\\mathrm{e}^{\\mathrm{i}\\theta})\\,\\mathrm{d}\\theta-2\\pi f(0)\\right|\\leqslant\\int_0^{2\\pi}|f(r\\mathrm{e}^{\\mathrm{i}\\theta})-f(0)|\\,\\mathrm{d}\\theta\\to0\\quad(r\\to0),$$ 故极限为 $2\\pi f(0)$。"
+ },
+ {
+  "num": "10（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $f(z)$ 在有界闭区域 $\\overline{D}$ 上解析，$\\gamma$ 是 $\\overline{D}$ 的边界，$z$ 与 $z_0$ 是 $D$ 内两点，求证 $$\\frac{f(z)-f(z_0)}{z-z_0}-f'(z_0)=\\frac{1}{2\\pi\\mathrm{i}}\\int_\\gamma\\frac{z-z_0}{(\\xi-z)(\\xi-z_0)^2}f(\\xi)\\,\\mathrm{d}\\xi.$$",
+  "hints": [
+   "分别对 $f(z)$、$f(z_0)$ 和 $f'(z_0)$ 使用柯西积分公式。",
+   "将前两项合并，注意 $\\frac1{(\\xi-z)(\\xi-z_0)}-\\frac1{(\\xi-z_0)^2}$ 的化简。"
+  ],
+  "steps": [
+   {
+    "text": "由柯西积分公式，$f(z)-f(z_0)=\\frac{z-z_0}{2\\pi\\mathrm{i}}\\int_\\gamma\\frac{f(\\xi)}{(\\xi-z)(\\xi-z_0)}\\,\\mathrm{d}\\xi$。",
+    "points": 6
+   },
+   {
+    "text": "两边除以 $z-z_0$，得 $\\frac{f(z)-f(z_0)}{z-z_0}=\\frac1{2\\pi\\mathrm{i}}\\int_\\gamma\\frac{f(\\xi)}{(\\xi-z)(\\xi-z_0)}\\,\\mathrm{d}\\xi$。",
+    "points": 6
+   },
+   {
+    "text": "又 $f'(z_0)=\\frac1{2\\pi\\mathrm{i}}\\int_\\gamma\\frac{f(\\xi)}{(\\xi-z_0)^2}\\,\\mathrm{d}\\xi$，相减后利用 $\\frac1{(\\xi-z)(\\xi-z_0)}-\\frac1{(\\xi-z_0)^2}=\\frac{z-z_0}{(\\xi-z)(\\xi-z_0)^2}$ 即得。",
+    "points": 8
+   }
+  ],
+  "answer": "由柯西积分公式， $$f(z)=\\frac1{2\\pi\\mathrm{i}}\\int_\\gamma\\frac{f(\\xi)}{\\xi-z}\\,\\mathrm{d}\\xi,\\qquad f(z_0)=\\frac1{2\\pi\\mathrm{i}}\\int_\\gamma\\frac{f(\\xi)}{\\xi-z_0}\\,\\mathrm{d}\\xi.$$ 相减得 $$f(z)-f(z_0)=\\frac{z-z_0}{2\\pi\\mathrm{i}}\\int_\\gamma\\frac{f(\\xi)}{(\\xi-z)(\\xi-z_0)}\\,\\mathrm{d}\\xi,$$ 于是 $$\\frac{f(z)-f(z_0)}{z-z_0}=\\frac1{2\\pi\\mathrm{i}}\\int_\\gamma\\frac{f(\\xi)}{(\\xi-z)(\\xi-z_0)}\\,\\mathrm{d}\\xi.$$ 又由高阶导数公式 $$f'(z_0)=\\frac1{2\\pi\\mathrm{i}}\\int_\\gamma\\frac{f(\\xi)}{(\\xi-z_0)^2}\\,\\mathrm{d}\\xi.$$ 两式相减，并注意恒等式 $$\\frac1{(\\xi-z)(\\xi-z_0)}-\\frac1{(\\xi-z_0)^2}=\\frac{z-z_0}{(\\xi-z)(\\xi-z_0)^2},$$ 即得所要证的等式。"
+ },
+ {
+  "num": "11（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "若函数 $f(z)$ 在区域 $D$ 内解析，$C$ 为 $D$ 内以 $a,b$ 为端点的直线段。试证存在数 $\\lambda\\ (|\\lambda|\\leqslant1)$ 与 $\\xi\\in C$，使得 $$f(b)-f(a)=\\lambda(b-a)f'(\\xi).$$",
+  "hints": [
+   "沿线段参数化并用微积分基本定理表示差商。",
+   "利用连续函数 $|f'|$ 在线段上的最大值和积分平均的模估计。"
+  ],
+  "steps": [
+   {
+    "text": "令 $z(t)=a+t(b-a)$，则 $f(b)-f(a)=\\int_0^1 f'(a+t(b-a))(b-a)\\,\\mathrm{d}t=(b-a)A$，其中 $A=\\int_0^1f'(z(t))\\,\\mathrm{d}t$。",
+    "points": 7
+   },
+   {
+    "text": "因 $f'$ 在紧线段 $C$ 上连续，取 $\\xi\\in C$ 使 $|f'(\\xi)|=\\max_C|f'|$。若最大值为 $0$，取 $\\lambda=0$ 即可。",
+    "points": 6
+   },
+   {
+    "text": "若 $f'(\\xi)\\neq0$，取 $\\lambda=\\frac{A}{f'(\\xi)}$；由 $|A|\\leqslant\\int_0^1|f'(z(t))|\\mathrm{d}t\\leqslant|f'(\\xi)|$ 得 $|\\lambda|\\leqslant1$，且 $f(b)-f(a)=\\lambda(b-a)f'(\\xi)$。",
+    "points": 7
+   }
+  ],
+  "answer": "令 $z(t)=a+t(b-a)\\ (0\\leqslant t\\leqslant1)$，则 $$f(b)-f(a)=\\int_0^1\\frac{\\mathrm{d}}{\\mathrm{d}t}f(a+t(b-a))\\,\\mathrm{d}t =(b-a)\\int_0^1f'(a+t(b-a))\\,\\mathrm{d}t.$$ 记 $$A=\\int_0^1f'(a+t(b-a))\\,\\mathrm{d}t,$$ 则 $f(b)-f(a)=(b-a)A$。因 $f'$ 在线段 $C$ 上连续，取 $\\xi\\in C$ 使 $|f'(\\xi)|$ 达到 $|f'|$ 在 $C$ 上的最大值。若最大值为 $0$，则 $A=0$，任取 $\\lambda=0$ 即可。若 $f'(\\xi)\\neq0$，令 $\\lambda=\\frac{A}{f'(\\xi)}$，则 $$|A|\\leqslant\\int_0^1|f'(a+t(b-a))|\\,\\mathrm{d}t\\leqslant|f'(\\xi)|,$$ 故 $|\\lambda|\\leqslant1$，且 $f(b)-f(a)=\\lambda(b-a)f'(\\xi)$。"
+ },
+ {
+  "num": "12（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "如果在 $|z|<1$ 内函数 $f(z)$ 解析，且 $$|f(z)|\\leqslant\\frac{1}{1-|z|},$$ 试证 $$|f^{(n)}(0)|\\leqslant(n+1)!\\left(1+\\frac1n\\right)^n<\\mathrm{e}(n+1)!\\qquad(n=1,2,\\dots).$$",
+  "hints": [
+   "可取积分圆周 $C:|z|=\\frac{n}{n+1}$，再用柯西高阶导数公式。",
+   "在圆周上 $|f(z)|\\leqslant n+1$，计算弧长并化简。"
+  ],
+  "steps": [
+   {
+    "text": "由柯西高阶导数公式，$f^{(n)}(0)=\\frac{n!}{2\\pi\\mathrm{i}}\\int_{|z|=\\rho}\\frac{f(z)}{z^{n+1}}\\,\\mathrm{d}z$。",
+    "points": 6
+   },
+   {
+    "text": "取 $\\rho=\\frac{n}{n+1}$，则 $1-\\rho=\\frac1{n+1}$，故在圆周上 $|f(z)|\\leqslant n+1$；由 $ML$ 不等式 $|f^{(n)}(0)|\\leqslant\\frac{n!}{\\rho^n}(n+1)=(n+1)!\\left(1+\\frac1n\\right)^n$。",
+    "points": 8
+   },
+   {
+    "text": "又 $\\left(1+\\frac1n\\right)^n<\\mathrm{e}$，所以 $|f^{(n)}(0)|<(n+1)!\\mathrm{e}$。",
+    "points": 6
+   }
+  ],
+  "answer": "取 $\\rho=\\frac{n}{n+1}$。由柯西高阶导数公式， $$f^{(n)}(0)=\\frac{n!}{2\\pi\\mathrm{i}}\\int_{|z|=\\rho}\\frac{f(z)}{z^{n+1}}\\,\\mathrm{d}z.$$ 在 $|z|=\\rho$ 上， $$|f(z)|\\leqslant\\frac1{1-\\rho}=n+1,$$ 且圆周长为 $2\\pi\\rho$。由 $ML$ 不等式， $$|f^{(n)}(0)|\\leqslant\\frac{n!}{2\\pi}\\cdot\\frac{n+1}{\\rho^{n+1}}\\cdot2\\pi\\rho =\\frac{(n+1)!}{\\rho^n} =(n+1)!\\left(\\frac{n+1}{n}\\right)^n =(n+1)!\\left(1+\\frac1n\\right)^n.$$ 又因 $\\left(1+\\frac1n\\right)^n<\\mathrm{e}$，故 $$|f^{(n)}(0)|\\leqslant(n+1)!\\left(1+\\frac1n\\right)^n<\\mathrm{e}(n+1)!\\qquad(n=1,2,\\dots).$$"
+ },
+ {
+  "num": "13（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "试用莫雷拉定理证明：在区域 $G$ 内，不可能存在同时满足下列条件的函数 $f(z)$：(1) $f(z)$ 在 $G$ 内连续；(2) 除了在 $G$ 内某一线段 $l$ 上的点处不解析外，$f(z)$ 在 $G$ 内解析。",
+  "hints": [
+   "对 $G$ 内任一小三角形验证 $\\oint_{\\partial\\triangle}f\\,\\mathrm{d}z=0$。",
+   "若三角形与 $l$ 相交，挖去 $l$ 的细邻域，利用 $f$ 连续让细条边界贡献趋于零，再用莫雷拉定理。"
+  ],
+  "steps": [
+   {
+    "text": "任取完全含于 $G$ 的小闭三角形 $\\triangle$；若它与 $l$ 不相交，由柯西定理 $\\oint_{\\partial\\triangle}f\\,\\mathrm{d}z=0$。",
+    "points": 6
+   },
+   {
+    "text": "若 $\\triangle$ 与 $l$ 相交，在 $\\triangle$ 内挖去 $l$ 的 $\\varepsilon$ 邻域；$f$ 在剩下区域解析，由柯西定理边界积分等于细条边界积分。",
+    "points": 7
+   },
+   {
+    "text": "令 $\\varepsilon\\to0$：细条两侧方向相反且 $f$ 连续，两端小弧长 $O(\\varepsilon)$、$f$ 有界，故贡献趋于 $0$；于是 $\\oint_{\\partial\\triangle}f\\,\\mathrm{d}z=0$。",
+    "points": 4
+   },
+   {
+    "text": "由莫雷拉定理 $f$ 在 $G$ 内解析，特别在 $l$ 上也解析，与条件(2)矛盾。",
+    "points": 3
+   }
+  ],
+  "answer": "对 $G$ 内任一小闭三角形 $\\triangle$（其内部也含于 $G$），证明 $\\oint_{\\partial\\triangle}f(z)\\,\\mathrm{d}z=0$。若 $\\triangle$ 不与线段 $l$ 相交，则 $f$ 在 $\\triangle$ 上及其内部解析，由柯西定理积分等于 $0$。若 $\\triangle$ 与 $l$ 相交，挖去 $l$ 在 $\\triangle$ 内的 $\\varepsilon$ 邻域 $U_\\varepsilon$，则 $f$ 在 $\\triangle\\setminus U_\\varepsilon$ 内解析，由柯西定理 $$\\oint_{\\partial\\triangle}f(z)\\,\\mathrm{d}z =\\oint_{\\partial(\\triangle\\cap U_\\varepsilon)}f(z)\\,\\mathrm{d}z.$$ 令 $\\varepsilon\\to0$。细条两侧的积分方向相反，而 $f$ 连续，故两侧积分之差趋于 $0$；两端小弧长度 $O(\\varepsilon)$，且 $f$ 在紧集上有界，其贡献也趋于 $0$。因此 $$\\oint_{\\partial\\triangle}f(z)\\,\\mathrm{d}z=0.$$ 由莫雷拉定理，$f$ 在 $G$ 内解析，特别在 $l$ 上的点也解析，这与条件(2)“在 $l$ 上不解析”矛盾。故这样的函数不存在。"
+ },
+ {
+  "num": "14（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $f(z)$ 为非常数的整函数，又设 $R,M$ 为任意正数，试证满足 $|z|>R$ 且 $|f(z)|>M$ 的 $z$ 必存在。",
+  "hints": [
+   "用反证法并应用刘维尔定理。",
+   "若在 $|z|>R$ 上恒有 $|f(z)|\\leqslant M$，再结合闭圆盘上的有界性可得 $f$ 有界。"
+  ],
+  "steps": [
+   {
+    "text": "反设不存在这样的 $z$，即对所有 $|z|>R$ 有 $|f(z)|\\leqslant M$。",
+    "points": 5
+   },
+   {
+    "text": "$f$ 在闭圆盘 $|z|\\leqslant R$ 上连续，故有界，设 $|f(z)|\\leqslant M_1$；于是对一切 $z\\in\\mathbb C$，$|f(z)|\\leqslant\\max\\{M,M_1\\}$。",
+    "points": 8
+   },
+   {
+    "text": "由刘维尔定理，有界整函数必为常数，与 $f$ 非常数矛盾；故所述 $z$ 必存在。",
+    "points": 7
+   }
+  ],
+  "answer": "反设不存在满足 $|z|>R$ 且 $|f(z)|>M$ 的 $z$，则对所有 $|z|>R$ 都有 $|f(z)|\\leqslant M$。另一方面，$f$ 在闭圆盘 $|z|\\leqslant R$ 上连续，因而有界，设 $|f(z)|\\leqslant M_1$。于是对一切 $z\\in\\mathbb C$， $$|f(z)|\\leqslant\\max\\{M,M_1\\},$$ 即 $f$ 为有界整函数。由刘维尔定理，$f$ 必为常数，这与题设“$f$ 为非常数整函数”矛盾。故满足条件的 $z$ 必存在。"
+ },
+ {
+  "num": "15（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "已知 $u+v=(x-y)(x^2+4xy+y^2)-2(x+y)$，试确定解析函数 $f(z)=u+\\mathrm{i}v$。",
+  "hints": [
+   "注意 $u+v=\\operatorname{Re}[(1-\\mathrm{i})f(z)]$，先找出使其实部等于已知式的解析函数。",
+   "将已知式写成 $\\operatorname{Re}[(1-\\mathrm{i})(z^3-2z)]$，再相差一个纯虚常数。"
+  ],
+  "steps": [
+   {
+    "text": "展开并整理：$u+v=x^3+3x^2y-3xy^2-y^3-2x-2y=\\operatorname{Re}[(1-\\mathrm{i})(z^3-2z)]$。",
+    "points": 7
+   },
+   {
+    "text": "令 $F(z)=(1-\\mathrm{i})f(z)$，则 $F$ 解析且 $\\operatorname{Re}F=u+v$，故 $F(z)=(1-\\mathrm{i})(z^3-2z)+\\mathrm{i}C$，$C\\in\\mathbb R$。",
+    "points": 8
+   },
+   {
+    "text": "两边除以 $1-\\mathrm{i}$：$f(z)=z^3-2z+\\frac{\\mathrm{i}C}{1-\\mathrm{i}}=z^3-2z+t(1-\\mathrm{i})$，其中 $t=-C/2\\in\\mathbb R$。",
+    "points": 5
+   }
+  ],
+  "answer": "记 $s=u+v$。由题给式展开得 $$s=x^3+3x^2y-3xy^2-y^3-2x-2y.$$ 而 $$z^3-2z=(x^3-3xy^2-2x)+\\mathrm{i}(3x^2y-y^3-2y),$$ 故 $$s=\\operatorname{Re}\\left[(1-\\mathrm{i})(z^3-2z)\\right].$$ 因为 $f$ 解析，$F=(1-\\mathrm{i})f$ 也解析，且 $\\operatorname{Re}F=s$。两个解析函数有相同实部时相差一个纯虚常数，因此 $$(1-\\mathrm{i})f(z)=(1-\\mathrm{i})(z^3-2z)+\\mathrm{i}C,\\qquad C\\in\\mathbb R.$$ 解得 $$f(z)=z^3-2z+\\frac{\\mathrm{i}C}{1-\\mathrm{i}} =z^3-2z+t(1-\\mathrm{i}),$$ 其中 $t=-C/2$ 为任意实常数。即 $$f(z)=z^3-2z+A(1-\\mathrm{i}),\\qquad A\\in\\mathbb R.$$ 常数项 $A(1-\\mathrm{i})=A-\\mathrm{i}A$ 的实部与虚部相消，不改变 $u+v$。"
+ },
+ {
+  "num": "16（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设(1)区域 $D$ 是有界区域，其边界是周线或复周线 $C$；(2)函数 $f_1(z)$ 及 $f_2(z)$ 在 $D$ 内解析，在闭域 $\\overline{D}=D+C$ 上连续；(3)沿 $C$，$f_1(z)=f_2(z)$，试证在整个闭域 $\\overline{D}$ 上，$f_1(z)\\equiv f_2(z)$。",
+  "hints": [
+   "考虑差函数 $g(z)=f_1(z)-f_2(z)$，它在 $D$ 内解析、在 $\\overline{D}$ 上连续且在边界 $C$ 上为零。",
+   "应用最大模原理，或对 $g$ 使用柯西积分公式。"
+  ],
+  "steps": [
+   {
+    "text": "令 $g(z)=f_1(z)-f_2(z)$，则 $g$ 在 $D$ 内解析、在 $\\overline{D}$ 上连续，且沿 $C$ 有 $g(z)=0$。",
+    "points": 6
+   },
+   {
+    "text": "由最大模原理，$|g|$ 在 $\\overline{D}$ 上的最大值在边界 $C$ 上取得，故 $\\max_{\\overline{D}}|g|=0$。",
+    "points": 8
+   },
+   {
+    "text": "因此 $g(z)\\equiv0$，即 $f_1(z)\\equiv f_2(z)$ 在整个 $\\overline{D}$ 上成立。",
+    "points": 6
+   }
+  ],
+  "answer": "令 $$g(z)=f_1(z)-f_2(z).$$ 则 $g$ 在 $D$ 内解析，在 $\\overline{D}$ 上连续，且由条件(3)沿边界 $C$ 有 $g(z)=0$。因为 $D$ 是有界区域，由最大模原理，$|g|$ 在 $\\overline{D}$ 上的最大值在边界 $C$ 上取得。由于 $C$ 上 $g=0$，故 $$\\max_{\\overline{D}}|g(z)|=0.$$ 因此在整个 $\\overline{D}$ 上 $g(z)\\equiv0$，即 $$f_1(z)\\equiv f_2(z)\\qquad(z\\in\\overline{D}).$$"
+ }
+]

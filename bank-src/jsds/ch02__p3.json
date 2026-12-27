@@ -1,0 +1,431 @@
+[
+ {
+  "num": "13",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $H$ 是群 $G$ 的子群，且 $[G:H]=n$。证明：存在 $G$ 的正规子群 $K$，使得 $K\\subseteq H$ 且 $[G:K]\\mid n!$。",
+  "hints": [
+   "考虑 $G$ 在左陪集 $G/H$ 上的左乘作用。",
+   "作用的核给出包含于 $H$ 的正规子群。"
+  ],
+  "steps": [
+   {
+    "text": "令 $G$ 左乘作用于 $G/H$，得到同态 $\\varphi:G\\to S_n$。",
+    "points": 7
+   },
+   {
+    "text": "取 $K=\\ker\\varphi$，则 $K\\trianglelefteq G$；又 $H$ 是陪集 $eH$ 的稳定子，故 $K\\subseteq H$。",
+    "points": 7
+   },
+   {
+    "text": "$G/K$ 同构于 $S_n$ 的一个子群，因此 $[G:K]=|G/K|$ 整除 $|S_n|=n!$。",
+    "points": 6
+   }
+  ],
+  "answer": "取 $G$ 在左陪集集合 $G/H$ 上的左乘作用，得到同态 $\\varphi:G\\to S_{G/H}\\cong S_n$。令 $K=\\ker\\varphi$，则 $K\\trianglelefteq G$。因为 $eH=H$ 在该作用下的稳定子是 $H$，所以 $K\\subseteq H$。由同态基本定理，$G/K\\cong\\operatorname{Im}\\varphi\\leqslant S_n$，故 $[G:K]=|G/K|=|\\operatorname{Im}\\varphi|$ 整除 $|S_n|=n!$。"
+ },
+ {
+  "num": "14",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $G$ 是有限单群且非交换，设 $p$ 是 $|G|$ 的最小素因数。证明：不存在 $G$ 的子群 $H$，使得 $[G:H]=p$。",
+  "hints": [
+   "若有指数 $p$ 的子群，考虑 $G$ 在 $p$ 个左陪集上的左乘作用。",
+   "利用单性判断作用核，再用 $p$ 的最小性导出矛盾。"
+  ],
+  "steps": [
+   {
+    "text": "若存在这样的 $H$，令 $G$ 左乘作用于 $G/H$，得到同态 $\\varphi:G\\to S_p$，其核记为 $K$。",
+    "points": 6
+   },
+   {
+    "text": "由 $G$ 单且非交换，$K=1$ 或 $K=G$；若 $K=G$，作用平凡，推出 $H=G$，与指数 $p>1$ 矛盾，故 $K=1$，$G$ 嵌入 $S_p$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $|G|\\mid p!$。由 $p$ 是 $|G|$ 的最小素因子且 $p\\mid |G|$，知 $|G|$ 只能是 $p$ 的幂；非平凡 $p$-群有非平凡中心，矛盾于 $G$ 单且非交换。",
+    "points": 7
+   }
+  ],
+  "answer": "若有指数 $p$ 的子群 $H$，则 $G$ 在 $G/H$ 上的左乘作用给出同态 $\\varphi:G\\to S_p$。因 $G$ 单且非交换，$\\ker\\varphi$ 只能为 $1$ 或 $G$；为 $G$ 时作用平凡，必有 $H=G$，矛盾。故 $G$ 嵌入 $S_p$，从而 $|G|\\mid p!$。由 $p$ 的最小性，$|G|$ 的素因子全为 $p$，即为 $p$-群；非平凡 $p$-群有非平凡中心，与其单且非交换矛盾。因此不存在这样的 $H$。"
+ },
+ {
+  "num": "15",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $n>2$。证明：对称群 $S_n$ 的中心 $C$ 平凡，即 $C=\\{e\\}$。",
+  "hints": [
+   "中心元与所有换位交换。",
+   "取三个不同点，利用与两个换位交换推出不动。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\sigma\\in C$，则 $\\sigma$ 与任意换位 $(ij)$ 交换。",
+    "points": 6
+   },
+   {
+    "text": "由 $(i\\,j)$ 的共轭关系得 $\\sigma\\{i,j\\}=\\{i,j\\}$。若 $\\sigma(i)=j\\neq i$，取 $k\\notin\\{i,j\\}$，同理 $\\sigma\\{i,k\\}=\\{i,k\\}$，但 $\\sigma(i)=j\\notin\\{i,k\\}$，矛盾。",
+    "points": 8
+   },
+   {
+    "text": "故 $\\sigma(i)=i$ 对所有 $i$ 成立，$\\sigma=e$，所以 $C=\\{e\\}$。",
+    "points": 6
+   }
+  ],
+  "answer": "任取 $\\sigma\\in C$，它与每个换位 $(ij)$ 交换。于是 $\\sigma(i\\,j)\\sigma^{-1}=(\\sigma(i)\\,\\sigma(j))=(i\\,j)$，即 $\\sigma\\{i,j\\}=\\{i,j\\}$。若存在 $i$ 使 $\\sigma(i)=j\\neq i$，取 $k\\notin\\{i,j\\}$（因 $n>2$ 可取），由 $\\sigma\\{i,k\\}=\\{i,k\\}$ 得 $j\\in\\{i,k\\}$，矛盾。故 $\\sigma(i)=i$ 对所有 $i$ 成立，$\\sigma=e$。因此 $C=\\{e\\}$。"
+ },
+ {
+  "num": "16",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $\\tau=(i_1,\\cdots,i_t)$ 是 $S_n$ 的一个 $t$-轮换，证明：$\\tau$ 是奇置换当且仅当 $t$ 为偶数。",
+  "hints": [
+   "把轮换分解为换位的乘积。",
+   "利用每个换位是奇置换。"
+  ],
+  "steps": [
+   {
+    "text": "轮换可分解为换位：$(i_1\\,i_2\\,\\cdots\\,i_t)=(i_1\\,i_t)(i_1\\,i_{t-1})\\cdots(i_1\\,i_2)$。",
+    "points": 7
+   },
+   {
+    "text": "每个换位是奇置换，故 $\\operatorname{sgn}(\\tau)=(-1)^{t-1}$。",
+    "points": 7
+   },
+   {
+    "text": "因此 $\\tau$ 为奇置换当且仅当 $t-1$ 为奇数，即 $t$ 为偶数。",
+    "points": 6
+   }
+  ],
+  "answer": "有分解 $(i_1\\,i_2\\,\\cdots\\,i_t)=(i_1\\,i_t)(i_1\\,i_{t-1})\\cdots(i_1\\,i_2)$，共 $t-1$ 个换位。所以 $\\operatorname{sgn}(\\tau)=(-1)^{t-1}$。于是 $\\tau$ 为奇置换 $\\iff (-1)^{t-1}=-1\\iff t$ 为偶数。"
+ },
+ {
+  "num": "17",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $G$ 是 $n$ 阶有限群，$a$ 是 $G$ 中阶为 $s$ 的元，$\\tau_a$ 是由 $a$ 确定的集合 $G$ 到集合 $G$ 的右乘变换，即 $\\tau_a:G\\to G,\\ g\\mapsto ga$。证明：集合 $G$ 上的置换 $\\tau_a$ 是 $\\frac{n}{s}$ 个不相交的 $s$-轮换的乘积。",
+  "hints": [
+   "考察从 $g$ 出发的轨道。",
+   "轨道恰为右陪集 $g\\langle a\\rangle$。"
+  ],
+  "steps": [
+   {
+    "text": "对任意 $g\\in G$，$\\tau_a(g)=ga$ 的逆为右乘 $a^{-1}$，故 $\\tau_a$ 是 $G$ 上的置换。",
+    "points": 6
+   },
+   {
+    "text": "从 $g$ 出发迭代得 $g,ga,\\ldots,ga^{s-1}$；因 $a$ 的阶为 $s$，最小正周期为 $s$，且 $ga^s=g$。",
+    "points": 7
+   },
+   {
+    "text": "$G$ 分解为 $\\frac ns$ 个右陪集 $g\\langle a\\rangle=\\{g,ga,\\ldots,ga^{s-1}\\}$，每个右陪集给出一个 $s$-轮换，故结论成立。",
+    "points": 7
+   }
+  ],
+  "answer": "右乘 $a$ 是双射，故 $\\tau_a$ 为置换。对每个 $g$，其轨道为 $\\{g,ga,\\ldots,ga^{s-1}\\}=g\\langle a\\rangle$，长度恰为 $s$。而 $G$ 可分解为 $\\frac ns$ 个这样的右陪集，所以 $\\tau_a$ 分解为 $\\frac ns$ 个不相交的 $s$-轮换。"
+ },
+ {
+  "num": "18",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $G$ 是有限群，且 $|G|=2^tm$，其中 $t>0$ 且 $m$ 为奇数。如果 $G$ 中存在 $2^t$ 阶循环子群，证明：$G$ 中存在子群 $K$，使得 $[G:K]=2$。",
+  "hints": [
+   "给定的 $2^t$ 阶循环子群是 Sylow 2-子群。",
+   "可用 Burnside 正规 $p$-补定理，或转移同态构造满同态 $G\\to C_2$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $P$ 为给定的 $2^t$ 阶循环子群，则 $P$ 是 $G$ 的 Sylow 2-子群。",
+    "points": 6
+   },
+   {
+    "text": "因 $N_G(P)/P$ 的阶为奇数，而 $\\operatorname{Aut}(P)$ 是 2-群，故 $N_G(P)=C_G(P)$。由 Burnside 正规 $p$-补定理，$G$ 有正规 2-补 $N$（$|N|=m$）。",
+    "points": 7
+   },
+   {
+    "text": "于是 $G/N$ 是 $2^t$ 阶 2-群，取其指数 2 子群，其原像 $K$ 满足 $[G:K]=2$。",
+    "points": 7
+   }
+  ],
+  "answer": "设 $P$ 是给定的 $2^t$ 阶循环子群，则 $P$ 为 Sylow 2-子群。由于 $N_G(P)/P$ 的阶为奇数，而 $\\operatorname{Aut}(P)$ 为 2-群，可知 $N_G(P)=C_G(P)$。由 Burnside 正规 $p$-补定理，$G$ 有正规 2-补 $N$，且 $|N|=m$ 为奇数。于是 $G/N$ 是 $2^t$ 阶 2-群，取 $G/N$ 的一个指数 2 子群，其原像记为 $K$，则 $[G:K]=2$。等价地，也可用转移同态得到满同态 $G\\to C_2$，其核即为所求。"
+ },
+ {
+  "num": "19",
+  "sec": "本章习题",
+  "difficulty": 1,
+  "question": "判断以下说法是否正确并给出理由：有理数加法群 $(\\mathbb{Q},+)$ 和非零有理数乘法群 $(\\mathbb{Q}^{*},\\times)$ 不同构。",
+  "hints": [
+   "寻找同构不变量，例如元素的阶。",
+   "注意 $-1$ 的乘法阶数。"
+  ],
+  "steps": [
+   {
+    "text": "$(\\mathbb{Q}^{*},\\times)$ 中有元素 $-1$，满足 $(-1)^2=1$ 且 $-1\\neq1$，故其阶为 2。",
+    "points": 10
+   },
+   {
+    "text": "在 $(\\mathbb{Q},+)$ 中，若 $x\\neq0$，则 $nx\\neq0$ 对所有正整数 $n$ 成立，故无 2 阶元。同构保持元素的阶，因此两群不同构，原说法正确。",
+    "points": 10
+   }
+  ],
+  "answer": "正确。$\\mathbb{Q}^{*}$ 含有二阶元 $-1$，而 $(\\mathbb{Q},+)$ 是挠自由群，没有非零的有限阶元，特别没有二阶元。同构保持元素阶，故两群不同构。"
+ },
+ {
+  "num": "20",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "写出 5 元交错群 $A_5$ 的所有共轭类，并利用其类方程证明 $A_5$ 是单群。",
+  "hints": [
+   "按循环型分类，注意 5-轮换在 $A_5$ 中分裂为两个共轭类。",
+   "正规子群是若干共轭类的并。"
+  ],
+  "steps": [
+   {
+    "text": "$A_5$ 的共轭类为：$\\{e\\}$（1 个）；$(12)(34)$ 的类（15 个）；$(123)$ 的类（20 个）；$(12345)$ 的类（12 个）；$(13524)$ 的类（12 个）。",
+    "points": 7
+   },
+   {
+    "text": "类方程为 $60=1+15+20+12+12$。",
+    "points": 5
+   },
+   {
+    "text": "正规子群须为含 $e$ 的若干共轭类之并，其阶整除 60；检查上述类大小的子集和，只有 $1$ 与 $60$ 为 60 的因数。",
+    "points": 8
+   }
+  ],
+  "answer": "$A_5$ 的共轭类为：$C_1=\\{e\\}$，大小 1；$C_2$ 的代表为 $(12)(34)$，大小 15；$C_3$ 的代表为 $(123)$，大小 20；$C_4$ 的代表为 $(12345)$，大小 12；$C_5$ 的代表为 $(13524)=(12345)^2$，大小 12。类方程为 $$60=1+15+20+12+12.$$ 若 $N\\trianglelefteq A_5$，则 $N$ 为若干共轭类之并且含 $e$，故 $|N|$ 是若干类大小之和（含 1）且整除 60。检查可能的部分和，除 $1$ 与 $60$ 外均不整除 60，因此 $N=\\{e\\}$ 或 $N=A_5$，即 $A_5$ 为单群。"
+ },
+ {
+  "num": "21",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "写出 4 元置换群 $S_4$ 的所有共轭类和正规子群。",
+  "hints": [
+   "按循环型列出共轭类。",
+   "正规子群是含单位元的若干共轭类之并。"
+  ],
+  "steps": [
+   {
+    "text": "按循环型列出共轭类：$1^4$：$\\{e\\}$（1 个）；$21^2$：$(12)$ 的类（6 个）；$2^2$：$(12)(34)$ 的类（3 个）；$31$：$(123)$ 的类（8 个）；$4$：$(1234)$ 的类（6 个）。",
+    "points": 5
+   },
+   {
+    "text": "类方程 $24=1+6+3+8+6$。",
+    "points": 4
+   },
+   {
+    "text": "正规子群为含 $e$ 的若干共轭类之并且阶整除 24；检查得可能阶为 $1,4,12,24$。",
+    "points": 5
+   },
+   {
+    "text": "对应正规子群：$\\{e\\}$，$V_4=\\{e,(12)(34),(13)(24),(14)(23)\\}$，$A_4$，$S_4$。",
+    "points": 6
+   }
+  ],
+  "answer": "$S_4$ 的共轭类为：$\\{e\\}$（1 个）；换位 $(12)$ 的类（6 个）；双换位 $(12)(34)$ 的类（3 个）；$3$-轮换 $(123)$ 的类（8 个）；$4$-轮换 $(1234)$ 的类（6 个）。类方程为 $$24=1+6+3+8+6.$$ 正规子群为：$$\\{e\\},\\qquad V_4=\\{e,(12)(34),(13)(24),(14)(23)\\},\\qquad A_4,\\qquad S_4.$$ 其中 $V_4$ 为 Klein 四元群，$A_4$ 为交错群。"
+ },
+ {
+  "num": "22",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "求 4 元置换群 $S_4$ 的自同构群。",
+  "hints": [
+   "先看内自同构。",
+   "利用对称群 $S_n$ 的完备性（$n\\neq2,6$）。"
+  ],
+  "steps": [
+   {
+    "text": "$Z(S_4)=\\{e\\}$，故 $\\operatorname{Inn}(S_4)\\cong S_4/Z(S_4)\\cong S_4$。",
+    "points": 7
+   },
+   {
+    "text": "标准事实：当 $n\\neq2,6$ 时，$S_n$ 是完备群，即所有自同构均为内自同构（也可由 $S_4$ 的唯一正规 $V_4,A_4$ 结构直接验证）。",
+    "points": 7
+   },
+   {
+    "text": "因此 $\\operatorname{Aut}(S_4)=\\operatorname{Inn}(S_4)\\cong S_4$，阶为 24。",
+    "points": 6
+   }
+  ],
+  "answer": "$S_4$ 的中心平凡，内自同构群 $\\operatorname{Inn}(S_4)\\cong S_4$。又 $S_4$ 是完备群（一般地，$n\\neq2,6$ 时 $S_n$ 完备），故每个自同构都是内自同构。于是 $$\\operatorname{Aut}(S_4)=\\operatorname{Inn}(S_4)\\cong S_4,$$ 其阶为 $24$。"
+ },
+ {
+  "num": "23",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "考虑复一般线性群 $GL_n(\\mathbb{C})$ 在 $n$ 维复空间 $\\mathbb{C}^n$（元素均写成列向量）上的左乘作用。求：1. 此作用的所有轨道；2. 列向量 $e_1=(1,0,\\cdots,0)^{\\mathrm{T}}$ 的稳定群。",
+  "hints": [
+   "按向量是否为零分两类。",
+   "稳定群即矩阵第一列的条件。"
+  ],
+  "steps": [
+   {
+    "text": "若 $v\\neq0$，可取一组基以 $v$ 为第一个向量，构造 $A\\in GL_n(\\mathbb{C})$ 使 $Ae_1=v$，故所有非零向量在同一轨道。",
+    "points": 7
+   },
+   {
+    "text": "零向量在任意线性变换下仍为零，故 $\\{0\\}$ 是一个轨道；所有轨道为 $\\{0\\}$ 与 $\\mathbb{C}^n\\setminus\\{0\\}$。",
+    "points": 6
+   },
+   {
+    "text": "稳定群 $G_{e_1}=\\{A\\in GL_n(\\mathbb{C}):Ae_1=e_1\\}$，即第一列为 $(1,0,\\ldots,0)^{\\mathrm{T}}$ 的可逆矩阵。",
+    "points": 7
+   }
+  ],
+  "answer": "(1) 轨道为 $$\\{0\\},\\qquad \\mathbb{C}^n\\setminus\\{0\\}.$$ (2) 稳定群为 $$G_{e_1}=\\left\\{A\\in GL_n(\\mathbb{C}):Ae_1=e_1\\right\\}.$$ 分块地，$A$ 的第一列为 $(1,0,\\ldots,0)^{\\mathrm{T}}$，即 $$G_{e_1}=\\left\\{\\begin{pmatrix}1&u^{\\mathrm{T}}\\\\0&B\\end{pmatrix}:u\\in\\mathbb{C}^{n-1},\\ B\\in GL_{n-1}(\\mathbb{C})\\right\\}.$$"
+ },
+ {
+  "num": "24",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $GL_n(\\mathbb{R})$ 是所有可逆 $n$ 阶实方阵在矩阵乘积下形成的群，记 $\\mathbb{R}^n$ 为由列向量构成的 $n$ 维向量空间。考虑 $GL_n(\\mathbb{R})$ 对 $\\mathbb{R}^n$ 的左乘作用。求此作用的所有轨道，以及向量 $e_1=(1,0,\\ldots,0)^{\\mathrm{T}}$ 的稳定子群。",
+  "hints": [
+   "与复情形相同，按零向量和非零向量分类。",
+   "稳定子群由第一列为 $e_1$ 的可逆矩阵组成。"
+  ],
+  "steps": [
+   {
+    "text": "若 $v\\neq0$，可取实基以 $v$ 为第一个向量，构造 $A\\in GL_n(\\mathbb{R})$ 使 $Ae_1=v$，故所有非零向量在同一轨道。",
+    "points": 7
+   },
+   {
+    "text": "零向量形成单点轨道，因此轨道为 $\\{0\\}$ 与 $\\mathbb{R}^n\\setminus\\{0\\}$。",
+    "points": 6
+   },
+   {
+    "text": "稳定子群为 $\\{A\\in GL_n(\\mathbb{R}):Ae_1=e_1\\}$，即第一列为 $(1,0,\\ldots,0)^{\\mathrm{T}}$ 的可逆矩阵。",
+    "points": 7
+   }
+  ],
+  "answer": "轨道为 $$\\{0\\},\\qquad \\mathbb{R}^n\\setminus\\{0\\}.$$ 向量 $e_1$ 的稳定子群为 $$G_{e_1}=\\left\\{\\begin{pmatrix}1&u^{\\mathrm{T}}\\\\0&B\\end{pmatrix}:u\\in\\mathbb{R}^{n-1},\\ B\\in GL_{n-1}(\\mathbb{R})\\right\\}.$$"
+ },
+ {
+  "num": "25",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $(G,\\times)$ 是一个群。定义其“反群” $(G^{\\circ},\\circ)$ 如下：作为集合，$G^{\\circ}$ 与 $G$ 相同，但是其乘积的因子顺序恰好是相反的，即对于任意的 $g,h\\in G^{\\circ}$，其乘积 $g\\circ h=h\\times g$。证明：以上定义的 $(G^{\\circ},\\circ)$ 形成群，且反同构于 $(G,\\times)$。",
+  "hints": [
+   "逐条验证群的公理。",
+   "注意 $\"反同构\" 会把乘法顺序反过来。"
+  ],
+  "steps": [
+   {
+    "text": "封闭性显然。结合律：$(g\\circ h)\\circ k=(h\\times g)\\circ k=k\\times(h\\times g)=(k\\times h)\\times g=g\\circ(h\\circ k)$。",
+    "points": 7
+   },
+   {
+    "text": "单位元仍为 $e$：$g\\circ e=e\\times g=g$，$e\\circ g=g\\times e=g$。逆元仍为 $g^{-1}$：$g\\circ g^{-1}=g^{-1}\\times g=e$，$g^{-1}\\circ g=g\\times g^{-1}=e$。",
+    "points": 7
+   },
+   {
+    "text": "恒等映射 $\\iota:G\\to G^{\\circ}$ 满足 $\\iota(gh)=gh=\\iota(h)\\circ\\iota(g)$，故为反同构。",
+    "points": 6
+   }
+  ],
+  "answer": "对任意 $g,h,k$，由 $\\times$ 的结合律有 $(g\\circ h)\\circ k=k\\times(h\\times g)=g\\circ(h\\circ k)$；$e$ 为 $\\circ$ 的单位元，$g^{-1}$ 为 $g$ 的逆元，故 $(G^{\\circ},\\circ)$ 是群。取恒等映射 $\\iota:G\\to G^{\\circ}$，则 $$\\iota(gh)=gh=\\iota(h)\\circ\\iota(g),$$ 所以 $\\iota$ 是反同构，即 $G^{\\circ}$ 反同构于 $G$。"
+ },
+ {
+  "num": "26",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $C_m$ 是 $m$ 阶循环群，$S^1$ 是由模为 1 的复数做成的乘法群。求从 $C_m$ 到 $S^1$ 的所有群同态。",
+  "hints": [
+   "同态由循环群生成元的像决定。",
+   "生成元的像必须是 $m$ 次单位根。"
+  ],
+  "steps": [
+   {
+    "text": "设 $C_m=\\langle a\\rangle$，$a$ 的阶为 $m$。任一同态由 $\\varphi(a)$ 决定，且必须满足 $\\varphi(a)^m=1$。",
+    "points": 7
+   },
+   {
+    "text": "$S^1$ 中满足 $\\zeta^m=1$ 的元素正是 $\\zeta_k=e^{2\\pi\\mathrm{i}k/m}$，$k=0,1,\\ldots,m-1$。",
+    "points": 7
+   },
+   {
+    "text": "每个 $k$ 给出同态 $\\varphi_k(a^r)=\\zeta_k^r$，且这些同态互不相同。",
+    "points": 6
+   }
+  ],
+  "answer": "所有同态为 $$\\varphi_k:C_m\\to S^1,\\qquad \\varphi_k(a^r)=e^{2\\pi\\mathrm{i}kr/m},$$ 其中 $k=0,1,\\ldots,m-1$。共有 $m$ 个。"
+ },
+ {
+  "num": "27",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $G$ 是一个有限交换群，$S^1$ 是模为 1 的复数做成的乘法群。令 $\\widehat{G}$ 为从 $G$ 到 $S^1$ 所有群同态的集合。对于 $\\varphi,\\psi\\in\\widehat{G}$，$g\\in G$，定义 $(\\varphi*\\psi)(g)=\\varphi(g)\\psi(g)$。证明：集合 $\\widehat{G}$ 在运算 $*$ 下形成群，且同构于群 $G$。",
+  "hints": [
+   "逐点乘法保持同态性。",
+   "将有限交换群分解为循环群的直积。"
+  ],
+  "steps": [
+   {
+    "text": "对 $\\varphi,\\psi\\in\\widehat{G}$，因 $S^1$ 交换，$(\\varphi*\\psi)(gh)=\\varphi(gh)\\psi(gh)=(\\varphi*\\psi)(g)(\\varphi*\\psi)(h)$，故 $\\widehat{G}$ 对逐点乘法封闭。",
+    "points": 5
+   },
+   {
+    "text": "恒等元为常数同态 $1(g)=1$，逆元为 $\\varphi^{-1}(g)=\\varphi(g)^{-1}$，结合律逐点成立，故 $\\widehat{G}$ 是群。",
+    "points": 4
+   },
+   {
+    "text": "有限交换群分解为 $G\\cong C_{n_1}\\times\\cdots\\times C_{n_r}$。有 $\\widehat{C_n}\\cong C_n$（生成元像取 $n$ 次单位根），且 $\\widehat{G_1\\times G_2}\\cong\\widehat G_1\\times\\widehat G_2$。",
+    "points": 5
+   },
+   {
+    "text": "于是 $\\widehat G\\cong\\prod_i\\widehat{C_{n_i}}\\cong\\prod_i C_{n_i}\\cong G$。",
+    "points": 6
+   }
+  ],
+  "answer": "逐点乘法显然封闭且结合，常数同态 $1$ 为单位元，$\\varphi^{-1}(g)=\\varphi(g)^{-1}$ 为逆元，故 $\\widehat G$ 是群。设有限交换群 $$G\\cong C_{n_1}\\times\\cdots\\times C_{n_r}.$$ 对循环群 $C_n=\\langle a\\rangle$，同态由 $a\\mapsto e^{2\\pi\\mathrm{i}k/n}$ 决定，故 $\\widehat{C_n}\\cong C_n$。又 $$\\widehat{G_1\\times G_2}\\cong\\widehat G_1\\times\\widehat G_2,$$ 从而 $$\\widehat G\\cong\\prod_{i=1}^r\\widehat{C_{n_i}}\\cong\\prod_{i=1}^r C_{n_i}\\cong G.$$"
+ },
+ {
+  "num": "28",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $H$ 是 $K$ 的正规子群，而 $K$ 是 $G$ 的正规子群。证明或反驳以下说法：$H$ 是 $G$ 的正规子群。",
+  "hints": [
+   "正规性一般不传递。",
+   "可在 $A_4$ 中寻找反例。"
+  ],
+  "steps": [
+   {
+    "text": "取 $G=A_4$，$K=V_4=\\{e,(12)(34),(13)(24),(14)(23)\\}$，$H=\\langle(12)(34)\\rangle$。",
+    "points": 7
+   },
+   {
+    "text": "$K\\trianglelefteq A_4$（$A_4$ 的唯一 Sylow 2-子群），且 $H\\trianglelefteq K$（$K$ 交换）。",
+    "points": 6
+   },
+   {
+    "text": "$H$ 在 $A_4$ 中不正规：$(123)(12)(34)(123)^{-1}=(14)(23)\\notin H$。故原说法一般不成立。",
+    "points": 7
+   }
+  ],
+  "answer": "说法不正确。取 $G=A_4$，$K=V_4=\\{e,(12)(34),(13)(24),(14)(23)\\}$，$H=\\langle(12)(34)\\rangle$。则 $K\\trianglelefteq A_4$，且 $H\\trianglelefteq K$（因 $K$ 交换）。但 $H$ 在 $A_4$ 中不正规，例如 $(123)(12)(34)(123)^{-1}=(14)(23)\\notin H$。因此 $H$ 不必是 $G$ 的正规子群。"
+ },
+ {
+  "num": "29",
+  "sec": "本章习题",
+  "difficulty": 1,
+  "question": "求正四面体的旋转对称群的阶数。",
+  "hints": [
+   "旋转对应四个顶点的偶置换。",
+   "旋转对称群同构于 $A_4$。"
+  ],
+  "steps": [
+   {
+    "text": "正四面体的旋转由它在四个顶点上的置换决定，且只能是偶置换。",
+    "points": 6
+   },
+   {
+    "text": "所有偶置换都可实现为旋转，故旋转对称群同构于 $A_4$。",
+    "points": 7
+   },
+   {
+    "text": "$|A_4|=\\frac{4!}{2}=12$。",
+    "points": 7
+   }
+  ],
+  "answer": "正四面体的旋转对称群同构于 $A_4$，因此其阶数为 $$|A_4|=\\frac{4!}{2}=12.$$ 也可直接数：恒等旋转 1 个，绕顶点—对面中心轴旋转 $\\pm120^\\circ$ 共 8 个，绕对边中点轴旋转 $180^\\circ$ 共 3 个，总计 $1+8+3=12$。"
+ }
+]

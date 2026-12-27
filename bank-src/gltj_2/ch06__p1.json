@@ -1,0 +1,402 @@
+[
+  {
+    "num": "1",
+    "sec": "",
+    "difficulty": 1,
+    "question": "设总体 $\\xi$ 服从正态分布 $N(5,2)$，$\\xi_1,\\cdots,\\xi_9$ 为其样本，试求样本均值 $\\overline{\\xi}$ 大于 $8$ 的概率。",
+    "hints": [
+      "样本均值服从正态分布，先由总体参数求出 $\\overline{\\xi}$ 的均值与标准差。",
+      "标准化后用标准正态分布函数 $\\Phi$ 表示概率。"
+    ],
+    "steps": [
+      {
+        "text": "$\\xi\\sim N(5,2)$ 时，$\\overline{\\xi}\\sim N\\left(5,\\frac{2^2}{9}\\right)$，其标准差为 $\\frac{2}{3}$",
+        "points": 8
+      },
+      {
+        "text": "$P\\{\\overline{\\xi}>8\\}=1-\\Phi\\left(\\frac{8-5}{2/3}\\right)=1-\\Phi(4.5)$",
+        "points": 8
+      },
+      {
+        "text": "查表得 $1-\\Phi(4.5)\\approx 3.40\\times10^{-6}$",
+        "points": 4
+      }
+    ],
+    "answer": "解：由正态总体的性质，$\\overline{\\xi}\\sim N\\left(5,\\frac{2^2}{9}\\right)$（本书 $N(\\mu,\\sigma)$ 中第二参数为总体标准差），故\n$$P\\{\\overline{\\xi}>8\\}=1-\\Phi\\left(\\frac{8-5}{2/3}\\right)=1-\\Phi(4.5)\\approx 3.40\\times10^{-6}.$$"
+  },
+  {
+    "num": "2",
+    "sec": "",
+    "difficulty": 1,
+    "question": "设总体 $\\xi$ 在 $\\left(\\theta-\\frac{1}{2},\\theta+\\frac{1}{2}\\right)$ 上服从均匀分布，$\\xi_1,\\xi_2,\\cdots,\\xi_9$ 为其样本，试指出 $\\overline{\\xi}-\\frac{1}{2}$ 与 $\\overline{\\xi}+\\theta$ 中哪个是统计量。",
+    "hints": [
+      "统计量是样本的不含任何未知参数的函数。",
+      "判断两式中是否出现未知参数 $\\theta$。"
+    ],
+    "steps": [
+      {
+        "text": "统计量只依赖于样本，其表达式中不能含有未知参数",
+        "points": 10
+      },
+      {
+        "text": "$\\overline{\\xi}-\\frac{1}{2}$ 只含样本值，是统计量；$\\overline{\\xi}+\\theta$ 含未知参数 $\\theta$，不是统计量",
+        "points": 10
+      }
+    ],
+    "answer": "解：$\\overline{\\xi}-\\frac{1}{2}$ 是统计量，$\\overline{\\xi}+\\theta$ 不是统计量。因为统计量是仅由样本构成、不含未知参数的函数，而 $\\theta$ 未知。"
+  },
+  {
+    "num": "3",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设总体 $\\xi$ 服从正态分布 $N(0,\\sigma)$，$\\xi_1,\\xi_2,\\xi_3,\\xi_4$ 为其样本，试问 $\\eta=\\frac{(\\xi_1-\\xi_2)^2}{(\\xi_3+\\xi_4)^2}$ 服从什么分布。",
+    "hints": [
+      "分别考察分子中的 $\\xi_1-\\xi_2$ 与分母中的 $\\xi_3+\\xi_4$ 的分布及独立性。",
+      "把两个线性组合标准化，凑成两个独立标准正态变量平方之比。"
+    ],
+    "steps": [
+      {
+        "text": "$\\xi_1-\\xi_2\\sim N(0,2\\sigma^2)$，$\\xi_3+\\xi_4\\sim N(0,2\\sigma^2)$，且两者相互独立",
+        "points": 6
+      },
+      {
+        "text": "令 $U=\\frac{\\xi_1-\\xi_2}{\\sqrt{2}\\sigma}$，$V=\\frac{\\xi_3+\\xi_4}{\\sqrt{2}\\sigma}$，则 $U,V$ 相互独立且同服从 $N(0,1)$",
+        "points": 8
+      },
+      {
+        "text": "$\\eta=\\frac{U^2/1}{V^2/1}$，由 $F$ 分布的定义得 $\\eta\\sim F(1,1)$",
+        "points": 6
+      }
+    ],
+    "answer": "解：$\\xi_1-\\xi_2\\sim N(0,2\\sigma^2)$，$\\xi_3+\\xi_4\\sim N(0,2\\sigma^2)$，且二者相互独立。令\n$$U=\\frac{\\xi_1-\\xi_2}{\\sqrt{2}\\sigma},\\qquad V=\\frac{\\xi_3+\\xi_4}{\\sqrt{2}\\sigma},$$\n则 $U,V$ 相互独立且均服从 $N(0,1)$，于是\n$$\\eta=\\frac{(\\xi_1-\\xi_2)^2/(2\\sigma^2)}{(\\xi_3+\\xi_4)^2/(2\\sigma^2)}=\\frac{U^2/1}{V^2/1}\\sim F(1,1).$$\n即 $\\eta$ 服从自由度为 $(1,1)$ 的 $F$ 分布。"
+  },
+  {
+    "num": "4",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设总体 $\\xi$ 服从正态分布 $N(1,2)$，$\\xi_1,\\xi_2,\\xi_3,\\xi_4$ 为其样本，记 $\\eta=k\\left[\\sum_{i=1}^{4}\\xi_i-4\\right]^2$，试问 $k$ 取何值时 $\\eta$ 服从 $\\chi_m^2$ 分布？自由度 $m$ 为何值？",
+    "hints": [
+      "先求 $\\sum_{i=1}^{4}\\xi_i$ 的分布，再将其标准化。",
+      "标准正态变量的平方服从自由度为 $1$ 的卡方分布。"
+    ],
+    "steps": [
+      {
+        "text": "$\\sum_{i=1}^{4}\\xi_i\\sim N(4,4\\times 2^2)=N(4,16)$，故 $\\frac{1}{4}\\left(\\sum_{i=1}^{4}\\xi_i-4\\right)\\sim N(0,1)$",
+        "points": 8
+      },
+      {
+        "text": "$\\left[\\frac{1}{4}\\left(\\sum_{i=1}^{4}\\xi_i-4\\right)\\right]^2\\sim\\chi^2(1)$",
+        "points": 6
+      },
+      {
+        "text": "与 $\\eta=k\\left[\\sum_{i=1}^{4}\\xi_i-4\\right]^2$ 比较，得 $k=\\frac{1}{16}$，$m=1$",
+        "points": 6
+      }
+    ],
+    "answer": "解：$\\sum_{i=1}^{4}\\xi_i\\sim N(4,16)$，标准化得\n$$U=\\frac{1}{4}\\left(\\sum_{i=1}^{4}\\xi_i-4\\right)\\sim N(0,1),$$\n于是\n$$U^2=\\frac{1}{16}\\left[\\sum_{i=1}^{4}\\xi_i-4\\right]^2\\sim\\chi^2(1).$$\n故 $k=\\frac{1}{16}$，$m=1$。"
+  },
+  {
+    "num": "5",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设总体 $\\xi$ 服从正态分布 $N(3,2)$，$\\xi_1,\\xi_2,\\cdots,\\xi_{16}$ 为其样本，$\\overline{\\xi}$ 及 $S^2$ 分别为样本均值与样本方差，试建立 $t$ 分布的统计量。",
+    "hints": [
+      "写出 $\\overline{\\xi}$ 的分布，并利用正态总体下 $\\overline{\\xi}$ 与 $S^2$ 相互独立的定理。",
+      "按 $t=\\frac{U}{\\sqrt{V/(n-1)}}$ 的形式构造，其中 $U\\sim N(0,1)$，$V\\sim\\chi^2(n-1)$。"
+    ],
+    "steps": [
+      {
+        "text": "$\\overline{\\xi}\\sim N\\left(3,\\frac{2^2}{16}\\right)$，故 $U=\\frac{\\overline{\\xi}-3}{2/\\sqrt{16}}=2(\\overline{\\xi}-3)\\sim N(0,1)$",
+        "points": 7
+      },
+      {
+        "text": "$\\frac{(16-1)S^2}{2^2}=\\frac{15S^2}{4}\\sim\\chi^2(15)$，且与 $\\overline{\\xi}$ 相互独立",
+        "points": 7
+      },
+      {
+        "text": "$T=\\frac{U}{\\sqrt{\\frac{15S^2/4}{15}}}=\\frac{2(\\overline{\\xi}-3)}{S/2}=\\frac{4(\\overline{\\xi}-3)}{S}\\sim t(15)$",
+        "points": 6
+      }
+    ],
+    "answer": "解：$\\overline{\\xi}\\sim N\\left(3,\\frac{2^2}{16}\\right)$，故\n$$\\frac{\\overline{\\xi}-3}{2/\\sqrt{16}}=2(\\overline{\\xi}-3)\\sim N(0,1).$$\n又 $\\frac{(n-1)S^2}{\\sigma^2}=\\frac{15S^2}{4}\\sim\\chi^2(15)$，且与 $\\overline{\\xi}$ 相互独立。由 $t$ 分布的定义，\n$$T=\\frac{2(\\overline{\\xi}-3)}{\\sqrt{\\frac{15S^2/4}{15}}}=\\frac{2(\\overline{\\xi}-3)}{S/2}=\\frac{4(\\overline{\\xi}-3)}{S}\\sim t(15).$$\n即 $\\frac{4(\\overline{\\xi}-3)}{S}$ 为所求 $t$ 统计量（其中 $S^2$ 为无偏样本方差）。"
+  },
+  {
+    "num": "6",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设总体 $\\xi$ 服从正态分布 $N(5,6)$，$n$ 及 $\\overline{\\xi}$ 分别为样本容量及样本均值，试问 $n$ 至少应取多大，才能使 $\\overline{\\xi}$ 位于区间 $(3,7)$ 内的概率不小于 $0.90$？",
+    "hints": [
+      "写出 $\\overline{\\xi}$ 的分布并标准化，把概率化为 $\\Phi$ 的表达式。",
+      "利用 $2\\Phi(x)-1\\geqslant 0.90$ 求分位点，再解出 $n$ 的最小整数值。"
+    ],
+    "steps": [
+      {
+        "text": "$\\overline{\\xi}\\sim N\\left(5,\\frac{6^2}{n}\\right)$，$P\\{3<\\overline{\\xi}<7\\}=P\\left\\{\\frac{|\\overline{\\xi}-5|}{6/\\sqrt{n}}<\\frac{\\sqrt{n}}{3}\\right\\}=2\\Phi\\left(\\frac{\\sqrt{n}}{3}\\right)-1$",
+        "points": 8
+      },
+      {
+        "text": "由 $2\\Phi\\left(\\frac{\\sqrt{n}}{3}\\right)-1\\geqslant 0.90$ 得 $\\Phi\\left(\\frac{\\sqrt{n}}{3}\\right)\\geqslant 0.95$，查表得 $\\frac{\\sqrt{n}}{3}\\geqslant 1.645$",
+        "points": 7
+      },
+      {
+        "text": "$n\\geqslant(3\\times1.645)^2\\approx24.35$，故 $n$ 至少取 $25$",
+        "points": 5
+      }
+    ],
+    "answer": "解：$\\overline{\\xi}\\sim N\\left(5,\\frac{36}{n}\\right)$，故\n$$P\\{3<\\overline{\\xi}<7\\}=P\\left\\{\\left|\\overline{\\xi}-5\\right|<\\frac{2\\sqrt{n}}{6}\\right\\}=2\\Phi\\left(\\frac{\\sqrt{n}}{3}\\right)-1.$$\n要求 $2\\Phi\\left(\\frac{\\sqrt{n}}{3}\\right)-1\\geqslant 0.90$，即 $\\Phi\\left(\\frac{\\sqrt{n}}{3}\\right)\\geqslant 0.95$。查表得 $\\frac{\\sqrt{n}}{3}\\geqslant 1.645$，即 $n\\geqslant 24.35$。故 $n$ 至少取 $25$。"
+  },
+  {
+    "num": "7",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设总体 $\\xi$ 服从参数为 $\\lambda>0$ 的指数分布，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为其样本，$\\overline{\\xi}$ 为样本均值：\n(1) 试求 $\\eta=2n\\lambda\\overline{\\xi}$ 的分布；\n(2) 若 $n=1$，试问 $P\\{\\eta>6\\}$ 是何值（查表）？",
+    "hints": [
+      "说明 $2\\lambda\\xi_i$ 服从自由度为 $2$ 的卡方分布（即参数为 $\\frac{1}{2}$ 的指数分布）。",
+      "利用卡方分布的可加性；第 (2) 问可直接用指数分布的尾概率或查 $\\chi^2$ 分布表。"
+    ],
+    "steps": [
+      {
+        "text": "$\\xi$ 的密度为 $f(x)=\\lambda e^{-\\lambda x}\\ (x>0)$，$2\\lambda\\xi_i$ 的密度为 $\\frac{1}{2}e^{-y/2}\\ (y>0)$，即 $2\\lambda\\xi_i\\sim\\chi^2(2)$",
+        "points": 8
+      },
+      {
+        "text": "由卡方分布的可加性，$\\eta=2n\\lambda\\overline{\\xi}=\\sum_{i=1}^{n}2\\lambda\\xi_i\\sim\\chi^2(2n)$",
+        "points": 7
+      },
+      {
+        "text": "$n=1$ 时 $\\eta\\sim\\chi^2(2)$，$P\\{\\eta>6\\}=e^{-6/2}=e^{-3}\\approx0.0498$",
+        "points": 5
+      }
+    ],
+    "answer": "解：(1) $\\xi$ 的密度为 $f(x)=\\lambda e^{-\\lambda x}\\ (x>0)$。令 $Y_i=2\\lambda\\xi_i$，则 $Y_i$ 的密度为 $\\frac{1}{2}e^{-y/2}\\ (y>0)$，即 $Y_i\\sim\\chi^2(2)$，且各 $Y_i$ 相互独立。由卡方分布的可加性，\n$$\\eta=2n\\lambda\\overline{\\xi}=\\sum_{i=1}^{n}2\\lambda\\xi_i\\sim\\chi^2(2n).$$\n(2) $n=1$ 时 $\\eta\\sim\\chi^2(2)$，即服从参数为 $\\frac{1}{2}$ 的指数分布，故\n$$P\\{\\eta>6\\}=e^{-6/2}=e^{-3}\\approx0.0498.$$"
+  },
+  {
+    "num": "8",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设总体 $\\xi$ 服从正态分布 $N(12,2)$，今抽取容量为 $5$ 的样本 $\\xi_1,\\xi_2,\\cdots,\\xi_5$，试问：\n(1) 样本均值 $\\overline{\\xi}$ 大于 $13$ 的概率是多少？\n(2) 样本极小值小于 $10$ 的概率是多少？\n(3) 样本极大值大于 $15$ 的概率是多少？",
+    "hints": [
+      "$\\overline{\\xi}\\sim N\\left(12,\\frac{2^2}{5}\\right)$，标准化后查标准正态分布表。",
+      "极小值小于 $10$ 的对立事件是五个样本都大于等于 $10$；极大值大于 $15$ 的对立事件是五个样本都不大于 $15$，利用样本独立性。"
+    ],
+    "steps": [
+      {
+        "text": "(1) $\\overline{\\xi}\\sim N\\left(12,\\frac{4}{5}\\right)$，$P\\{\\overline{\\xi}>13\\}=1-\\Phi\\left(\\frac{13-12}{2/\\sqrt{5}}\\right)=1-\\Phi(1.118)\\approx0.1318$",
+        "points": 7
+      },
+      {
+        "text": "(2) $P\\{\\xi_{(1)}<10\\}=1-P\\{\\xi_1\\geqslant10,\\cdots,\\xi_5\\geqslant10\\}=1-\\left[1-\\Phi\\left(\\frac{10-12}{2}\\right)\\right]^5=1-\\Phi(1)^5\\approx0.5784$",
+        "points": 7
+      },
+      {
+        "text": "(3) $P\\{\\xi_{(5)}>15\\}=1-P\\{\\xi_1\\leqslant15,\\cdots,\\xi_5\\leqslant15\\}=1-\\Phi\\left(\\frac{15-12}{2}\\right)^5=1-\\Phi(1.5)^5\\approx0.2923$",
+        "points": 6
+      }
+    ],
+    "answer": "解：(1) $\\overline{\\xi}\\sim N\\left(12,\\frac{2^2}{5}\\right)$，故\n$$P\\{\\overline{\\xi}>13\\}=1-\\Phi\\left(\\frac{13-12}{2/\\sqrt{5}}\\right)=1-\\Phi(1.118)\\approx0.1318.$$\n(2) 样本极小值 $\\xi_{(1)}<10$ 的对立事件为 $\\xi_1,\\cdots,\\xi_5$ 都大于等于 $10$，故\n$$P\\{\\xi_{(1)}<10\\}=1-\\prod_{i=1}^{5}P\\{\\xi_i\\geqslant10\\}=1-\\left[1-\\Phi\\left(\\frac{10-12}{2}\\right)\\right]^5=1-\\Phi(1)^5\\approx0.5784.$$\n(3) 样本极大值 $\\xi_{(5)}>15$ 的对立事件为 $\\xi_1,\\cdots,\\xi_5$ 都小于等于 $15$，故\n$$P\\{\\xi_{(5)}>15\\}=1-\\prod_{i=1}^{5}P\\{\\xi_i\\leqslant15\\}=1-\\Phi\\left(\\frac{15-12}{2}\\right)^5=1-\\Phi(1.5)^5\\approx0.2923.$$"
+  },
+  {
+    "num": "9",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设电子元件的寿命（时数）$\\xi$ 服从以 $\\lambda=0.0015$ 为参数的指数分布，即有密度函数 $f(x)=0.0015e^{-0.0015x},\\ x>0$。今测试 $6$ 个元件，并记录下它们各自失效的时间（单位：h）。试问：\n(1) 至 $800$ 小时时没有一个元件失效的概率是多少？\n(2) 至 $3000$ 小时时所有元件都失效的概率是多少？",
+    "hints": [
+      "单个元件寿命超过 $t$ 的概率为 $e^{-\\lambda t}$，不超过 $t$ 的概率为 $1-e^{-\\lambda t}$。",
+      "各元件寿命相互独立；“没有一个失效”即六个寿命都超过 $800$，“全部失效”即六个寿命都不超过 $3000$。"
+    ],
+    "steps": [
+      {
+        "text": "单个元件 $P\\{\\xi>t\\}=e^{-0.0015t}$，$P\\{\\xi\\leqslant t\\}=1-e^{-0.0015t}$",
+        "points": 6
+      },
+      {
+        "text": "(1) $P\\{\\text{均未失效}\\}=\\prod_{i=1}^{6}P\\{\\xi_i>800\\}=\\left(e^{-0.0015\\times800}\\right)^6=e^{-7.2}\\approx0.000747$",
+        "points": 7
+      },
+      {
+        "text": "(2) $P\\{\\text{全部失效}\\}=\\prod_{i=1}^{6}P\\{\\xi_i\\leqslant3000\\}=\\left(1-e^{-0.0015\\times3000}\\right)^6=\\left(1-e^{-4.5}\\right)^6\\approx0.9352$",
+        "points": 7
+      }
+    ],
+    "answer": "解：设 $6$ 个元件的寿命为 $\\xi_1,\\cdots,\\xi_6$，相互独立且都服从参数 $\\lambda=0.0015$ 的指数分布。\n(1) 至 $800$ 小时没有一个元件失效，即所有 $\\xi_i>800$。由独立性，\n$$P=\\prod_{i=1}^{6}P\\{\\xi_i>800\\}=\\left(e^{-0.0015\\times800}\\right)^6=e^{-7.2}\\approx0.000747.$$\n(2) 至 $3000$ 小时所有元件都失效，即所有 $\\xi_i\\leqslant3000$。由独立性，\n$$P=\\prod_{i=1}^{6}P\\{\\xi_i\\leqslant3000\\}=\\left(1-e^{-0.0015\\times3000}\\right)^6=\\left(1-e^{-4.5}\\right)^6\\approx(0.9889)^6\\approx0.9352.$$"
+  },
+  {
+    "num": "10",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设总体 $\\xi$ 服从正态分布 $N(20,\\sqrt{3})$，今从中抽取容量为 $10$ 及 $15$ 的两个独立样本，试问这两个样本的均值之差的绝对值大于 $0.3$ 的概率是多少？",
+    "hints": [
+      "分别写出两个样本均值的分布，由独立性求其差的分布。",
+      "若 $D\\sim N(0,\\sigma_D^2)$，则 $P\\{|D|>0.3\\}=2\\left[1-\\Phi\\left(\\frac{0.3}{\\sigma_D}\\right)\\right]$。"
+    ],
+    "steps": [
+      {
+        "text": "设两个样本均值为 $\\overline{\\xi}_1,\\overline{\\xi}_2$，则 $\\overline{\\xi}_1\\sim N\\left(20,\\frac{3}{10}\\right)$，$\\overline{\\xi}_2\\sim N\\left(20,\\frac{3}{15}\\right)$，且二者相互独立",
+        "points": 7
+      },
+      {
+        "text": "$\\overline{\\xi}_1-\\overline{\\xi}_2\\sim N\\left(0,\\frac{3}{10}+\\frac{3}{15}\\right)=N(0,0.5)$",
+        "points": 7
+      },
+      {
+        "text": "$P\\{|\\overline{\\xi}_1-\\overline{\\xi}_2|>0.3\\}=2\\left[1-\\Phi\\left(\\frac{0.3}{\\sqrt{0.5}}\\right)\\right]=2[1-\\Phi(0.4243)]\\approx0.6714$",
+        "points": 6
+      }
+    ],
+    "answer": "解：设容量为 $10$ 与 $15$ 的样本均值分别为 $\\overline{\\xi}_1,\\overline{\\xi}_2$，则\n$$\\overline{\\xi}_1\\sim N\\left(20,\\frac{3}{10}\\right),\\qquad \\overline{\\xi}_2\\sim N\\left(20,\\frac{3}{15}\\right),$$\n且相互独立，所以\n$$\\overline{\\xi}_1-\\overline{\\xi}_2\\sim N\\left(0,\\frac{3}{10}+\\frac{3}{15}\\right)=N(0,0.5).$$\n于是\n$$P\\{|\\overline{\\xi}_1-\\overline{\\xi}_2|>0.3\\}=2\\left[1-\\Phi\\left(\\frac{0.3}{\\sqrt{0.5}}\\right)\\right]=2[1-\\Phi(0.4243)]\\approx2(1-0.6643)=0.6714.$$"
+  },
+  {
+    "num": "11",
+    "sec": "",
+    "difficulty": 3,
+    "question": "设总体 $\\xi$ 服从正态分布 $N(a,\\sigma)$，$\\xi_1,\\xi_2$ 为其样本，试求样本极差、极大值与极小值的分布。",
+    "hints": [
+      "记 $\\Phi,\\varphi$ 为标准正态分布函数与密度。极差 $R=|\\xi_1-\\xi_2|$，先求 $\\xi_1-\\xi_2$ 的分布。",
+      "极大值 $M$ 满足 $P\\{M\\leqslant m\\}=[F(m)]^2$，极小值 $L$ 满足 $P\\{L>l\\}=[1-F(l)]^2$，再求导得密度。"
+    ],
+    "steps": [
+      {
+        "text": "记总体分布函数 $F(x)=\\Phi\\left(\\frac{x-a}{\\sigma}\\right)$，密度 $f(x)=\\frac{1}{\\sigma}\\varphi\\left(\\frac{x-a}{\\sigma}\\right)$",
+        "points": 4
+      },
+      {
+        "text": "极大值 $M$：$F_M(m)=\\left[\\Phi\\left(\\frac{m-a}{\\sigma}\\right)\\right]^2$，$f_M(m)=\\frac{2}{\\sigma}\\varphi\\left(\\frac{m-a}{\\sigma}\\right)\\Phi\\left(\\frac{m-a}{\\sigma}\\right)$；极小值 $L$：$F_L(l)=1-\\left[1-\\Phi\\left(\\frac{l-a}{\\sigma}\\right)\\right]^2$，$f_L(l)=\\frac{2}{\\sigma}\\varphi\\left(\\frac{l-a}{\\sigma}\\right)\\left[1-\\Phi\\left(\\frac{l-a}{\\sigma}\\right)\\right]$",
+        "points": 8
+      },
+      {
+        "text": "极差 $R=|\\xi_1-\\xi_2|$：$\\xi_1-\\xi_2\\sim N(0,2\\sigma^2)$，$F_R(r)=2\\Phi\\left(\\frac{r}{\\sqrt{2}\\sigma}\\right)-1\\ (r>0)$，$f_R(r)=\\frac{1}{\\sigma\\sqrt{\\pi}}e^{-\\frac{r^2}{4\\sigma^2}}\\ (r>0)$",
+        "points": 8
+      }
+    ],
+    "answer": "解：记 $\\varphi(x)=\\frac{1}{\\sqrt{2\\pi}}e^{-x^2/2}$，$\\Phi(x)=\\int_{-\\infty}^{x}\\varphi(t)\\,\\mathrm{d}t$，总体分布函数 $F(x)=\\Phi\\left(\\frac{x-a}{\\sigma}\\right)$，密度 $f(x)=\\frac{1}{\\sigma}\\varphi\\left(\\frac{x-a}{\\sigma}\\right)$。\n\n(1) 样本极差 $R=\\xi_{(2)}-\\xi_{(1)}=|\\xi_1-\\xi_2|$。因 $\\xi_1-\\xi_2\\sim N(0,2\\sigma^2)$，故对 $r>0$，\n$$F_R(r)=P\\{-r<\\xi_1-\\xi_2<r\\}=2\\Phi\\left(\\frac{r}{\\sqrt{2}\\sigma}\\right)-1,$$\n求导得密度\n$$f_R(r)=\\begin{cases}\\dfrac{1}{\\sigma\\sqrt{\\pi}}e^{-\\frac{r^2}{4\\sigma^2}},&r>0,\\\\ 0,&r\\leqslant 0.\\end{cases}$$\n\n(2) 样本极大值 $M=\\max(\\xi_1,\\xi_2)$。$F_M(m)=\\prod_{i=1}^{2}P\\{\\xi_i\\leqslant m\\}=\\left[\\Phi\\left(\\frac{m-a}{\\sigma}\\right)\\right]^2$，$m\\in\\mathbb{R}$，密度为\n$$f_M(m)=\\frac{2}{\\sigma}\\varphi\\left(\\frac{m-a}{\\sigma}\\right)\\Phi\\left(\\frac{m-a}{\\sigma}\\right),\\quad m\\in\\mathbb{R}.$$\n\n(3) 样本极小值 $L=\\min(\\xi_1,\\xi_2)$。$F_L(l)=1-\\prod_{i=1}^{2}P\\{\\xi_i>l\\}=1-\\left[1-\\Phi\\left(\\frac{l-a}{\\sigma}\\right)\\right]^2$，$l\\in\\mathbb{R}$，密度为\n$$f_L(l)=\\frac{2}{\\sigma}\\varphi\\left(\\frac{l-a}{\\sigma}\\right)\\left[1-\\Phi\\left(\\frac{l-a}{\\sigma}\\right)\\right],\\quad l\\in\\mathbb{R}.$$"
+  },
+  {
+    "num": "12",
+    "sec": "",
+    "difficulty": 3,
+    "question": "设总体 $\\xi$ 服从参数为 $\\lambda$ 的指数分布，$\\xi_1,\\xi_2$ 为其样本，试求样本的极大值、极小值与极差的分布。",
+    "hints": [
+      "总体密度 $f(x)=\\lambda e^{-\\lambda x}$，分布函数 $F(x)=1-e^{-\\lambda x}\\ (x>0)$。",
+      "极大值用 $P\\{V\\leqslant v\\}=[F(v)]^2$；极小值用 $P\\{U>u\\}=[1-F(u)]^2$；极差 $R=|X-Y|$，可由 $P\\{|X-Y|>r\\}$ 求分布。"
+    ],
+    "steps": [
+      {
+        "text": "极大值 $V$：$F_V(v)=(1-e^{-\\lambda v})^2\\ (v>0)$，$f_V(v)=2\\lambda e^{-\\lambda v}(1-e^{-\\lambda v})\\ (v>0)$",
+        "points": 6
+      },
+      {
+        "text": "极小值 $U$：$P\\{U>u\\}=[1-F(u)]^2=e^{-2\\lambda u}\\ (u>0)$，即 $U\\sim\\mathrm{Exp}(2\\lambda)$，$f_U(u)=2\\lambda e^{-2\\lambda u}\\ (u>0)$",
+        "points": 7
+      },
+      {
+        "text": "极差 $R=|X-Y|$：$P\\{R>r\\}=2P\\{Y>X+r\\}=2\\int_{0}^{\\infty}\\lambda e^{-\\lambda x}e^{-\\lambda(x+r)}\\,\\mathrm{d}x=e^{-\\lambda r}$，故 $F_R(r)=1-e^{-\\lambda r}$，$f_R(r)=\\lambda e^{-\\lambda r}\\ (r>0)$，即 $R\\sim\\mathrm{Exp}(\\lambda)$",
+        "points": 7
+      }
+    ],
+    "answer": "解：设 $X=\\xi_1,Y=\\xi_2$，其密度 $f(x)=\\lambda e^{-\\lambda x}$，分布函数 $F(x)=1-e^{-\\lambda x}\\ (x>0)$，且 $X,Y$ 相互独立。\n\n(1) 极大值 $V=\\max(X,Y)$：当 $v>0$ 时 $F_V(v)=P\\{X\\leqslant v,Y\\leqslant v\\}=(1-e^{-\\lambda v})^2$，故\n$$f_V(v)=F_V'(v)=2\\lambda e^{-\\lambda v}(1-e^{-\\lambda v})=\\begin{cases}2\\lambda(e^{-\\lambda v}-e^{-2\\lambda v}),&v>0,\\\\ 0,&v\\leqslant 0.\\end{cases}$$\n\n(2) 极小值 $U=\\min(X,Y)$：当 $u>0$ 时 $P\\{U>u\\}=P\\{X>u\\}P\\{Y>u\\}=e^{-2\\lambda u}$，故\n$$F_U(u)=\\begin{cases}1-e^{-2\\lambda u},&u>0,\\\\ 0,&u\\leqslant 0,\\end{cases}\\qquad\nf_U(u)=\\begin{cases}2\\lambda e^{-2\\lambda u},&u>0,\\\\ 0,&u\\leqslant 0,\\end{cases}$$\n即 $U\\sim\\mathrm{Exp}(2\\lambda)$。\n\n(3) 极差 $R=V-U=|X-Y|$：对 $r>0$，\n$$P\\{R>r\\}=2P\\{Y>X+r\\}=2\\int_{0}^{\\infty}\\lambda e^{-\\lambda x}\\cdot e^{-\\lambda(x+r)}\\,\\mathrm{d}x=e^{-\\lambda r},$$\n故\n$$F_R(r)=\\begin{cases}1-e^{-\\lambda r},&r>0,\\\\ 0,&r\\leqslant 0,\\end{cases}\\qquad\nf_R(r)=\\begin{cases}\\lambda e^{-\\lambda r},&r>0,\\\\ 0,&r\\leqslant 0,\\end{cases}$$\n即 $R\\sim\\mathrm{Exp}(\\lambda)$。"
+  },
+  {
+    "num": "13",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设 $\\xi_1,\\xi_2,\\cdots,\\xi_n$ 是 $n$ 个相互独立且都服从正态分布 $N(0,1)$ 的随机变量，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 到 $\\eta_1,\\eta_2,\\cdots,\\eta_n$ 的变换为正交变换。试证 $\\eta_1,\\eta_2,\\cdots,\\eta_n$ 是 $n$ 个相互独立的且都服从 $N(0,1)$ 的随机变量。",
+    "hints": [
+      "写出 $\\xi=(\\xi_1,\\cdots,\\xi_n)^{\\mathrm T}$ 的联合密度，设 $\\eta=A\\xi$，其中 $A$ 为正交矩阵。",
+      "正交变换的雅可比行列式绝对值为 $1$，且 $\\xi^{\\mathrm T}\\xi=\\eta^{\\mathrm T}\\eta$，代入后观察联合密度是否分解为 $n$ 个标准正态密度之积。"
+    ],
+    "steps": [
+      {
+        "text": "设 $\\eta=A\\xi$，$A=(a_{ij})$ 为正交矩阵，则 $A^{\\mathrm T}A=AA^{\\mathrm T}=I$，$|\\det A|=1$，且 $\\xi=A^{\\mathrm T}\\eta$",
+        "points": 6
+      },
+      {
+        "text": "$\\xi$ 的联合密度为 $f_\\xi(x)=(2\\pi)^{-n/2}e^{-\\frac{1}{2}x^{\\mathrm T}x}$，由 $\\xi=A^{\\mathrm T}\\eta$ 及雅可比行列式绝对值为 $1$ 得 $f_\\eta(y)=(2\\pi)^{-n/2}e^{-\\frac{1}{2}y^{\\mathrm T}AA^{\\mathrm T}y}$",
+        "points": 6
+      },
+      {
+        "text": "$f_\\eta(y)=(2\\pi)^{-n/2}e^{-\\frac{1}{2}\\sum_{i=1}^{n}y_i^2}=\\prod_{i=1}^{n}\\frac{1}{\\sqrt{2\\pi}}e^{-y_i^2/2}$，故 $\\eta_1,\\cdots,\\eta_n$ 相互独立且都服从 $N(0,1)$",
+        "points": 8
+      }
+    ],
+    "answer": "证明：记 $\\xi=(\\xi_1,\\cdots,\\xi_n)^{\\mathrm T}$，$\\eta=(\\eta_1,\\cdots,\\eta_n)^{\\mathrm T}$，设 $\\eta=A\\xi$，其中 $A=(a_{ij})$ 为正交矩阵，即 $A^{\\mathrm T}A=AA^{\\mathrm T}=I$，从而 $|\\det A|=1$，且 $\\xi=A^{\\mathrm T}\\eta$。\n\n由于 $\\xi_1,\\cdots,\\xi_n$ 相互独立且都服从 $N(0,1)$，$\\xi$ 的联合密度为\n$$f_\\xi(x)=(2\\pi)^{-n/2}e^{-\\frac{1}{2}x^{\\mathrm T}x}=(2\\pi)^{-n/2}e^{-\\frac{1}{2}\\sum_{i=1}^{n}x_i^2}.$$\n作变换 $\\eta=A\\xi$，其逆变换为 $\\xi=A^{\\mathrm T}\\eta$，雅可比行列式绝对值为 $|\\det A^{\\mathrm T}|=1$。于是 $\\eta$ 的联合密度为\n$$f_\\eta(y)=f_\\xi(A^{\\mathrm T}y)\\cdot 1=(2\\pi)^{-n/2}e^{-\\frac{1}{2}(A^{\\mathrm T}y)^{\\mathrm T}(A^{\\mathrm T}y)}\n=(2\\pi)^{-n/2}e^{-\\frac{1}{2}y^{\\mathrm T}AA^{\\mathrm T}y}\n=(2\\pi)^{-n/2}e^{-\\frac{1}{2}\\sum_{i=1}^{n}y_i^2}.$$\n这等于 $\\prod_{i=1}^{n}\\frac{1}{\\sqrt{2\\pi}}e^{-y_i^2/2}$，即 $n$ 个标准正态密度之积。故 $\\eta_1,\\eta_2,\\cdots,\\eta_n$ 相互独立且都服从 $N(0,1)$。"
+  },
+  {
+    "num": "14",
+    "sec": "",
+    "difficulty": 3,
+    "question": "设总体 $\\xi$ 服从正态分布 $N(a,\\sigma)$，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为其样本，$\\overline{\\xi}$ 及 $S_n^2$ 分别为样本均值及样本方差。又设 $\\xi_{n+1}$ 服从正态分布 $N(a,\\sigma)$，且与 $\\xi_1,\\xi_2,\\cdots,\\xi_n$ 相互独立。试求统计量\n$$\\eta=\\frac{\\xi_{n+1}-\\overline{\\xi}}{S_n}\\sqrt{\\frac{n-1}{n+1}}$$\n的抽样分布。",
+    "hints": [
+      "先求 $\\xi_{n+1}-\\overline{\\xi}$ 的分布，并将其标准化得到 $U\\sim N(0,1)$。",
+      "利用正态总体下样本均值与样本方差的独立性，说明 $U$ 与 $\\frac{nS_n^2}{\\sigma^2}\\sim\\chi^2(n-1)$ 独立，再按 $t$ 分布定义凑形。"
+    ],
+    "steps": [
+      {
+        "text": "$\\xi_{n+1}-\\overline{\\xi}\\sim N\\left(0,\\sigma^2+\\frac{\\sigma^2}{n}\\right)$，故 $U=\\frac{\\xi_{n+1}-\\overline{\\xi}}{\\sigma\\sqrt{\\frac{n+1}{n}}}\\sim N(0,1)$",
+        "points": 7
+      },
+      {
+        "text": "$S_n^2=\\frac{1}{n}\\sum_{i=1}^{n}(\\xi_i-\\overline{\\xi})^2$，$V=\\frac{nS_n^2}{\\sigma^2}\\sim\\chi^2(n-1)$，且 $U$ 与 $V$ 相互独立",
+        "points": 7
+      },
+      {
+        "text": "$\\eta=\\frac{U}{\\sqrt{V/(n-1)}}$，故 $\\eta\\sim t(n-1)$",
+        "points": 6
+      }
+    ],
+    "answer": "解：由 $\\xi_{n+1}$ 与样本相互独立，且 $\\overline{\\xi}\\sim N\\left(a,\\frac{\\sigma^2}{n}\\right)$，得\n$$\\xi_{n+1}-\\overline{\\xi}\\sim N\\left(0,\\sigma^2+\\frac{\\sigma^2}{n}\\right)=N\\left(0,\\frac{n+1}{n}\\sigma^2\\right),$$\n故\n$$U=\\frac{\\xi_{n+1}-\\overline{\\xi}}{\\sigma\\sqrt{\\frac{n+1}{n}}}\\sim N(0,1).$$\n又 $S_n^2=\\frac{1}{n}\\sum_{i=1}^{n}(\\xi_i-\\overline{\\xi})^2$，由正态总体样本均值与样本方差的独立性知，$\\overline{\\xi}$ 与 $\\sum_{i=1}^{n}(\\xi_i-\\overline{\\xi})^2$ 独立，从而 $U$ 与 $\\xi_{n+1}$、$\\overline{\\xi}$、$\\sum_{i=1}^{n}(\\xi_i-\\overline{\\xi})^2$ 的函数\n$$V=\\frac{nS_n^2}{\\sigma^2}=\\frac{1}{\\sigma^2}\\sum_{i=1}^{n}(\\xi_i-\\overline{\\xi})^2\\sim\\chi^2(n-1)$$\n相互独立。于是\n$$\\eta=\\frac{\\xi_{n+1}-\\overline{\\xi}}{S_n}\\sqrt{\\frac{n-1}{n+1}}\n=\\frac{\\frac{\\xi_{n+1}-\\overline{\\xi}}{\\sigma\\sqrt{\\frac{n+1}{n}}}}{\\sqrt{\\frac{nS_n^2}{\\sigma^2(n-1)}}}\n=\\frac{U}{\\sqrt{V/(n-1)}}\\sim t(n-1).$$\n故 $\\eta$ 服从自由度为 $n-1$ 的 $t$ 分布。"
+  },
+  {
+    "num": "15",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设 $\\xi_1,\\xi_2,\\cdots,\\xi_n$ 相互独立且分别服从正态分布 $N(a_i,\\sigma_i)$，试证 $\\eta=\\sum_{i=1}^{n}c_i\\xi_i$ 服从正态分布 $N\\left(\\sum_{i=1}^{n}c_i a_i,\\sqrt{\\sum_{i=1}^{n}c_i^2\\sigma_i^2}\\right)$。",
+    "hints": [
+      "利用相互独立随机变量之和的特征函数等于各特征函数之积。",
+      "写出正态分布的特征函数，比较 $\\eta$ 的特征函数与正态分布特征函数的形式。"
+    ],
+    "steps": [
+      {
+        "text": "$\\xi_i\\sim N(a_i,\\sigma_i)$ 的特征函数为 $\\varphi_{\\xi_i}(t)=\\exp\\left(\\mathrm{i}a_i t-\\frac{1}{2}\\sigma_i^2t^2\\right)$",
+        "points": 6
+      },
+      {
+        "text": "由独立性，$\\varphi_\\eta(t)=\\prod_{i=1}^{n}\\varphi_{\\xi_i}(c_i t)=\\prod_{i=1}^{n}\\exp\\left(\\mathrm{i}c_i a_i t-\\frac{1}{2}c_i^2\\sigma_i^2t^2\\right)=\\exp\\left(\\mathrm{i}t\\sum_{i=1}^{n}c_i a_i-\\frac{1}{2}t^2\\sum_{i=1}^{n}c_i^2\\sigma_i^2\\right)$",
+        "points": 10
+      },
+      {
+        "text": "上式正是 $N\\left(\\sum_{i=1}^{n}c_i a_i,\\sqrt{\\sum_{i=1}^{n}c_i^2\\sigma_i^2}\\right)$ 的特征函数，由特征函数的唯一性定理得证",
+        "points": 4
+      }
+    ],
+    "answer": "证明：$\\xi_i\\sim N(a_i,\\sigma_i)$ 的特征函数为\n$$\\varphi_{\\xi_i}(t)=\\exp\\left(\\mathrm{i}a_i t-\\frac{1}{2}\\sigma_i^2t^2\\right).$$\n由 $\\xi_1,\\cdots,\\xi_n$ 相互独立，$\\eta=\\sum_{i=1}^{n}c_i\\xi_i$ 的特征函数为\n$$\\varphi_\\eta(t)=\\prod_{i=1}^{n}\\varphi_{\\xi_i}(c_i t)\n=\\prod_{i=1}^{n}\\exp\\left(\\mathrm{i}c_i a_i t-\\frac{1}{2}c_i^2\\sigma_i^2t^2\\right)\n=\\exp\\left(\\mathrm{i}t\\sum_{i=1}^{n}c_i a_i-\\frac{1}{2}t^2\\sum_{i=1}^{n}c_i^2\\sigma_i^2\\right).$$\n这正是正态分布 $N\\left(\\sum_{i=1}^{n}c_i a_i,\\sqrt{\\sum_{i=1}^{n}c_i^2\\sigma_i^2}\\right)$ 的特征函数。由特征函数的唯一性定理，\n$$\\eta\\sim N\\left(\\sum_{i=1}^{n}c_i a_i,\\sqrt{\\sum_{i=1}^{n}c_i^2\\sigma_i^2}\\right).$$"
+  },
+  {
+    "num": "16",
+    "sec": "",
+    "difficulty": 3,
+    "question": "设总体 $\\xi$ 在 $\\left(\\theta-\\frac{1}{2},\\theta+\\frac{1}{2}\\right)$ 上服从均匀分布，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为其样本，$\\xi_1^*,\\xi_2^*,\\cdots,\\xi_n^*$ 为顺序统计量。试求 $\\xi_1^*,\\xi_n^*$ 及 $(\\xi_1^*,\\xi_n^*)$ 的分布。",
+    "hints": [
+      "总体的密度为 $f(x)=1$，分布函数在 $\\left(\\theta-\\frac{1}{2},\\theta+\\frac{1}{2}\\right)$ 上为 $F(x)=x-\\theta+\\frac{1}{2}$。",
+      "$\\xi_1^*=\\min\\xi_i$ 用 $P\\{\\xi_1^*>x\\}=[1-F(x)]^n$；$\\xi_n^*=\\max\\xi_i$ 用 $P\\{\\xi_n^*\\leqslant y\\}=[F(y)]^n$；联合密度用 $n(n-1)[F(y)-F(x)]^{n-2}f(x)f(y)$。"
+    ],
+    "steps": [
+      {
+        "text": "总体密度 $f(x)=1$，分布函数 $F(x)=x-\\theta+\\frac{1}{2}$，$\\theta-\\frac{1}{2}<x<\\theta+\\frac{1}{2}$",
+        "points": 4
+      },
+      {
+        "text": "$\\xi_1^*$ 的分布函数 $F_1(x)=1-\\left(\\theta+\\frac{1}{2}-x\\right)^n$，密度 $f_1(x)=n\\left(\\theta+\\frac{1}{2}-x\\right)^{n-1}$，$\\theta-\\frac{1}{2}<x<\\theta+\\frac{1}{2}$",
+        "points": 6
+      },
+      {
+        "text": "$\\xi_n^*$ 的分布函数 $F_n(x)=\\left(x-\\theta+\\frac{1}{2}\\right)^n$，密度 $f_n(x)=n\\left(x-\\theta+\\frac{1}{2}\\right)^{n-1}$，$\\theta-\\frac{1}{2}<x<\\theta+\\frac{1}{2}$",
+        "points": 5
+      },
+      {
+        "text": "$(\\xi_1^*,\\xi_n^*)$ 的联合密度 $g(x,y)=n(n-1)(y-x)^{n-2}$，$\\theta-\\frac{1}{2}<x<y<\\theta+\\frac{1}{2}$（$n\\geqslant 2$，其余为 $0$）",
+        "points": 5
+      }
+    ],
+    "answer": "解：总体 $\\xi$ 的密度与分布函数分别为\n$$f(x)=\\begin{cases}1,&\\theta-\\frac{1}{2}<x<\\theta+\\frac{1}{2},\\\\ 0,&\\text{其他},\\end{cases}\\qquad\nF(x)=\\begin{cases}0,&x\\leqslant\\theta-\\frac{1}{2},\\\\ x-\\theta+\\frac{1}{2},&\\theta-\\frac{1}{2}<x<\\theta+\\frac{1}{2},\\\\ 1,&x\\geqslant\\theta+\\frac{1}{2}.\\end{cases}$$\n\n(1) 极小值 $\\xi_1^*=\\min_{1\\leqslant i\\leqslant n}\\xi_i$：$P\\{\\xi_1^*>x\\}=[1-F(x)]^n$，故\n$$F_{\\xi_1^*}(x)=1-[1-F(x)]^n=\\begin{cases}0,&x\\leqslant\\theta-\\frac{1}{2},\\\\ 1-\\left(\\theta+\\frac{1}{2}-x\\right)^n,&\\theta-\\frac{1}{2}<x<\\theta+\\frac{1}{2},\\\\ 1,&x\\geqslant\\theta+\\frac{1}{2},\\end{cases}$$\n密度为\n$$f_{\\xi_1^*}(x)=\\begin{cases}n\\left(\\theta+\\frac{1}{2}-x\\right)^{n-1},&\\theta-\\frac{1}{2}<x<\\theta+\\frac{1}{2},\\\\ 0,&\\text{其他}.\\end{cases}$$\n\n(2) 极大值 $\\xi_n^*=\\max_{1\\leqslant i\\leqslant n}\\xi_i$：$P\\{\\xi_n^*\\leqslant x\\}=[F(x)]^n$，故\n$$F_{\\xi_n^*}(x)=\\begin{cases}0,&x\\leqslant\\theta-\\frac{1}{2},\\\\ \\left(x-\\theta+\\frac{1}{2}\\right)^n,&\\theta-\\frac{1}{2}<x<\\theta+\\frac{1}{2},\\\\ 1,&x\\geqslant\\theta+\\frac{1}{2},\\end{cases}$$\n密度为\n$$f_{\\xi_n^*}(x)=\\begin{cases}n\\left(x-\\theta+\\frac{1}{2}\\right)^{n-1},&\\theta-\\frac{1}{2}<x<\\theta+\\frac{1}{2},\\\\ 0,&\\text{其他}.\\end{cases}$$\n\n(3) $(\\xi_1^*,\\xi_n^*)$ 的联合密度（$n\\geqslant 2$）为\n$$g(x,y)=n(n-1)[F(y)-F(x)]^{n-2}f(x)f(y)=n(n-1)(y-x)^{n-2},$$\n其中 $\\theta-\\frac{1}{2}<x<y<\\theta+\\frac{1}{2}$，其余处 $g(x,y)=0$。其联合分布函数在 $\\theta-\\frac{1}{2}\\leqslant x<y\\leqslant\\theta+\\frac{1}{2}$ 时为\n$$G(x,y)=[F(y)]^n-[F(y)-F(x)]^n=\\left(y-\\theta+\\frac{1}{2}\\right)^n-(y-x)^n.$$"
+  }
+]

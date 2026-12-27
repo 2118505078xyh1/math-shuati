@@ -1,0 +1,499 @@
+[
+ {
+  "num": "1",
+  "sec": "习题3.1",
+  "difficulty": 1,
+  "question": "求方程 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=x+y^2$ 通过点 $(0,0)$ 的第三次近似解。",
+  "hints": [
+   "用 Picard 逐步逼近，取 $\\varphi_0(x)=0$。",
+   "依次计算 $\\varphi_{n+1}(x)=\\int_0^x[s+\\varphi_n(s)^2]\\,\\mathrm{d}s$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\varphi_0(x)=0$，由 Picard 迭代 $\\varphi_{n+1}(x)=\\int_0^x[s+\\varphi_n(s)^2]\\,\\mathrm{d}s$。",
+    "points": 6
+   },
+   {
+    "text": "$\\varphi_1(x)=\\frac{x^2}{2}$，$\\varphi_2(x)=\\frac{x^2}{2}+\\frac{x^5}{20}$。",
+    "points": 7
+   },
+   {
+    "text": "代入 $\\varphi_2$ 再积分得 $\\varphi_3(x)=\\frac{x^2}{2}+\\frac{x^5}{20}+\\frac{x^8}{160}+\\frac{x^{11}}{4400}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：取 $\\varphi_0(x)=0$。$\\varphi_1(x)=\\int_0^x s\\,\\mathrm{d}s=\\frac{x^2}{2}$；$\\varphi_2(x)=\\int_0^x\\left[s+\\left(\\frac{s^2}{2}\\right)^2\\right]\\mathrm{d}s=\\frac{x^2}{2}+\\frac{x^5}{20}$；$\\varphi_3(x)=\\int_0^x\\left[s+\\left(\\frac{s^2}{2}+\\frac{s^5}{20}\\right)^2\\right]\\mathrm{d}s=\\frac{x^2}{2}+\\frac{x^5}{20}+\\frac{x^8}{160}+\\frac{x^{11}}{4400}$。"
+ },
+ {
+  "num": "2",
+  "sec": "习题3.1",
+  "difficulty": 1,
+  "question": "求方程 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=x-y^2$ 通过点 $(1,0)$ 的第二次近似解。",
+  "hints": [
+   "用 Picard 迭代，初值点改为 $x_0=1$，取 $\\varphi_0(x)=0$。",
+   "迭代公式为 $\\varphi_{n+1}(x)=\\int_1^x[s-\\varphi_n(s)^2]\\,\\mathrm{d}s$。"
+  ],
+  "steps": [
+   {
+    "text": "由初值 $(1,0)$，Picard 迭代为 $\\varphi_{n+1}(x)=\\int_1^x[s-\\varphi_n(s)^2]\\,\\mathrm{d}s$，$\\varphi_0=0$。",
+    "points": 6
+   },
+   {
+    "text": "$\\varphi_1(x)=\\int_1^x s\\,\\mathrm{d}s=\\frac{x^2-1}{2}$。",
+    "points": 7
+   },
+   {
+    "text": "$\\varphi_2(x)=\\int_1^x\\left[s-\\left(\\frac{s^2-1}{2}\\right)^2\\right]\\mathrm{d}s$，积分并代入上下限。",
+    "points": 7
+   }
+  ],
+  "answer": "解：$\\varphi_0(x)=0$，$\\varphi_1(x)=\\frac{x^2-1}{2}$。于是 $\\varphi_2(x)=\\int_1^x\\left[s-\\frac{(s^2-1)^2}{4}\\right]\\mathrm{d}s=\\frac{x^2}{2}-\\frac{x^5}{20}+\\frac{x^3}{6}-\\frac{x}{4}-\\frac{11}{30}$。"
+ },
+ {
+  "num": "3",
+  "sec": "习题3.1",
+  "difficulty": 2,
+  "question": "求初值问题 $$\\begin{cases}\\frac{\\mathrm{d}y}{\\mathrm{d}x}=x^2-y^2,\\quad R:\\ |x+1|\\leqslant 1,\\ |y|\\leqslant 1,\\\\ y(-1)=0\\end{cases}$$ 的解的存在区间，并求第二次近似解，给出在解的存在区间上的误差估计。",
+  "hints": [
+   "先求 $M=\\max_R|f(x,y)|$ 及关于 $y$ 的 Lipschitz 常数 $L$，再用存在定理确定 $h$。",
+   "第二次近似解由 $\\varphi_0=0$ 作两次 Picard 积分得到。"
+  ],
+  "steps": [
+   {
+    "text": "在 $R$ 上 $|x^2-y^2|\\leqslant 4$，故 $M=4$；$|f_y|=|2y|\\leqslant 2$，取 $L=2$，$h=\\min\\{1,1/4\\}=1/4$，存在区间为 $[-5/4,-3/4]$。",
+    "points": 6
+   },
+   {
+    "text": "$\\varphi_1(x)=\\int_{-1}^x s^2\\,\\mathrm{d}s=\\frac{x^3+1}{3}$，$\\varphi_2(x)=\\int_{-1}^x[s^2-\\varphi_1(s)^2]\\,\\mathrm{d}s$。",
+    "points": 8
+   },
+   {
+    "text": "积分得 $\\varphi_2$，并用 Picard 误差估计 $|\\varphi-\\varphi_2|\\leqslant \\frac{M L^2 h^3}{3!}e^{Lh}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：在 $R$ 上 $|x^2-y^2|\\leqslant 4$，故 $M=4$；$|f_y|=|2y|\\leqslant 2$，取 $L=2$。由存在唯一性定理 $h=\\min\\{1,1/4\\}=1/4$，故解的存在区间可取 $[-5/4,-3/4]$。$\\varphi_0=0$，$\\varphi_1(x)=\\frac{x^3+1}{3}$，$\\varphi_2(x)=\\int_{-1}^x\\left[s^2-\\frac{(s^3+1)^2}{9}\\right]\\mathrm{d}s=\\frac{x^3}{3}-\\frac{x^7}{63}-\\frac{x^4}{18}-\\frac{x}{9}+\\frac{11}{42}$。误差估计：$|\\varphi(x)-\\varphi_2(x)|\\leqslant \\frac{M L^2 h^3}{3!}e^{Lh}=\\frac{1}{24}e^{1/2}$，$x\\in[-5/4,-3/4]$。"
+ },
+ {
+  "num": "4",
+  "sec": "习题3.1",
+  "difficulty": 2,
+  "question": "讨论方程 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{3}{2}y^{\\frac13}$ 在怎样的区域中满足解的存在唯一性定理的条件，并求通过点 $(0,0)$ 的一切解。",
+  "hints": [
+   "考察 $f_y=\\frac{1}{2}y^{-2/3}$ 在 $y=0$ 附近是否有界。",
+   "分离变量求解，并注意 $y=0$ 解以及在不同点拼接。"
+  ],
+  "steps": [
+   {
+    "text": "$f(x,y)=\\frac32 y^{1/3}$ 在全平面连续；$f_y=\\frac12 y^{-2/3}$ 在 $y\\neq0$ 的区域连续且有界，在含 $y=0$ 的邻域不满足 Lipschitz 条件。",
+    "points": 6
+   },
+   {
+    "text": "分离变量得 $y^{2/3}=x+C$，通过 $(0,0)$ 的分支为 $y=\\pm x^{3/2}$（$x\\geqslant0$）及 $y\\equiv0$。",
+    "points": 8
+   },
+   {
+    "text": "在 $y=0$ 上可延迟分支：对任意 $a\\geqslant0$，在 $x\\leqslant a$ 取 $y=0$，在 $x\\geqslant a$ 取 $y=\\pm(x-a)^{3/2}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：$f(x,y)=\\frac32 y^{1/3}$ 连续，$f_y=\\frac{1}{2}y^{-2/3}$。在任一不接触 $y=0$ 的区域（例如 $y\\geqslant\\delta>0$ 或 $y\\leqslant-\\delta<0$）中满足存在唯一性定理条件；在含 $y=0$ 的邻域中不满足 Lipschitz 条件。通过 $(0,0)$ 的解为：$y\\equiv0$；以及对任意 $a\\geqslant0$，$$y(x)=\\begin{cases}0,&x\\leqslant a,\\\\ \\pm(x-a)^{3/2},&x\\geqslant a.\\end{cases}$$ 这些解在 $x=a$ 处 $C^1$ 拼接，故通过 $(0,0)$ 的解不唯一。"
+ },
+ {
+  "num": "5",
+  "sec": "习题3.1",
+  "difficulty": 2,
+  "question": "如果函数 $f(x,y)$ 于带域 $\\alpha\\leqslant x\\leqslant\\beta$ 上连续且关于 $y$ 满足利普希茨条件，则方程 (3.1) 满足条件 $y(x_0)=y_0$ 的解于整个区间 $[\\alpha,\\beta]$ 上存在且唯一。试证明之。",
+  "hints": [
+   "用逐步逼近法，取 $M=\\max_{x\\in[\\alpha,\\beta]}|f(x,y_0)|$。",
+   "先证明逼近序列一致收敛，再验证极限满足积分方程，最后用 Gronwall 不等式证唯一性。"
+  ],
+  "steps": [
+   {
+    "text": "定义 $\\varphi_0(x)=y_0$，$\\varphi_{n+1}(x)=y_0+\\int_{x_0}^x f(s,\\varphi_n(s))\\,\\mathrm{d}s$，并估计 $|\\varphi_{n+1}-\\varphi_n|\\leqslant \\frac{M L^n|x-x_0|^{n+1}}{(n+1)!}$。",
+    "points": 6
+   },
+   {
+    "text": "由级数 $\\sum \\frac{M L^n(\\beta-\\alpha)^{n+1}}{(n+1)!}$ 收敛，得 $\\varphi_n$ 在 $[\\alpha,\\beta]$ 上一致收敛于连续函数 $\\varphi$，且 $\\varphi$ 满足积分方程。",
+    "points": 7
+   },
+   {
+    "text": "若 $\\varphi,\\psi$ 均为解，则 $|\\varphi-\\psi|\\leqslant L\\left|\\int_{x_0}^x|\\varphi-\\psi|\\,\\mathrm{d}s\\right|$，由 Gronwall 不等式得 $\\varphi\\equiv\\psi$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：取 $M=\\max_{x\\in[\\alpha,\\beta]}|f(x,y_0)|$，令 $\\varphi_0(x)=y_0$，$\\varphi_{n+1}(x)=y_0+\\int_{x_0}^x f(s,\\varphi_n(s))\\,\\mathrm{d}s$。由 Lipschitz 条件，$|\\varphi_1-y_0|\\leqslant M|x-x_0|$，归纳得 $|\\varphi_{n+1}(x)-\\varphi_n(x)|\\leqslant \\frac{M L^n|x-x_0|^{n+1}}{(n+1)!}$。因 $|x-x_0|\\leqslant \\beta-\\alpha$，相应级数一致收敛，故 $\\varphi_n$ 一致收敛于连续函数 $\\varphi$。在积分式中取极限得 $\\varphi(x)=y_0+\\int_{x_0}^x f(s,\\varphi(s))\\,\\mathrm{d}s$，故 $\\varphi$ 为解。若有两个解 $\\varphi,\\psi$，则 $|\\varphi(x)-\\psi(x)|\\leqslant L\\left|\\int_{x_0}^x|\\varphi(s)-\\psi(s)|\\,\\mathrm{d}s\\right|$，由 Gronwall 不等式（取 $K=0$）得 $\\varphi\\equiv\\psi$。"
+ },
+ {
+  "num": "6",
+  "sec": "习题3.1",
+  "difficulty": 2,
+  "question": "证明格朗沃尔 (Gronwall) 不等式：设 $K$ 为非负常数，$f(t)$ 和 $g(t)$ 为在区间 $[\\alpha,\\beta]$ 上的连续非负函数，且满足不等式 $$f(t)\\leqslant K+\\int_{\\alpha}^t f(s)g(s)\\,\\mathrm{d}s,\\quad \\alpha\\leqslant t\\leqslant\\beta,$$ 则有 $$f(t)\\leqslant K\\exp\\left(\\int_{\\alpha}^t g(s)\\,\\mathrm{d}s\\right),\\quad \\alpha\\leqslant t\\leqslant\\beta.$$ 并由此证明 §3.1 命题5。",
+  "hints": [
+   "令 $F(t)=K+\\int_{\\alpha}^t f(s)g(s)\\,\\mathrm{d}s$，对 $F(t)e^{-\\int_{\\alpha}^t g}$ 求导。",
+   "唯一性证明中取 $K=0$，对两个解之差应用结论。"
+  ],
+  "steps": [
+   {
+    "text": "令 $F(t)=K+\\int_{\\alpha}^t f(s)g(s)\\,\\mathrm{d}s$，则 $f\\leqslant F$，且 $F'(t)=f(t)g(t)\\leqslant F(t)g(t)$。",
+    "points": 6
+   },
+   {
+    "text": "对 $F(t)e^{-\\int_{\\alpha}^t g(s)\\mathrm{d}s}$ 求导得非增，故 $F(t)e^{-\\int_{\\alpha}^t g}\\leqslant F(\\alpha)=K$，从而 $f(t)\\leqslant F(t)\\leqslant K e^{\\int_{\\alpha}^t g}$。",
+    "points": 7
+   },
+   {
+    "text": "若 $\\varphi,\\psi$ 为同一初值问题的两个解，则 $|\\varphi-\\psi|\\leqslant L\\left|\\int_{x_0}^x|\\varphi-\\psi|\\,\\mathrm{d}s\\right|$；取 $K=0$ 用 Gronwall 不等式得 $\\varphi\\equiv\\psi$，即 §3.1 命题5 的唯一性结论。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：令 $F(t)=K+\\int_{\\alpha}^t f(s)g(s)\\,\\mathrm{d}s$，则 $F(t)\\geqslant f(t)$ 且 $F'(t)=f(t)g(t)\\leqslant F(t)g(t)$。于是 $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(F(t)e^{-\\int_{\\alpha}^t g(s)\\mathrm{d}s}\\right)\\leqslant 0$，故 $F(t)e^{-\\int_{\\alpha}^t g}\\leqslant F(\\alpha)=K$，即 $F(t)\\leqslant K e^{\\int_{\\alpha}^t g}$，从而 $f(t)\\leqslant K e^{\\int_{\\alpha}^t g}$。对唯一性：若 $\\varphi,\\psi$ 为同一初值问题的两个解，令 $d(x)=|\\varphi(x)-\\psi(x)|$，则 $d(x)\\leqslant L\\left|\\int_{x_0}^x d(s)\\,\\mathrm{d}s\\right|$。在 $x\\geqslant x_0$ 时取 $K=0,g=L$ 用 Gronwall 得 $d\\equiv0$；$x\\leqslant x_0$ 同理。故解唯一。"
+ },
+ {
+  "num": "7",
+  "sec": "习题3.1",
+  "difficulty": 2,
+  "question": "假设函数 $f(x,y)$ 于 $(x_0,y_0)$ 的邻域内是 $y$ 的不增函数，试证方程 (3.1) 满足条件 $y(x_0)=y_0$ 的解于 $x\\geqslant x_0$ 一侧最多只有一个。",
+  "hints": [
+   "设两个解 $y_1,y_2$，考察差 $d=y_1-y_2$ 的符号。",
+   "当 $d>0$ 时利用 $f$ 关于 $y$ 不增得 $d'\\leqslant0$，从零出发不能变成正。"
+  ],
+  "steps": [
+   {
+    "text": "设 $y_1,y_2$ 为同一初值的两个解，$d(x)=y_1(x)-y_2(x)$，则 $d(x_0)=0$。",
+    "points": 7
+   },
+   {
+    "text": "若在某区间上 $d>0$，则 $d'=f(x,y_1)-f(x,y_2)\\leqslant0$，与 $d$ 从 $0$ 变为正矛盾。",
+    "points": 7
+   },
+   {
+    "text": "若在某区间上 $d<0$，则 $d'\\geqslant0$，同样与从 $0$ 变为负矛盾；故 $d\\equiv0$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $y_1,y_2$ 是同一初值问题的两个解，令 $d(x)=y_1(x)-y_2(x)$，则 $d(x_0)=0$。若存在 $x_1>x_0$ 使 $d(x_1)>0$，取 $d>0$ 的一个连通区间 $(a,b)$，其中 $a\\geqslant x_0$ 且 $d(a)=0$。在 $(a,b)$ 上 $y_1>y_2$，由 $f$ 关于 $y$ 不增得 $f(x,y_1)\\leqslant f(x,y_2)$，故 $d'(x)\\leqslant0$。于是 $d(x)\\leqslant d(a)=0$，矛盾。同理，若 $d<0$，则 $f(x,y_1)\\geqslant f(x,y_2)$，故 $d'\\geqslant0$，也不能从 $0$ 变为负。因此 $d(x)\\equiv0$，即 $x\\geqslant x_0$ 一侧解至多一个。"
+ },
+ {
+  "num": "8",
+  "sec": "习题3.1",
+  "difficulty": 1,
+  "question": "设 $f(x)$ 定义于 $(-\\infty,+\\infty)$ 上，满足条件 $$|f(x_1)-f(x_2)|\\leqslant N|x_1-x_2|,$$ 其中 $N<1$，证明方程 $x=f(x)$ 存在唯一的一个解。",
+  "hints": [
+   "任取 $x_0$，作迭代 $x_{n+1}=f(x_n)$。",
+   "估计相邻项之差，证明迭代列是 Cauchy 列，再取极限。"
+  ],
+  "steps": [
+   {
+    "text": "任取 $x_0$，令 $x_{n+1}=f(x_n)$，则 $|x_{n+1}-x_n|\\leqslant N^n|x_1-x_0|$。",
+    "points": 6
+   },
+   {
+    "text": "对 $m>n$，$|x_m-x_n|\\leqslant \\frac{N^n}{1-N}|x_1-x_0|\\to0$，故 $x_n\\to x^*$。",
+    "points": 7
+   },
+   {
+    "text": "由 $f$ 连续得 $x^*=f(x^*)$；若 $x^*,y^*$ 均为解，则 $|x^*-y^*|\\leqslant N|x^*-y^*|$，由 $N<1$ 得 $x^*=y^*$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：任取 $x_0\\in\\mathbb R$，令 $x_{n+1}=f(x_n)$。由条件 $|x_{n+1}-x_n|\\leqslant N|x_n-x_{n-1}|\\leqslant\\cdots\\leqslant N^n|x_1-x_0|$。于是对 $m>n$，$$|x_m-x_n|\\leqslant\\sum_{k=n}^{m-1}N^k|x_1-x_0|\\leqslant\\frac{N^n}{1-N}|x_1-x_0|\\to0,$$ 故 $\\{x_n\\}$ 为 Cauchy 列，设 $x_n\\to x^*$。因 $f$ 连续，$x^*=f(x^*)$。若另有解 $y^*$，则 $|x^*-y^*|=|f(x^*)-f(y^*)|\\leqslant N|x^*-y^*|$，由 $N<1$ 得 $x^*=y^*$。"
+ },
+ {
+  "num": "9",
+  "sec": "习题3.1",
+  "difficulty": 2,
+  "question": "给定积分方程 $$\\varphi(x)=f(x)+\\lambda\\int_a^b K(x,\\xi)\\varphi(\\xi)\\,\\mathrm{d}\\xi,$$ 其中 $f(x)$ 是 $[a,b]$ 上的已知连续函数，$K(x,\\xi)$ 是 $a\\leqslant x\\leqslant b,\\ a\\leqslant\\xi\\leqslant b$ 上的已知连续函数。证明当 $|\\lambda|$ 足够小时（$\\lambda$ 是常数），该方程在 $[a,b]$ 上存在唯一的连续解。",
+  "hints": [
+   "在 $C[a,b]$ 上用最大模，定义积分算子 $T$。",
+   "证明当 $|\\lambda|M(b-a)<1$ 时 $T$ 是压缩映射。"
+  ],
+  "steps": [
+   {
+    "text": "令 $(T\\varphi)(x)=f(x)+\\lambda\\int_a^b K(x,\\xi)\\varphi(\\xi)\\,\\mathrm{d}\\xi$，取 $M=\\max|K(x,\\xi)|$。",
+    "points": 6
+   },
+   {
+    "text": "对任意 $\\varphi,\\psi\\in C[a,b]$，$\\|T\\varphi-T\\psi\\|\\leqslant |\\lambda|M(b-a)\\|\\varphi-\\psi\\|$。",
+    "points": 7
+   },
+   {
+    "text": "取 $|\\lambda|<\\frac1{M(b-a)}$（若 $M=0$ 则任意），$T$ 为压缩映射，由压缩映射原理得唯一连续解。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：在 $C[a,b]$ 上取最大模 $\\|\\varphi\\|=\\max_{a\\leqslant x\\leqslant b}|\\varphi(x)|$，令 $M=\\max_{a\\leqslant x,\\xi\\leqslant b}|K(x,\\xi)|$，并定义 $(T\\varphi)(x)=f(x)+\\lambda\\int_a^bK(x,\\xi)\\varphi(\\xi)\\,\\mathrm{d}\\xi$。对 $\\varphi,\\psi\\in C[a,b]$，有 $\\|T\\varphi-T\\psi\\|\\leqslant|\\lambda|M(b-a)\\|\\varphi-\\psi\\|$。当 $|\\lambda|<\\frac1{M(b-a)}$ 时 $T$ 为压缩映射；若 $M(b-a)=0$，则 $K\\equiv0$，结论显然。由 Banach 压缩映射原理，$T$ 在 $C[a,b]$ 中有唯一不动点 $\\varphi$，即所给积分方程的唯一连续解。"
+ },
+ {
+  "num": "1",
+  "sec": "习题3.2",
+  "difficulty": 2,
+  "question": "假设函数 $P(x)$ 和 $Q(x)$ 于区间 $[\\alpha,\\beta]$ 上连续，$y=\\varphi(x,x_0,y_0)$ 是方程 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=P(x)y+Q(x)$ 的解，$y_0=\\varphi(x_0,x_0,y_0)$，试求 $\\frac{\\partial\\varphi}{\\partial x_0}$、$\\frac{\\partial\\varphi}{\\partial y_0}$ 及 $\\frac{\\partial\\varphi}{\\partial x}$。",
+  "hints": [
+   "先写出线性方程满足初值的解公式。",
+   "对解公式分别关于 $x_0,y_0$ 求偏导，关于 $x$ 可直接用方程。"
+  ],
+  "steps": [
+   {
+    "text": "解公式为 $\\varphi(x,x_0,y_0)=y_0 e^{\\int_{x_0}^xP(t)\\mathrm{d}t}+\\int_{x_0}^xQ(s)e^{\\int_s^xP(t)\\mathrm{d}t}\\mathrm{d}s$。",
+    "points": 6
+   },
+   {
+    "text": "对 $y_0$ 求偏导得 $\\frac{\\partial\\varphi}{\\partial y_0}=e^{\\int_{x_0}^xP(t)\\mathrm{d}t}$。",
+    "points": 7
+   },
+   {
+    "text": "对 $x_0$ 求偏导得 $\\frac{\\partial\\varphi}{\\partial x_0}=-[P(x_0)y_0+Q(x_0)]e^{\\int_{x_0}^xP(t)\\mathrm{d}t}$，且 $\\frac{\\partial\\varphi}{\\partial x}=P(x)\\varphi+Q(x)$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：线性方程满足初值的解为 $$\\varphi(x,x_0,y_0)=y_0e^{\\int_{x_0}^xP(t)\\mathrm{d}t}+\\int_{x_0}^xQ(s)e^{\\int_s^xP(t)\\mathrm{d}t}\\mathrm{d}s.$$ 故 $$\\frac{\\partial\\varphi}{\\partial y_0}=e^{\\int_{x_0}^xP(t)\\mathrm{d}t},$$ $$\\frac{\\partial\\varphi}{\\partial x_0}=-[P(x_0)y_0+Q(x_0)]e^{\\int_{x_0}^xP(t)\\mathrm{d}t},$$ 而由原方程 $$\\frac{\\partial\\varphi}{\\partial x}=P(x)\\varphi(x,x_0,y_0)+Q(x).$$"
+ },
+ {
+  "num": "2",
+  "sec": "习题3.2",
+  "difficulty": 2,
+  "question": "给定方程 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\sin\\frac{y}{x}$，试求 $\\frac{\\partial y(x,x_0,y_0)}{\\partial x_0}$、$\\frac{\\partial y(x,x_0,y_0)}{\\partial y_0}$ 在 $x_0=1,\\ y_0=0$ 时的表达式。",
+  "hints": [
+   "写出关于初值的变分方程。",
+   "注意 $y\\equiv0$ 是过 $(1,0)$ 的解，再解线性变分方程。"
+  ],
+  "steps": [
+   {
+    "text": "令 $u=\\frac{\\partial y}{\\partial y_0}$，$v=\\frac{\\partial y}{\\partial x_0}$，则 $u'=f_y(x,y)u,\\ v'=f_y(x,y)v$。",
+    "points": 7
+   },
+   {
+    "text": "初值 $u(x_0)=1$，$v(x_0)=-f(x_0,y_0)$；在 $x_0=1,y_0=0$ 时 $f=0$，且解为 $y\\equiv0$，$f_y=\\frac1x\\cos\\frac{y}{x}=\\frac1x$。",
+    "points": 7
+   },
+   {
+    "text": "解 $u'=\\frac{u}{x},\\ u(1)=1$ 得 $u=x$；解 $v'=\\frac{v}{x},\\ v(1)=0$ 得 $v=0$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：过 $(1,0)$ 的解为 $y(x)\\equiv0$。在 $y=0$ 处 $f_y(x,y)=\\frac1x\\cos\\frac{y}{x}=\\frac1x$。$u=\\frac{\\partial y}{\\partial y_0}$ 满足 $u'=\\frac{u}{x},u(1)=1$，故 $u=x$；$v=\\frac{\\partial y}{\\partial x_0}$ 满足 $v'=\\frac{v}{x},v(1)=-f(1,0)=0$，故 $v=0$。因此 $\\frac{\\partial y(x,1,0)}{\\partial y_0}=x$，$\\frac{\\partial y(x,1,0)}{\\partial x_0}=0$。"
+ },
+ {
+  "num": "3",
+  "sec": "习题3.2",
+  "difficulty": 2,
+  "question": "假设函数 $f(x,y)$ 及 $\\frac{\\partial f}{\\partial y}$ 都在区域 $G$ 内连续。又 $y=\\varphi(x,x_0,y_0)$ 是方程 (3.1) 满足初值条件 $\\varphi(x_0,x_0,y_0)=y_0$ 的解，试证 $\\frac{\\partial\\varphi}{\\partial y_0}$ 存在且连续，并写出其表达式。",
+  "hints": [
+   "对差商 $\\frac{\\varphi(x,x_0,y_0+h)-\\varphi(x,x_0,y_0)}{h}$ 取极限，得到变分方程。",
+   "变分方程是线性齐次方程，可直接写出解。"
+  ],
+  "steps": [
+   {
+    "text": "令 $z=\\frac{\\partial\\varphi}{\\partial y_0}$，由变分方程得 $z'=f_y(x,\\varphi(x,x_0,y_0))z,\\ z(x_0)=1$。",
+    "points": 7
+   },
+   {
+    "text": "系数 $f_y(x,\\varphi)$ 连续，故线性初值问题有唯一连续解。",
+    "points": 6
+   },
+   {
+    "text": "解为 $z(x)=\\exp\\left(\\int_{x_0}^xf_y(t,\\varphi(t,x_0,y_0))\\,\\mathrm{d}t\\right)$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $z=\\frac{\\partial\\varphi}{\\partial y_0}$。对 $\\varphi$ 关于 $y_0$ 的差商取极限，得变分方程 $$z'=f_y(x,\\varphi(x,x_0,y_0))z,\\quad z(x_0)=1.$$ 因 $f_y$ 连续且 $\\varphi$ 连续，系数 $f_y(x,\\varphi)$ 连续，故该线性初值问题有唯一连续解，从而 $\\frac{\\partial\\varphi}{\\partial y_0}$ 存在且连续，且 $$\\frac{\\partial\\varphi}{\\partial y_0}=\\exp\\left(\\int_{x_0}^xf_y(t,\\varphi(t,x_0,y_0))\\,\\mathrm{d}t\\right).$$"
+ },
+ {
+  "num": "4",
+  "sec": "习题3.2",
+  "difficulty": 2,
+  "question": "设 $y=\\varphi(x,x_0,y_0,\\lambda)$ 是初值问题 $$\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\sin(\\lambda xy),\\quad \\varphi(x_0,x_0,y_0,\\lambda)=y_0$$ 的饱和解，这时 $\\lambda$ 是参数，求 $\\frac{\\partial\\varphi}{\\partial x_0}$、$\\frac{\\partial\\varphi}{\\partial y_0}$ 在 $(x,0,0,1)$ 处的表达式。",
+  "hints": [
+   "在 $x_0=0,y_0=0,\\lambda=1$ 时解为 $y\\equiv0$。",
+   "写出变分方程，系数为 $f_y=\\lambda x\\cos(\\lambda xy)$。"
+  ],
+  "steps": [
+   {
+    "text": "此时 $f(x,y)=\\sin(\\lambda xy)$，过 $(0,0)$ 的解为 $\\varphi(x,0,0,1)=0$。",
+    "points": 6
+   },
+   {
+    "text": "$f_y=\\lambda x\\cos(\\lambda xy)$，在 $(x,0,0,1)$ 处沿解为 $f_y=x$。",
+    "points": 7
+   },
+   {
+    "text": "$u=\\frac{\\partial\\varphi}{\\partial y_0}$ 满足 $u'=xu,u(0)=1$，$v=\\frac{\\partial\\varphi}{\\partial x_0}$ 满足 $v'=xv,v(0)=-f(0,0)=0$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：在 $x_0=0,y_0=0,\\lambda=1$ 时，$y\\equiv0$ 是饱和解。沿此解 $f_y(x,0)=\\lambda x\\cos(\\lambda xy)|_{\\lambda=1,y=0}=x$。因此 $u=\\frac{\\partial\\varphi}{\\partial y_0}$ 满足 $u'=xu,u(0)=1$，得 $u=e^{x^2/2}$；$v=\\frac{\\partial\\varphi}{\\partial x_0}$ 满足 $v'=xv,v(0)=-f(0,0)=0$，得 $v=0$。故在 $(x,0,0,1)$ 处 $$\\frac{\\partial\\varphi}{\\partial y_0}=e^{x^2/2},\\quad \\frac{\\partial\\varphi}{\\partial x_0}=0.$$"
+ },
+ {
+  "num": "1",
+  "sec": "习题3.3",
+  "difficulty": 3,
+  "question": "解下列方程，并求奇解（如果存在的话）：(1) $y=2x\\frac{\\mathrm{d}y}{\\mathrm{d}x}+x^2\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^4$；(2) $x=y-\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2$；(3) $y=x\\frac{\\mathrm{d}y}{\\mathrm{d}x}+\\sqrt{1+\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2}$，并画出积分曲线图；(4) $\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2+x\\frac{\\mathrm{d}y}{\\mathrm{d}x}-y=0$，并画出积分曲线图；(5) $\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2+2x\\frac{\\mathrm{d}y}{\\mathrm{d}x}-y=0$；(6) $x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^3-y\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2-1=0$；(7) $y=x\\left(1+\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)+\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2$；(8) $x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2-(x-a)^2=0$（$a$ 为常数）；(9) $y=2x+\\frac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac13\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^3$；(10) $\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2+(x+1)\\frac{\\mathrm{d}y}{\\mathrm{d}x}-y=0$。",
+  "hints": [
+   "令 $p=y'$，能化为 Clairaut 方程 $y=xp+f(p)$ 的直接写通解，再对 $p$ 求导找包络。",
+   "对 Lagrange 方程 $y=xf(p)+g(p)$，求导后把 $x$ 看成 $p$ 的函数解线性方程。",
+   "奇解通常由 $p$-判别曲线或通解族的包络得到。"
+  ],
+  "steps": [
+   {
+    "text": "对各式令 $p=y'$，先辨认 Clairaut 方程 $y=xp+f(p)$ 或 Lagrange 方程 $y=xf(p)+g(p)$。",
+    "points": 5
+   },
+   {
+    "text": "对 Clairaut 方程求导得 $(x+f'(p))p'=0$，通解为 $y=Cx+f(C)$，奇解由 $x+f'(p)=0$ 消去 $p$。",
+    "points": 7
+   },
+   {
+    "text": "对 Lagrange 方程化为关于 $x(p)$ 的一阶线性方程，求出参数解；再检查分母为零或包络给出的奇解。",
+    "points": 8
+   }
+  ],
+  "answer": "解：(1) 令 $p=y'$，求导得 $(1+2xp^3)(xp'+p)=0$。通解为 $(y-C^2)^2=4Cx$（$C=0$ 给 $y=0$），奇解为 $16y^3+27x^2=0$，即 $y^3=-\\frac{27}{16}x^2$。 (2) 方程 $x=y-p^2$，即 $y=x+p^2$。求导得 $(1-p)\\frac{\\mathrm{d}x}{\\mathrm{d}p}=-2p$，通解参数式为 $x=2p+2\\ln|p-1|+C,\\ y=p^2+2p+2\\ln|p-1|+C$；奇解为 $y=x+1$。 (3) Clairaut 方程，通解 $y=Cx+\\sqrt{1+C^2}$，奇解为 $x^2+y^2=1,\\ y>0$（上半单位圆）；积分曲线为该直线族及其与上半圆的包络。 (4) Clairaut 方程，通解 $y=Cx+C^2$，奇解为 $y=-\\frac{x^2}{4}$；积分曲线为直线族及其与抛物线的包络。 (5) 令 $p=y'$，$y=2xp+p^2$。求导得 $\\frac{\\mathrm{d}x}{\\mathrm{d}p}+\\frac{2}{p}x=-2$，通解参数式为 $x=\\frac{C}{p^2}-\\frac{2p}{3},\\ y=\\frac{2C}{p}-\\frac{p^2}{3}$（$p\\neq0$）；奇解为 $y=0$。 (6) $y=xp-\\frac1{p^2}$ 为 Clairaut 方程，通解 $y=Cx-\\frac1{C^2}$（$C\\neq0$），奇解为 $4y^3+27x^2=0$，即 $y^3=-\\frac{27}{4}x^2$。 (7) $y=x(1+p)+p^2$。求导得 $\\frac{\\mathrm{d}x}{\\mathrm{d}p}+x=-2p$，通解参数式为 $x=2-2p+Ce^{-p},\\ y=2-p^2+C(1+p)e^{-p}$；无奇解。 (8) $x p^2=(x-a)^2$，$x>0$，$p=\\pm\\frac{x-a}{\\sqrt{x}}$，通解为 $y=C\\pm\\left(\\frac23x^{3/2}-2a\\sqrt{x}\\right)$；无奇解。 (9) $y=2x+p-\\frac{p^3}{3}$。求导得 $\\frac{\\mathrm{d}x}{\\mathrm{d}p}=\\frac{1-p^2}{p-2}$，通解参数式为 $x=C-\\frac{p^2}{2}-2p-3\\ln|p-2|,\\ y=2C-\\frac{p^3}{3}-p^2-3p-6\\ln|p-2|$；奇解为 $y=2x-\\frac23$。 (10) Clairaut 方程 $y=(x+1)p+p^2$，通解 $y=C(x+1)+C^2$，奇解为 $y=-\\frac{(x+1)^2}{4}$。"
+ },
+ {
+  "num": "2",
+  "sec": "习题3.3",
+  "difficulty": 2,
+  "question": "求下列曲线族的包络，并绘出图形：(1) $y=cx+c^2$；(2) $c^2y+cx^2-1=0$；(3) $(x-c)^2+(y-c)^2=4$；(4) $(x-c)^2+y^2=4c$。",
+  "hints": [
+   "包络满足 $F(x,y,c)=0$ 与 $F_c(x,y,c)=0$。",
+   "由 $F_c=0$ 解出 $c$（或 $x,y$ 与 $c$ 的关系），再代回原族方程消去 $c$。"
+  ],
+  "steps": [
+   {
+    "text": "对每族写 $F(x,y,c)=0$，并令 $F_c=0$。",
+    "points": 6
+   },
+   {
+    "text": "由两式消去 $c$，得到候选包络曲线。",
+    "points": 7
+   },
+   {
+    "text": "说明包络与曲线族的相切关系并给出图形特征。",
+    "points": 7
+   }
+  ],
+  "answer": "解：(1) $F=y-cx-c^2$，$F_c=-x-2c=0$ 得 $c=-x/2$，包络为 $y=-\\frac{x^2}{4}$（抛物线，直线族 $y=cx+c^2$ 与其相切）。 (2) $F=c^2y+cx^2-1$，$F_c=2cy+x^2=0$。消去 $c$ 得 $y=-\\frac{x^4}{4}$（四次曲线，原曲线族与其相切）。 (3) $F=(x-c)^2+(y-c)^2-4$，$F_c=-2(x+y-2c)=0$ 得 $c=\\frac{x+y}{2}$，代入得 $x-y=\\pm2\\sqrt2$，即两条平行直线 $y=x\\mp2\\sqrt2$（圆心沿 $y=x$ 移动的等圆族的包络）。 (4) $F=(x-c)^2+y^2-4c$，$F_c=-2(x-c)-4=0$ 得 $c=x+2$，代入得 $y^2=4(x+1)$（抛物线）。"
+ },
+ {
+  "num": "3",
+  "sec": "习题3.3",
+  "difficulty": 2,
+  "question": "求一曲线，让它上面的每一点的切线截割坐标轴且使两截距之和等于常数 $a$。",
+  "hints": [
+   "设切线斜率为 $p=y'$，写出切线在两轴上的截距。",
+   "由截距和等于 $a$ 得到 Clairaut 方程，再求其包络。"
+  ],
+  "steps": [
+   {
+    "text": "过 $(x,y)$ 的切线为 $Y-y=p(X-x)$，两截距分别为 $x-\\frac{y}{p}$ 与 $y-px$。",
+    "points": 7
+   },
+   {
+    "text": "由截距和等于 $a$ 得 $(p-1)(y-px)=ap$，即 $y=xp+\\frac{ap}{p-1}$。",
+    "points": 6
+   },
+   {
+    "text": "通解为直线族 $y=Cx+\\frac{aC}{C-1}$，其包络由对 $C$ 求导消去 $C$ 得 $(y-x-a)^2=4ax$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：设切线斜率为 $p=y'$，则切线方程为 $Y-y=p(X-x)$，在 $x$ 轴、$y$ 轴上的截距分别为 $x-\\frac{y}{p}$ 和 $y-px$。由截距和等于 $a$，得 $$x-\\frac{y}{p}+y-px=a,$$ 即 $$y=xp+\\frac{ap}{p-1}.$$ 这是 Clairaut 方程，通解为直线族 $y=Cx+\\frac{aC}{C-1}$。所求非直线曲线为其包络：由 $x-\\frac{a}{(C-1)^2}=0$ 得 $C=1\\pm\\sqrt{\\frac{a}{x}}$，代回得 $(y-x-a)^2=4ax$，即参数式 $$x=\\frac{a}{(C-1)^2},\\quad y=\\frac{aC^2}{(C-1)^2}.$$ 若允许退化为直线，则任一直线 $y=Cx+\\frac{aC}{C-1}$ 也满足条件。"
+ },
+ {
+  "num": "4",
+  "sec": "习题3.3",
+  "difficulty": 2,
+  "question": "试证：就克莱罗微分方程来说，$p$-判别曲线和方程通解的 $c$-判别曲线同样是方程通解的包络，从而为方程的奇解。",
+  "hints": [
+   "写 Clairaut 方程 $y=xp+f(p)$ 及其通解 $y=Cx+f(C)$。",
+   "分别写出 $p$-判别条件和 $c$-判别条件，比较参数表达式。"
+  ],
+  "steps": [
+   {
+    "text": "Clairaut 方程 $F(x,y,p)=y-xp-f(p)=0$，$p$-判别曲线满足 $F=F_p=0$，即 $x=-f'(p),\\ y=f(p)-pf'(p)$。",
+    "points": 6
+   },
+   {
+    "text": "通解 $y=Cx+f(C)$，$c$-判别曲线满足 $y-Cx-f(C)=0$ 与 $-x-f'(C)=0$，即 $x=-f'(C),\\ y=f(C)-Cf'(C)$。",
+    "points": 7
+   },
+   {
+    "text": "两者参数式相同（仅参数名不同），且沿该曲线 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=p$，故它满足方程并为通解族的包络，从而是奇解。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：Clairaut 方程为 $y=xp+f(p)$，其中 $p=y'$。其 $p$-判别曲线由 $$F(x,y,p)=y-xp-f(p)=0,\\quad F_p=-x-f'(p)=0$$ 给出，即 $$x=-f'(p),\\quad y=f(p)-pf'(p).$$ 通解为 $y=Cx+f(C)$。其 $c$-判别曲线由 $$y-Cx-f(C)=0,\\quad -x-f'(C)=0$$ 给出，即 $$x=-f'(C),\\quad y=f(C)-Cf'(C).$$ 两式形式完全相同，仅参数记法不同。沿此曲线以 $p$ 为参数，$\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{-pf''(p)}{-f''(p)}=p$（当 $f''\\neq0$），且由构造满足原方程；它又是通解直线族的包络，故为奇解。若 $f''\\equiv0$，方程退化为线性情形，无奇解。"
+ },
+ {
+  "num": "1",
+  "sec": "习题3.4",
+  "difficulty": 2,
+  "question": "从例 1 的欧拉方法、改进的欧拉方法、2 阶龙格-库塔方法、4 阶龙格-库塔方法中选择一种方法，每一步从精确解出发计算出下一步，并求出其相对误差，同时与表中的积累误差比较。",
+  "hints": [
+   "以例 1 的初值问题 $y'=y-\\frac{2x}{y},y(0)=1$ 为例，精确解为 $y=\\sqrt{1+2x}$，步长 $h=0.1$。",
+   "选择欧拉方法：每一步都用精确值 $y_n$ 计算 $\\tilde y_{n+1}=y_n+h f(x_n,y_n)$，再与精确的 $y_{n+1}$ 比较。"
+  ],
+  "steps": [
+   {
+    "text": "欧拉局部一步为 $\\tilde y_{n+1}=y_n+h\\left(y_n-\\frac{2x_n}{y_n}\\right)=y_n+\\frac{h}{y_n}$，其中 $y_n=\\sqrt{1+2x_n}$ 取精确值。",
+    "points": 6
+   },
+   {
+    "text": "取 $h=0.1$，计算各步局部相对误差 $\\frac{|\\tilde y_{n+1}-y(x_{n+1})|}{y(x_{n+1})}$，其量级为 $10^{-3}$ 且随 $x$ 增大而减小。",
+    "points": 7
+   },
+   {
+    "text": "与表中积累误差比较：局部误差每步重新从精确解出发，不累积；实际欧拉法误差会累积，在 $x=1$ 处约为 $5.27\\times10^{-2}$，相对误差约 $3.0\\%$，远大于单步局部误差。",
+    "points": 7
+   }
+  ],
+  "answer": "解：选欧拉方法。例 1 为 $y'=y-\\frac{2x}{y},\\ y(0)=1$，精确解 $y=\\sqrt{1+2x}$，取 $h=0.1$。若每一步从精确解 $y_n=\\sqrt{1+2x_n}$ 出发，则 $\\tilde y_{n+1}=y_n+h\\left(y_n-\\frac{2x_n}{y_n}\\right)=y_n+\\frac{0.1}{y_n}$。逐步局部相对误差约为 $0.416\\%,0.297\\%,0.223\\%,0.173\\%,0.139\\%,0.114\\%,0.0947\\%,0.0801\\%,0.0687\\%,0.0595\\%$。这些单步局部误差均为 $O(h^2)$，而表中积累误差是逐步传递的；欧拉法积累到 $x=1$ 时误差约为 $0.0527$，相对误差约 $3.0\\%$，明显大于每一步的局部误差。"
+ },
+ {
+  "num": "2",
+  "sec": "习题3.4",
+  "difficulty": 1,
+  "question": "计算线性微分方程组 $$\\mathbf{y}'=\\mathbf{A}\\mathbf{x},\\quad \\mathbf{A}=\\begin{pmatrix}-0.1&-49.9&0\\\\0&-50&0\\\\0&70&-120\\end{pmatrix}$$ 的刚性比。",
+  "hints": [
+   "先求矩阵 $\\mathbf{A}$ 的特征值。",
+   "刚性比定义为最大与最小特征值实部绝对值之比。"
+  ],
+  "steps": [
+   {
+    "text": "矩阵为分块上三角形式，特征值为对角块特征值：$\\lambda_1=-0.1,\\lambda_2=-50,\\lambda_3=-120$。",
+    "points": 10
+   },
+   {
+    "text": "刚性比为 $\\frac{\\max|\\operatorname{Re}\\lambda_i|}{\\min|\\operatorname{Re}\\lambda_i|}=\\frac{120}{0.1}=1200$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：矩阵 $\\mathbf{A}$ 的特征值为 $\\lambda_1=-0.1,\\ \\lambda_2=-50,\\ \\lambda_3=-120$。故刚性比 $$S=\\frac{\\max_i|\\operatorname{Re}\\lambda_i|}{\\min_i|\\operatorname{Re}\\lambda_i|}=\\frac{120}{0.1}=1200.$$"
+ },
+ {
+  "num": "3",
+  "sec": "习题3.4",
+  "difficulty": 1,
+  "question": "试用附录 C 中的数学软件求解例 1。",
+  "hints": [
+   "把例 1 写成标准初值问题，在软件中调用常微分方程数值求解命令。",
+   "将数值解与精确解比较，并绘制解曲线。"
+  ],
+  "steps": [
+   {
+    "text": "例 1 的初值问题为 $y'=y-\\frac{2x}{y},\\ y(0)=1$。",
+    "points": 6
+   },
+   {
+    "text": "以 MATLAB 为例，可用 ode45：$f=@(x,y)\\,y-2*x./y;\\ [x,y]=ode45(f,[0,1],1);$。",
+    "points": 7
+   },
+   {
+    "text": "将所得数值解与精确解 $y=\\sqrt{1+2x}$ 比较，并作误差曲线或解曲线图。",
+    "points": 7
+   }
+  ],
+  "answer": "解：按例 1 的初值问题 $y'=y-\\frac{2x}{y},\\ y(0)=1$，在附录 C 的数学软件中调用常微分方程数值求解器即可。例如用 MATLAB：$$f=@(x,y)\\,y-2*x./y;\\quad [x,y]=ode45(f,[0,1],1);\\quad y_{\\mathrm{exact}}=\\sqrt{1+2x};$$ 再用 plot 绘制数值解与精确解，并计算 max(abs(y-y_exact))。默认精度下最大误差约为 $10^{-6}$ 量级，所得数值解与精确解 $y=\\sqrt{1+2x}$ 吻合。"
+ }
+]

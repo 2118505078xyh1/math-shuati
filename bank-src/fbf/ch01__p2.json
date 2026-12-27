@@ -1,0 +1,438 @@
+[
+  {
+    "num": "17（一）",
+    "sec": "",
+    "difficulty": 3,
+    "question": "设复数列 $\\{a_n\\}$、$\\{b_n\\}$ 满足 $\\lim_{n\\to\\infty}a_n=a$，$\\lim_{n\\to\\infty}b_n=b$。证明 $$\\lim_{n\\to\\infty}\\frac{1}{n}(a_1b_n+a_2b_{n-1}+\\cdots+a_nb_1)=ab.$$",
+    "hints": [
+      "把每项 $a_kb_{n+1-k}$ 写成 $ab+(a_k-a)b_{n+1-k}+a(b_{n+1-k}-b)$，分别估计两部分。",
+      "利用收敛数列有界，并采用“拆成前有限项与尾部”的方法。"
+    ],
+    "steps": [
+      {
+        "text": "记 $c_k=a_kb_{n+1-k}$。由 $a_k\\to a$，对任意 $\\varepsilon>0$，存在 $N_1$ 使 $k>N_1$ 时 $|a_k-a|<\\varepsilon$；又由 $b_n$ 收敛知 $|b_n|\\le M$。",
+        "points": 5
+      },
+      {
+        "text": "拆分求和：$\\frac1n\\sum_{k=1}^n(a_k-a)b_{n+1-k}=\\frac1n\\sum_{k\\le N_1}+\\frac1n\\sum_{k>N_1}$，前段只有固定项数，除以 $n$ 后趋于 $0$；后段绝对值不超过 $M\\varepsilon$。",
+        "points": 6
+      },
+      {
+        "text": "同理，利用 $b_{n+1-k}\\to b$ 可得 $\\frac1n\\sum_{k=1}^n a(b_{n+1-k}-b)=o(1)$，而 $\\frac1n\\sum_{k=1}^n ab=ab$。",
+        "points": 5
+      },
+      {
+        "text": "合并三部分，先令 $n\\to\\infty$，再令 $\\varepsilon\\to0$，即得 $\\lim_{n\\to\\infty}\\frac1n\\sum_{k=1}^n a_kb_{n+1-k}=ab$。",
+        "points": 4
+      }
+    ],
+    "answer": "证明：设 $|b_n|\\le M$。由 $a_k\\to a$，任给 $\\varepsilon>0$，存在 $N_1$ 使 $k>N_1$ 时 $|a_k-a|<\\varepsilon$。于是\n$$\\frac1n\\sum_{k=1}^n a_kb_{n+1-k}-ab=\\frac1n\\sum_{k=1}^n(a_k-a)b_{n+1-k}+\\frac an\\sum_{k=1}^n(b_{n+1-k}-b).$$\n第一项拆为 $k\\le N_1$ 与 $k>N_1$ 两段：前段至多 $N_1$ 项，$|(a_k-a)b_{n+1-k}|$ 有界，除以 $n$ 后趋于 $0$；后段的绝对值不超过 $\\frac1n\\sum_{k>N_1}M\\varepsilon\\le M\\varepsilon$。故上极限不超过 $M\\varepsilon$。\n第二项中 $b_{n+1-k}\\to b$，同样拆分可知其绝对值不超过 $\\varepsilon$（除去有限项后）与有界项除以 $n$ 之和，故该均值趋于 $0$。由 $\\varepsilon$ 任意，得\n$$\\lim_{n\\to\\infty}\\frac{a_1b_n+a_2b_{n-1}+\\cdots+a_nb_1}{n}=ab.$$"
+  },
+  {
+    "num": "18（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "试证复数列 $z_n=x_n+\\mathrm{i}y_n\\ (n=1,2,\\dots)$ 有极限的充要条件（即柯西收敛准则）是：任给 $\\varepsilon>0$，存在正整数 $N=N(\\varepsilon)$，使当 $n>N$ 时，恒有 $$|z_{n+p}-z_n|<\\varepsilon\\quad(p=1,2,\\dots).$$",
+    "hints": [
+      "必要性直接用三角不等式；充分性先由 $|x_{n+p}-x_n|\\le|z_{n+p}-z_n|$、$|y_{n+p}-y_n|\\le|z_{n+p}-z_n|$ 得到两个实数列的柯西条件。",
+      "用实数情形的柯西收敛准则求出 $x_n\\to x$、$y_n\\to y$，再回到 $|z_n-(x+\\mathrm{i}y)|$。"
+    ],
+    "steps": [
+      {
+        "text": "必要性：若 $z_n\\to z$，则任给 $\\varepsilon>0$，存在 $N$ 使 $n>N$ 时 $|z_n-z|<\\varepsilon/2$，于是 $n>N$ 时对任意 $p\\ge1$，$|z_{n+p}-z_n|\\le|z_{n+p}-z|+|z-z_n|<\\varepsilon$。",
+        "points": 5
+      },
+      {
+        "text": "充分性：由 $|x_{n+p}-x_n|\\le|z_{n+p}-z_n|$ 及 $|y_{n+p}-y_n|\\le|z_{n+p}-z_n|$，知 $\\{x_n\\}$、$\\{y_n\\}$ 都满足实数列的柯西条件。",
+        "points": 5
+      },
+      {
+        "text": "由实数情形的柯西收敛准则，存在实数 $x,y$ 使 $x_n\\to x$、$y_n\\to y$。",
+        "points": 5
+      },
+      {
+        "text": "令 $z=x+\\mathrm{i}y$，则 $|z_n-z|\\le|x_n-x|+|y_n-y|\\to0$，故 $z_n\\to z$。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：必要性如上。若 $z_n\\to z$，则对任意 $\\varepsilon>0$，取 $N$ 使 $n>N$ 时 $|z_n-z|<\\varepsilon/2$，从而当 $n>N$ 时，对一切正整数 $p$，\n$$|z_{n+p}-z_n|\\le|z_{n+p}-z|+|z-z_n|<\\varepsilon.$$\n充分性：若柯西条件成立，则\n$$|x_{n+p}-x_n|\\le|z_{n+p}-z_n|<\\varepsilon,\\qquad |y_{n+p}-y_n|\\le|z_{n+p}-z_n|<\\varepsilon,$$\n所以 $\\{x_n\\}$、$\\{y_n\\}$ 都是实柯西列，从而分别收敛于某实数 $x,y$。于是\n$$|z_n-(x+\\mathrm{i}y)|\\le|x_n-x|+|y_n-y|\\to0,$$\n即 $z_n\\to x+\\mathrm{i}y$。故该条件为复数列收敛的充要条件。"
+  },
+  {
+    "num": "19（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "试证任何有界的复数列必有一个收敛的子数列。",
+    "hints": [
+      "先把 $z_n=x_n+\\mathrm{i}y_n$ 的实部、虚部分别看作有界实数列。",
+      "对有界实数列使用波尔查诺－魏尔斯特拉斯定理，并取两次子列。"
+    ],
+    "steps": [
+      {
+        "text": "设 $|z_n|\\le M$，则 $|x_n|\\le M$、$|y_n|\\le M$，故 $\\{x_n\\}$、$\\{y_n\\}$ 都是有界实数列。",
+        "points": 6
+      },
+      {
+        "text": "由实数列的波尔查诺－魏尔斯特拉斯定理，存在子列 $\\{x_{n_k}\\}$ 收敛于某实数 $x$；再由 $\\{y_{n_k}\\}$ 有界，可取其二子列 $\\{y_{n_{k_j}}\\}$ 收敛于某实数 $y$。",
+        "points": 7
+      },
+      {
+        "text": "于是 $x_{n_{k_j}}\\to x$、$y_{n_{k_j}}\\to y$，故 $z_{n_{k_j}}=x_{n_{k_j}}+\\mathrm{i}y_{n_{k_j}}\\to x+\\mathrm{i}y$，即得到收敛子列。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：设 $|z_n|\\le M$，其中 $z_n=x_n+\\mathrm{i}y_n$。则 $|x_n|\\le M$、$|y_n|\\le M$。由实数列的致密性定理，可从 $\\{x_n\\}$ 中取出收敛子列 $x_{n_k}\\to x$。又 $\\{y_{n_k}\\}$ 有界，故可从中再取出收敛子列 $y_{n_{k_j}}\\to y$。此时\n$$z_{n_{k_j}}=x_{n_{k_j}}+\\mathrm{i}y_{n_{k_j}}\\to x+\\mathrm{i}y,$$\n所以有界复数列必有收敛子数列。"
+  },
+  {
+    "num": "20（一）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "如果复数列 $\\{z_n\\}$ 满足 $\\lim_{n\\to\\infty}z_n=z_0\\neq\\infty$，试证 $$\\lim_{n\\to\\infty}\\frac{z_1+z_2+\\cdots+z_n}{n}=z_0.$$ 当 $z_0=\\infty$ 时，结论是否正确？",
+    "hints": [
+      "令 $w_n=z_n-z_0$，证明 $w_n\\to0$ 时其算术平均也趋于 $0$，方法仍是拆成前有限项与尾部。",
+      "对 $z_0=\\infty$，可尝试构造模趋于无穷但符号正负交替的数列，检查其算术平均。"
+    ],
+    "steps": [
+      {
+        "text": "令 $w_n=z_n-z_0$，则 $w_n\\to0$，且 $\\frac{z_1+\\cdots+z_n}{n}-z_0=\\frac{w_1+\\cdots+w_n}{n}$。",
+        "points": 5
+      },
+      {
+        "text": "任给 $\\varepsilon>0$，取 $N$ 使 $k>N$ 时 $|w_k|<\\varepsilon/2$。对 $n>N$，$\\left|\\frac1n\\sum_{k=1}^n w_k\\right|\\le\\frac1n\\sum_{k=1}^N|w_k|+\\frac{\\varepsilon}{2}$，令 $n$ 足够大即小于 $\\varepsilon$。",
+        "points": 6
+      },
+      {
+        "text": "故 $\\frac1n\\sum_{k=1}^n w_k\\to0$，从而 $\\frac1n\\sum_{k=1}^n z_k\\to z_0$。",
+        "points": 4
+      },
+      {
+        "text": "当 $z_0=\\infty$ 时结论不正确。反例：$z_n=(-1)^nn$，有 $|z_n|=n\\to\\infty$，但 $n=2m$ 时 $\\frac1n\\sum z_k=\\frac12$，$n=2m+1$ 时趋于 $-\\frac12$，算术平均不趋于 $\\infty$。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：令 $w_n=z_n-z_0$，则 $w_n\\to0$。任给 $\\varepsilon>0$，存在 $N$ 使 $k>N$ 时 $|w_k|<\\varepsilon/2$。当 $n>N$ 时\n$$\\left|\\frac{w_1+\\cdots+w_n}{n}\\right|\\le\\frac{|w_1|+\\cdots+|w_N|}{n}+\\frac{n-N}{n}\\cdot\\frac{\\varepsilon}{2}.$$\n先取 $n$ 充分大使第一项小于 $\\varepsilon/2$，便有 $\\left|\\frac1n\\sum_{k=1}^n w_k\\right|<\\varepsilon$。故\n$$\\frac{z_1+\\cdots+z_n}{n}=z_0+\\frac{w_1+\\cdots+w_n}{n}\\to z_0.$$\n当 $z_0=\\infty$ 时结论不正确。例如取 $z_n=(-1)^nn$，则 $|z_n|=n\\to\\infty$，但\n$$\\frac1{2m}\\sum_{k=1}^{2m}z_k=\\frac12,\\qquad \\frac1{2m+1}\\sum_{k=1}^{2m+1}z_k=-\\frac{m+1}{2m+1}\\to-\\frac12,$$\n算术平均不趋于 $\\infty$。"
+  },
+  {
+    "num": "1（二）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "试证明复数形式的拉格朗日（Lagrange）恒等式 $$\\left|\\sum_{i=1}^n a_ib_i\\right|^2=\\left(\\sum_{i=1}^n|a_i|^2\\right)\\left(\\sum_{i=1}^n|b_i|^2\\right)-\\sum_{1\\le i<j\\le n}|a_i\\bar b_j-a_j\\bar b_i|^2,$$ 其中 $a_i,b_i$ 是复数。",
+    "hints": [
+      "把左边按 $\\left(\\sum a_ib_i\\right)\\left(\\sum\\bar a_j\\bar b_j\\right)$ 展开，分出 $i=j$ 项与 $i<j$ 的交叉项。",
+      "右边每个 $|a_i\\bar b_j-a_j\\bar b_i|^2$ 展开后也会产生同样的交叉项，比较两边即可。"
+    ],
+    "steps": [
+      {
+        "text": "展开左边：$\\left|\\sum_{i=1}^n a_ib_i\\right|^2=\\sum_{i=1}^n|a_i|^2|b_i|^2+2\\sum_{1\\le i<j\\le n}\\operatorname{Re}(a_ib_i\\bar a_j\\bar b_j)$。",
+        "points": 7
+      },
+      {
+        "text": "展开右边：$\\left(\\sum|a_i|^2\\right)\\left(\\sum|b_i|^2\\right)=\\sum_i|a_i|^2|b_i|^2+\\sum_{i<j}\\left(|a_i|^2|b_j|^2+|a_j|^2|b_i|^2\\right)$。",
+        "points": 6
+      },
+      {
+        "text": "又 $|a_i\\bar b_j-a_j\\bar b_i|^2=|a_i|^2|b_j|^2+|a_j|^2|b_i|^2-2\\operatorname{Re}(a_ib_i\\bar a_j\\bar b_j)$，代入即得右边等于左边的展开式。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：左边展开为\n$$\\left|\\sum_{i=1}^n a_ib_i\\right|^2=\\sum_{i=1}^n|a_i|^2|b_i|^2+\\sum_{1\\le i<j\\le n}\\left(a_ib_i\\bar a_j\\bar b_j+\\bar a_i\\bar b_i a_jb_j\\right)\n=\\sum_{i=1}^n|a_i|^2|b_i|^2+2\\sum_{1\\le i<j\\le n}\\operatorname{Re}(a_ib_i\\bar a_j\\bar b_j).$$\n另一方面，\n$$\\left(\\sum_{i=1}^n|a_i|^2\\right)\\left(\\sum_{i=1}^n|b_i|^2\\right)=\\sum_{i=1}^n|a_i|^2|b_i|^2+\\sum_{1\\le i<j\\le n}\\left(|a_i|^2|b_j|^2+|a_j|^2|b_i|^2\\right),$$\n且\n$$|a_i\\bar b_j-a_j\\bar b_i|^2=|a_i|^2|b_j|^2+|a_j|^2|b_i|^2-2\\operatorname{Re}(a_i\\bar b_j\\bar a_jb_i).$$\n由于 $a_i\\bar b_j\\bar a_jb_i=a_ib_i\\bar a_j\\bar b_j$，将后两式相减并合并即得\n$$\\left|\\sum_{i=1}^n a_ib_i\\right|^2=\\left(\\sum_{i=1}^n|a_i|^2\\right)\\left(\\sum_{i=1}^n|b_i|^2\\right)-\\sum_{1\\le i<j\\le n}|a_i\\bar b_j-a_j\\bar b_i|^2.$$"
+  },
+  {
+    "num": "2（二）",
+    "sec": "",
+    "difficulty": 1,
+    "question": "如果 $z=\\mathrm{e}^{\\mathrm{i}t}$，试证 $$z^n+\\frac{1}{z^n}=2\\cos nt,$$ $$z^n-\\frac{1}{z^n}=2\\mathrm{i}\\sin nt,$$ 其中 $n$ 为正整数。",
+    "hints": [
+      "由 $1/z=\\mathrm{e}^{-\\mathrm{i}t}$ 得 $z^n=\\mathrm{e}^{\\mathrm{i}nt}$、$z^{-n}=\\mathrm{e}^{-\\mathrm{i}nt}$。",
+      "套用欧拉公式 $\\mathrm{e}^{\\mathrm{i}\\theta}=\\cos\\theta+\\mathrm{i}\\sin\\theta$，分别相加、相减。"
+    ],
+    "steps": [
+      {
+        "text": "由 $z=\\mathrm{e}^{\\mathrm{i}t}$ 得 $z^n=\\mathrm{e}^{\\mathrm{i}nt}$，且 $\\frac1{z^n}=z^{-n}=\\mathrm{e}^{-\\mathrm{i}nt}$。",
+        "points": 5
+      },
+      {
+        "text": "相加：$z^n+\\frac1{z^n}=\\mathrm{e}^{\\mathrm{i}nt}+\\mathrm{e}^{-\\mathrm{i}nt}=2\\cos nt$。",
+        "points": 7
+      },
+      {
+        "text": "相减：$z^n-\\frac1{z^n}=\\mathrm{e}^{\\mathrm{i}nt}-\\mathrm{e}^{-\\mathrm{i}nt}=2\\mathrm{i}\\sin nt$。",
+        "points": 8
+      }
+    ],
+    "answer": "证明：由 $z=\\mathrm{e}^{\\mathrm{i}t}$，有 $z^n=\\mathrm{e}^{\\mathrm{i}nt}$，$\\frac1{z^n}=\\mathrm{e}^{-\\mathrm{i}nt}$。由欧拉公式\n$$z^n+\\frac1{z^n}=\\mathrm{e}^{\\mathrm{i}nt}+\\mathrm{e}^{-\\mathrm{i}nt}=(\\cos nt+\\mathrm{i}\\sin nt)+(\\cos nt-\\mathrm{i}\\sin nt)=2\\cos nt,$$\n$$z^n-\\frac1{z^n}=\\mathrm{e}^{\\mathrm{i}nt}-\\mathrm{e}^{-\\mathrm{i}nt}=(\\cos nt+\\mathrm{i}\\sin nt)-(\\cos nt-\\mathrm{i}\\sin nt)=2\\mathrm{i}\\sin nt.$$"
+  },
+  {
+    "num": "3（二）",
+    "sec": "",
+    "difficulty": 3,
+    "question": "设 $p$ 及 $q$ 为两互质的整数，试证明 $(\\sqrt[q]{z})^p$ 与 $\\sqrt[q]{z^p}$ 两式（作为集合）相等。若 $p$ 与 $q$ 有一最大公因数 $d\\ (d>1)$，则结果如何？",
+    "hints": [
+      "把 $q$ 次方根写成指数形式：$z^{1/q}$ 的值形如 $\\exp\\big((\\operatorname{Log}z+2k\\pi\\mathrm{i})/q\\big)$，$k=0,1,\\dots,q-1$。",
+      "当 $(p,q)=1$ 时，$k\\mapsto pk\\pmod q$ 是剩余类的置换；当 $(p,q)=d>1$ 时，比较两边不同值的个数。"
+    ],
+    "steps": [
+      {
+        "text": "设 $z\\ne0$，固定 $\\operatorname{Log}z$。记 $A=(\\sqrt[q]{z})^p$，$B=\\sqrt[q]{z^p}$，则 $A=\\left\\{\\mathrm{e}^{\\frac{p(\\operatorname{Log}z+2k\\pi\\mathrm{i})}{q}}:k=0,1,\\dots,q-1\\right\\}$，$B=\\left\\{\\mathrm{e}^{\\frac{p\\operatorname{Log}z+2m\\pi\\mathrm{i}}{q}}:m=0,1,\\dots,q-1\\right\\}$。",
+        "points": 5
+      },
+      {
+        "text": "若 $(p,q)=1$，则 $k\\mapsto pk\\pmod q$ 是模 $q$ 剩余类的置换，故 $A$ 中指数分子的 $2k p\\pi\\mathrm{i}$ 遍历与 $2m\\pi\\mathrm{i}$ 相同的模 $2q\\pi\\mathrm{i}$ 剩余类，从而 $A=B$。",
+        "points": 5
+      },
+      {
+        "text": "若 $(p,q)=d>1$，写 $p=dp'$、$q=dq'$，$(p',q')=1$。此时 $A=\\left\\{\\mathrm{e}^{\\frac{p'\\operatorname{Log}z+2m\\pi\\mathrm{i}}{q'}}:m=0,1,\\dots,q'-1\\right\\}$，只有 $q'=q/d$ 个不同值。",
+        "points": 5
+      },
+      {
+        "text": "而 $B=\\left\\{\\mathrm{e}^{\\frac{p'\\operatorname{Log}z}{q'}+\\frac{2m\\pi\\mathrm{i}}{dq'}}:m=0,1,\\dots,dq'-1\\right\\}$ 有 $q$ 个不同值，且 $A\\subset B$，故 $A\\subsetneq B$，两集合不相等。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：设 $z\\ne0$，取定 $z$ 的一个对数 $L=\\operatorname{Log}z$。则\n$$A=(\\sqrt[q]{z})^p=\\left\\{\\mathrm{e}^{\\frac{p(L+2k\\pi\\mathrm{i})}{q}}:k=0,1,\\dots,q-1\\right\\},\\qquad B=\\sqrt[q]{z^p}=\\left\\{\\mathrm{e}^{\\frac{pL+2m\\pi\\mathrm{i}}{q}}:m=0,1,\\dots,q-1\\right\\}.$$\n当 $(p,q)=1$ 时，$k\\mapsto pk\\pmod q$ 遍历模 $q$ 的全部剩余类，因此 $A$ 与 $B$ 中指数模 $2\\pi\\mathrm{i}$ 的取值集合相同，故 $A=B$。\n当 $(p,q)=d>1$ 时，令 $p=dp'$、$q=dq'$，则 $(p',q')=1$。此时\n$$A=\\left\\{\\mathrm{e}^{\\frac{p'L+2m\\pi\\mathrm{i}}{q'}}:m=0,1,\\dots,q'-1\\right\\}=\\left\\{w:w^{q'}=z^{p'}\\right\\}$$\n只有 $q'=q/d$ 个不同值；而\n$$B=\\left\\{\\mathrm{e}^{\\frac{p'L+2m\\pi\\mathrm{i}}{dq'}}:m=0,1,\\dots,dq'-1\\right\\}=\\left\\{w:w^q=z^p\\right\\}$$\n有 $q$ 个不同值，并且 $A\\subset B$。所以结果不相等，而是 $(\\sqrt[q]{z})^p$ 为 $\\sqrt[q]{z^p}$ 的真子集（当 $z=0$ 时通常两边均为 $\\{0\\}$）。"
+  },
+  {
+    "num": "4（二）",
+    "sec": "",
+    "difficulty": 1,
+    "question": "设 $z=x+\\mathrm{i}y$，试证 $$\\frac{|x|+|y|}{\\sqrt2}\\le|z|\\le|x|+|y|.$$",
+    "hints": [
+      "两边平方，化为 $x^2+y^2$ 与 $(|x|+|y|)^2$ 的大小关系。",
+      "上界由 $(|x|+|y|)^2\\ge x^2+y^2$，下界由 $(|x|-|y|)^2\\ge0$。"
+    ],
+    "steps": [
+      {
+        "text": "由 $|z|^2=x^2+y^2\\le x^2+y^2+2|xy|=(|x|+|y|)^2$，开方得 $|z|\\le|x|+|y|$。",
+        "points": 6
+      },
+      {
+        "text": "由 $(|x|-|y|)^2\\ge0$ 得 $2|xy|\\le x^2+y^2$，所以 $(|x|+|y|)^2=x^2+y^2+2|xy|\\le2(x^2+y^2)=2|z|^2$。",
+        "points": 7
+      },
+      {
+        "text": "两边开方得 $\\frac{|x|+|y|}{\\sqrt2}\\le|z|$，与上界合并即为所证。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：因为 $|z|^2=x^2+y^2$，且 $2|xy|\\ge0$，所以\n$$|z|^2=x^2+y^2\\le x^2+y^2+2|xy|=(|x|+|y|)^2,$$\n故 $|z|\\le|x|+|y|$。\n另一方面，由 $(|x|-|y|)^2\\ge0$ 得 $2|xy|\\le x^2+y^2$，于是\n$$(|x|+|y|)^2=x^2+y^2+2|xy|\\le2(x^2+y^2)=2|z|^2,$$\n即 $|z|\\ge\\frac{|x|+|y|}{\\sqrt2}$。综上，\n$$\\frac{|x|+|y|}{\\sqrt2}\\le|z|\\le|x|+|y|.$$"
+  },
+  {
+    "num": "5（二）",
+    "sec": "",
+    "difficulty": 1,
+    "question": "设 $z_1$ 及 $z_2$ 是两个复数，试证 $$|z_1-z_2|\\ge\\big||z_1|-|z_2|\\big|.$$",
+    "hints": [
+      "对 $z_1=(z_1-z_2)+z_2$ 使用三角不等式。",
+      "再交换 $z_1$ 与 $z_2$ 的角色，合并所得的两个不等式。"
+    ],
+    "steps": [
+      {
+        "text": "由 $z_1=(z_1-z_2)+z_2$ 及三角不等式，$|z_1|\\le|z_1-z_2|+|z_2|$，即 $|z_1|-|z_2|\\le|z_1-z_2|$。",
+        "points": 7
+      },
+      {
+        "text": "交换 $z_1,z_2$，同理得 $|z_2|-|z_1|\\le|z_2-z_1|=|z_1-z_2|$。",
+        "points": 6
+      },
+      {
+        "text": "于是 $\\pm(|z_1|-|z_2|)\\le|z_1-z_2|$，即 $\\big||z_1|-|z_2|\\big|\\le|z_1-z_2|$。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：由三角不等式，\n$$|z_1|=|(z_1-z_2)+z_2|\\le|z_1-z_2|+|z_2|\\ \\Rightarrow\\ |z_1|-|z_2|\\le|z_1-z_2|.$$\n交换 $z_1,z_2$ 得\n$$|z_2|-|z_1|\\le|z_2-z_1|=|z_1-z_2|.$$\n因此 $\\big||z_1|-|z_2|\\big|\\le|z_1-z_2|$。"
+  },
+  {
+    "num": "6（二）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "设 $|z|=1$，试证 $$\\left|\\frac{az+b}{\\bar b z+\\bar a}\\right|=1.$$",
+    "hints": [
+      "利用 $|z|=1$ 时 $\\bar z=1/z$，以及共轭不改变复数的模。",
+      "证明分子与分母的模相等：$|az+b|=|\\bar b z+\\bar a|$。"
+    ],
+    "steps": [
+      {
+        "text": "由 $|z|=1$ 得 $\\bar z=1/z$，且 $|z|=1$，故 $|az+b|=|\\bar z(az+b)|=|a+b\\bar z|$。",
+        "points": 6
+      },
+      {
+        "text": "又 $\\overline{\\bar b z+\\bar a}=b\\bar z+a=a+b\\bar z$，所以 $|\\bar b z+\\bar a|=|a+b\\bar z|$。",
+        "points": 7
+      },
+      {
+        "text": "因此分子、分母模相等；在分母不为零时，$\\left|\\frac{az+b}{\\bar b z+\\bar a}\\right|=\\frac{|az+b|}{|\\bar b z+\\bar a|}=1$。",
+        "points": 7
+      }
+    ],
+    "answer": "证明：因为 $|z|=1$，所以 $|\\bar z|=1$ 且 $\\bar z=1/z$。于是\n$$|az+b|=|\\bar z|\\,|az+b|=|\\bar z(az+b)|=|a+b\\bar z|,$$\n其中用了 $\\bar z(az+b)=a|z|^2+b\\bar z=a+b\\bar z$。\n另一方面，\n$$|\\bar b z+\\bar a|=|\\overline{\\bar b z+\\bar a}|=|b\\bar z+a|=|a+b\\bar z|.$$\n故 $|az+b|=|\\bar b z+\\bar a|$。当分母 $\\bar b z+\\bar a\\ne0$ 时，\n$$\\left|\\frac{az+b}{\\bar b z+\\bar a}\\right|=\\frac{|az+b|}{|\\bar b z+\\bar a|}=1.$$"
+  },
+  {
+    "num": "7（二）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "如图 1.22 所示，已知正方形 $z_1z_2z_3z_4$ 的相对顶点 $z_1(0,-1)$ 和 $z_3(2,5)$，求顶点 $z_2$ 和 $z_4$ 的坐标。",
+    "hints": [
+      "用复数表示点：$z_1=-\\mathrm{i}$，$z_3=2+5\\mathrm{i}$，正方形中心 $z_0=\\frac{z_1+z_3}{2}$。",
+      "正方形的两条对角线互相垂直平分，故 $z_2,z_4$ 是 $z_1$ 绕中心 $z_0$ 分别旋转 $\\pm90^\\circ$ 所得。"
+    ],
+    "steps": [
+      {
+        "text": "正方形的中心为对角线中点：$z_0=\\frac{z_1+z_3}{2}=\\frac{-\\mathrm{i}+(2+5\\mathrm{i})}{2}=1+2\\mathrm{i}$，即 $(1,2)$。",
+        "points": 5
+      },
+      {
+        "text": "向量 $z_1-z_0=-\\mathrm{i}-(1+2\\mathrm{i})=-1-3\\mathrm{i}$。将其逆时针旋转 $90^\\circ$，即乘以 $\\mathrm{i}$：$\\mathrm{i}(-1-3\\mathrm{i})=3-\\mathrm{i}$。",
+        "points": 6
+      },
+      {
+        "text": "于是 $z_2=z_0+\\mathrm{i}(z_1-z_0)=(1+2\\mathrm{i})+(3-\\mathrm{i})=4+\\mathrm{i}$，即 $(4,1)$。",
+        "points": 5
+      },
+      {
+        "text": "同理顺时针旋转 $90^\\circ$：$z_4=z_0-\\mathrm{i}(z_1-z_0)=(1+2\\mathrm{i})+(-3+\\mathrm{i})=-2+3\\mathrm{i}$，即 $(-2,3)$。",
+        "points": 4
+      }
+    ],
+    "answer": "解：把点看作复数，$z_1=-\\mathrm{i}$，$z_3=2+5\\mathrm{i}$。正方形中心为对角线中点\n$$z_0=\\frac{z_1+z_3}{2}=1+2\\mathrm{i}.$$\n按图中 $z_1,z_2,z_3,z_4$ 依次为逆时针方向，则 $z_1z_3$ 与 $z_2z_4$ 互相垂直平分，$z_2$ 由 $z_1$ 绕 $z_0$ 逆时针旋转 $90^\\circ$ 得到：\n$$z_2=z_0+\\mathrm{i}(z_1-z_0)=(1+2\\mathrm{i})+\\mathrm{i}(-1-3\\mathrm{i})=4+\\mathrm{i},$$\n即 $z_2(4,1)$。同理\n$$z_4=z_0-\\mathrm{i}(z_1-z_0)=(1+2\\mathrm{i})-\\mathrm{i}(-1-3\\mathrm{i})=-2+3\\mathrm{i},$$\n即 $z_4(-2,3)$。（若图中标号方向相反，则 $z_2,z_4$ 的坐标互换。）"
+  },
+  {
+    "num": "8（二）",
+    "sec": "",
+    "difficulty": 3,
+    "question": "试证以 $z_1,z_2,z_3$ 为顶点的三角形和以 $w_1,w_2,w_3$ 为顶点的三角形同向相似的充要条件为 $$\\left|\\begin{array}{ccc}z_1&w_1&1\\\\z_2&w_2&1\\\\z_3&w_3&1\\end{array}\\right|=0.$$",
+    "hints": [
+      "同向相似等价于存在复数 $\\alpha\\ne0$ 及 $\\beta$，使 $w_k=\\alpha z_k+\\beta\\ (k=1,2,3)$。",
+      "三阶行列式为零等价于三行 $(z_k,w_k,1)$ 线性相关，由此可构造 $w_k$ 关于 $z_k$ 的一次关系。"
+    ],
+    "steps": [
+      {
+        "text": "若两三角形同向相似，则存在 $\\alpha\\ne0$、$\\beta\\in\\mathbb C$，使 $w_k=\\alpha z_k+\\beta\\ (k=1,2,3)$，即 $-\\alpha z_k+1\\cdot w_k-\\beta\\cdot1=0$。",
+        "points": 5
+      },
+      {
+        "text": "这说明行列式的第二列是其余两列的线性组合，故三列线性相关，行列式为零。",
+        "points": 5
+      },
+      {
+        "text": "反之，若行列式为零，则三行线性相关：存在不全为零的 $(A,B,C)$，使 $Az_k+Bw_k+C=0\\ (k=1,2,3)$。",
+        "points": 5
+      },
+      {
+        "text": "若 $B=0$，则 $Az_k+C=0$ 对三个不同顶点成立，迫使 $A=C=0$，矛盾，故 $B\\ne0$。令 $\\alpha=-A/B$、$\\beta=-C/B$，得 $w_k=\\alpha z_k+\\beta$；且 $\\alpha\\ne0$（否则三点 $w_k$ 重合），故两三角形同向相似。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：两三角形同向相似，是指存在绕 $z_1$ 的旋转与伸缩并平移，把 $z_k$ 对应变为 $w_k$，即存在 $\\alpha\\ne0$、$\\beta\\in\\mathbb C$，使\n$$w_k=\\alpha z_k+\\beta\\qquad(k=1,2,3).$$\n这等价于三行 $(z_k,w_k,1)$ 线性相关。事实上：\n若同向相似，则 $-\\alpha z_k+w_k-\\beta\\cdot1=0$，故齐次线性方程组有非零解，从而\n$$D=\\left|\\begin{array}{ccc}z_1&w_1&1\\\\z_2&w_2&1\\\\z_3&w_3&1\\end{array}\\right|=0.$$\n反之，若 $D=0$，则存在不全为零的 $A,B,C$ 使 $Az_k+Bw_k+C=0\\ (k=1,2,3)$。若 $B=0$，则 $Az_k+C=0$ 对三个不同顶点成立，只能 $A=C=0$，矛盾；故 $B\\ne0$。令 $\\alpha=-A/B$、$\\beta=-C/B$，则 $w_k=\\alpha z_k+\\beta$。又 $\\alpha\\ne0$，否则三个 $w_k$ 相同，不构成三角形。因此两三角形同向相似。"
+  },
+  {
+    "num": "9（二）",
+    "sec": "",
+    "difficulty": 3,
+    "question": "试证四个相异点 $z_1,z_2,z_3,z_4$ 共圆周或共直线的充要条件是 $$\\frac{z_1-z_4}{z_1-z_2}:\\frac{z_3-z_4}{z_3-z_2}$$ 为实数。",
+    "hints": [
+      "把题中比值看成 $z_1$ 在分式线性变换 $F(z)=\\dfrac{(z-z_4)(z_3-z_2)}{(z-z_2)(z_3-z_4)}$ 下的像。",
+      "该变换把 $z_2,z_3,z_4$ 分别送到 $\\infty,1,0$，而实数轴是过 $0,1,\\infty$ 的广义圆；利用分式线性变换保持广义圆。"
+    ],
+    "steps": [
+      {
+        "text": "令 $F(z)=\\dfrac{(z-z_4)(z_3-z_2)}{(z-z_2)(z_3-z_4)}$，则 $F(z_1)=\\dfrac{z_1-z_4}{z_1-z_2}:\\dfrac{z_3-z_4}{z_3-z_2}$，且 $F(z_2)=\\infty$、$F(z_3)=1$、$F(z_4)=0$。",
+        "points": 5
+      },
+      {
+        "text": "$F$ 是非退化分式线性变换，在扩充复平面上把圆周或直线（广义圆）仍映成圆周或直线。",
+        "points": 5
+      },
+      {
+        "text": "实数轴 $\\mathbb R\\cup\\{\\infty\\}$ 是经过 $0,1,\\infty$ 的广义圆；其原像 $F^{-1}(\\mathbb R\\cup\\{\\infty\\})$ 是经过 $z_2,z_3,z_4$ 的广义圆（三点相异且不共线时为圆，共线时为直线）。",
+        "points": 5
+      },
+      {
+        "text": "因此 $F(z_1)$ 为实数，当且仅当 $z_1$ 落在过 $z_2,z_3,z_4$ 的这唯一广义圆上，即 $z_1,z_2,z_3,z_4$ 共圆周或共直线。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：设\n$$F(z)=\\frac{(z-z_4)(z_3-z_2)}{(z-z_2)(z_3-z_4)}.$$\n因四点相异，$F$ 是非常数分式线性变换，且在扩充复平面上\n$$F(z_1)=\\frac{z_1-z_4}{z_1-z_2}:\\frac{z_3-z_4}{z_3-z_2},\\qquad F(z_2)=\\infty,\\qquad F(z_3)=1,\\qquad F(z_4)=0.$$\n分式线性变换将圆周和直线（统称广义圆）映为广义圆。实数轴 $\\mathbb R\\cup\\{\\infty\\}$ 是经过 $0,1,\\infty$ 的广义圆，故其原像 $F^{-1}(\\mathbb R\\cup\\{\\infty\\})$ 是经过 $z_2,z_3,z_4$ 的广义圆。由于三点 $z_2,z_3,z_4$ 确定唯一的广义圆（若不共线则为圆，若共线则为直线），于是\n$$F(z_1)\\in\\mathbb R\\iff z_1\\in F^{-1}(\\mathbb R\\cup\\{\\infty\\})\\iff z_1,z_2,z_3,z_4\\text{ 共圆或共线}.$$\n故题中比值为实数是四点共圆周或共直线的充要条件。"
+  },
+  {
+    "num": "10（二）",
+    "sec": "",
+    "difficulty": 1,
+    "question": "试证两向量 $\\overrightarrow{Oz_1}$（$z_1=x_1+\\mathrm{i}y_1$）与 $\\overrightarrow{Oz_2}$（$z_2=x_2+\\mathrm{i}y_2$）互相垂直的充要条件是 $$z_1\\bar z_2+\\bar z_1z_2=0.$$",
+    "hints": [
+      "计算 $z_1\\bar z_2$，其虚部与实部分别对应两向量的叉积与数量积。",
+      "把 $z_1\\bar z_2+\\bar z_1z_2$ 化为实部表达式，再与向量垂直条件比较。"
+    ],
+    "steps": [
+      {
+        "text": "直接相乘：$z_1\\bar z_2=(x_1+\\mathrm{i}y_1)(x_2-\\mathrm{i}y_2)=(x_1x_2+y_1y_2)+\\mathrm{i}(y_1x_2-x_1y_2)$。",
+        "points": 7
+      },
+      {
+        "text": "因此 $z_1\\bar z_2+\\bar z_1z_2=2\\operatorname{Re}(z_1\\bar z_2)=2(x_1x_2+y_1y_2)$。",
+        "points": 7
+      },
+      {
+        "text": "两非零向量 $\\overrightarrow{Oz_1},\\overrightarrow{Oz_2}$ 垂直当且仅当数量积 $x_1x_2+y_1y_2=0$，也就等价于 $z_1\\bar z_2+\\bar z_1z_2=0$。",
+        "points": 6
+      }
+    ],
+    "answer": "证明：由\n$$z_1\\bar z_2=(x_1+\\mathrm{i}y_1)(x_2-\\mathrm{i}y_2)=(x_1x_2+y_1y_2)+\\mathrm{i}(y_1x_2-x_1y_2),$$\n可得\n$$z_1\\bar z_2+\\bar z_1z_2=2\\operatorname{Re}(z_1\\bar z_2)=2(x_1x_2+y_1y_2).$$\n而向量 $\\overrightarrow{Oz_1}=(x_1,y_1)$ 与 $\\overrightarrow{Oz_2}=(x_2,y_2)$ 垂直，当且仅当其数量积 $x_1x_2+y_1y_2=0$。故\n$$\\overrightarrow{Oz_1}\\perp\\overrightarrow{Oz_2}\\iff z_1\\bar z_2+\\bar z_1z_2=0.$$"
+  },
+  {
+    "num": "11（二）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "试证方程 $$\\left|\\frac{z-z_1}{z-z_2}\\right|=k\\quad(0<k\\ne1,\\ z_1\\ne z_2)$$ 表示 $z$ 平面上一个圆周，其圆心为 $z_0$，半径为 $\\rho$，且 $$z_0=\\frac{z_1-k^2z_2}{1-k^2},\\qquad \\rho=\\frac{k|z_1-z_2|}{|1-k^2|}.$$",
+    "hints": [
+      "把方程两边平方，整理成 $|z|^2$、$z$、$\\bar z$ 的二次方程。",
+      "将 $|z|^2-\\bar z_0z-z_0\\bar z$ 配方为 $|z-z_0|^2-|z_0|^2$，再计算半径的平方。"
+    ],
+    "steps": [
+      {
+        "text": "原方程等价于 $|z-z_1|^2=k^2|z-z_2|^2$。展开得 $(1-k^2)|z|^2-z(\\bar z_1-k^2\\bar z_2)-\\bar z(z_1-k^2z_2)+|z_1|^2-k^2|z_2|^2=0$。",
+        "points": 5
+      },
+      {
+        "text": "因 $k\\ne1$，两边除以 $1-k^2$，得 $|z|^2-\\bar z_0z-z_0\\bar z+\\frac{|z_1|^2-k^2|z_2|^2}{1-k^2}=0$，其中 $z_0=\\frac{z_1-k^2z_2}{1-k^2}$。",
+        "points": 5
+      },
+      {
+        "text": "配方：$|z-z_0|^2=|z_0|^2-\\frac{|z_1|^2-k^2|z_2|^2}{1-k^2}$。代入 $z_0$ 化简，分子为 $k^2(|z_1|^2+|z_2|^2-z_1\\bar z_2-\\bar z_1z_2)=k^2|z_1-z_2|^2$。",
+        "points": 5
+      },
+      {
+        "text": "故 $|z-z_0|^2=\\frac{k^2|z_1-z_2|^2}{(1-k^2)^2}=\\frac{k^2|z_1-z_2|^2}{|1-k^2|^2}$，即 $|z-z_0|=\\rho$，圆心、半径如题所给；由于 $k>0$、$z_1\\ne z_2$，$\\rho>0$，确为一个圆周。",
+        "points": 5
+      }
+    ],
+    "answer": "证明：原方程两边平方并展开：\n$$|z-z_1|^2=k^2|z-z_2|^2,$$\n$$(1-k^2)|z|^2-z(\\bar z_1-k^2\\bar z_2)-\\bar z(z_1-k^2z_2)+|z_1|^2-k^2|z_2|^2=0.$$\n因为 $k\\ne1$，除以 $1-k^2$ 得\n$$|z|^2-\\bar z_0z-z_0\\bar z+\\frac{|z_1|^2-k^2|z_2|^2}{1-k^2}=0,$$\n其中 $z_0=\\frac{z_1-k^2z_2}{1-k^2}$。配方得\n$$|z-z_0|^2=|z_0|^2-\\frac{|z_1|^2-k^2|z_2|^2}{1-k^2}.$$\n计算右边：\n$$|z_0|^2-\\frac{|z_1|^2-k^2|z_2|^2}{1-k^2}\n=\\frac{k^2\\left(|z_1|^2+|z_2|^2-z_1\\bar z_2-\\bar z_1z_2\\right)}{(1-k^2)^2}\n=\\frac{k^2|z_1-z_2|^2}{(1-k^2)^2}.$$\n所以\n$$|z-z_0|=\\frac{k|z_1-z_2|}{|1-k^2|}=\\rho.$$\n因 $0<k\\ne1$、$z_1\\ne z_2$，$\\rho>0$，故原方程表示以 $z_0=\\frac{z_1-k^2z_2}{1-k^2}$ 为圆心、$\\rho=\\frac{k|z_1-z_2|}{|1-k^2|}$ 为半径的圆周。"
+  },
+  {
+    "num": "12（二）",
+    "sec": "",
+    "difficulty": 2,
+    "question": "试证 $$\\operatorname{Re}z>0\\Leftrightarrow\\left|\\frac{1-z}{1+z}\\right|<1,$$ 并能从几何意义上来解读本题。",
+    "hints": [
+      "两边平方，把不等式化为 $|1-z|^2<|1+z|^2$，展开后合并 $z+\\bar z$。",
+      "从几何上看，$|1-z|=|z-1|$、$|1+z|=|z-(-1)|$，比值小于 $1$ 表示到 $1$ 的距离小于到 $-1$ 的距离。"
+    ],
+    "steps": [
+      {
+        "text": "当 $\\operatorname{Re}z>0$ 时 $z\\ne-1$，故不等式有意义；且 $\\left|\\frac{1-z}{1+z}\\right|<1$ 等价于 $|1-z|^2<|1+z|^2$。",
+        "points": 5
+      },
+      {
+        "text": "展开：$|1+z|^2-|1-z|^2=(1+z+\\bar z+|z|^2)-(1-z-\\bar z+|z|^2)=2(z+\\bar z)=4\\operatorname{Re}z$。",
+        "points": 6
+      },
+      {
+        "text": "因此 $|1-z|^2<|1+z|^2\\iff4\\operatorname{Re}z>0\\iff\\operatorname{Re}z>0$，即所证等价式成立。",
+        "points": 5
+      },
+      {
+        "text": "几何意义：$\\left|\\frac{1-z}{1+z}\\right|=\\frac{|z-1|}{|z-(-1)|}$ 是点 $z$ 到 $1$ 与到 $-1$ 的距离之比；比值小于 $1$ 表示 $z$ 到 $1$ 比到 $-1$ 更近，其轨迹正是线段 $[-1,1]$ 的垂直平分线（虚轴）右侧的半平面，即右半平面 $\\operatorname{Re}z>0$。",
+        "points": 4
+      }
+    ],
+    "answer": "证明：$\\left|\\frac{1-z}{1+z}\\right|<1$ 等价于（在 $z\\ne-1$ 时）\n$$|1-z|^2<|1+z|^2.$$\n而\n$$|1+z|^2-|1-z|^2=(1+z+\\bar z+|z|^2)-(1-z-\\bar z+|z|^2)=2(z+\\bar z)=4\\operatorname{Re}z.$$\n故\n$$|1-z|^2<|1+z|^2\\iff|1+z|^2-|1-z|^2>0\\iff4\\operatorname{Re}z>0\\iff\\operatorname{Re}z>0.$$\n几何意义：\n$$\\left|\\frac{1-z}{1+z}\\right|=\\frac{|z-1|}{|z+1|}=\\frac{|z-1|}{|z-(-1)|},$$\n即点 $z$ 到点 $1$ 与点 $-1$ 的距离之比。不等式小于 $1$ 表示 $z$ 到 $1$ 的距离小于到 $-1$ 的距离；到两点 $1,-1$ 等距的点的轨迹是虚轴，所以所求点集是虚轴右侧的右半平面 $\\operatorname{Re}z>0$。"
+  }
+]

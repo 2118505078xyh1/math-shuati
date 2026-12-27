@@ -1,0 +1,385 @@
+[
+ {
+  "num": "35",
+  "sec": "",
+  "difficulty": 1,
+  "question": "已知 $P(A)=0.4$，$P(B)=0.3$，$P(A\\cup B)=0.6$。求 $P(A\\cap\\overline{B})$。",
+  "hints": [
+   "先用加法公式求 $P(A\\cap B)$，再利用 $A=(A\\cap B)\\cup(A\\cap\\overline B)$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$，得 $P(A\\cap B)=0.4+0.3-0.6=0.1$。",
+    "points": 10
+   },
+   {
+    "text": "因 $(A\\cap B)$ 与 $(A\\cap\\overline B)$ 互斥且并为 $A$，故 $P(A\\cap\\overline B)=P(A)-P(A\\cap B)=0.4-0.1=0.3$。",
+    "points": 10
+   }
+  ],
+  "answer": "$P(A\\cap B)=0.4+0.3-0.6=0.1$，所以 $P(A\\cap\\overline B)=P(A)-P(A\\cap B)=0.4-0.1=0.3$。"
+ },
+ {
+  "num": "36",
+  "sec": "",
+  "difficulty": 2,
+  "question": "$n$ 个人参加同学聚会，每个人都带了一件礼物，并附上祝福词和签上自己的名字。聚会时每人从放在一起的礼物中随机取出一件礼品，求至少有一人取到自己的礼物的概率，并计算出当 $n=2$ 和 $n=1000$ 时的概率。",
+  "hints": [
+   "用对立事件：无人取到自己礼物，即礼物排列为错排；可用容斥原理计数。"
+  ],
+  "steps": [
+   {
+    "text": "设 $A_i$ 表示第 $i$ 人取到自己的礼物，则 $P(A_i)=\\frac1n$，且 $P(A_{i_1}\\cap\\cdots\\cap A_{i_k})=\\frac{(n-k)!}{n!}$。",
+    "points": 7
+   },
+   {
+    "text": "由容斥原理，$P\\left(\\bigcup_{i=1}^nA_i\\right)=\\sum_{k=1}^n(-1)^{k-1}\\binom nk\\frac{(n-k)!}{n!}=\\sum_{k=1}^n\\frac{(-1)^{k-1}}{k!}$。",
+    "points": 8
+   },
+   {
+    "text": "当 $n=2$ 时概率为 $\\frac12$；当 $n=1000$ 时约为 $1-e^{-1}=0.6321205588$。",
+    "points": 5
+   }
+  ],
+  "answer": "至少一人取到自己礼物的概率为 $$P=1-\\sum_{k=0}^n\\frac{(-1)^k}{k!}=\\sum_{k=1}^n\\frac{(-1)^{k-1}}{k!}.$$ 当 $n=2$ 时，$P=\\frac12$；当 $n=1000$ 时，$P\\approx 1-e^{-1}\\approx0.6321205588$。"
+ },
+ {
+  "num": "37",
+  "sec": "",
+  "difficulty": 1,
+  "question": "某工厂有一个班组共有男工7人、女工4人，随机选出3人作出席某会议的代表，求所选的代表中至少有一个女工的概率。",
+  "hints": [
+   "用对立事件：选出的3人全为男工。"
+  ],
+  "steps": [
+   {
+    "text": "从11人中任选3人的总数为 $\\binom{11}{3}=165$。",
+    "points": 6
+   },
+   {
+    "text": "选出的3人全为男工的情况数为 $\\binom{7}{3}=35$。",
+    "points": 7
+   },
+   {
+    "text": "所求概率为 $1-\\frac{35}{165}=\\frac{26}{33}$。",
+    "points": 7
+   }
+  ],
+  "answer": "$P=1-\\frac{\\binom73}{\\binom{11}3}=1-\\frac{35}{165}=\\frac{26}{33}$。"
+ },
+ {
+  "num": "38",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明定理 1.3.1 的必要性。",
+  "hints": [
+   "必要性即从 $P$ 是概率推出定理中的条件；关键是利用可列可加性证明上连续性。"
+  ],
+  "steps": [
+   {
+    "text": "若 $P$ 是概率，则它显然非负、规范，并由可列可加性推出有限可加性。",
+    "points": 6
+   },
+   {
+    "text": "设 $A_n\\downarrow A$，令 $D_k=A_k\\setminus A_{k+1}$，则 $A_1\\setminus A=\\bigcup_{k=1}^\\infty D_k$，且各 $D_k$ 互不相交。",
+    "points": 7
+   },
+   {
+    "text": "由可列可加性，$P(A_n\\setminus A)=\\sum_{k=n}^\\infty P(D_k)$ 是收敛级数的尾和，趋于0，于是 $P(A_n)=P(A)+P(A_n\\setminus A)\\to P(A)$。",
+    "points": 7
+   }
+  ],
+  "answer": "必要性：若 $P$ 是概率，则它满足非负性、规范性、有限可加性，并具有连续性。设 $A_n\\downarrow A$，令 $D_k=A_k\\setminus A_{k+1}$，则 $A_1\\setminus A=\\bigcup_{k=1}^\\infty D_k$ 为互不相交并。由可列可加性，$$P(A_n\\setminus A)=\\sum_{k=n}^\\infty P(D_k)\\to0,$$ 故 $P(A_n)=P(A)+P(A_n\\setminus A)\\to P(A)$。特别地，$A_n\\downarrow\\emptyset$ 时 $P(A_n)\\to0$。"
+ },
+ {
+  "num": "39",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明概率 $P$ 是下连续的。",
+  "hints": [
+   "把递增事件列 $A_n\\uparrow A$ 拆成互不相交的差事件之并。"
+  ],
+  "steps": [
+   {
+    "text": "令 $B_1=A_1$，$B_n=A_n\\setminus A_{n-1}\\ (n\\ge2)$，则各 $B_n$ 互不相交，且 $A_n=\\bigcup_{k=1}^nB_k$，$A=\\bigcup_{k=1}^\\infty B_k$。",
+    "points": 6
+   },
+   {
+    "text": "由可列可加性和有限可加性，$P(A)=\\sum_{k=1}^\\infty P(B_k)$，$P(A_n)=\\sum_{k=1}^nP(B_k)$。",
+    "points": 8
+   },
+   {
+    "text": "令 $n\\to\\infty$，得 $P(A_n)\\to\\sum_{k=1}^\\infty P(B_k)=P(A)$，故 $P$ 下连续。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $A_n\\uparrow A$。取 $B_1=A_1$，$B_n=A_n\\setminus A_{n-1}\\ (n\\ge2)$，则 $B_n$ 互不相交，且 $A=\\bigcup_{k=1}^\\infty B_k$，$A_n=\\bigcup_{k=1}^nB_k$。于是 $$P(A)=\\sum_{k=1}^\\infty P(B_k),\\quad P(A_n)=\\sum_{k=1}^nP(B_k),$$ 从而 $\\lim_{n\\to\\infty}P(A_n)=P(A)$，即概率 $P$ 下连续。"
+ },
+ {
+  "num": "40",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明定理1.3.1中之充要条件(2)改为 $P$ 是下连续时，定理1.3.1也是正确的。",
+  "hints": [
+   "在有限可加和 $P(\\Omega)=1$ 下，下连续与在 $\\emptyset$ 处的上连续可以互相转化。",
+   "先由下连续推出 $B_n\\downarrow\\emptyset$ 时 $P(B_n)\\to0$，再推出可列可加性。"
+  ],
+  "steps": [
+   {
+    "text": "设 $B_n\\downarrow\\emptyset$，令 $A_n=\\Omega\\setminus B_n$，则 $A_n\\uparrow\\Omega$。若 $P$ 下连续，则 $P(A_n)\\to1$，故 $P(B_n)=1-P(A_n)\\to0$。",
+    "points": 7
+   },
+   {
+    "text": "对互不相交的 $C_i$，令 $C=\\bigcup_{i=1}^\\infty C_i$，$B_n=\\bigcup_{i=n+1}^\\infty C_i$，则 $B_n\\downarrow\\emptyset$。由有限可加性，$P(C)=\\sum_{i=1}^nP(C_i)+P(B_n)\\to\\sum_{i=1}^\\infty P(C_i)$。",
+    "points": 8
+   },
+   {
+    "text": "故 $P$ 可列可加，是概率；反之概率必下连续，所以把条件(2)改为下连续后定理仍成立。",
+    "points": 5
+   }
+  ],
+  "answer": "在非负、规范 $P(\\Omega)=1$ 和有限可加的前提下，若 $P$ 下连续，则对 $B_n\\downarrow\\emptyset$，令 $A_n=\\Omega\\setminus B_n$，有 $A_n\\uparrow\\Omega$，于是 $P(B_n)=1-P(A_n)\\to0$，即 $P$ 在 $\\emptyset$ 处上连续。由此对互不相交的 $C_i$，令 $B_n=\\bigcup_{i=n+1}^\\infty C_i$，得 $$P\\left(\\bigcup_{i=1}^\\infty C_i\\right)=\\sum_{i=1}^nP(C_i)+P(B_n)\\to\\sum_{i=1}^\\infty P(C_i),$$ 故 $P$ 可列可加，是概率。反之概率下连续。因此将定理1.3.1中的条件(2)改为“$P$ 下连续”后结论仍正确。"
+ },
+ {
+  "num": "41",
+  "sec": "",
+  "difficulty": 1,
+  "question": "一位教师对所教班级学生期终考试成绩估计高等数学优秀的占 $15\\%$、外语优秀的占 $5\\%$、两科都优秀的占 $3\\%$，求：（1）已知一学生高等数学成绩优秀，其外语成绩也优秀的概率；（2）已知一学生外语成绩优秀，其高等数学成绩也优秀的概率。",
+  "hints": [
+   "设 $A$ 为高等数学优秀，$B$ 为外语优秀，直接使用条件概率公式。"
+  ],
+  "steps": [
+   {
+    "text": "由题意 $P(A)=0.15$，$P(B)=0.05$，$P(A\\cap B)=0.03$。",
+    "points": 8
+   },
+   {
+    "text": "（1）$P(B\\mid A)=\\frac{P(A\\cap B)}{P(A)}=\\frac{0.03}{0.15}=0.2$。",
+    "points": 6
+   },
+   {
+    "text": "（2）$P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}=\\frac{0.03}{0.05}=0.6$。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $A$ 为高等数学优秀，$B$ 为外语优秀，则 $P(A)=0.15$，$P(B)=0.05$，$P(A\\cap B)=0.03$。于是（1）$P(B\\mid A)=\\frac{0.03}{0.15}=0.2$；（2）$P(A\\mid B)=\\frac{0.03}{0.05}=0.6$。"
+ },
+ {
+  "num": "42",
+  "sec": "",
+  "difficulty": 2,
+  "question": "已知 $P(\\overline{A})=0.3$，$P(B\\mid A)=0.4$，$P(A\\cup\\overline{B})=0.5$。求 $P(B\\mid A\\cup\\overline{B})$。",
+  "hints": [
+   "注意 $B\\cap(A\\cup\\overline B)=A\\cap B$，再求 $P(A\\cap B)$。"
+  ],
+  "steps": [
+   {
+    "text": "$P(A)=1-P(\\overline A)=0.7$，$P(A\\cap B)=P(B\\mid A)P(A)=0.4\\times0.7=0.28$。",
+    "points": 10
+   },
+   {
+    "text": "因 $B\\cap(A\\cup\\overline B)=A\\cap B$，故 $P(B\\mid A\\cup\\overline B)=\\frac{0.28}{0.5}=\\frac{14}{25}$。",
+    "points": 10
+   }
+  ],
+  "answer": "$P(A)=0.7$，$P(A\\cap B)=P(B\\mid A)P(A)=0.28$。又 $B\\cap(A\\cup\\overline B)=A\\cap B$，所以 $$P(B\\mid A\\cup\\overline B)=\\frac{P(A\\cap B)}{P(A\\cup\\overline B)}=\\frac{0.28}{0.5}=\\frac{14}{25}.$$"
+ },
+ {
+  "num": "43",
+  "sec": "",
+  "difficulty": 1,
+  "question": "试证：如果 $P(A\\mid B)>P(A)$，则 $P(B\\mid A)>P(B)$。",
+  "hints": [
+   "把条件概率化为交事件概率之比，并比较 $P(A\\cap B)$ 与 $P(A)P(B)$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $P(A\\mid B)>P(A)$ 得 $\\frac{P(A\\cap B)}{P(B)}>P(A)$，即 $P(A\\cap B)>P(A)P(B)$。",
+    "points": 10
+   },
+   {
+    "text": "两边除以 $P(A)>0$，得 $P(B\\mid A)=\\frac{P(A\\cap B)}{P(A)}>P(B)$。",
+    "points": 10
+   }
+  ],
+  "answer": "由 $P(A\\mid B)>P(A)$ 得 $P(A\\cap B)>P(A)P(B)$。于是 $P(B\\mid A)=\\frac{P(A\\cap B)}{P(A)}>P(B)$。"
+ },
+ {
+  "num": "44",
+  "sec": "",
+  "difficulty": 2,
+  "question": "一批产品共100件，对其进行抽样检查，整批产品看作不合格的规定是：在被检查的5件产品中只要有一件是废品。如果在该批产品中有 $5\\%$ 是不合格品，试问该批产品被认为不合格的概率是多少？",
+  "hints": [
+   "先求抽到的5件全为合格品的概率，再用对立事件。"
+  ],
+  "steps": [
+   {
+    "text": "100件中有废品 $100\\times5\\%=5$ 件，合格品95件。抽到5件全合格的概率为 $\\frac{\\binom{95}{5}}{\\binom{100}{5}}$。",
+    "points": 10
+   },
+   {
+    "text": "所求为 $1-\\frac{\\binom{95}{5}}{\\binom{100}{5}}=1-\\frac{57940519}{75287520}=\\frac{17347001}{75287520}\\approx0.2304$。",
+    "points": 10
+   }
+  ],
+  "answer": "废品数为5，合格品数为95。该批产品被接收（即5件全合格）的概率为 $$\\frac{\\binom{95}{5}}{\\binom{100}{5}}=\\frac{57940519}{75287520}.$$ 故被认为不合格的概率为 $$1-\\frac{\\binom{95}{5}}{\\binom{100}{5}}=\\frac{17347001}{75287520}\\approx0.2304.$$"
+ },
+ {
+  "num": "45",
+  "sec": "",
+  "difficulty": 1,
+  "question": "全部产品中 $4\\%$ 是废品，而合格品中的 $75\\%$ 为一级品，求任选一个产品为一级品的概率。",
+  "hints": [
+   "一级品必为合格品，用乘法公式：先合格，再在一级品中。"
+  ],
+  "steps": [
+   {
+    "text": "任取一件为合格品的概率为 $1-0.04=0.96$。",
+    "points": 10
+   },
+   {
+    "text": "合格品中为一级品的条件概率为 $0.75$，故所求概率为 $0.96\\times0.75=0.72$。",
+    "points": 10
+   }
+  ],
+  "answer": "$P(\\text{一级品})=P(\\text{合格品})P(\\text{一级品}\\mid\\text{合格品})=0.96\\times0.75=0.72$。"
+ },
+ {
+  "num": "46",
+  "sec": "",
+  "difficulty": 2,
+  "question": "当 $P(A)=a$，$P(B)=b$ 时，证明：$$P(A\\mid B)\\geqslant\\frac{a+b-1}{b}.$$",
+  "hints": [
+   "由 $P(A\\cup B)\\leqslant1$ 推出 $P(A\\cap B)$ 的下界。"
+  ],
+  "steps": [
+   {
+    "text": "由 $P(A\\cup B)=a+b-P(A\\cap B)\\leqslant1$，得 $P(A\\cap B)\\geqslant a+b-1$。",
+    "points": 10
+   },
+   {
+    "text": "在 $b=P(B)>0$ 时，$P(A\\mid B)=\\frac{P(A\\cap B)}{b}\\geqslant\\frac{a+b-1}{b}$。",
+    "points": 10
+   }
+  ],
+  "answer": "因 $P(A\\cup B)\\leqslant1$，有 $$P(A\\cap B)=P(A)+P(B)-P(A\\cup B)\\geqslant a+b-1.$$ 于是 $$P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}\\geqslant\\frac{a+b-1}{b}.$$"
+ },
+ {
+  "num": "47",
+  "sec": "",
+  "difficulty": 2,
+  "question": "进行摩托车竞赛。在地段甲、乙间布设了三个故障，在每一故障前停车的概率为0.1。从乙地到终点丙地竞赛者不停车的概率为0.7，求在地段甲、丙间竞赛者不停车的概率。",
+  "hints": [
+   "先求在甲、乙间三个故障前均不停车的概率，再与乙、丙间不停车概率相乘。"
+  ],
+  "steps": [
+   {
+    "text": "在每一故障前不停车的概率为 $0.9$，三个故障前均不停车的概率为 $0.9^3=0.729$。",
+    "points": 12
+   },
+   {
+    "text": "甲、丙间不停车要求甲、乙间与乙、丙间均不停车，故概率为 $0.729\\times0.7=0.5103$。",
+    "points": 8
+   }
+  ],
+  "answer": "$P(\\text{甲到丙不停车})=0.9^3\\times0.7=0.729\\times0.7=0.5103$。"
+ },
+ {
+  "num": "48",
+  "sec": "",
+  "difficulty": 3,
+  "question": "卜里耶概型——设口袋里装有 $b$ 个黑球、$r$ 个红球，任意取出一个，然后放回并再放入 $c$ 个与取出的球颜色相同的球，再向袋里取出一球（当 $c=0$ 时即为放回取样模型，当 $c=-1$ 时即为不放回取样模型）。求：（1）最初取出的球是黑色的，第二次取出的也是黑色的概率；（2）如将上述步骤进行 $n$ 次，取出的正好是 $n_1$ 个黑球，$n_2$ 个红球（$n_1+n_2=n$）的概率；（3）用归纳法证明：任何一次取得黑球的概率都是 $\\frac{b}{b+r}$；任何一次取得红球的概率都是 $\\frac{r}{b+r}$；（4）用归纳法证明：第 $m$ 次与第 $n$ 次（$m<n$）取出都是黑球的概率是 $\\frac{b(b+c)}{(b+r)(b+r+c)}$。",
+  "hints": [
+   "每次抽后总数增加 $c$，指定颜色序列的概率可用乘积表示。",
+   "先证明交换性：任意指定颜色序列的概率只依赖于黑、红球出现的次数。"
+  ],
+  "steps": [
+   {
+    "text": "（1）首抽黑概率为 $\\frac{b}{b+r}$，抽后黑球数为 $b+c$，总数为 $b+r+c$，故所求为 $\\frac{b}{b+r}\\cdot\\frac{b+c}{b+r+c}$。",
+    "points": 4
+   },
+   {
+    "text": "（2）任一含 $n_1$ 个黑、$n_2$ 个红的指定序列概率相同，均为 $\\frac{\\prod_{i=0}^{n_1-1}(b+ic)\\prod_{j=0}^{n_2-1}(r+jc)}{\\prod_{k=0}^{n-1}(b+r+kc)}$，再乘排列数 $\\binom n{n_1}$。",
+    "points": 6
+   },
+   {
+    "text": "（3）对抽球次数归纳。设第 $k$ 次抽到黑球概率为 $q_k$，则 $q_1=\\frac b{b+r}$，且由全概率公式得 $q_{k+1}=\\frac b{b+r}\\cdot\\frac{b+c}{b+r+c}+\\frac r{b+r}\\cdot\\frac b{b+r+c}=\\frac b{b+r}$；红球同理。",
+    "points": 5
+   },
+   {
+    "text": "（4）由归纳过程可得交换性：任意指定两次均为黑球与第1、2次均为黑球同概率，由（1）得 $\\frac{b(b+c)}{(b+r)(b+r+c)}$。",
+    "points": 5
+   }
+  ],
+  "answer": "（1）$P(\\text{黑,黑})=\\frac{b}{b+r}\\cdot\\frac{b+c}{b+r+c}$。\\n（2）任一含 $n_1$ 个黑、$n_2$ 个红的指定序列概率为 $$\\frac{\\prod_{i=0}^{n_1-1}(b+ic)\\prod_{j=0}^{n_2-1}(r+jc)}{\\prod_{k=0}^{n-1}(b+r+kc)},$$ 故所求为 $$\\binom n{n_1}\\frac{\\prod_{i=0}^{n_1-1}(b+ic)\\prod_{j=0}^{n_2-1}(r+jc)}{\\prod_{k=0}^{n-1}(b+r+kc)}.$$ 当 $c=0$ 时化为二项概率 $\\binom n{n_1}\\left(\\frac b{b+r}\\right)^{n_1}\\left(\\frac r{b+r}\\right)^{n_2}$；当 $c=-1$ 时化为超几何概率。\\n（3）设 $B_k$ 表示第 $k$ 次取到黑球，$q_k=P(B_k)$。$q_1=\\frac b{b+r}$。归纳假设任意参数下的第 $k$ 次取黑概率为该参数下的 $\\frac{\\text{黑球数}}{\\text{总数}}$。按第一次取球颜色分解：$$q_{k+1}=\\frac b{b+r}\\cdot\\frac{b+c}{b+r+c}+\\frac r{b+r}\\cdot\\frac b{b+r+c}=\\frac b{b+r}.$$ 红球同理，任意一次取红概率恒为 $\\frac r{b+r}$。\\n（4）由（2）的乘积表达式或（3）的归纳过程可知，指定颜色序列的概率只与黑、红球出现次数有关，因此第 $m$ 次与第 $n$ 次均取黑与第1、2次均取黑同概率。由（1）得 $$P(B_m\\cap B_n)=\\frac{b(b+c)}{(b+r)(b+r+c)}\\quad(m<n).$$"
+ },
+ {
+  "num": "49",
+  "sec": "",
+  "difficulty": 3,
+  "question": "利用概率论的想法证明恒等式（其中 $A>a$ 均为正整数）：$$1+\\frac{A-a}{A-1}+\\frac{(A-a)(A-a-1)}{(A-1)(A-2)}+\\cdots+\\frac{(A-a)\\cdots3\\cdot2\\cdot1}{(A-1)\\cdots(a+1)a}=\\frac Aa.$$",
+  "hints": [
+   "构造无放回抽球模型，使题中第 $k$ 项表示“前 $k$ 个均为白球”的概率。",
+   "把求和解释为某个非负整值随机变量 $K$ 的 $E(K+1)$，再用对称性求期望。"
+  ],
+  "steps": [
+   {
+    "text": "取袋中 $A-1$ 个球，其中 $A-a$ 个白球、$a-1$ 个黑球，随机无放回排列。设 $K$ 为首个黑球前出现的白球数，则 $P(K\\ge k)$ 恰为题中第 $k+1$ 项。",
+    "points": 8
+   },
+   {
+    "text": "于是左端 $=\\sum_{k=0}^{A-a}P(K\\ge k)=E(K+1)$。",
+    "points": 7
+   },
+   {
+    "text": "$a-1$ 个黑球把 $A-a$ 个白球分成 $a$ 个间隔，由对称性每个间隔白球数的期望均为 $\\frac{A-a}{a}$，故 $E K=\\frac{A-a}{a}$，左端 $=1+\\frac{A-a}{a}=\\frac Aa$。",
+    "points": 5
+   }
+  ],
+  "answer": "当 $a=1$ 时题中每一项均为1，共 $A$ 项，恒等式显然成立。以下设 $a\\ge2$。考虑袋中 $A-1$ 个球，其中 $A-a$ 个白球、$a-1$ 个黑球，随机无放回排列。令 $K$ 为首个黑球前出现的白球数，则对 $k=0,1,\\dots,A-a$，$$P(K\\ge k)=\\frac{(A-a)(A-a-1)\\cdots(A-a-k+1)}{(A-1)(A-2)\\cdots(A-k)},$$ 这正是题中第 $k+1$ 项。因此左端为 $$\\sum_{k=0}^{A-a}P(K\\ge k)=E(K+1).$$ 另一方面，$a-1$ 个黑球把全部 $A-a$ 个白球分成 $a$ 个间隔，由对称性每个间隔白球数的期望均为 $\\frac{A-a}{a}$；而 $K$ 就是第一个黑球前的白球数，即第一个间隔中的白球数，故 $E K=\\frac{A-a}{a}$。于是 $$\\text{左端}=E(K+1)=1+\\frac{A-a}{a}=\\frac Aa.$$"
+ },
+ {
+  "num": "50",
+  "sec": "",
+  "difficulty": 2,
+  "question": "两批相同的产品各有12件和10件，在每批产品中有一件废品。今任意地从第一批中抽出一件混入第二批中，然后再从第二批中抽出一件，求从第二批产品中抽出的是废品的概率。",
+  "hints": [
+   "按从第一批抽出的产品是否为废品分两种情况，用全概率公式。"
+  ],
+  "steps": [
+   {
+    "text": "从第一批抽出废品的概率为 $\\frac1{12}$，此时第二批有2件废品共11件，抽出废品概率为 $\\frac2{11}$。",
+    "points": 10
+   },
+   {
+    "text": "从第一批抽出合格品的概率为 $\\frac{11}{12}$，此时第二批仍有1件废品共11件，抽出废品概率为 $\\frac1{11}$。故所求为 $\\frac1{12}\\cdot\\frac2{11}+\\frac{11}{12}\\cdot\\frac1{11}=\\frac{13}{132}$。",
+    "points": 10
+   }
+  ],
+  "answer": "设 $H$ 表示从第一批抽到废品，则 $$P(\\text{第二次抽到废品})=P(H)\\frac2{11}+P(\\overline H)\\frac1{11}=\\frac1{12}\\cdot\\frac2{11}+\\frac{11}{12}\\cdot\\frac1{11}=\\frac{13}{132}.$$"
+ },
+ {
+  "num": "51",
+  "sec": "",
+  "difficulty": 2,
+  "question": "在一盒子中装有15个乒乓球，其中有9个新球。在第一次比赛时任意取出三个球，比赛后仍放回原盒中；在第二次比赛时同样任意取出三个球，求第二次取出的三个球均为新球的概率。",
+  "hints": [
+   "第一次取出的球比赛后变成旧球；要使第二次三个均为新球，第二次取出的3个应全来自最初9个新球且第一次未被取出。"
+  ],
+  "steps": [
+   {
+    "text": "设 $T$ 为第二次取出的3个球。要使它们第二次仍全为新球，$T$ 必须取自最初9个新球，并且第一次取出的3个球不能包含 $T$ 中任何球。",
+    "points": 8
+   },
+   {
+    "text": "满足条件的取法数：先选 $T$ 有 $\\binom93$ 种，再从其余12个球中选第一次的3个有 $\\binom{12}{3}$ 种；总取法数为 $\\binom{15}{3}^2$。",
+    "points": 5
+   },
+   {
+    "text": "所求概率为 $\\frac{\\binom93\\binom{12}{3}}{\\binom{15}{3}^2}=\\frac{84\\times220}{455^2}=\\frac{18480}{207025}=\\frac{528}{5915}\\approx0.08926$。",
+    "points": 7
+   }
+  ],
+  "answer": "第二次取出的3个仍全为新球，当且仅当它们全取自最初9个新球且未在第一次被取出。故所求概率为 $$\\frac{\\binom93\\binom{12}{3}}{\\binom{15}{3}^2}=\\frac{84\\times220}{455^2}=\\frac{528}{5915}\\approx0.08926.$$"
+ }
+]

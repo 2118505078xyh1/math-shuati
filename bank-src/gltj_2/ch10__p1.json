@@ -1,0 +1,456 @@
+[
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi\\sim N(a,\\sigma)$，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为随机样本，若 $a$ 有先验分布 $N(0,\\sigma_0)$，$\\sigma_0$ 为已知数值，试求 $a$ 的后验分布（用充分统计量 $\\bar{\\xi}$ 表示）。",
+  "hints": [
+   "写出样本似然与先验密度的乘积，按 $a$ 配方成二次指数形式。",
+   "正态先验与正态似然共轭，后验仍为正态分布，用 $\\bar\\xi$ 表示后验均值与方差。"
+  ],
+  "steps": [
+   {
+    "text": "样本似然 $\\propto \\exp\\{-\\frac{1}{2\\sigma^2}\\sum(\\xi_i-a)^2\\}$，先验 $\\propto \\exp\\{-\\frac{a^2}{2\\sigma_0^2}\\}$",
+    "points": 6
+   },
+   {
+    "text": "合并指数项，关于 $a$ 配方：后验精度为 $\\frac1{\\sigma_0^2}+\\frac n{\\sigma^2}$",
+    "points": 7
+   },
+   {
+    "text": "后验均值 $\\frac{n\\sigma_0^2}{\\sigma^2+n\\sigma_0^2}\\bar\\xi$，后验方差 $\\frac{\\sigma^2\\sigma_0^2}{\\sigma^2+n\\sigma_0^2}$",
+    "points": 7
+   }
+  ],
+  "answer": "解：按正态分布记号 $N(\\mu,\\sigma)$ 表示方差为 $\\sigma^2$，故总体方差为 $\\sigma^2$、先验方差为 $\\sigma_0^2$。后验分布仍为正态分布，且\n$$a\\mid \\xi_1,\\cdots,\\xi_n\\sim N\\left(\\frac{n\\sigma_0^2}{\\sigma^2+n\\sigma_0^2}\\bar\\xi,\\ \\frac{\\sigma^2\\sigma_0^2}{\\sigma^2+n\\sigma_0^2}\\right).$$\n即后验均值只通过充分统计量 $\\bar\\xi$ 依赖于样本。"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从指数分布，即 $f(x)=\\lambda \\mathrm{e}^{-\\lambda x},\\ x>0,\\ \\lambda>0$，损失函数为二次式，$\\lambda$ 的先验分布为 $\\Gamma(\\alpha,\\beta)$，即\n$$g(\\lambda)=\\frac{\\beta^{-(\\alpha+1)}}{\\Gamma(\\alpha+1)}\\lambda^{\\alpha}\\mathrm{e}^{-\\lambda/\\beta},\\quad \\lambda>0,\\ \\beta>0,\\ \\alpha+1>0.$$\n设 $\\xi_1,\\cdots,\\xi_n$ 为样本，试求参数 $\\lambda$ 的贝叶斯估计。",
+  "hints": [
+   "二次损失下贝叶斯估计为后验均值。",
+   "指数分布似然与 Gamma 先验共轭，先写出后验的 Gamma 参数。"
+  ],
+  "steps": [
+   {
+    "text": "似然 $L(\\lambda)=\\lambda^n \\mathrm{e}^{-\\lambda\\sum\\xi_i}$，与先验合并得后验核 $\\lambda^{\\alpha+n}\\mathrm{e}^{-\\lambda(\\sum\\xi_i+1/\\beta)}$",
+    "points": 8
+   },
+   {
+    "text": "后验为 Gamma 分布，形状参数 $\\alpha+n+1$，尺度参数 $\\beta/(1+\\beta\\sum\\xi_i)$",
+    "points": 6
+   },
+   {
+    "text": "二次损失下取后验均值，得 $\\hat\\lambda=\\frac{(\\alpha+n+1)\\beta}{1+\\beta\\sum\\xi_i}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：二次损失函数下 $\\lambda$ 的贝叶斯估计为后验均值。后验密度正比于\n$$\\lambda^{\\alpha+n}\\exp\\left\\{-\\lambda\\left(\\sum_{i=1}^n\\xi_i+\\frac1\\beta\\right)\\right\\},$$\n故后验为 $\\Gamma\\left(\\alpha+n+1,\\ \\frac{\\beta}{1+\\beta\\sum\\xi_i}\\right)$（按题中 Gamma 参数化）。于是\n$$\\hat\\lambda=\\frac{(\\alpha+n+1)\\beta}{1+\\beta\\sum_{i=1}^n\\xi_i}\\quad\\text{或}\\quad \\hat\\lambda=\\frac{(\\alpha+n+1)\\beta}{1+n\\beta\\bar\\xi}.$$"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从正态 $N(a,1)$，$-\\infty<a<\\infty$，$\\xi_1,\\xi_2$ 为其样本，考虑下述三个估计量\n$$\\hat a_1=d_1(\\xi_1,\\xi_2)=\\frac25\\xi_1+\\frac35\\xi_2;$$\n$$\\hat a_2=d_2(\\xi_1,\\xi_2)=\\frac56\\xi_1+\\frac16\\xi_2;$$\n$$\\hat a_3=d_3(\\xi_1,\\xi_2)=\\frac13\\xi_1+\\frac23\\xi_2.$$\n定义损失函数为 $L(a,\\hat a)=3a^2(a-\\hat a)^2$，试求 $R(a,d_1),R(a,d_2),R(a,d_3)$，问哪个风险为最小？",
+  "hints": [
+   "三个估计量都是无偏线性估计，先算各自的方差。",
+   "风险是损失函数的期望，注意 $E(a-\\hat a)=0$。"
+  ],
+  "steps": [
+   {
+    "text": "三个估计量均为无偏线性估计，且 $\\operatorname{Var}(\\hat a_k)=(\\alpha_k^2+\\beta_k^2)\\cdot1$",
+    "points": 6
+   },
+   {
+    "text": "风险 $R(a,d)=3a^2\\operatorname{Var}(d)$，分别计算方差 $13/25,13/18,5/9$",
+    "points": 8
+   },
+   {
+    "text": "比较系数得 $R_1<R_3<R_2$",
+    "points": 6
+   }
+  ],
+  "answer": "解：三个估计量均为 $a$ 的无偏估计，故\n$$R(a,d_k)=E\\{3a^2(a-\\hat a_k)^2\\}=3a^2\\operatorname{Var}(\\hat a_k).$$\n于是\n$$R(a,d_1)=3a^2\\left(\\frac4{25}+\\frac9{25}\\right)=\\frac{39}{25}a^2,$$\n$$R(a,d_2)=3a^2\\left(\\frac{25}{36}+\\frac1{36}\\right)=\\frac{13}{6}a^2,$$\n$$R(a,d_3)=3a^2\\left(\\frac19+\\frac49\\right)=\\frac53 a^2.$$\n因为 $\\frac{39}{25}<\\frac53<\\frac{13}{6}$，所以 $R(a,d_1)$ 最小。"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从 $N(0,\\sigma)$，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为样本，建立 $\\hat{\\sigma}^2=c\\sum_{i=1}^n\\xi_i^2$，$c$ 为任一实数。选定损失函数\n$$L[\\sigma^2,\\hat{\\sigma}^2]=\\left(1-\\frac{\\hat{\\sigma}^2}{\\sigma^2}\\right)^2,\\quad \\sigma>0,$$\n试求 $\\hat{\\sigma}^2$ 的风险函数 $R[\\sigma^2,\\hat{\\sigma}^2]$，试问 $c$ 取何值，风险函数达到最小值。",
+  "hints": [
+   "令 $Y=\\sum\\xi_i^2/\\sigma^2$，它是卡方变量。",
+   "把风险写成 $c$ 的二次函数，再配方或求导。"
+  ],
+  "steps": [
+   {
+    "text": "令 $Y=\\sum\\xi_i^2/\\sigma^2$，则 $Y\\sim\\chi^2_n$，$E Y=n,\\ E Y^2=n^2+2n$",
+    "points": 8
+   },
+   {
+    "text": "风险 $R=E(1-cY)^2=1-2nc+(n^2+2n)c^2$",
+    "points": 6
+   },
+   {
+    "text": "对 $c$ 求极小得 $c=1/(n+2)$，最小风险 $2/(n+2)$",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $Y=\\sum_{i=1}^n\\xi_i^2/\\sigma^2$，则 $Y\\sim\\chi^2_n$，$E Y=n$，$E Y^2=n^2+2n$。于是\n$$R[\\sigma^2,\\hat\\sigma^2]=E(1-cY)^2=1-2nc+(n^2+2n)c^2.$$\n这是 $c$ 的二次函数，极小点为\n$$c=\\frac{n}{n^2+2n}=\\frac1{n+2}.$$\n此时最小风险为\n$$R_{\\min}=1-\\frac{n}{n+2}=\\frac2{n+2}.$$"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从指数分布：\n$$f(x;\\theta)=\\begin{cases}\\frac1\\theta \\mathrm{e}^{-x/\\theta},&x\\geqslant0,\\ \\theta>0,\\\\ 0,&x<0,\\end{cases}$$\n$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为样本，建立 $\\hat{\\theta}=c\\bar{\\xi}$，$c$ 为任一实数，$\\bar\\xi$ 为样本均值。选定损失函数\n$$L[\\theta,\\hat{\\theta}]=\\left(1-\\frac{\\hat{\\theta}}{\\theta}\\right)^2,$$\n试求 $\\hat{\\theta}$ 的风险函数 $R[\\theta,\\hat{\\theta}]$，试问 $c$ 取何值，风险函数达到最小值。",
+  "hints": [
+   "把 $\\bar\\xi/\\theta$ 看成独立指数变量之和的平均。",
+   "写出风险关于 $c$ 的二次函数并求极小。"
+  ],
+  "steps": [
+   {
+    "text": "令 $Y=\\bar\\xi/\\theta$，则 $E Y=1,\\ \\operatorname{Var}Y=1/n,\\ E Y^2=1+1/n$",
+    "points": 7
+   },
+   {
+    "text": "$R=E(1-cY)^2=1-2c+(1+1/n)c^2$",
+    "points": 7
+   },
+   {
+    "text": "极小点 $c=1/(1+1/n)=n/(n+1)$，最小风险 $1/(n+1)$",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $Y=\\bar\\xi/\\theta$。由于 $\\xi_i/\\theta$ 相互独立且均服从参数为 1 的指数分布，$E Y=1$，$\\operatorname{Var}Y=1/n$，故 $E Y^2=1+1/n$。于是\n$$R[\\theta,\\hat\\theta]=E(1-cY)^2=1-2c+\\left(1+\\frac1n\\right)c^2.$$\n极小点为\n$$c=\\frac{1}{1+1/n}=\\frac{n}{n+1}.$$\n此时最小风险为\n$$R_{\\min}=1-\\frac{1}{1+1/n}=\\frac1{n+1}.$$"
+ },
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从两点分布，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为样本，\n$$P\\{\\xi=x\\}=p^x(1-p)^{1-x},\\quad x=0,1,\\ 0<p<1.$$\n$p$ 的先验分布为 $\\pi(p)=6p(1-p),\\ 0<p<1$。选定损失函数为 $L(p,\\hat p)=(p-\\hat p)^2$，试求 $p$ 的贝叶斯估计。",
+  "hints": [
+   "先写出后验密度，它与 Beta 分布共轭。",
+   "二次损失下取后验均值。"
+  ],
+  "steps": [
+   {
+    "text": "后验密度 $\\propto p^{\\sum x_i+1}(1-p)^{n-\\sum x_i+1}$，即 $\\mathrm{Beta}(\\sum x_i+2,n-\\sum x_i+2)$",
+    "points": 8
+   },
+   {
+    "text": "二次损失下贝叶斯估计为后验均值",
+    "points": 4
+   },
+   {
+    "text": "代入 Beta 均值公式得 $\\hat p=(\\sum\\xi_i+2)/(n+4)$",
+    "points": 8
+   }
+  ],
+  "answer": "解：记 $S=\\sum_{i=1}^n\\xi_i$。后验密度正比于\n$$p^{S}(1-p)^{n-S}\\cdot p(1-p)=p^{S+1}(1-p)^{n-S+1},$$\n故后验分布为 $\\mathrm{Beta}(S+2,n-S+2)$。二次损失下贝叶斯估计为后验均值：\n$$\\hat p=\\frac{S+2}{(S+2)+(n-S+2)}=\\frac{\\sum_{i=1}^n\\xi_i+2}{n+4}.$$"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从泊松分布，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为样本，\n$$P\\{\\xi=x\\}=\\frac{\\lambda^x}{x!}\\mathrm{e}^{-\\lambda},\\quad x=0,1,2,\\cdots,\\ \\lambda>0.$$\n$\\lambda$ 的先验分布为 $\\pi(\\lambda)=\\mathrm{e}^{-\\lambda},\\ \\lambda>0$。选定损失函数为 $L(\\lambda,\\hat\\lambda)=(\\lambda-\\hat\\lambda)^2$，试求 $\\lambda$ 的贝叶斯估计。",
+  "hints": [
+   "泊松似然与指数型先验共轭，后验仍是 Gamma 型。",
+   "二次损失下取后验均值。"
+  ],
+  "steps": [
+   {
+    "text": "似然 $\\propto \\lambda^{\\sum x_i}\\mathrm{e}^{-n\\lambda}$，先验 $\\mathrm{e}^{-\\lambda}$，后验核 $\\lambda^{\\sum x_i}\\mathrm{e}^{-(n+1)\\lambda}$",
+    "points": 8
+   },
+   {
+    "text": "后验为 Gamma 分布，形状 $\\sum x_i+1$，率 $n+1$",
+    "points": 6
+   },
+   {
+    "text": "二次损失下取后验均值 $\\hat\\lambda=(\\sum\\xi_i+1)/(n+1)$",
+    "points": 6
+   }
+  ],
+  "answer": "解：记 $S=\\sum_{i=1}^n\\xi_i$。后验密度正比于\n$$\\lambda^{S}\\mathrm{e}^{-n\\lambda}\\cdot \\mathrm{e}^{-\\lambda}=\\lambda^{S}\\mathrm{e}^{-(n+1)\\lambda},$$\n故后验为 $\\Gamma(S+1,n+1)$（形状 $S+1$、率 $n+1$）。二次损失下贝叶斯估计为后验均值：\n$$\\hat\\lambda=\\frac{S+1}{n+1}=\\frac{\\sum_{i=1}^n\\xi_i+1}{n+1}.$$"
+ },
+ {
+  "num": "8",
+  "sec": "",
+  "difficulty": 3,
+  "question": "检查某设备零件的质量状况。在设备工作时，用手摸零件的温度判别是否正常：温度正常用 $x=1$ 表示，温度异常（发烫）用 $x=0$ 表示。零件质量状况有两种状态：$\\theta_1$ 表示好，$\\theta_2$ 表示坏。总体 $\\xi$ 服从两点分布，且\n$$\\begin{array}{c|cc}&x=1&x=0\\\\\\hline \\theta_1&0.8&0.2\\\\ \\theta_2&0.3&0.7\\end{array}$$\n手摸一次判别零件质量状况，样本容量 $n=1$。可能采取的行动有三个：$a_1$（保留）、$a_2$（更换）、$a_3$（修理）。选定损失函数为\n$$\\begin{array}{c|ccc}&a_1&a_2&a_3\\\\\\hline \\theta_1&0&8&3\\\\ \\theta_2&12&2&6\\end{array}$$\n(1) 试问可能的决策函数 $d(\\xi)$ 有哪几个？\n(2) 试求决策函数 $d(\\xi)$ 的风险函数 $R[\\theta,d(\\xi)]$。\n(3) 确定极大极小决策函数。",
+  "hints": [
+   "把决策函数写成 $(d(0),d(1))$，其中每个分量取自 $\\{a_1,a_2,a_3\\}$。",
+   "风险按 $R[\\theta,d]=\\sum_x P_\\theta(x)L[\\theta,d(x)]$ 计算；极大极小决策使 $\\max\\{R[\\theta_1,d],R[\\theta_2,d]\\}$ 最小。"
+  ],
+  "steps": [
+   {
+    "text": "决策函数由 $x=0,1$ 时的行动决定，共 $3^2=9$ 个",
+    "points": 4
+   },
+   {
+    "text": "风险公式 $R[\\theta_i,d]=P_{\\theta_i}(x=0)L(\\theta_i,d(0))+P_{\\theta_i}(x=1)L(\\theta_i,d(1))$",
+    "points": 6
+   },
+   {
+    "text": "逐一计算 9 个决策函数的风险对，比较最大值，最小者为 $(a_2,a_3)$",
+    "points": 10
+   }
+  ],
+  "answer": "解：(1) 决策函数 $d$ 由 $d(0)$ 与 $d(1)$ 的取值确定，每个可取 $a_1,a_2,a_3$，故共有 $3^2=9$ 个：$(a_i,a_j),\\ i,j=1,2,3$，其中 $(d(0),d(1))=(a_i,a_j)$。\n\n(2) 风险为\n$$R[\\theta_i,d]=0.2L(\\theta_i,d(0))+0.8L(\\theta_i,d(1))\\quad(i=1),$$\n$$R[\\theta_i,d]=0.7L(\\theta_i,d(0))+0.3L(\\theta_i,d(1))\\quad(i=2).$$\n九个决策函数的风险对 $(R[\\theta_1,d],R[\\theta_2,d])$ 为：\n$$\\begin{array}{c|c}(d(0),d(1))&(R_1,R_2)\\\\\\hline(a_1,a_1)&(0,12)\\\\(a_1,a_2)&(6.4,9)\\\\(a_1,a_3)&(2.4,10.2)\\\\(a_2,a_1)&(1.6,5)\\\\(a_2,a_2)&(8,2)\\\\(a_2,a_3)&(4,3.2)\\\\(a_3,a_1)&(0.6,7.8)\\\\(a_3,a_2)&(7,4.8)\\\\(a_3,a_3)&(3,6)\\end{array}$$\n\n(3) 各决策函数的最大风险依次为 $12,9,10.2,5,8,4,7.8,7,6$，最小者为 $4$，对应 $(d(0),d(1))=(a_2,a_3)$。故极大极小决策函数为\n$$d^*(0)=a_2,\\quad d^*(1)=a_3,$$\n极大极小风险为 $4$。"
+ },
+ {
+  "num": "9",
+  "sec": "",
+  "difficulty": 3,
+  "question": "在第 8 题中，假定 $\\theta$ 有先验分布\n$$\\pi(\\theta_1)=0.7,\\quad \\pi(\\theta_2)=0.3,$$\n试求贝叶斯决策函数。",
+  "hints": [
+   "决策函数 $d(\\xi)$ 的贝叶斯风险为 $B[d]=\\pi(\\theta_1)R[\\theta_1,d]+\\pi(\\theta_2)R[\\theta_2,d]$。",
+   "利用第 8 题已算出的九个风险对，比较贝叶斯风险。"
+  ],
+  "steps": [
+   {
+    "text": "贝叶斯风险 $B(d)=0.7R[\\theta_1,d]+0.3R[\\theta_2,d]$",
+    "points": 5
+   },
+   {
+    "text": "利用第 8 题 9 个决策函数的风险对计算 $B(d)$",
+    "points": 7
+   },
+   {
+    "text": "最小值为 $2.62$，对应 $(d(0),d(1))=(a_2,a_1)$",
+    "points": 8
+   }
+  ],
+  "answer": "解：对第 8 题的九个决策函数计算 $B(d)=0.7R[\\theta_1,d]+0.3R[\\theta_2,d]$，最小值为\n$$B(d^*)=2.62,$$\n对应 $(d^*(0),d^*(1))=(a_2,a_1)$。因此贝叶斯决策函数为\n$$d^*(0)=a_2,\\quad d^*(1)=a_1,$$\n即温度异常时更换，温度正常时保留。等价地，$x=0$ 时后验 $\\theta_1$ 概率为 $0.4$，选择 $a_2$；$x=1$ 时后验 $\\theta_1$ 概率为 $56/65$，选择 $a_1$。"
+ },
+ {
+  "num": "10",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从几何分布：\n$$P\\{\\xi=x\\}=p(1-p)^{x-1},\\quad x=1,2,3,\\cdots,\\ 0<p<1.$$\n设参数 $p$ 的先验分布为\n$$\\pi\\left(p=\\frac i4\\right)=\\frac13,\\quad i=1,2,3.$$\n设一次抽样得到样本观察值 $x=3$，试求参数 $p$ 的后验分布，并求后验分布的期望与方差。",
+  "hints": [
+   "先验是离散的，用贝叶斯公式分别计算 $p=1/4,1/2,3/4$ 的后验概率。",
+   "后验期望与方差按离散分布公式计算。"
+  ],
+  "steps": [
+   {
+    "text": "似然 $P(\\xi=3\\mid p=i/4)=p(1-p)^2$，三个值分别为 $9/64,8/64,3/64$",
+    "points": 8
+   },
+   {
+    "text": "由贝叶斯公式，后验概率正比于先验乘似然，归一化得 $(9/20,8/20,3/20)$",
+    "points": 6
+   },
+   {
+    "text": "计算后验矩 $E(p)=17/40,\\ E(p^2)=17/80,\\ \\operatorname{Var}(p)=51/1600$",
+    "points": 6
+   }
+  ],
+  "answer": "解：当 $x=3$ 时，似然为 $p(1-p)^2$。对 $p=1/4,1/2,3/4$，似然分别为\n$$\\frac14\\left(\\frac34\\right)^2=\\frac9{64},\\quad \\frac12\\left(\\frac12\\right)^2=\\frac8{64},\\quad \\frac34\\left(\\frac14\\right)^2=\\frac3{64}.$$\n先验概率相等，故后验分布为\n$$P\\left(p=\\frac14\\mid \\xi=3\\right)=\\frac9{20},\\quad P\\left(p=\\frac12\\mid \\xi=3\\right)=\\frac8{20},\\quad P\\left(p=\\frac34\\mid \\xi=3\\right)=\\frac3{20}.$$\n后验期望\n$$E(p\\mid \\xi=3)=\\frac14\\cdot\\frac9{20}+\\frac12\\cdot\\frac8{20}+\\frac34\\cdot\\frac3{20}=\\frac{17}{40}.$$\n又\n$$E(p^2\\mid \\xi=3)=\\frac1{16}\\cdot\\frac9{20}+\\frac14\\cdot\\frac8{20}+\\frac9{16}\\cdot\\frac3{20}=\\frac{17}{80},$$\n故\n$$\\operatorname{Var}(p\\mid \\xi=3)=\\frac{17}{80}-\\left(\\frac{17}{40}\\right)^2=\\frac{51}{1600}.$$"
+ },
+ {
+  "num": "11",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从几何分布：\n$$P\\{\\xi=x\\}=p(1-p)^x,\\quad x=0,1,2,3,\\cdots,\\ 0<p<1.$$\n设参数 $p$ 的先验分布为 $(0,1)$ 上的均匀分布：\n$$\\pi(p)=1,\\quad 0<p<1.$$\n设一次抽样得到观察值 $x=3$，试求参数 $p$ 的后验分布及其数学期望（也称贝叶斯估计）。",
+  "hints": [
+   "似然为 $p(1-p)^3$，乘以均匀先验后归一化。",
+   "识别后验为 Beta 分布，再取均值。"
+  ],
+  "steps": [
+   {
+    "text": "似然 $p(1-p)^3$，先验为 1，后验核 $p(1-p)^3$",
+    "points": 6
+   },
+   {
+    "text": "归一化为 $\\mathrm{Beta}(2,4)$，密度 $20p(1-p)^3$",
+    "points": 7
+   },
+   {
+    "text": "后验均值 $2/(2+4)=1/3$，即平方损失下贝叶斯估计",
+    "points": 7
+   }
+  ],
+  "answer": "解：当 $x=3$ 时，似然为 $p(1-p)^3$，先验密度为 1，故后验密度正比于\n$$p(1-p)^3,\\quad 0<p<1.$$\n归一化得\n$$\\pi(p\\mid x=3)=20p(1-p)^3,\\quad 0<p<1,$$\n即后验分布为 $\\mathrm{Beta}(2,4)$。其后验均值为\n$$E(p\\mid x=3)=\\frac{2}{2+4}=\\frac13,$$\n故 $p$ 的贝叶斯估计为 $\\hat p=1/3$。"
+ },
+ {
+  "num": "12",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设总体 $\\xi$ 服从 $N(a,\\sigma)$，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为样本，建立 $\\sigma^2$ 的三个估计量：\n$$d_1(\\xi_1,\\cdots,\\xi_n)=\\frac1{n-1}\\sum_{i=1}^n(\\xi_i-\\bar\\xi)^2,$$\n$$d_2(\\xi_1,\\cdots,\\xi_n)=\\frac1{n+1}\\sum_{i=1}^n(\\xi_i-\\bar\\xi)^2,$$\n$$d_3(\\xi_1,\\cdots,\\xi_n)=\\frac1{n+2}\\sum_{i=1}^n\\xi_i^2.$$\n假定损失函数为\n$$L[\\sigma^2,d(\\xi_1,\\cdots,\\xi_n)]=\\left(\\frac{d}{\\sigma^2}-1\\right)^2.$$\n试求它们的风险函数。",
+  "hints": [
+   "$\\sum(\\xi_i-\\bar\\xi)^2/\\sigma^2\\sim\\chi^2_{n-1}$，由此直接算 $d_1,d_2$ 的风险。",
+   "$d_3$ 用到 $\\sum\\xi_i^2$，需同时考虑均值和方差；若 $a=0$ 则化为卡方变量。"
+  ],
+  "steps": [
+   {
+    "text": "$S^2=\\sum(\\xi_i-\\bar\\xi)^2$，$S^2/\\sigma^2\\sim\\chi^2_{n-1}$",
+    "points": 5
+   },
+   {
+    "text": "$R_1=E[(S^2/((n-1)\\sigma^2)-1)^2]=2/(n-1)$；$R_2=E[(S^2/((n+1)\\sigma^2)-1)^2]=2/(n+1)$",
+    "points": 7
+   },
+   {
+    "text": "对 $d_3$，令 $T=\\sum\\xi_i^2$，$E T=n(a^2+\\sigma^2)$，$\\operatorname{Var}T=2n\\sigma^4+4na^2\\sigma^2$",
+    "points": 4
+   },
+   {
+    "text": "代入损失得 $R_3=[2(n+2)+n^2a^4/\\sigma^4]/(n+2)^2$（$a=0$ 时为 $2/(n+2)$）",
+    "points": 4
+   }
+  ],
+  "answer": "解：记 $S^2=\\sum_{i=1}^n(\\xi_i-\\bar\\xi)^2$，则 $S^2/\\sigma^2\\sim\\chi^2_{n-1}$。\n\n对 $d_1$：\n$$R_1=E\\left[\\left(\\frac{S^2}{(n-1)\\sigma^2}-1\\right)^2\\right]=\\frac{2}{n-1}.$$\n对 $d_2$：\n$$R_2=E\\left[\\left(\\frac{S^2}{(n+1)\\sigma^2}-1\\right)^2\\right]=\\frac{2}{n+1}.$$\n对 $d_3$，令 $T=\\sum_{i=1}^n\\xi_i^2$。由于 $\\xi_i\\sim N(a,\\sigma^2)$，\n$$E T=n(a^2+\\sigma^2),\\quad \\operatorname{Var}T=2n\\sigma^4+4na^2\\sigma^2.$$\n于是\n$$R_3=E\\left[\\left(\\frac{T}{(n+2)\\sigma^2}-1\\right)^2\\right]\n=\\frac{2(n+2)+n^2a^4/\\sigma^4}{(n+2)^2}\n=\\frac2{n+2}+\\frac{n^2a^4}{\\sigma^4(n+2)^2}.$$\n特别地，当 $a=0$ 时 $R_3=2/(n+2)$。"
+ },
+ {
+  "num": "13",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设总体 $\\xi$ 服从两点分布：\n$$P\\{\\xi=x\\}=\\begin{cases}p,&x=1,\\\\1-p,&x=0.\\end{cases}$$\n参数 $p\\in\\Omega=\\left\\{\\frac14,\\frac12\\right\\}$，样本容量 $n=1$，建立如下四个决策函数：\n$$d_1(\\xi)=\\frac14,\\quad x=0,1;$$\n$$d_2(\\xi)=\\begin{cases}\\frac14,&x=0,\\\\ \\frac12,&x=1;\\end{cases}\\qquad\nd_3(\\xi)=\\begin{cases}\\frac12,&x=0,\\\\ \\frac14,&x=1;\\end{cases}\\qquad\nd_4(\\xi)=\\frac12,\\quad x=0,1.$$\n选定损失函数为\n$$\\begin{array}{c|cc}&a=\\frac14&a=\\frac12\\\\\\hline p_1=\\frac14&0&5\\\\ p_2=\\frac12&3&2\\end{array}$$\n试求参数 $p$ 的极大极小决策函数。",
+  "hints": [
+   "先分别算出四个决策函数在 $p_1=1/4$ 与 $p_2=1/2$ 下的风险。",
+   "极大极小决策函数使两个风险中的较大者最小。"
+  ],
+  "steps": [
+   {
+    "text": "样本 $x=0,1$，$P(x=1\\mid p)=p$",
+    "points": 4
+   },
+   {
+    "text": "按 $R(p,d)=\\sum_x P_p(x)L(p,d(x))$ 算四个决策函数的风险对",
+    "points": 8
+   },
+   {
+    "text": "比较最大风险，最小者为 $d_2$",
+    "points": 8
+   }
+  ],
+  "answer": "解：四个决策函数的风险对 $(R(p_1,d),R(p_2,d))$ 分别为：\n$$d_1:(0,3),\\qquad d_2:\\left(\\frac54,\\frac52\\right),$$\n$$d_3:\\left(\\frac{15}4,\\frac52\\right),\\qquad d_4:(5,2).$$\n各自最大风险为 $3,\\frac52,\\frac{15}4,5$，最小的是 $\\frac52$，对应 $d_2$。故极大极小决策函数为\n$$d^*(0)=\\frac14,\\quad d^*(1)=\\frac12,$$\n即 $d_2(\\xi)$。"
+ },
+ {
+  "num": "14",
+  "sec": "",
+  "difficulty": 3,
+  "question": "在第 13 题中，假定参数 $p$ 有先验分布：\n$$\\pi\\left\\{p=\\frac14\\right\\}=0.8,\\quad \\pi\\left\\{p=\\frac12\\right\\}=0.2,$$\n试求参数 $p$ 的贝叶斯估计。",
+  "hints": [
+   "计算四个决策函数的贝叶斯风险 $B(d)=0.8R(p_1,d)+0.2R(p_2,d)$。",
+   "贝叶斯风险最小的决策函数即贝叶斯估计。"
+  ],
+  "steps": [
+   {
+    "text": "对第 13 题四个决策函数计算贝叶斯风险 $B=0.8R(p_1)+0.2R(p_2)$",
+    "points": 7
+   },
+   {
+    "text": "四个值分别为 $0.6,1.5,3.5,4.4$",
+    "points": 7
+   },
+   {
+    "text": "最小为 $d_1$，故无论样本 $x=0,1$ 均取 $\\hat p=1/4$",
+    "points": 6
+   }
+  ],
+  "answer": "解：利用第 13 题的风险对，计算贝叶斯风险：\n$$B(d_1)=0.8\\times0+0.2\\times3=0.6,$$\n$$B(d_2)=0.8\\times\\frac54+0.2\\times\\frac52=1.5,$$\n$$B(d_3)=0.8\\times\\frac{15}4+0.2\\times\\frac52=3.5,$$\n$$B(d_4)=0.8\\times5+0.2\\times2=4.4.$$\n最小者为 $d_1$，故贝叶斯估计为\n$$\\hat p(0)=\\hat p(1)=\\frac14,$$\n贝叶斯风险为 $0.6$。"
+ },
+ {
+  "num": "15",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设总体 $\\xi$ 服从两点分布：\n$$P\\{\\xi=x\\}=\\begin{cases}p,&x=1,\\\\1-p,&x=0,\\end{cases}\\quad 0<p<1,$$\n设参数 $p$ 在 $(0,1)$ 上服从均匀分布，损失函数为\n$$L(p,d)=\\left[\\frac{p-d}{p(1-p)}\\right]^2.$$\n$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为样本，试求 $p$ 的贝叶斯估计。",
+  "hints": [
+   "先写出后验分布 $\\mathrm{Beta}(S+1,n-S+1)$，再把损失函数中的权重并入积分。",
+   "最小化加权平方误差，得到加权后验均值。"
+  ],
+  "steps": [
+   {
+    "text": "后验 $\\mathrm{Beta}(S+1,n-S+1)$，其中 $S=\\sum\\xi_i$",
+    "points": 5
+   },
+   {
+    "text": "加权损失下最小化 $\\int (p-d)^2p^{S-2}(1-p)^{n-S-2}\\,dp$",
+    "points": 7
+   },
+   {
+    "text": "求导得加权后验均值 $d=(S-1)/(n-2)$",
+    "points": 8
+   }
+  ],
+  "answer": "解：记 $S=\\sum_{i=1}^n\\xi_i$。后验密度为 $\\mathrm{Beta}(S+1,n-S+1)$，即 $\\pi(p\\mid\\xi)\\propto p^S(1-p)^{n-S}$。后验风险为\n$$E\\left[\\left(\\frac{p-d}{p(1-p)}\\right)^2\\mid\\xi\\right]\\propto \\int_0^1 (p-d)^2p^{S-2}(1-p)^{n-S-2}\\,dp.$$\n对 $d$ 求导并令其为零，得\n$$d^*=\\frac{\\int_0^1 p^{S-1}(1-p)^{n-S-2}\\,dp}{\\int_0^1 p^{S-2}(1-p)^{n-S-2}\\,dp}\n=\\frac{S-1}{n-2}.$$\n故在 $1<S<n-1$、$n>2$（积分有限）时，$p$ 的贝叶斯估计为\n$$\\hat p=\\frac{\\sum_{i=1}^n\\xi_i-1}{n-2}.$$\n边界情形该广义贝叶斯风险积分发散，需按教材约定另行处理。"
+ },
+ {
+  "num": "16",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从指数分布，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为样本，\n$$f(x;\\lambda)=\\begin{cases}\\lambda\\mathrm{e}^{-\\lambda x},&x\\geqslant0,\\ \\lambda>0,\\\\ 0,&x<0.\\end{cases}$$\n参数 $\\lambda$ 的先验分布为 $\\Gamma(\\alpha,\\beta)$ 分布：\n$$\\pi(\\lambda;\\alpha,\\beta)=\\frac{\\lambda^{\\alpha}\\mathrm{e}^{-\\lambda/\\beta}}{\\beta^{\\alpha+1}\\Gamma(\\alpha+1)},\\quad \\lambda\\geqslant0,\\ \\beta>0,\\ \\alpha+1>0.$$\n选定损失函数 $L(\\lambda,\\hat\\lambda)=(\\lambda-\\hat\\lambda)^2$，试求 $\\lambda$ 的贝叶斯估计。",
+  "hints": [
+   "与第 2 题相同，后验仍为 Gamma 分布。",
+   "平方损失下取后验均值。"
+  ],
+  "steps": [
+   {
+    "text": "似然 $\\lambda^n\\mathrm{e}^{-\\lambda\\sum\\xi_i}$ 与先验合并，后验核 $\\lambda^{\\alpha+n}\\mathrm{e}^{-\\lambda(\\sum\\xi_i+1/\\beta)}$",
+    "points": 8
+   },
+   {
+    "text": "后验为 Gamma 分布，形状 $\\alpha+n+1$，尺度 $\\beta/(1+\\beta\\sum\\xi_i)$",
+    "points": 6
+   },
+   {
+    "text": "平方损失下取后验均值 $\\hat\\lambda=(\\alpha+n+1)\\beta/(1+\\beta\\sum\\xi_i)$",
+    "points": 6
+   }
+  ],
+  "answer": "解：后验密度正比于\n$$\\lambda^{\\alpha+n}\\exp\\left\\{-\\lambda\\left(\\sum_{i=1}^n\\xi_i+\\frac1\\beta\\right)\\right\\},$$\n故后验为 $\\Gamma\\left(\\alpha+n+1,\\frac{\\beta}{1+\\beta\\sum\\xi_i}\\right)$。平方损失下贝叶斯估计为后验均值：\n$$\\hat\\lambda=\\frac{(\\alpha+n+1)\\beta}{1+\\beta\\sum_{i=1}^n\\xi_i}\n=\\frac{(\\alpha+n+1)\\beta}{1+n\\beta\\bar\\xi}.$$"
+ },
+ {
+  "num": "17",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设总体 $\\xi$ 在 $(0,\\theta)$ 上均匀分布，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为样本，参数 $\\theta$ 在 $(0,a)$ 上服从均匀分布，$L(\\theta,\\hat\\theta)=(\\theta-\\hat\\theta)^2$，试求 $\\theta$ 的贝叶斯估计。",
+  "hints": [
+   "写出给定 $\\theta$ 时样本最大值 $\\xi_{(n)}$ 的密度，再求 $(\\theta,\\xi_{(n)})$ 的联合密度。",
+   "平方损失下取后验均值，注意积分区间为 $(\\xi_{(n)},a)$。"
+  ],
+  "steps": [
+   {
+    "text": "给定 $\\theta$，样本最大值 $M=\\xi_{(n)}$ 的密度为 $n m^{n-1}/\\theta^n$，$0<m<\\theta$",
+    "points": 6
+   },
+   {
+    "text": "$\\theta$ 先验在 $(0,a)$ 上均匀，联合密度 $\\propto m^{n-1}/\\theta^n$，故后验密度 $\\propto\\theta^{-n}$，$M<\\theta<a$",
+    "points": 7
+   },
+   {
+    "text": "平方损失下取后验均值，得 $n>2$ 时 $\\hat\\theta=\\frac{n-1}{n-2}M\\frac{1-(M/a)^{n-2}}{1-(M/a)^{n-1}}$",
+    "points": 7
+   }
+  ],
+  "answer": "解：设 $M=\\xi_{(n)}$。给定 $\\theta$ 时 $M$ 的密度为\n$$f_{M\\mid\\theta}(m)=\\frac{n m^{n-1}}{\\theta^n},\\quad 0<m<\\theta.$$\n先验密度为 $1/a$（$0<\\theta<a$）。故在 $M<\\theta<a$ 下，后验密度为\n$$f(\\theta\\mid M)=\\frac{(n-1)\\theta^{-n}}{M^{1-n}-a^{1-n}},\\quad M<\\theta<a\\quad(n>1).$$\n平方损失下贝叶斯估计为后验均值：\n- 当 $n>2$ 时，\n$$\\hat\\theta=E(\\theta\\mid M)\n=\\frac{n-1}{n-2}\\cdot\\frac{M^{2-n}-a^{2-n}}{M^{1-n}-a^{1-n}}\n=\\frac{n-1}{n-2}M\\frac{1-(M/a)^{n-2}}{1-(M/a)^{n-1}}.$$\n- 当 $n=2$ 时，\n$$\\hat\\theta=\\frac{aM\\ln(a/M)}{a-M}.$$\n- 当 $n=1$ 时，\n$$\\hat\\theta=\\frac{a-M}{\\ln(a/M)}.$$\n以上均设 $M<a$。"
+ },
+ {
+  "num": "18",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设总体 $\\xi$ 服从 $N(a,1)$，$\\xi_1,\\xi_2,\\cdots,\\xi_{n_1}$ 为样本；总体 $\\eta$ 服从 $N(b,1)$，$\\eta_1,\\eta_2,\\cdots,\\eta_{n_2}$ 为样本，两样本相互独立。用 $d_0$ 表示判定“$a\\leqslant b$”，$d_1$ 表示判定“$a>b$”，建立决策函数\n$$\\delta(\\xi_1,\\cdots,\\xi_{n_1};\\eta_1,\\cdots,\\eta_{n_2})=\\begin{cases}d_0,&\\text{当 }\\bar\\xi\\leqslant\\bar\\eta,\\\\ d_1,&\\text{当 }\\bar\\xi>\\bar\\eta,\\end{cases}$$\n其中 $\\bar\\xi,\\bar\\eta$ 分别为样本均值。选定损失函数为\n$$\\begin{array}{c|cc}&a\\leqslant b&a>b\\\\\\hline d_0&0&a-b\\\\ d_1&b-a&0\\end{array}$$\n$\\theta$ 表示参数 $a,b$。试求 $\\delta(\\bar\\xi;\\bar\\eta)$ 的风险函数 $R(\\theta,\\delta)$。",
+  "hints": [
+   "令 $Z=\\bar\\xi-\\bar\\eta$，则 $Z\\sim N(a-b,\\ 1/n_1+1/n_2)$。",
+   "分别对 $a\\leqslant b$ 与 $a>b$ 写出犯错误概率，再用标准正态分布函数 $\\Phi$ 表示。"
+  ],
+  "steps": [
+   {
+    "text": "$Z=\\bar\\xi-\\bar\\eta\\sim N(a-b,\\ 1/n_1+1/n_2)$",
+    "points": 6
+   },
+   {
+    "text": "当 $a\\leqslant b$ 时 $R=(b-a)P(Z>0)$；当 $a>b$ 时 $R=(a-b)P(Z\\leqslant0)$",
+    "points": 8
+   },
+   {
+    "text": "标准化得 $P(Z>0)=\\Phi((a-b)/s)$（$a\\leqslant b$）及 $P(Z\\leqslant0)=\\Phi(-(a-b)/s)$（$a>b$），其中 $s=\\sqrt{1/n_1+1/n_2}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $Z=\\bar\\xi-\\bar\\eta$，则 $Z\\sim N(a-b,s^2)$，其中\n$$s=\\sqrt{\\frac1{n_1}+\\frac1{n_2}}.$$\n若 $a\\leqslant b$，只有错误判定 $d_1$（即 $Z>0$）时产生损失 $b-a$，故\n$$R(\\theta,\\delta)=(b-a)P(Z>0)=(b-a)\\Phi\\left(\\frac{a-b}{s}\\right).$$\n若 $a>b$，只有错误判定 $d_0$（即 $Z\\leqslant0$）时产生损失 $a-b$，故\n$$R(\\theta,\\delta)=(a-b)P(Z\\leqslant0)=(a-b)\\Phi\\left(-\\frac{a-b}{s}\\right).$$\n统一写成\n$$R(\\theta,\\delta)=|a-b|\\,\\Phi\\left(-\\frac{|a-b|}{\\sqrt{1/n_1+1/n_2}}\\right).$$"
+ }
+]

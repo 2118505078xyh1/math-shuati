@@ -1,0 +1,322 @@
+[
+ {
+  "num": "33",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi,\\eta$ 相互独立，分别服从 $\\Gamma(\\alpha_1,\\lambda)$ 及 $\\Gamma(\\alpha_2,\\lambda)$。证明 $\\zeta=\\xi+\\eta$ 服从 $\\Gamma(\\alpha_1+\\alpha_2,\\lambda)$，并说明 $\\Gamma$-分布具有再生性。",
+  "hints": [
+   "写出 $\\Gamma$ 分布的特征函数，利用独立性把特征函数相乘。",
+   "由特征函数的唯一性识别乘积对应的分布。"
+  ],
+  "steps": [
+   {
+    "text": "按 $\\Gamma(\\alpha,\\lambda)$ 的密度 $\\frac{\\lambda^\\alpha}{\\Gamma(\\alpha)}x^{\\alpha-1}e^{-\\lambda x}$，得 $\\varphi_\\Gamma(t)=(1-\\mathrm{i}t/\\lambda)^{-\\alpha}$。",
+    "points": 7
+   },
+   {
+    "text": "由独立性，$\\varphi_\\zeta(t)=\\varphi_\\xi(t)\\varphi_\\eta(t)=(1-\\mathrm{i}t/\\lambda)^{-(\\alpha_1+\\alpha_2)}$。",
+    "points": 8
+   },
+   {
+    "text": "右端正是 $\\Gamma(\\alpha_1+\\alpha_2,\\lambda)$ 的特征函数，故由唯一性定理 $\\zeta\\sim\\Gamma(\\alpha_1+\\alpha_2,\\lambda)$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：设 $\\Gamma(\\alpha,\\lambda)$ 的密度为 $\\frac{\\lambda^\\alpha}{\\Gamma(\\alpha)}x^{\\alpha-1}e^{-\\lambda x}$（$x>0$），则其特征函数为 $\\varphi_\\Gamma(t)=(1-\\mathrm{i}t/\\lambda)^{-\\alpha}$。由 $\\xi,\\eta$ 独立，$$\\varphi_{\\xi+\\eta}(t)=\\varphi_\\xi(t)\\varphi_\\eta(t)=(1-\\mathrm{i}t/\\lambda)^{-\\alpha_1}(1-\\mathrm{i}t/\\lambda)^{-\\alpha_2}=(1-\\mathrm{i}t/\\lambda)^{-(\\alpha_1+\\alpha_2)}.$$ 这正是 $\\Gamma(\\alpha_1+\\alpha_2,\\lambda)$ 的特征函数，由特征函数唯一性知 $\\xi+\\eta\\sim\\Gamma(\\alpha_1+\\alpha_2,\\lambda)$。因此 $\\Gamma$-分布对相同 $\\lambda$ 参数具有再生性。"
+ },
+ {
+  "num": "34",
+  "sec": "",
+  "difficulty": 1,
+  "question": "求例 2.2.2（二维两点分布）的特征函数。",
+  "hints": [
+   "二维两点分布只取两个平面点，按特征函数定义直接求和即可。"
+  ],
+  "steps": [
+   {
+    "text": "设两点分别为 $(a_1,a_2)$ 与 $(b_1,b_2)$，对应概率为 $p,q$，其中 $p+q=1$。",
+    "points": 10
+   },
+   {
+    "text": "由 $\\varphi(t_1,t_2)=E[e^{\\mathrm{i}(t_1\\xi+t_2\\eta)}]$，将两个取值代入并相加。",
+    "points": 10
+   }
+  ],
+  "answer": "设该二维两点分布以概率 $p$ 取值 $(a_1,a_2)$，以概率 $q=1-p$ 取值 $(b_1,b_2)$。则 $$\\varphi(t_1,t_2)=E[e^{\\mathrm{i}(t_1\\xi+t_2\\eta)}]=p e^{\\mathrm{i}(a_1t_1+a_2t_2)}+q e^{\\mathrm{i}(b_1t_1+b_2t_2)}.$$ 若教材例中取两点 $(1,0)$ 与 $(0,1)$，即得 $\\varphi(t_1,t_2)=p e^{\\mathrm{i}t_1}+q e^{\\mathrm{i}t_2}$。"
+ },
+ {
+  "num": "35",
+  "sec": "",
+  "difficulty": 2,
+  "question": "称随机向量 $\\boldsymbol{\\xi}=(\\xi_1,\\xi_2,\\cdots,\\xi_r)$ 为参数为 $(n,p)$ 的 $r$ 项分布，其中 $n\\geqslant1$，$p=(p_1,\\dots,p_r)$，$0<p_k<1$，$\\sum_{k=1}^r p_k=1$。如果 $$P\\{\\boldsymbol{\\xi}=\\boldsymbol{m}\\}=\\frac{n!}{m_1!m_2!\\cdots m_r!}p_1^{m_1}p_2^{m_2}\\cdots p_r^{m_r},$$ 其中 $\\boldsymbol{m}=(m_1,\\dots,m_r)$，$m_k\\geqslant0$，$\\sum_{k=1}^r m_k=n$，求 $r$ 项分布的特征函数。",
+  "hints": [
+   "把一个 $r$ 项向量看成 $n$ 次独立单项选择的叠加。",
+   "也可直接用多项展开 $(\\sum p_k e^{\\mathrm{i}t_k})^n$。"
+  ],
+  "steps": [
+   {
+    "text": "一次试验的指示向量以概率 $p_k$ 取单位向量 $e_k$，其特征函数为 $\\sum_{k=1}^r p_k e^{\\mathrm{i}t_k}$。",
+    "points": 7
+   },
+   {
+    "text": "$n$ 次独立试验对应特征函数相乘，得 $(\\sum_{k=1}^r p_k e^{\\mathrm{i}t_k})^n$。",
+    "points": 7
+   },
+   {
+    "text": "由多项定理展开，其系数正是题中的 $r$ 项分布概率。",
+    "points": 6
+   }
+  ],
+  "answer": "解：$$\\varphi(t_1,\\dots,t_r)=E[e^{\\mathrm{i}\\sum_{k=1}^r t_k\\xi_k}]=\\sum_{\\substack{m_k\\geqslant0\\\\ \\sum m_k=n}}\\frac{n!}{m_1!\\cdots m_r!}p_1^{m_1}\\cdots p_r^{m_r}e^{\\mathrm{i}\\sum_{k=1}^r m_kt_k}=\\left(\\sum_{k=1}^r p_k e^{\\mathrm{i}t_k}\\right)^n.$$"
+ },
+ {
+  "num": "36",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求例 2.2.3（二维均匀分布）的特征函数。",
+  "hints": [
+   "二维均匀分布的密度等于区域面积的倒数。",
+   "直接按定义作二重积分；若区域为矩形可分离变量。"
+  ],
+  "steps": [
+   {
+    "text": "设区域为 $D$，面积为 $S_D$，则密度为 $f(x,y)=1/S_D\\ (x,y)\\in D$。",
+    "points": 6
+   },
+   {
+    "text": "代入定义得 $\\varphi(t_1,t_2)=\\frac1{S_D}\\iint_D e^{\\mathrm{i}(t_1x+t_2y)}\\,dx\\,dy$。",
+    "points": 7
+   },
+   {
+    "text": "对矩形区域可分离为两个一维指数积分之积，并用连续延拓处理 $t_1=0$ 或 $t_2=0$。",
+    "points": 7
+   }
+  ],
+  "answer": "设例中 $(\\xi,\\eta)$ 在区域 $D$ 上服从均匀分布，$S_D$ 为 $D$ 的面积，则 $$\\varphi(t_1,t_2)=\\frac1{S_D}\\iint_D e^{\\mathrm{i}(t_1x+t_2y)}\\,dx\\,dy.$$ 若例中取矩形 $D=[a,b]\\times[c,d]$，则 $$\\varphi(t_1,t_2)=\\frac{(e^{\\mathrm{i}bt_1}-e^{\\mathrm{i}at_1})(e^{\\mathrm{i}dt_2}-e^{\\mathrm{i}ct_2})}{\\mathrm{i}^2(b-a)(d-c)t_1t_2},\\quad t_1t_2\\neq0,$$ 在 $t_1=0$ 或 $t_2=0$ 处按连续延拓取值。特别地，对单位正方形 $D=[0,1]^2$，$\\varphi(t_1,t_2)=\\frac{(e^{\\mathrm{i}t_1}-1)(e^{\\mathrm{i}t_2}-1)}{\\mathrm{i}^2t_1t_2}$。"
+ },
+ {
+  "num": "37",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机向量如例 2.2.4，求 $\\xi+\\eta$ 的特征函数。",
+  "hints": [
+   "先写出二维正态向量的联合特征函数。",
+   "令 $t_1=t_2=t$ 即得 $\\xi+\\eta$ 的特征函数。"
+  ],
+  "steps": [
+   {
+    "text": "设 $(\\xi,\\eta)$ 的二维正态参数为 $(\\mu_1,\\mu_2;\\sigma_1^2,\\sigma_2^2;\\rho)$，写出联合特征函数。",
+    "points": 7
+   },
+   {
+    "text": "取 $t_1=t_2=t$，得 $\\varphi_{\\xi+\\eta}(t)=\\varphi(t,t)$。",
+    "points": 8
+   },
+   {
+    "text": "由特征函数形式读出 $\\xi+\\eta$ 的正态分布均值与方差。",
+    "points": 5
+   }
+  ],
+  "answer": "设例 2.2.4 中 $(\\xi,\\eta)$ 服从二维正态分布 $N(\\mu_1,\\mu_2;\\sigma_1^2,\\sigma_2^2;\\rho)$，其联合特征函数为 $$\\varphi(t_1,t_2)=\\exp\\{\\mathrm{i}(\\mu_1t_1+\\mu_2t_2)-\\frac12(\\sigma_1^2t_1^2+2\\rho\\sigma_1\\sigma_2t_1t_2+\\sigma_2^2t_2^2)\\}.$$ 令 $t_1=t_2=t$，得 $$\\varphi_{\\xi+\\eta}(t)=\\varphi(t,t)=\\exp\\{\\mathrm{i}(\\mu_1+\\mu_2)t-\\frac12(\\sigma_1^2+2\\rho\\sigma_1\\sigma_2+\\sigma_2^2)t^2\\}.$$ 故 $\\xi+\\eta\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+2\\rho\\sigma_1\\sigma_2+\\sigma_2^2)$。"
+ },
+ {
+  "num": "38",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明：若 $\\xi_1,\\xi_2,\\dots,\\xi_n$ 相互独立，都服从正态分布 $N(0,1)$，则 $\\frac1{\\sqrt n}\\sum_{k=1}^n\\xi_k$ 也服从正态分布 $N(0,1)$。",
+  "hints": [
+   "用独立随机变量和的特征函数等于特征函数之积。",
+   "注意常数倍随机变量的特征函数为 $\\varphi_{aX}(t)=\\varphi_X(at)$。"
+  ],
+  "steps": [
+   {
+    "text": "$N(0,1)$ 的特征函数为 $\\varphi(t)=e^{-t^2/2}$。",
+    "points": 6
+   },
+   {
+    "text": "对 $\\sum\\xi_k$ 用独立和特征函数相乘，再对 $1/\\sqrt n$ 作变量替换，得 $[e^{-(t/\\sqrt n)^2/2}]^n$。",
+    "points": 8
+   },
+   {
+    "text": "化简为 $e^{-t^2/2}$，正是 $N(0,1)$ 的特征函数。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：$\\varphi_{\\xi_k}(t)=e^{-t^2/2}$。由独立性，$$\\varphi_{\\frac1{\\sqrt n}\\sum_{k=1}^n\\xi_k}(t)=\\prod_{k=1}^n\\varphi_{\\xi_k}\\left(\\frac{t}{\\sqrt n}\\right)=\\left(e^{-t^2/(2n)}\\right)^n=e^{-t^2/2}.$$ 右端为 $N(0,1)$ 的特征函数，由唯一性定理即得所证。"
+ },
+ {
+  "num": "39",
+  "sec": "",
+  "difficulty": 3,
+  "question": "已知二维正态随机变量 $(\\xi_1,\\xi_2)$ 中 $\\xi_1,\\xi_2$ 服从 $N(0,\\sigma_i^2)$（$i=1,2$），$\\operatorname{cov}(\\xi_1,\\xi_2)=\\sigma_{12}$。用特征函数法求 $E[(\\xi_1^2-\\sigma_1^2)(\\xi_2^2-\\sigma_2^2)]$。",
+  "hints": [
+   "先写出零均值二维正态的联合特征函数。",
+   "利用在原点求偏导数得到混合矩 $E(\\xi_1^2\\xi_2^2)$。"
+  ],
+  "steps": [
+   {
+    "text": "$\\varphi(t_1,t_2)=\\exp\\{-\\frac12(\\sigma_1^2t_1^2+2\\sigma_{12}t_1t_2+\\sigma_2^2t_2^2)\\}$。",
+    "points": 7
+   },
+   {
+    "text": "由 $E(\\xi_1^2\\xi_2^2)=\\frac{\\partial^4\\varphi}{\\partial t_1^2\\partial t_2^2}(0,0)$，算得 $E(\\xi_1^2\\xi_2^2)=\\sigma_1^2\\sigma_2^2+2\\sigma_{12}^2$。",
+    "points": 8
+   },
+   {
+    "text": "再减去 $\\sigma_1^2E\\xi_2^2+\\sigma_2^2E\\xi_1^2-\\sigma_1^2\\sigma_2^2$，得结果。",
+    "points": 5
+   }
+  ],
+  "answer": "解：$$\\varphi(t_1,t_2)=\\exp\\left\\{-\\frac12(\\sigma_1^2t_1^2+2\\sigma_{12}t_1t_2+\\sigma_2^2t_2^2)\\right\\}.$$ 因 $E(X^2Y^2)=\\frac{\\partial^4\\varphi}{\\partial t_1^2\\partial t_2^2}(0,0)$，计算得 $E(\\xi_1^2\\xi_2^2)=\\sigma_1^2\\sigma_2^2+2\\sigma_{12}^2$。于是 $$E[(\\xi_1^2-\\sigma_1^2)(\\xi_2^2-\\sigma_2^2)]=E(\\xi_1^2\\xi_2^2)-\\sigma_1^2\\sigma_2^2=2\\sigma_{12}^2.$$"
+ },
+ {
+  "num": "40",
+  "sec": "",
+  "difficulty": 3,
+  "question": "已知随机向量 $(\\xi,\\eta)$ 的密度函数 $$f(x,y)=C\\mathrm{e}^{-[4(x-5)^2+2(x-5)(y-3)+5(y-3)^2]},$$ 求常数 $C$、$E(\\xi)$、$E(\\eta)$ 及特征函数 $\\varphi(t_1,t_2)$。",
+  "hints": [
+   "令 $u=x-5,v=y-3$，把指数中的二次型写成矩阵形式。",
+   "先由二维正态密度的归一化常数确定 $C$，再由二次型求特征函数。"
+  ],
+  "steps": [
+   {
+    "text": "写成 $Q=4u^2+2uv+5v^2$，对应矩阵 $A=\\begin{pmatrix}4&1\\\\1&5\\end{pmatrix}$，$\\det A=19$。",
+    "points": 6
+   },
+   {
+    "text": "由 $\\iint_{\\mathbb R^2}e^{-Q}\\,du\\,dv=\\frac{\\pi}{\\sqrt{\\det A}}$，得 $C=\\frac{\\sqrt{19}}{\\pi}$。",
+    "points": 6
+   },
+   {
+    "text": "由对称中心读出 $E\\xi=5,E\\eta=3$；再用二次型矩阵求傅里叶变换得到 $\\varphi(t_1,t_2)$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：令 $u=x-5,v=y-3$，则指数中的二次型为 $Q=4u^2+2uv+5v^2$，对应 $A=\\begin{pmatrix}4&1\\\\1&5\\end{pmatrix}$，$\\det A=19$。由 $$\\iint_{\\mathbb R^2}e^{-Q}\\,du\\,dv=\\frac{\\pi}{\\sqrt{\\det A}}=\\frac{\\pi}{\\sqrt{19}},$$ 得 $C=\\frac{\\sqrt{19}}{\\pi}$。密度关于 $(5,3)$ 对称，故 $E(\\xi)=5,\\ E(\\eta)=3$。又 $A^{-1}=\\frac1{19}\\begin{pmatrix}5&-1\\\\-1&4\\end{pmatrix}$，于是 $$\\varphi(t_1,t_2)=e^{\\mathrm{i}(5t_1+3t_2)-\\frac14t^{\\mathrm T}A^{-1}t}=e^{\\mathrm{i}(5t_1+3t_2)-\\frac{5}{76}t_1^2+\\frac1{38}t_1t_2-\\frac1{19}t_2^2}.$$"
+ },
+ {
+  "num": "41",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $\\xi$ 的母函数为 $\\psi(s)=\\sum_{k=0}^\\infty p_ks^k$。求下列各数列所对应的母函数：当 $n=0,1,2,\\cdots$ 时，a) $q_n=P\\{\\xi\\leqslant n\\}$；b) $q_n=P\\{\\xi<n\\}$；c) $q_n=P\\{\\xi\\geqslant n\\}$；d) $q_n=P\\{\\xi>n+1\\}$；e) $q_n=P\\{\\xi=2n\\}$。",
+  "hints": [
+   "将 $q_n$ 写成对 $p_k$ 的求和，再交换求和次序。",
+   "尾部概率可用 $\\sum p_k=1$ 与 $\\psi(s)$ 表示。"
+  ],
+  "steps": [
+   {
+    "text": "对 a)、b)，交换 $q_n$ 与 $\\psi(s)$ 中的求和次序，可得 $\\psi(s)/(1-s)$ 与 $s\\psi(s)/(1-s)$。",
+    "points": 6
+   },
+   {
+    "text": "对 c)、d)，写成尾部求和并利用 $\\sum p_k=1$ 化简为 $\\psi(s)$ 的有理式。",
+    "points": 7
+   },
+   {
+    "text": "对 e)，只取偶次幂，用 $\\frac12[\\psi(\\sqrt s)+\\psi(-\\sqrt s)]$ 提取偶数项。",
+    "points": 7
+   }
+  ],
+  "answer": "设 $Q(s)=\\sum_{n=0}^\\infty q_ns^n$。则 (a) $Q(s)=\\frac{\\psi(s)}{1-s}$；(b) $Q(s)=\\frac{s\\psi(s)}{1-s}$；(c) $Q(s)=\\frac{1-s\\psi(s)}{1-s}$；(d) $Q(s)=\\frac{p_0+s(1-p_0)-\\psi(s)}{s(1-s)}$（在 $s=0$ 处由极限 $1-p_0-p_1$ 理解）；(e) $Q(s)=\\frac12[\\psi(\\sqrt s)+\\psi(-\\sqrt s)]$。"
+ },
+ {
+  "num": "42",
+  "sec": "",
+  "difficulty": 3,
+  "question": "在伯努利试验序列中，设 $u_n$ 是第 $n-1$ 次与第 $n$ 次试验首先出现组合 $SF$（$S$ 表示成功，$F$ 表示失败）的概率。求其母函数、数学期望及方差。",
+  "hints": [
+   "设 $p=P(S),q=P(F)$，先求首次出现 $SF$ 的时刻 $T$ 的分布。",
+   "先确定首次出现 $SF$ 之前序列必为若干个 $F$ 后接若干个 $S$。"
+  ],
+  "steps": [
+   {
+    "text": "为使首个 $SF$ 在第 $n$ 次出现，前段必呈 $F^{k-1}S^{n-k}F$，故 $u_n=\\sum_{k=1}^{n-1}q^kp^{n-k}$。",
+    "points": 8
+   },
+   {
+    "text": "对 $n\\geqslant2$ 求母函数：$U(s)=\\sum u_ns^n=\\frac{pqs^2}{(1-ps)(1-qs)}$。",
+    "points": 7
+   },
+   {
+    "text": "由 $\\log U(s)$ 在 $s=1$ 的一、二阶导数得 $E(T),D(T)$。",
+    "points": 5
+   }
+  ],
+  "answer": "设 $p=P(S),q=P(F)=1-p$，记 $T$ 为首个 $SF$ 出现的时刻，则 $u_n=P(T=n)$。为使首个 $SF$ 在第 $n$ 次发生，前段必呈 $F^{k-1}S^{n-k}F$（$k=1,\\dots,n-1$），故 $u_n=\\sum_{k=1}^{n-1}q^kp^{n-k}$。于是 $$U(s)=E[s^T]=\\sum_{n=2}^\\infty u_ns^n=\\frac{pqs^2}{(1-ps)(1-qs)}.$$ 由对数导数计算得 $$E(T)=\\frac1{pq},\\qquad D(T)=\\frac{1-3pq}{p^2q^2}.$$"
+ },
+ {
+  "num": "43",
+  "sec": "",
+  "difficulty": 2,
+  "question": "对于伯努利试验序列，令 $S_r$ 表示第 $r$ 次失败之前成功出现的总次数。试求其母函数及概率分布。",
+  "hints": [
+   "第 $r$ 次失败之前恰有 $k$ 次成功，最后一次试验必为第 $r$ 次失败。",
+   "前 $k+r-1$ 次中排列 $k$ 次成功与 $r-1$ 次失败。"
+  ],
+  "steps": [
+   {
+    "text": "设 $p=P(S),q=P(F)$，由二项排列得 $P(S_r=k)=\\binom{k+r-1}{k}p^kq^r$。",
+    "points": 7
+   },
+   {
+    "text": "母函数为 $G(s)=\\sum_{k=0}^\\infty\\binom{k+r-1}{k}(ps)^kq^r$。",
+    "points": 7
+   },
+   {
+    "text": "用负二项展开化简得 $G(s)=\\left(\\frac{q}{1-ps}\\right)^r$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设 $p=P(S),q=P(F)=1-p$，$k=0,1,2,\\dots$。第 $r$ 次失败前恰有 $k$ 次成功，等价于前 $k+r-1$ 次中有 $k$ 次成功、$r-1$ 次失败，且第 $k+r$ 次为失败，故 $$P(S_r=k)=\\binom{k+r-1}{k}p^kq^r.$$ 从而母函数为 $$G(s)=E[s^{S_r}]=\\sum_{k=0}^\\infty\\binom{k+r-1}{k}(ps)^kq^r=\\left(\\frac{q}{1-ps}\\right)^r,\\quad |s|<1/p.$$"
+ },
+ {
+  "num": "44",
+  "sec": "",
+  "difficulty": 3,
+  "question": "继上题。称直到第一次失败为一轮。设 $R$ 是直到第 $v$ 个成功的轮数。证明：$$P\\{R=r\\}=p^vq^{r-1}\\binom{r+v-2}{v-1}.$$ 并求 $E(R)$ 及 $D(R)$。",
+  "hints": [
+   "按轮分解：每轮是若干次成功后接一次失败。",
+   "$R-1$ 可解释为第 $v$ 次成功之前出现的失败次数，服从负二项分布。"
+  ],
+  "steps": [
+   {
+    "text": "设前 $r-1$ 轮累计有 $j$ 次成功（$0\\leqslant j\\leqslant v-1$），概率为 $\\binom{j+r-2}{j}p^jq^{r-1}$。",
+    "points": 8
+   },
+   {
+    "text": "第 $r$ 轮至少在首次失败前出现 $v-j$ 次成功，概率 $p^{v-j}$；求和并用组合恒等式得题中分布。",
+    "points": 6
+   },
+   {
+    "text": "由负二项分布（或母函数）求矩：$E(R)=1+vq/p$，$D(R)=vq/p^2$。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $q=1-p$。$R-1$ 表示第 $v$ 次成功之前出现的失败数，故 $R-1$ 服从负二项分布。对 $r=1,2,\\dots$，若前 $r-1$ 轮中累计有 $j$ 次成功（$0\\leqslant j\\leqslant v-1$），其概率为 $\\binom{j+r-2}{j}p^jq^{r-1}$；第 $r$ 轮至少出现 $v-j$ 次成功（在首次失败前）的概率为 $p^{v-j}$。故 $$P(R=r)=\\sum_{j=0}^{v-1}\\binom{j+r-2}{j}p^jq^{r-1}p^{v-j}=p^vq^{r-1}\\sum_{j=0}^{v-1}\\binom{j+r-2}{j}=p^vq^{r-1}\\binom{r+v-2}{v-1}.$$ 由负二项分布 $R-1$ 的母函数 $E[s^{R-1}]=\\left(\\frac{p}{1-qs}\\right)^v$，得 $$E(R)=1+\\frac{vq}{p},\\qquad D(R)=\\frac{vq}{p^2}.$$（标准差为 $\\frac{\\sqrt{vq}}p$。）"
+ },
+ {
+  "num": "45",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\{\\xi_k\\}$ 是相互独立的随机变量序列，且每个 $\\xi_k$ 都以 $\\frac1\\alpha$ 的概率取值 $0,1,\\dots,\\alpha-1$。令 $$S_n=\\sum_{k=1}^n\\xi_k,$$ 证明 $S_n$ 的母函数为 $$\\psi(s)=\\left[\\frac{1-s^\\alpha}{\\alpha(1-s)}\\right]^n.$$",
+  "hints": [
+   "先求单个 $\\xi_k$ 的母函数。",
+   "独立随机变量和的母函数等于各自母函数的乘积。"
+  ],
+  "steps": [
+   {
+    "text": "单个 $\\xi_k$ 的母函数为 $g(s)=\\frac1\\alpha\\sum_{j=0}^{\\alpha-1}s^j=\\frac{1-s^\\alpha}{\\alpha(1-s)}$。",
+    "points": 6
+   },
+   {
+    "text": "由独立性，$S_n$ 的母函数为 $\\prod_{k=1}^ng(s)=g(s)^n$。",
+    "points": 7
+   },
+   {
+    "text": "代入化简即得 $\\psi(s)=\\left[\\frac{1-s^\\alpha}{\\alpha(1-s)}\\right]^n$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：对每个 $\\xi_k$，$$g(s)=E[s^{\\xi_k}]=\\frac1\\alpha\\sum_{j=0}^{\\alpha-1}s^j=\\frac{1-s^\\alpha}{\\alpha(1-s)}.$$ 因为 $\\xi_1,\\dots,\\xi_n$ 相互独立，所以 $$\\psi_{S_n}(s)=E[s^{S_n}]=\\prod_{k=1}^nE[s^{\\xi_k}]=g(s)^n=\\left[\\frac{1-s^\\alpha}{\\alpha(1-s)}\\right]^n.$$"
+ }
+]

@@ -1,0 +1,474 @@
+[
+ {
+  "num": "1（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "证明函数 $z^{-2}$ 是函数 $$f(z)=\\sum_{n=0}^{\\infty}(n+1)(z+1)^n$$ 由区域 $|z+1|<1$ 向外的解析延拓。",
+  "hints": [
+   "先求幂级数的和，再与 $z^{-2}$ 在公共区域上比较。"
+  ],
+  "steps": [
+   {
+    "text": "在 $|z+1|<1$ 内令 $w=z+1$，则 $\\sum_{n=0}^{\\infty}(n+1)w^n=\\frac{1}{(1-w)^2}$。",
+    "points": 10
+   },
+   {
+    "text": "代回 $w=z+1$，得 $f(z)=\\frac{1}{(-z)^2}=z^{-2}$；而 $z^{-2}$ 在 $z\\neq0$ 解析，定义域包含原区域并向外扩展。",
+    "points": 10
+   }
+  ],
+  "answer": "解：在 $|z+1|<1$ 内，$$f(z)=\\sum_{n=0}^{\\infty}(n+1)(z+1)^n=\\frac{1}{[1-(z+1)]^2}=\\frac{1}{z^2}=z^{-2}.$$ 因为 $z^{-2}$ 在 $z\\neq0$ 解析，且它与原级数在其定义域内恒等，所以 $z^{-2}$ 是原级数由 $|z+1|<1$ 向外的解析延拓。"
+ },
+ {
+  "num": "2（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "证明函数 $\\frac{1}{1+z^2}$ 是函数 $$f(z)=\\sum_{n=0}^{\\infty}(-1)^n z^{2n}$$ 由单位圆 $|z|<1$ 向外的解析延拓。",
+  "hints": [
+   "这是公比为 $-z^2$ 的几何级数。"
+  ],
+  "steps": [
+   {
+    "text": "在 $|z|<1$ 内，$\\sum_{n=0}^{\\infty}(-1)^n z^{2n}=\\sum_{n=0}^{\\infty}(-z^2)^n=\\frac{1}{1+z^2}$。",
+    "points": 10
+   },
+   {
+    "text": "$\\frac{1}{1+z^2}$ 在 $z\\neq\\pm\\mathrm{i}$ 时解析，其定义域包含 $|z|<1$ 并向外扩展。",
+    "points": 10
+   }
+  ],
+  "answer": "解：由几何级数，在 $|z|<1$ 内 $$f(z)=\\sum_{n=0}^{\\infty}(-1)^n z^{2n}=\\frac{1}{1+z^2}.$$ 而 $\\frac{1}{1+z^2}$ 在除去 $z=\\pm\\mathrm{i}$ 的区域内解析，故它是 $f(z)$ 由单位圆 $|z|<1$ 向外的解析延拓。"
+ },
+ {
+  "num": "3（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "已给函数 $$f_1(z)=1+2z+(2z)^2+(2z)^3+\\cdots,$$ 证明函数 $$f_2(z)=\\frac{1}{1-z}+\\frac{z}{(1-z)^2}+\\frac{z^2}{(1-z)^3}+\\cdots$$ 是函数 $f_1(z)$ 的解析延拓。",
+  "hints": [
+   "分别求出两个几何级数的和函数，再比较公共区域。"
+  ],
+  "steps": [
+   {
+    "text": "$f_1(z)=\\sum_{n=0}^{\\infty}(2z)^n=\\frac{1}{1-2z}$，收敛域为 $|z|<\\frac12$。",
+    "points": 7
+   },
+   {
+    "text": "$f_2(z)=\\sum_{n=0}^{\\infty}\\frac{z^n}{(1-z)^{n+1}}=\\frac{1}{1-z}\\cdot\\frac{1}{1-\\frac{z}{1-z}}=\\frac{1}{1-2z}$，收敛域含 $|z|<\\frac12$。",
+    "points": 7
+   },
+   {
+    "text": "在公共区域 $|z|<\\frac12$ 内 $f_1(z)=f_2(z)$，且 $f_2$ 的解析区域包含原收敛圆并向外扩展，故为解析延拓。",
+    "points": 6
+   }
+  ],
+  "answer": "解：$$f_1(z)=\\sum_{n=0}^{\\infty}(2z)^n=\\frac{1}{1-2z}\\quad\\left(|z|<\\frac12\\right).$$ 又 $$f_2(z)=\\sum_{n=0}^{\\infty}\\frac{z^n}{(1-z)^{n+1}}=\\frac{1}{1-z}\\cdot\\frac{1}{1-\\frac{z}{1-z}}=\\frac{1}{1-2z},$$ 其收敛条件为 $\\left|\\frac{z}{1-z}\\right|<1$，该区域包含 $|z|<\\frac12$。在公共区域上两者相等，因此 $f_2(z)$ 是 $f_1(z)$ 的解析延拓。"
+ },
+ {
+  "num": "4（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证 $$f_1(z)=\\sum_{n=0}^{\\infty}(-1)^n\\mathrm{i}^n z^n$$ 及 $$f_2(z)=\\sum_{n=0}^{\\infty}(-1)^n\\frac{(1+\\mathrm{i})^n z^n}{(1-z)^{n+1}}$$ 互为直接解析延拓。",
+  "hints": [
+   "两个级数都是几何级数，可化为同一个分式函数。"
+  ],
+  "steps": [
+   {
+    "text": "$f_1(z)=\\sum_{n=0}^{\\infty}(-\\mathrm{i}z)^n=\\frac{1}{1+\\mathrm{i}z}$，收敛域为 $|z|<1$。",
+    "points": 7
+   },
+   {
+    "text": "$f_2(z)=\\frac{1}{1-z}\\sum_{n=0}^{\\infty}\\left(-\\frac{(1+\\mathrm{i})z}{1-z}\\right)^n=\\frac{1}{1-z}\\cdot\\frac{1}{1+\\frac{(1+\\mathrm{i})z}{1-z}}=\\frac{1}{1+\\mathrm{i}z}$。",
+    "points": 8
+   },
+   {
+    "text": "$f_2$ 的收敛域与原收敛圆有公共部分，且在公共部分上 $f_1=f_2$，故二者互为直接解析延拓。",
+    "points": 5
+   }
+  ],
+  "answer": "解：$$f_1(z)=\\sum_{n=0}^{\\infty}(-\\mathrm{i}z)^n=\\frac{1}{1+\\mathrm{i}z}\\quad(|z|<1).$$ 又令 $q=-\\frac{(1+\\mathrm{i})z}{1-z}$，则 $$f_2(z)=\\frac{1}{1-z}\\sum_{n=0}^{\\infty}q^n=\\frac{1}{1-z}\\cdot\\frac{1}{1+\\frac{(1+\\mathrm{i})z}{1-z}}=\\frac{1}{1+\\mathrm{i}z}.$$ 在 $|z|<1$ 与 $f_2$ 收敛区域的公共部分内二者相等，故互为直接解析延拓。"
+ },
+ {
+  "num": "5（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "级数 $$-\\frac{1}{z}-\\sum_{n=0}^{\\infty}z^n$$ 与级数 $$\\sum_{n=1}^{\\infty}\\frac{1}{z^{n+1}}$$ 的收敛区域无公共部分，试证它们互为（间接）解析延拓。",
+  "hints": [
+   "分别求和，注意两个和函数是同一个分式。"
+  ],
+  "steps": [
+   {
+    "text": "第一个级数在 $0<|z|<1$ 内收敛，和为 $-\\frac1z-\\frac{1}{1-z}=\\frac{1}{z(z-1)}$。",
+    "points": 7
+   },
+   {
+    "text": "第二个级数在 $|z|>1$ 内收敛，和为 $\\sum_{m=2}^{\\infty}z^{-m}=\\frac{1}{z(z-1)}$。",
+    "points": 7
+   },
+   {
+    "text": "两个收敛域分别为 $0<|z|<1$ 与 $|z|>1$，无公共部分；但同一解析式 $\\frac{1}{z(z-1)}$ 可通过绕开 $0,1$ 的路径把两者连接起来，故互为间接解析延拓。",
+    "points": 6
+   }
+  ],
+  "answer": "解：在 $0<|z|<1$ 内，$$-\\frac1z-\\sum_{n=0}^{\\infty}z^n=-\\frac1z-\\frac{1}{1-z}=\\frac{1}{z(z-1)}.$$ 在 $|z|>1$ 内，$$\\sum_{n=1}^{\\infty}\\frac{1}{z^{n+1}}=\\frac{1}{z^2}\\cdot\\frac{1}{1-\\frac1z}=\\frac{1}{z(z-1)}.$$ 两者的收敛区域 $0<|z|<1$ 与 $|z|>1$ 无公共部分，但二者都是同一解析函数 $\\frac{1}{z(z-1)}$ 的解析元素，可通过绕开其奇点 $z=0,1$ 的解析延拓链互相转化，故互为间接解析延拓。"
+ },
+ {
+  "num": "6（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "已给函数 $$f_1(z)=\\sum_{n=1}^{\\infty}\\frac{z^n}{n},$$ 证明函数 $$f_2(z)=\\ln\\frac23+\\sum_{n=1}^{\\infty}\\left(\\frac23\\right)^n\\frac{\\left(z+\\frac12\\right)^n}{n}$$ 是函数 $f_1(z)$ 的解析延拓。",
+  "hints": [
+   "利用 $\\sum_{n=1}^{\\infty}\\frac{u^n}{n}=-\\ln(1-u)$ 求两个和函数。"
+  ],
+  "steps": [
+   {
+    "text": "$f_1(z)=-\\ln(1-z)$，收敛域为 $|z|<1$。",
+    "points": 7
+   },
+   {
+    "text": "令 $u=\\frac23\\left(z+\\frac12\\right)$，则 $f_2(z)=\\ln\\frac23-\\ln(1-u)=-\\ln(1-z)$，其收敛域为 $\\left|z+\\frac12\\right|<\\frac32$。",
+    "points": 8
+   },
+   {
+    "text": "两个解析区域有公共部分，且在公共部分上 $f_1=f_2$，故 $f_2$ 是 $f_1$ 的解析延拓。",
+    "points": 5
+   }
+  ],
+  "answer": "解：在 $|z|<1$ 内，$$f_1(z)=\\sum_{n=1}^{\\infty}\\frac{z^n}{n}=-\\ln(1-z).$$ 对 $f_2$，令 $u=\\frac23\\left(z+\\frac12\\right)$，则 $$\\sum_{n=1}^{\\infty}\\frac{u^n}{n}=-\\ln(1-u),$$ 从而 $$f_2(z)=\\ln\\frac23-\\ln\\left[1-\\frac23\\left(z+\\frac12\\right)\\right]=\\ln\\frac23-\\ln\\left[\\frac23(1-z)\\right]=-\\ln(1-z).$$ 其收敛域 $\\left|z+\\frac12\\right|<\\frac32$ 与原单位圆有公共部分，故 $f_2$ 是 $f_1$ 的解析延拓。"
+ },
+ {
+  "num": "7（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $$f(z)=z-\\frac{z^2}{2}+\\frac{z^3}{3}-\\cdots\\quad(|z|<1),$$ 试证 $$f(a)+f\\left(\\frac{z-a}{1+a}\\right)$$ 与 $f(z)$ 互为直接解析延拓 $(|a|<1$ 且 $\\operatorname{Im}a\\neq0)$。",
+  "hints": [
+   "注意 $f(z)=\\ln(1+z)$，并把第二个变量化为 $(1+z)/(1+a)$。"
+  ],
+  "steps": [
+   {
+    "text": "在 $|z|<1$ 内，$f(z)=\\ln(1+z)$（取 $f(0)=0$ 的分支）。",
+    "points": 6
+   },
+   {
+    "text": "设 $g(z)=f(a)+f\\left(\\frac{z-a}{1+a}\\right)$。由对数性质，$1+\\frac{z-a}{1+a}=\\frac{1+z}{1+a}$，故在公共区域内 $g(z)=\\ln(1+z)$。",
+    "points": 8
+   },
+   {
+    "text": "$g$ 的解析区域为 $|z-a|<|1+a|$，它与 $|z|<1$ 有公共部分；条件 $\\operatorname{Im}a\\neq0$ 保证分支选取后两者在该公共部分恒等，故互为直接解析延拓。",
+    "points": 6
+   }
+  ],
+  "answer": "解：由幂级数展开，$f(z)=\\ln(1+z)$，$|z|<1$，取 $f(0)=0$ 的分支。令 $$g(z)=f(a)+f\\left(\\frac{z-a}{1+a}\\right).$$ 在适当公共区域内，$$g(z)=\\ln(1+a)+\\ln\\left(1+\\frac{z-a}{1+a}\\right)=\\ln(1+a)+\\ln\\frac{1+z}{1+a}=\\ln(1+z)=f(z).$$ $g(z)$ 在圆盘 $|z-a|<|1+a|$ 内解析，该圆盘与原单位圆有公共部分，因此 $g$ 与 $f$ 互为直接解析延拓。"
+ },
+ {
+  "num": "8（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明 $$f(z)=\\sum_{n=1}^{\\infty}z^{n!}=z+z^2+z^6+\\cdots+z^{n!}+\\cdots$$ 以单位圆周 $|z|=1$ 为自然边界。",
+  "hints": [
+   "证明单位圆上每个单位根都是奇点，再用奇点集的闭性。"
+  ],
+  "steps": [
+   {
+    "text": "级数收敛半径为 $1$，故 $f$ 在 $|z|<1$ 解析。",
+    "points": 5
+   },
+   {
+    "text": "设 $\\zeta$ 是任一单位根，$\\zeta^{q}=1$。当 $n\\geqslant q$ 时 $q\\mid n!$，故 $\\zeta^{n!}=1$；于是沿半径 $z=r\\zeta\\to\\zeta$ 时各项不趋于 $0$。",
+    "points": 8
+   },
+   {
+    "text": "因此每个单位根都是 $f$ 的奇点。单位根在 $|z|=1$ 上稠密，奇点集为闭集，故整个单位圆周都是奇点，即为其自然边界。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：该级数收敛半径为 $1$，故在单位圆内解析。任取单位根 $\\zeta$，设 $\\zeta^q=1$。当 $n\\geqslant q$ 时，$q\\mid n!$，于是 $\\zeta^{n!}=1$。在径向 $z=r\\zeta$ 上，$z^{n!}=r^{n!}\\zeta^{n!}=r^{n!}$（$n$ 充分大时），故当 $r\\to1^-$ 时通项不趋于 $0$，级数发散。因此 $\\zeta$ 为奇点。单位根在单位圆周上稠密，而奇点集为闭集，所以单位圆周上每一点都是奇点，即 $|z|=1$ 为自然边界。"
+ },
+ {
+  "num": "9（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "假设函数 $f(z)$ 在原点邻域内是解析的，且满足方程 $$f(2z)=2f(z)f'(z),$$ 试证 $f(z)$ 可以解析延拓到整个 $z$ 平面上。",
+  "hints": [
+   "利用函数方程把已知解析圆盘逐步扩大：$R\\to2R$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $f$ 在 $|z|<R$ 内解析。在原方程中令 $z=w/2$，得 $f(w)=2f(w/2)f'(w/2)$。",
+    "points": 6
+   },
+   {
+    "text": "定义 $F(w)=2f(w/2)f'(w/2)$，则 $F$ 在 $|w|<2R$ 内解析，并且在 $|w|<R$ 内由方程知 $F(w)=f(w)$。",
+    "points": 8
+   },
+   {
+    "text": "故 $F$ 把 $f$ 解析延拓到 $|w|<2R$。反复进行 $R\\to2R\\to4R\\to\\cdots$，即可延拓到整个复平面。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $f$ 在 $|z|<R$ 内解析。由 $f(2z)=2f(z)f'(z)$，令 $z=w/2$，得 $$f(w)=2f\\left(\\frac w2\\right)f'\\left(\\frac w2\\right).$$ 定义 $$F(w)=2f\\left(\\frac w2\\right)f'\\left(\\frac w2\\right),$$ 则 $F(w)$ 在 $|w|<2R$ 内解析；且当 $|w|<R$ 时，由原方程有 $F(w)=f(w)$。故 $F$ 是 $f$ 到 $|w|<2R$ 的解析延拓。重复此过程，可将 $f$ 延拓到任意大的圆盘，从而延拓到整个 $z$ 平面。"
+ },
+ {
+  "num": "10（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试作出函数 $\\sqrt{z(z-1)}$ 的黎曼面。",
+  "hints": [
+   "先找支点，再说明两叶如何交叉粘合。"
+  ],
+  "steps": [
+   {
+    "text": "$z=0,1$ 是支点；绕其中一个支点一周，$\\sqrt{z(z-1)}$ 变号，故为双值函数。",
+    "points": 7
+   },
+   {
+    "text": "取两个 $z$ 平面，沿连接 $0$ 与 $1$ 的割线剪开；把两叶割线的上、下岸交叉粘合。",
+    "points": 7
+   },
+   {
+    "text": "也可用参数化 $z=\\frac{1}{1-t^2},\\ w=\\frac{t}{1-t^2}$ 验证，所得黎曼面同胚于扩充 $t$ 平面（球面）。",
+    "points": 6
+   }
+  ],
+  "answer": "解：$w=\\sqrt{z(z-1)}$ 是双值解析函数，支点为 $z=0,1$；$z=\\infty$ 不是支点。取两个复 $z$ 球面（或两个 $z$ 平面），沿线段 $[0,1]$ 剪开，再把两叶割线的上、下岸交叉粘合，即得该函数的黎曼面。也可令 $$z=\\frac{1}{1-t^2},\\qquad w=\\frac{t}{1-t^2},$$ 则 $w^2=z(z-1)$，故该黎曼面与扩充 $t$ 平面同胚，即为一个球面。"
+ },
+ {
+  "num": "1（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "已给函数 $$f_1(z)=z-\\frac12z^2+\\frac13z^3-\\cdots,$$ 证明函数 $$f_2(z)=\\ln2-\\frac{1-z}{2}-\\frac{(1-z)^2}{2\\cdot2^2}-\\frac{(1-z)^3}{3\\cdot2^3}-\\cdots$$ 是函数 $f_1(z)$ 的解析延拓。",
+  "hints": [
+   "利用 $-\\ln(1-u)=\\sum_{n=1}^{\\infty}\\frac{u^n}{n}$，注意 $u=\\frac{1-z}{2}$。"
+  ],
+  "steps": [
+   {
+    "text": "$f_1(z)=z-\\frac12z^2+\\frac13z^3-\\cdots=\\ln(1+z)$，收敛域为 $|z|<1$。",
+    "points": 7
+   },
+   {
+    "text": "令 $u=\\frac{1-z}{2}$，则 $\\sum_{n=1}^{\\infty}\\frac{u^n}{n}=-\\ln(1-u)$，从而 $f_2(z)=\\ln2+\\ln(1-u)=\\ln(1+z)$。",
+    "points": 8
+   },
+   {
+    "text": "$f_2$ 的收敛域为 $|1-z|<2$，与原单位圆有公共部分，且在公共部分上 $f_1=f_2$，故 $f_2$ 是 $f_1$ 的解析延拓。",
+    "points": 5
+   }
+  ],
+  "answer": "解：在 $|z|<1$ 内，$$f_1(z)=z-\\frac12z^2+\\frac13z^3-\\cdots=\\ln(1+z).$$ 对 $f_2$，令 $u=\\frac{1-z}{2}$，则 $$f_2(z)=\\ln2-\\sum_{n=1}^{\\infty}\\frac{u^n}{n}=\\ln2+\\ln(1-u)=\\ln2+\\ln\\frac{1+z}{2}=\\ln(1+z).$$ 其收敛域为 $|1-z|<2$，与原单位圆有公共部分，故 $f_2(z)$ 是 $f_1(z)$ 的解析延拓。"
+ },
+ {
+  "num": "2（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "幂级数 $$\\sum_{n=1}^{\\infty}\\frac1n z^n$$ 与 $$\\mathrm{i}\\pi+\\sum_{n=1}^{\\infty}(-1)^n\\frac1n(z-2)^n$$ 的收敛圆无公共部分，试证它们互为解析延拓。",
+  "hints": [
+   "分别求和，注意 $z-1=-(1-z)$ 带来的 $\\mathrm{i}\\pi$ 分支差。"
+  ],
+  "steps": [
+   {
+    "text": "第一个级数在 $|z|<1$ 内和为 $-\\ln(1-z)$。",
+    "points": 6
+   },
+   {
+    "text": "令 $w=z-2$，第二个级数在 $|z-2|<1$ 内和为 $\\mathrm{i}\\pi-\\ln(z-1)$；取适当分支可得它等于 $-\\ln(1-z)$。",
+    "points": 8
+   },
+   {
+    "text": "两个收敛圆 $|z|<1$ 与 $|z-2|<1$ 外切于 $z=1$，无公共部分，故它们只能通过绕开支点 $1$ 的路径互为间接解析延拓。",
+    "points": 6
+   }
+  ],
+  "answer": "解：第一个级数的和为 $$S_1(z)=-\\ln(1-z)\\quad(|z|<1).$$ 第二个级数令 $w=z-2$，则 $$S_2(z)=\\mathrm{i}\\pi+\\sum_{n=1}^{\\infty}\\frac{(-w)^n}{n}=\\mathrm{i}\\pi-\\ln(1+w)=\\mathrm{i}\\pi-\\ln(z-1).$$ 取分支 $\\ln(z-1)=\\ln(1-z)+\\mathrm{i}\\pi$，则 $S_2(z)=-\\ln(1-z)=S_1(z)$。两收敛圆为 $|z|<1$ 与 $|z-2|<1$，外切而无公共部分；但二者是同一多值对数函数的不同分支，故互为解析延拓。"
+ },
+ {
+  "num": "3（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证级数 $$\\sum_{n=0}^{\\infty}[z(4-z)]^n$$ 的和函数 $f(z)$ 在点 $z=0$ 的邻域及 $z=4$ 的邻域内都可以展成幂级数，且其和函数 $f_1(z)$ 与 $f_2(z)$ 可以从一方解析延拓至另一方。",
+  "hints": [
+   "先求几何级数的和，它是有理函数；再说明其解析域连通。"
+  ],
+  "steps": [
+   {
+    "text": "当 $|z(4-z)|<1$ 时，$f(z)=\\frac{1}{1-z(4-z)}=\\frac{1}{1-4z+z^2}$；在 $z=0$ 及 $z=4$ 的邻域内均满足收敛条件。",
+    "points": 7
+   },
+   {
+    "text": "$f(z)$ 是有理函数，其奇点为 $1-4z+z^2=0$，即 $z=2\\pm\\sqrt3$，在 $z=0,4$ 附近均解析。",
+    "points": 7
+   },
+   {
+    "text": "$z=0$ 和 $z=4$ 位于同一连通区域 $\\mathbb{C}\\setminus\\{2\\pm\\sqrt3\\}$ 内，可沿避开奇点的路径从一方解析延拓到另一方。",
+    "points": 6
+   }
+  ],
+  "answer": "解：当 $|z(4-z)|<1$ 时，$$f(z)=\\sum_{n=0}^{\\infty}[z(4-z)]^n=\\frac{1}{1-z(4-z)}=\\frac{1}{1-4z+z^2}.$$ 在 $z=0$ 与 $z=4$ 的邻域内都有 $|z(4-z)|<1$，故 $f$ 可分别展成幂级数 $f_1(z),f_2(z)$。其奇点为方程 $1-4z+z^2=0$ 的根 $z=2\\pm\\sqrt3$；区域 $\\mathbb{C}\\setminus\\{2\\pm\\sqrt3\\}$ 连通，故沿避开奇点的路径，$f_1$ 与 $f_2$ 可互为解析延拓。"
+ },
+ {
+  "num": "4（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试证级数 $$f(z)=\\sum_{n=0}^{\\infty}\\left(\\frac{1+z}{1-z}\\right)^n$$ 所定义的函数在左半平面内解析，并可解析延拓到除去点 $z=0$ 外的整个 $z$ 平面。",
+  "hints": [
+   "先求几何级数的和，再解收敛条件。"
+  ],
+  "steps": [
+   {
+    "text": "级数为几何级数，和 $f(z)=\\frac{1}{1-\\frac{1+z}{1-z}}=\\frac{z-1}{2z}$，收敛条件 $\\left|\\frac{1+z}{1-z}\\right|<1$，即 $\\operatorname{Re}z<0$。",
+    "points": 8
+   },
+   {
+    "text": "在左半平面内级数收敛于 $\\frac{z-1}{2z}$，故原解析元素在左半平面解析。",
+    "points": 6
+   },
+   {
+    "text": "$\\frac{z-1}{2z}$ 在 $z\\neq0$ 时解析，且在原收敛域内与级数相等，所以它将函数解析延拓到整个复平面除去 $z=0$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：该级数是公比为 $q=\\frac{1+z}{1-z}$ 的几何级数。当 $|q|<1$ 即 $|1+z|<|1-z|$，亦即 $\\operatorname{Re}z<0$ 时，$$f(z)=\\frac{1}{1-\\frac{1+z}{1-z}}=\\frac{1-z}{(1-z)-(1+z)}=\\frac{z-1}{2z}.$$ 因此原级数在左半平面解析。函数 $\\frac{z-1}{2z}$ 在 $z\\neq0$ 时解析，故可在整个复平面除去 $z=0$ 上解析延拓。"
+ },
+ {
+  "num": "5（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "试证单位圆周 $|z|=1$ 是函数 $$f(z)=\\sum_{n=0}^{\\infty}\\frac{z^{2^n+2}}{(2^n+1)(2^n+2)}$$ 的自然边界。",
+  "hints": [
+   "逐项求两次导数，化为经典缺项级数 $\\sum z^{2^n}$。"
+  ],
+  "steps": [
+   {
+    "text": "在 $|z|<1$ 内可逐项求导两次，得 $f''(z)=\\sum_{n=0}^{\\infty}z^{2^n}$。",
+    "points": 7
+   },
+   {
+    "text": "由 Hadamard 缺项定理，$\\sum_{n=0}^{\\infty}z^{2^n}$ 以单位圆周为自然边界（指数 $2^n$ 满足 $2^{n+1}/2^n=2>1$）。",
+    "points": 8
+   },
+   {
+    "text": "若 $f$ 在单位圆某弧上可解析延拓，则 $f''$ 也在该弧上可解析延拓，与缺项级数的自然边界性矛盾，故 $|z|=1$ 为 $f$ 的自然边界。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：在 $|z|<1$ 内逐项求导两次，得 $$f''(z)=\\sum_{n=0}^{\\infty}z^{2^n}.$$ 这是缺项幂级数，指数列 $2^n$ 满足 $2^{n+1}/2^n=2>1$。由 Hadamard 缺项定理，单位圆周是 $f''$ 的自然边界。若 $f$ 在单位圆周的某一弧上能解析延拓，则其导数 $f''$ 也可在该弧上解析延拓，与上述结论矛盾。因此单位圆周 $|z|=1$ 也是 $f$ 的自然边界。"
+ },
+ {
+  "num": "6（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "试证如果 $f(z)$ 在区域 $D$ 内是连续的，并且除去 $D$ 内一条直线段上的点外，在区域 $D$ 内的每一点都有导数，则 $f(z)$ 在区域 $D$ 内是解析的。",
+  "hints": [
+   "用 Morera 定理，并沿直线段把三角形分割成若干块。"
+  ],
+  "steps": [
+   {
+    "text": "任取闭三角形 $T\\subset D$。若 $T$ 不与该直线段相交，则 $f$ 在 $T$ 内解析，Cauchy 积分定理给出 $\\int_{\\partial T}f(z)dz=0$。",
+    "points": 6
+   },
+   {
+    "text": "若 $T$ 与直线段相交，则沿该线段把 $T$ 分成有限块，每块内（除公共边外）$f$ 解析，且 $f$ 连续。对各块用 Cauchy 定理，公共边上的积分方向相反相消。",
+    "points": 8
+   },
+   {
+    "text": "于是对任意闭三角形 $T\\subset D$ 均有 $\\int_{\\partial T}f(z)dz=0$。由 Morera 定理，$f$ 在 $D$ 内解析。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：用 Morera 定理。任取闭三角形 $T\\subset D$。若 $T$ 不遇题设直线段，则 $f$ 在 $T$ 内解析，故 $\\int_{\\partial T}f(z)dz=0$。若 $T$ 与该直线段相交，则沿直线段将 $T$ 分成有限个小区域；在每个小区域内 $f$ 解析，且 $f$ 连续。分别对每个小区域应用 Cauchy 积分定理，再相加，公共边上的积分因方向相反而相消，故仍有 $\\int_{\\partial T}f(z)dz=0$。因此 $f$ 在 $D$ 内满足 Morera 条件，从而在 $D$ 内解析。"
+ },
+ {
+  "num": "7（二）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "试证如果整函数 $$f(z)=\\sum_{n=0}^{\\infty}a_n z^n$$ 在实轴上取实值，则系数 $a_n$ 都是实数。",
+  "hints": [
+   "在实轴上比较 $f(x)$ 与 $\\overline{f(x)}$，再用唯一性定理。"
+  ],
+  "steps": [
+   {
+    "text": "当 $x\\in\\mathbb{R}$ 时，$f(x)\\in\\mathbb{R}$，故 $f(x)=\\overline{f(x)}=\\sum_{n=0}^{\\infty}\\overline{a_n}x^n$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $\\sum_{n=0}^{\\infty}(a_n-\\overline{a_n})x^n=0$ 对一切 $x\\in\\mathbb{R}$ 成立。",
+    "points": 6
+   },
+   {
+    "text": "实轴有聚点，由幂级数恒等定理得 $a_n=\\overline{a_n}$，即 $a_n\\in\\mathbb{R}$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：因为 $f$ 在实轴上取实值，所以对任意 $x\\in\\mathbb{R}$，$$f(x)=\\overline{f(x)}=\\sum_{n=0}^{\\infty}\\overline{a_n}x^n.$$ 又 $f(x)=\\sum_{n=0}^{\\infty}a_nx^n$，故 $$\\sum_{n=0}^{\\infty}(a_n-\\overline{a_n})x^n=0\\quad(\\forall x\\in\\mathbb{R}).$$ 实轴有聚点，由幂级数的唯一性定理，所有系数 $a_n-\\overline{a_n}=0$，即 $a_n=\\overline{a_n}$。所以每个 $a_n$ 都是实数。"
+ },
+ {
+  "num": "8（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试判定下列函数，哪些是单值函数，哪些是多值函数。\\n(1) $\\sqrt{1-\\sin^2z}$；\\n(2) $\\sqrt{\\cos z}$；\\n(3) $\\frac{\\sin\\sqrt z}{\\sqrt z}$；\\n(4) $\\sqrt{\\mathrm{e}^z}$；\\n(5) $\\ln\\sin z.$",
+  "hints": [
+   "找出支点；对复合根式注意不同分支是否给出同一函数。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 化为 $\\sqrt{\\cos^2z}$，绕 $\\cos z$ 的零点延拓会变号；(2) 的 $\\cos z$ 零点也是支点，故 (1)(2) 多值。",
+    "points": 7
+   },
+   {
+    "text": "(3) 利用 $\\sin w/w=\\sum_{k=0}^{\\infty}\\frac{(-1)^kw^{2k}}{(2k+1)!}$，取 $w=\\sqrt z$，得关于 $z$ 的整函数；(4) 取分支 $e^{z/2}$ 为单值整函数。",
+    "points": 8
+   },
+   {
+    "text": "(5) $\\ln\\sin z$ 在 $\\sin z$ 的零点附近绕行产生 $2k\\pi\\mathrm{i}$ 的增量，故为多值函数。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) 多值。因为 $\\sqrt{1-\\sin^2z}=\\sqrt{\\cos^2z}$，绕 $\\cos z$ 的零点解析延拓会变号。\\n(2) 多值。$\\cos z$ 的零点是平方根支点。\\n(3) 单值。事实上 $$\\frac{\\sin\\sqrt z}{\\sqrt z}=\\sum_{k=0}^{\\infty}\\frac{(-1)^kz^k}{(2k+1)!},$$ 是整函数。\\n(4) 单值。因 $\\mathrm{e}^z$ 无零点，可取单值分支 $\\mathrm{e}^{z/2}$，且沿任何闭曲线延拓均不改变。\\n(5) 多值。$\\ln\\sin z$ 在 $\\sin z$ 的零点附近绕行会产生 $2k\\pi\\mathrm{i}$ 的增量。"
+ },
+ {
+  "num": "9（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "求将上半平面 $\\operatorname{Im}z>0$ 共形映射成边长为 $2$ 的等边三角形的函数（设三个顶点为 $-1,1,\\sqrt3\\mathrm{i}$）。",
+  "hints": [
+   "三角形内角均为 $\\pi/3$，用 Schwarz-Christoffel 公式，预顶点可取 $-1,0,1$。"
+  ],
+  "steps": [
+   {
+    "text": "三个顶点的内角均为 $\\pi/3$，Schwarz-Christoffel 指数为 $\\frac{\\pi/3}{\\pi}-1=-\\frac23$。",
+    "points": 7
+   },
+   {
+    "text": "取上半平面实轴上的预顶点 $-1,0,1$，得映射的积分形式 $$w(z)=C\\int_0^z t^{-2/3}(1-t^2)^{-2/3}dt+C'.$$",
+    "points": 8
+   },
+   {
+    "text": "由 $w(-1)=-1,\\ w(0)=\\sqrt3\\mathrm{i},\\ w(1)=1$ 确定分支及常数 $C,C'$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：等边三角形的三个内角均为 $\\pi/3$。取上半平面实轴上的点 $-1,0,1$ 依次对应三角形的顶点 $-1,\\sqrt3\\mathrm{i},1$。由 Schwarz-Christoffel 公式，所求共形映射可写成 $$w(z)=C\\int_0^z t^{-2/3}(1-t^2)^{-2/3}\\,dt+C',$$ 其中积分沿上半平面内路径进行，并取适当解析分支。常数 $C,C'$ 由条件 $$w(-1)=-1,\\qquad w(0)=\\sqrt3\\mathrm{i},\\qquad w(1)=1$$ 确定。"
+ },
+ {
+  "num": "10（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "试求由上半平面到图 8.24 所示广义多角形区域的共形映射。（配图见教材）",
+  "hints": [
+   "对广义多角形（含割线或无穷远顶点）用 Schwarz-Christoffel 公式，并按图确定顶点与内角。"
+  ],
+  "steps": [
+   {
+    "text": "设图 8.24 中多角形的有限顶点为 $w_k$，对应内角为 $\\alpha_k$，并在实轴上选取预像点 $x_k$。",
+    "points": 6
+   },
+   {
+    "text": "对广义多角形，按外角（含割线端点、无穷远顶点）写出 Schwarz-Christoffel 微分 $$w'(z)=C\\prod_k(z-x_k)^{\\alpha_k/\\pi-1}.$$",
+    "points": 8
+   },
+   {
+    "text": "积分得 $$w(z)=C\\int_0^z\\prod_k(t-x_k)^{\\alpha_k/\\pi-1}dt+C',$$ 再由图中顶点对应条件确定 $C,C'$ 及分支。",
+    "points": 6
+   }
+  ],
+  "answer": "解：（配图见教材图 8.24。）因题干未给出该图的具体图形，无法写出唯一的具体映射。一般地，设图 8.24 中广义多角形的有限顶点为 $w_k$，对应内角为 $\\alpha_k$，在上半平面实轴上取预像点 $x_k$，则共形映射由 Schwarz-Christoffel 公式给出为 $$w(z)=C\\int_0^z\\prod_{k}(t-x_k)^{\\alpha_k/\\pi-1}\\,dt+C',$$ 其中对割线端点、无穷远顶点按相应的外角修正；常数 $C,C'$ 及解析分支由图中各顶点与实轴上预像点的对应关系确定。"
+ }
+]

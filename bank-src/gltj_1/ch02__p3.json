@@ -1,0 +1,451 @@
+[
+ {
+  "num": "35",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $(\\xi,\\eta)$ 的联合密度为 $$f(x,y)=\\begin{cases}\\frac{1+xy}{4},& |x|<1,\\ |y|<1,\\\\0,&\\text{其他}.\\end{cases}$$ 试求：(1) $\\xi$ 与 $\\eta$ 的一维密度 $f_{\\xi}(x)$、$f_{\\eta}(y)$；(2) 证明 $\\xi$ 与 $\\eta$ 不相互独立；(3) 求 $\\xi^2$ 与 $\\eta^2$ 的一维密度 $f_{\\xi^2}(x)$、$f_{\\eta^2}(y)$；(4) 证明 $\\xi^2$ 与 $\\eta^2$ 相互独立（提示：先求 $f_{\\xi^2,\\eta^2}(x,y)$）；(5) 求 $f_{|\\xi|}(x)$、$f_{|\\eta|}(y)$、$f_{|\\xi|,|\\eta|}(x,y)$。",
+  "hints": [
+   "先对另一个变量积分求边缘密度；平方与绝对值变换要按正负原像求和。",
+   "判断独立性可比较联合密度与边缘密度乘积，或看联合密度能否分解。"
+  ],
+  "steps": [
+   {
+    "text": "由 $f_\\xi(x)=\\int_{-1}^{1}\\frac{1+xy}{4}\\,dy$ 得 $f_\\xi(x)=\\frac12\\ (|x|<1)$，同理 $f_\\eta(y)=\\frac12\\ (|y|<1)$。",
+    "points": 5
+   },
+   {
+    "text": "联合密度 $f(x,y)=\\frac{1+xy}{4}\\neq f_\\xi(x)f_\\eta(y)=\\frac14$，故 $\\xi$ 与 $\\eta$ 不独立。",
+    "points": 4
+   },
+   {
+    "text": "令 $u=x^2,v=y^2$，对四个原像求和得 $f_{\\xi^2}(x)=\\frac{1}{2\\sqrt{x}}\\ (0<x<1)$，且 $f_{\\xi^2,\\eta^2}(x,y)=\\frac{1}{4\\sqrt{xy}}=f_{\\xi^2}(x)f_{\\eta^2}(y)$。",
+    "points": 6
+   },
+   {
+    "text": "绝对值变换：$f_{|\\xi|}(x)=1\\ (0<x<1)$，$f_{|\\xi|,|\\eta|}(x,y)=1\\ (0<x,y<1)$，可分解，故 $|\\xi|$ 与 $|\\eta|$ 独立。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) $f_{\\xi}(x)=\\begin{cases}\\frac12,& |x|<1,\\\\0,&\\text{其他},\\end{cases}$ $f_{\\eta}(y)=\\begin{cases}\\frac12,& |y|<1,\\\\0,&\\text{其他}.\\end{cases}$ (2) $f(x,y)\\neq f_{\\xi}(x)f_{\\eta}(y)$，故不独立。(3) $f_{\\xi^2}(x)=f_{\\eta^2}(x)=\\begin{cases}\\frac{1}{2\\sqrt{x}},&0<x<1,\\\\0,&\\text{其他}.\\end{cases}$ (4) $f_{\\xi^2,\\eta^2}(x,y)=\\begin{cases}\\frac{1}{4\\sqrt{xy}},&0<x,y<1,\\\\0,&\\text{其他},\\end{cases}$ 它等于 $f_{\\xi^2}(x)f_{\\eta^2}(y)$，故 $\\xi^2$ 与 $\\eta^2$ 相互独立。(5) $f_{|\\xi|}(x)=f_{|\\eta|}(x)=\\begin{cases}1,&0<x<1,\\\\0,&\\text{其他},\\end{cases}$ $f_{|\\xi|,|\\eta|}(x,y)=\\begin{cases}1,&0<x,y<1,\\\\0,&\\text{其他}.\\end{cases}$"
+ },
+ {
+  "num": "36",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $\\xi$ 与 $\\eta$ 相互独立，且有下述分布，求 $\\xi+\\eta$ 的分布。(1) $(\\xi,\\eta)$ 服从正态分布 $$f(x,y)=\\frac{1}{2\\pi}\\mathrm{e}^{-\\frac12(x^2+y^2)};$$ (2) $\\xi$ 与 $\\eta$ 都服从二项分布 $$P_{\\xi}(m)=\\mathrm{C}_2^m\\left(\\frac12\\right)^m\\left(\\frac12\\right)^{2-m}\\quad(m=0,1,2),$$ $$P_{\\eta}(n)=\\mathrm{C}_2^n\\left(\\frac13\\right)^n\\left(\\frac23\\right)^{2-n}\\quad(n=0,1,2);$$ (3) $\\xi$ 在 $[0,1]$ 内服从均匀分布，$\\eta$ 在 $[0,2]$ 上服从辛普森分布 $$f_{\\eta}(y)=\\begin{cases}y,&y\\in[0,1],\\\\2-y,&y\\in[1,2],\\\\0,&\\text{其他};\\end{cases}$$ (4) $\\xi,\\eta$ 分别服从 $(-5,1)$ 与 $(1,5)$ 内的均匀分布；(5) $\\xi$ 服从 $N(a,\\sigma)$，$\\eta$ 服从 $[-b,b]$ 上的均匀分布；(6) $\\xi,\\eta$ 的密度函数分别为 $$f_{\\xi}(x)=\\frac12\\mathrm{e}^{-\\frac{x}{2}},\\quad 0\\leqslant x<\\infty,$$ $$f_{\\eta}(y)=\\frac13\\mathrm{e}^{-\\frac{y}{3}},\\quad 0\\leqslant y<\\infty;$$ (7) $\\xi,\\eta$ 相互独立，$\\xi$ 服从 $[-h,h]$ 上的均匀分布，$\\eta$ 有分布函数 $F_{\\eta}(y)$。",
+  "hints": [
+   "离散情形用卷积 $P_{\\xi+\\eta}(k)=\\sum_m P_\\xi(m)P_\\eta(k-m)$；连续情形用 $f_{\\xi+\\eta}(z)=\\int f_\\xi(x)f_\\eta(z-x)\\,dx$。",
+   "在分段区间上先确定被积函数非零的积分限，再分段讨论。"
+  ],
+  "steps": [
+   {
+    "text": "(1)(2) 对正态用正态可加性，对二项分布用有限卷积求和，得到和变量的分布列或密度。",
+    "points": 5
+   },
+   {
+    "text": "(3)(4) 将卷积积分按 $z$ 的分段点拆分，分别得到三角形密度或梯形密度。",
+    "points": 6
+   },
+   {
+    "text": "(5)(6) 利用 $F_{\\xi+\\eta}(z)=\\int F_\\xi(z-y)\\,dF_\\eta(y)$ 与指数分布卷积公式计算。",
+    "points": 5
+   },
+   {
+    "text": "(7) 由均匀分布卷积得 $F_{\\xi+\\eta}(z)=\\frac1{2h}\\int_{z-h}^{z+h}F_\\eta(u)\\,du$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：(1) $\\xi+\\eta\\sim N(0,2)$，$f_{\\xi+\\eta}(z)=\\frac{1}{2\\sqrt{\\pi}}\\mathrm{e}^{-z^2/4}$。(2) $P\\{\\xi+\\eta=k\\}$ 在 $k=0,1,2,3,4$ 时依次为 $\\frac19,\\frac13,\\frac{13}{36},\\frac16,\\frac1{36}$。(3) $$f_{\\xi+\\eta}(z)=\\begin{cases}\\frac{z^2}{2},&0\\leqslant z<1,\\\\-z^2+3z-\\frac32,&1\\leqslant z<2,\\\\\\frac{(z-3)^2}{2},&2\\leqslant z\\leqslant3,\\\\0,&\\text{其他}.\\end{cases}$$ (4) $$f_{\\xi+\\eta}(z)=\\begin{cases}\\frac{z+4}{24},&-4\\leqslant z<0,\\\\\\frac16,&0\\leqslant z<2,\\\\\\frac{6-z}{24},&2\\leqslant z\\leqslant6,\\\\0,&\\text{其他}.\\end{cases}$$ (5) 若 $\\sigma$ 为标准差，则 $$f_{\\xi+\\eta}(z)=\\frac1{2b}\\left[\\Phi\\left(\\frac{z+b-a}{\\sigma}\\right)-\\Phi\\left(\\frac{z-b-a}{\\sigma}\\right)\\right].$$ (6) $$f_{\\xi+\\eta}(z)=\\begin{cases}\\mathrm{e}^{-z/3}-\\mathrm{e}^{-z/2},&z\\geqslant0,\\\\0,&z<0.\\end{cases}$$ (7) $$F_{\\xi+\\eta}(z)=\\frac1{2h}\\int_{z-h}^{z+h}F_{\\eta}(u)\\,du;$$ 若 $\\eta$ 有密度 $f_{\\eta}$，则 $f_{\\xi+\\eta}(z)=\\frac{F_{\\eta}(z+h)-F_{\\eta}(z-h)}{2h}$。"
+ },
+ {
+  "num": "37",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设连续型随机变量 $\\xi,\\eta$ 相互独立，分别对下面三种情形求 $\\xi\\eta$ 以及 $\\xi-\\eta$ 的分布函数：(1) 分别有分布函数 $F_1(x)$，$F_2(x)$；(2) 均匀分布于 $(-a,a)$ 内；(3) 服从 $N(0,1)$。",
+  "hints": [
+   "差的分布可直接条件化：$F_{\\xi-\\eta}(z)=\\int F_\\eta(x-z)\\,dF_\\xi(x)$。",
+   "乘积按 $\\xi$ 的正负分区间；均匀与正态情形再分别积分或用卷积。"
+  ],
+  "steps": [
+   {
+    "text": "一般情形写出 $F_{\\xi\\eta}(z)=\\int_0^\\infty F_2(z/x)\\,dF_1(x)+\\int_{-\\infty}^0[1-F_2(z/x)]\\,dF_1(x)$。",
+    "points": 7
+   },
+   {
+    "text": "一般差的分布函数为 $F_{\\xi-\\eta}(z)=\\int F_2(x-z)\\,dF_1(x)$。",
+    "points": 4
+   },
+   {
+    "text": "均匀分布时，差为三角分布，乘积密度为 $\\frac{1}{2a^2}\\ln\\frac{a^2}{|z|}$；再积分得分布函数。",
+    "points": 5
+   },
+   {
+    "text": "正态分布时，$\\xi-\\eta\\sim N(0,2)$；乘积密度为 $\\frac1\\pi K_0(|z|)$，其中 $K_0$ 为第二类修正贝塞尔函数。",
+    "points": 4
+   }
+  ],
+  "answer": "解：(1) $$F_{\\xi\\eta}(z)=\\int_0^\\infty F_2\\left(\\frac zx\\right)dF_1(x)+\\int_{-\\infty}^0\\left[1-F_2\\left(\\frac zx\\right)\\right]dF_1(x),$$ $$F_{\\xi-\\eta}(z)=\\int_{-\\infty}^{\\infty}F_2(x-z)\\,dF_1(x).$$ (2) 对均匀分布 $(-a,a)$：$\\xi-\\eta$ 的密度为 $$f_{\\xi-\\eta}(z)=\\begin{cases}\\frac{2a-|z|}{4a^2},&|z|<2a,\\\\0,&\\text{其他},\\end{cases}$$ 其分布函数为 $F(z)=0\\ (z\\leqslant -2a)$，$F(z)=\\frac{(z+2a)^2}{8a^2}\\ (-2a\\leqslant z\\leqslant0)$，$F(z)=1-\\frac{(2a-z)^2}{8a^2}\\ (0\\leqslant z\\leqslant2a)$，$F(z)=1\\ (z\\geqslant2a)$。$\\xi\\eta$ 的密度为 $$f_{\\xi\\eta}(z)=\\begin{cases}\\frac{1}{2a^2}\\ln\\frac{a^2}{|z|},&0<|z|<a^2,\\\\0,&\\text{其他},\\end{cases}$$ 其分布函数满足 $F_{\\xi\\eta}(z)=0\\ (z\\leqslant -a^2)$，$F_{\\xi\\eta}(z)=1\\ (z\\geqslant a^2)$，且 $$F_{\\xi\\eta}(z)=\\frac12+\\frac{z+z\\ln(a^2/z)}{2a^2}\\quad(0\\leqslant z\\leqslant a^2),$$ $$F_{\\xi\\eta}(z)=\\frac12-\\frac{(-z)+(-z)\\ln(a^2/(-z))}{2a^2}\\quad(-a^2\\leqslant z\\leqslant0).$$ (3) $\\xi,\\eta\\sim N(0,1)$：$\\xi-\\eta\\sim N(0,2)$，故 $$F_{\\xi-\\eta}(z)=\\Phi\\left(\\frac{z}{\\sqrt2}\\right).$$ $\\xi\\eta$ 的密度为 $f_{\\xi\\eta}(z)=\\frac1\\pi K_0(|z|)$，分布函数为 $$F_{\\xi\\eta}(z)=\\frac12+\\frac{\\operatorname{sgn}z}{\\pi}\\int_0^{|z|}K_0(t)\\,dt.$$"
+ },
+ {
+  "num": "38",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设二维随机变量 $(\\xi,\\eta)$ 服从均匀分布：$$f(x,y)=\\begin{cases}1,&(x,y)\\in D,\\\\0,&\\text{其他},\\end{cases}$$ 其中 $D$ 为下图所示的阴影区域（配图见教材）。求随机变量 $\\zeta=\\xi\\eta$ 的密度函数。",
+  "hints": [
+   "先写出 $F_\\zeta(z)=P(\\xi\\eta\\leqslant z)=\\iint_{D\\cap\\{xy\\leqslant z\\}}dxdy$。",
+   "若配图缺失，可按常见区域 $D=[0,1]^2$ 计算；对一般 $D$ 用同样方法。"
+  ],
+  "steps": [
+   {
+    "text": "配图在 OCR 中缺失，以下按常见情形 $D=[0,1]^2$ 作答：此时联合密度为 $1$。",
+    "points": 4
+   },
+   {
+    "text": "当 $0<z<1$ 时，$F_\\zeta(z)=z+\\int_z^1\\frac{z}{x}\\,dx=z(1-\\ln z)$。",
+    "points": 6
+   },
+   {
+    "text": "当 $z\\leqslant0$ 时 $F_\\zeta(z)=0$，当 $z\\geqslant1$ 时 $F_\\zeta(z)=1$。",
+    "points": 4
+   },
+   {
+    "text": "对 $F_\\zeta(z)$ 求导得 $f_\\zeta(z)=-\\ln z\\ (0<z<1)$，其余为 $0$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：（因配图缺失，以下按常见情形 $D=[0,1]^2$ 作答。）此时 $$F_\\zeta(z)=\\begin{cases}0,&z\\leqslant0,\\\\z(1-\\ln z),&0<z<1,\\\\1,&z\\geqslant1.\\end{cases}$$ 求导得 $$f_\\zeta(z)=\\begin{cases}-\\ln z,&0<z<1,\\\\0,&\\text{其他}.\\end{cases}$$ 对一般区域 $D$，同样由 $F_\\zeta(z)=\\iint_{D\\cap\\{xy\\leqslant z\\}}dxdy$ 求导即可。"
+ },
+ {
+  "num": "39",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设二维随机变量 $(\\xi,\\eta)$ 服从正态分布 $$f(x,y)=\\frac{1}{2\\pi\\sigma_1\\sigma_2}\\mathrm{e}^{-\\frac12\\left(\\frac{x^2}{\\sigma_1^2}+\\frac{y^2}{\\sigma_2^2}\\right)}.$$ 问随机变量 $\\xi-\\eta$ 服从什么分布？",
+  "hints": [
+   "该联合密度可分解，说明 $\\xi$ 与 $\\eta$ 相互独立。",
+   "独立正态变量线性组合仍为正态，计算均值和方差即可。"
+  ],
+  "steps": [
+   {
+    "text": "由联合密度可分解知 $\\xi\\sim N(0,\\sigma_1^2)$，$\\eta\\sim N(0,\\sigma_2^2)$，且相互独立。",
+    "points": 8
+   },
+   {
+    "text": "$E(\\xi-\\eta)=0$，$D(\\xi-\\eta)=D(\\xi)+D(\\eta)=\\sigma_1^2+\\sigma_2^2$。",
+    "points": 7
+   },
+   {
+    "text": "故 $\\xi-\\eta\\sim N(0,\\sigma_1^2+\\sigma_2^2)$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：$\\xi$ 与 $\\eta$ 相互独立，且 $\\xi\\sim N(0,\\sigma_1^2)$，$\\eta\\sim N(0,\\sigma_2^2)$。所以 $$\\xi-\\eta\\sim N(0,\\sigma_1^2+\\sigma_2^2),$$ 其密度为 $$f_{\\xi-\\eta}(z)=\\frac{1}{\\sqrt{2\\pi(\\sigma_1^2+\\sigma_2^2)}}\\exp\\left\\{-\\frac{z^2}{2(\\sigma_1^2+\\sigma_2^2)}\\right\\}.$$"
+ },
+ {
+  "num": "40",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi,\\eta$ 相互独立，分别对下面两种情形，求 $\\xi/\\eta$ 的分布函数：(1) 皆服从 $N(0,1)$ 分布；(2) 皆服从 $(0,a)$ 上的均匀分布。",
+  "hints": [
+   "用 $F_{\\xi/\\eta}(z)=P(\\xi\\leqslant z\\eta)$，在 $(\\xi,\\eta)$ 的联合密度区域上积分。",
+   "正态情形比值服从柯西分布；均匀情形需按 $z<1$ 与 $z>1$ 分段。"
+  ],
+  "steps": [
+   {
+    "text": "对正态分布，利用旋转对称性或积分得密度 $\\frac{1}{\\pi(1+z^2)}$。",
+    "points": 7
+   },
+   {
+    "text": "积分得柯西分布函数 $F(z)=\\frac12+\\frac1\\pi\\arctan z$。",
+    "points": 5
+   },
+   {
+    "text": "对均匀分布 $[0,a]^2$，当 $0<z\\leqslant1$ 时面积占 $za^2/2$，故 $F(z)=z/2$。",
+    "points": 4
+   },
+   {
+    "text": "当 $z>1$ 时面积为 $a^2\\left(1-\\frac1{2z}\\right)$，故 $F(z)=1-\\frac1{2z}$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：(1) $$F_{\\xi/\\eta}(z)=\\frac12+\\frac1\\pi\\arctan z\\quad(-\\infty<z<\\infty),$$ 密度为 $$f_{\\xi/\\eta}(z)=\\frac{1}{\\pi(1+z^2)}.$$ (2) 比值分布与 $a>0$ 无关：$$F_{\\xi/\\eta}(z)=\\begin{cases}0,&z\\leqslant0,\\\\\\frac z2,&0<z\\leqslant1,\\\\1-\\frac1{2z},&z>1.\\end{cases}$$ 密度为 $$f_{\\xi/\\eta}(z)=\\begin{cases}\\frac12,&0<z\\leqslant1,\\\\\\frac1{2z^2},&z>1,\\\\0,&z\\leqslant0.\\end{cases}$$"
+ },
+ {
+  "num": "41",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设某电视机公司生产的某种型号的电视机，出厂半年后要求返修的约占 $0.5\\%$，现共出货 $2000$ 台至各地区。试问半年后要求返修的有 $1$ 至 $10$ 台（即大于或等于 $1$ 台，少于或等于 $10$ 台）的概率是多少？",
+  "hints": [
+   "$n=2000$ 较大而 $p=0.005$ 较小，可用泊松分布近似。",
+   "泊松参数取 $\\lambda=np=10$，再计算 $P(1\\leqslant X\\leqslant10)$。"
+  ],
+  "steps": [
+   {
+    "text": "设返修台数 $X\\sim B(2000,0.005)$，取 $\\lambda=np=10$ 作泊松近似。",
+    "points": 6
+   },
+   {
+    "text": "$P(1\\leqslant X\\leqslant10)=\\sum_{k=1}^{10}\\mathrm{e}^{-10}\\frac{10^k}{k!}$。",
+    "points": 8
+   },
+   {
+    "text": "计算得概率约为 $0.5830$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设返修台数 $X\\sim B(2000,0.005)$。取 $\\lambda=np=10$，则 $$P(1\\leqslant X\\leqslant10)\\approx\\mathrm{e}^{-10}\\sum_{k=1}^{10}\\frac{10^k}{k!}\\approx0.5830.$$"
+ },
+ {
+  "num": "42",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\xi$ 服从泊松分布，且满足 $$P\\{\\xi=2\\}=0.65\\,P\\{\\xi=1\\}.$$ 求 $P\\{\\xi=0\\}$ 与 $P\\{\\xi=3\\}$。",
+  "hints": [
+   "写出泊松分布的概率，代入已知等式求参数 $\\lambda$。",
+   "由 $P\\{\\xi=k\\}=\\mathrm{e}^{-\\lambda}\\lambda^k/k!$ 计算所求概率。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\xi\\sim P(\\lambda)$，则 $\\frac{\\mathrm{e}^{-\\lambda}\\lambda^2}{2}=0.65\\,\\mathrm{e}^{-\\lambda}\\lambda$。",
+    "points": 8
+   },
+   {
+    "text": "化为 $\\lambda/2=0.65$，得 $\\lambda=1.3$。",
+    "points": 6
+   },
+   {
+    "text": "$P\\{\\xi=0\\}=\\mathrm{e}^{-1.3}\\approx0.2725$，$P\\{\\xi=3\\}=\\frac{1.3^3}{6}\\mathrm{e}^{-1.3}\\approx0.0998$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：由 $$\\frac{\\lambda^2}{2}\\mathrm{e}^{-\\lambda}=0.65\\lambda\\mathrm{e}^{-\\lambda}$$ 得 $\\lambda=1.3$。于是 $$P\\{\\xi=0\\}=\\mathrm{e}^{-1.3}\\approx0.2725,$$ $$P\\{\\xi=3\\}=\\frac{1.3^3}{6}\\mathrm{e}^{-1.3}\\approx0.0998.$$"
+ },
+ {
+  "num": "43",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设在做某种物理实验时，某种特殊的物理现象在 $1$ 次试验中出现的概率为 $0.2$。试问：至少该做多少次实验，才能以 $95\\%$ 之概率，保证该特殊的物理现象至少出现 $1$ 次？",
+  "hints": [
+   "设做 $n$ 次实验，至少出现一次的概率为 $1-0.8^n$。",
+   "令其不小于 $0.95$，解指数不等式并取整数。"
+  ],
+  "steps": [
+   {
+    "text": "$n$ 次试验中至少出现一次的概率为 $1-(1-0.2)^n=1-0.8^n$。",
+    "points": 8
+   },
+   {
+    "text": "要求 $1-0.8^n\\geqslant0.95$，即 $0.8^n\\leqslant0.05$。",
+    "points": 7
+   },
+   {
+    "text": "解得 $n\\geqslant\\frac{\\ln0.05}{\\ln0.8}\\approx13.43$，故最小整数为 $14$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：至少做 $14$ 次实验。因为 $$1-0.8^{13}\\approx0.945<0.95,\\qquad 1-0.8^{14}\\approx0.956>0.95.$$"
+ },
+ {
+  "num": "44",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设某保险公司了解到，看过它做的某种保险广告的人，最终约有 $0.002$ 的概率会买此种保险单（每单 $2000$ 元，但赔偿金额巨大），现准备要花 $2$ 万元去做电视广告，若广告播出后，能有 $10$ 人买此保险单，则广告费已可赚回。估计广告播出后，至少应有 $1$ 万人会看此广告，试求：有 $10$ 人以上买此保险单的概率。",
+  "hints": [
+   "$n=10000$，$p=0.002$，购买人数可用参数 $\\lambda=np=20$ 的泊松分布近似。",
+   "注意“10人以上”通常含10人；若按“超过10人”理解则需扣除 $k=10$。"
+  ],
+  "steps": [
+   {
+    "text": "设购买人数 $X\\sim B(10000,0.002)$，用泊松近似 $\\lambda=20$。",
+    "points": 6
+   },
+   {
+    "text": "$P(X\\geqslant10)=1-\\sum_{k=0}^{9}\\mathrm{e}^{-20}\\frac{20^k}{k!}$。",
+    "points": 8
+   },
+   {
+    "text": "计算得 $P(X\\geqslant10)\\approx0.9950$；若按严格超过10人，则 $P(X>10)\\approx0.9892$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设购买人数为 $X\\sim B(10000,0.002)$，取 $\\lambda=20$ 作泊松近似。若“10人以上”含10人，则 $$P(X\\geqslant10)=1-\\sum_{k=0}^{9}\\mathrm{e}^{-20}\\frac{20^k}{k!}\\approx0.9950.$$ 若题意是“超过10人”，则 $$P(X>10)=1-\\sum_{k=0}^{10}\\mathrm{e}^{-20}\\frac{20^k}{k!}\\approx0.9892.$$ 通常按“至少10人”作答，概率约为 $0.9950$。"
+ },
+ {
+  "num": "45",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设某放射性源，在一个小时内放射出的粒子数服从参数为 $\\lambda$ 的泊松分布。现用一个计数器来记录这放射出的粒子数，但这计数器最多只能记录一小时内来到的粒子数为 $30$，超过 $30$ 的也只记录为 $30$。记计数器在一个小时内之记录粒子数为 $\\xi$。求 $\\xi$ 之概率分布列。",
+  "hints": [
+   "若实际到达粒子数为 $N\\sim P(\\lambda)$，则 $\\xi=\\min(N,30)$。",
+   "当 $k<30$ 时直接取泊松概率，当 $k=30$ 时取尾概率。"
+  ],
+  "steps": [
+   {
+    "text": "令 $N\\sim P(\\lambda)$，则 $\\xi=\\min(N,30)$。",
+    "points": 6
+   },
+   {
+    "text": "对 $k=0,1,\\ldots,29$，$P\\{\\xi=k\\}=P\\{N=k\\}=\\mathrm{e}^{-\\lambda}\\lambda^k/k!$。",
+    "points": 7
+   },
+   {
+    "text": "$P\\{\\xi=30\\}=P\\{N\\geqslant30\\}=1-\\sum_{k=0}^{29}\\mathrm{e}^{-\\lambda}\\lambda^k/k!$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：$$P\\{\\xi=k\\}=\\begin{cases}\\mathrm{e}^{-\\lambda}\\frac{\\lambda^k}{k!},&k=0,1,\\ldots,29,\\\\1-\\sum_{j=0}^{29}\\mathrm{e}^{-\\lambda}\\frac{\\lambda^j}{j!},&k=30,\\\\0,&\\text{其他}.\\end{cases}$$ 等价地，$P\\{\\xi=30\\}=\\sum_{j=30}^{\\infty}\\mathrm{e}^{-\\lambda}\\lambda^j/j!$。"
+ },
+ {
+  "num": "46",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\xi\\sim N(\\mu,\\sigma)$，且有常数 $c$ 满足：$$P\\{\\xi\\leqslant c\\}=2P\\{\\xi>c\\}.$$ 求 $c$（即，将 $c$ 表示为 $\\mu$ 与 $\\sigma$ 之函数）。",
+  "hints": [
+   "设 $P\\{\\xi\\leqslant c\\}=p$，则 $P\\{\\xi>c\\}=1-p$。",
+   "由等式得 $p=2/3$，再标准化用标准正态分布的分位数。"
+  ],
+  "steps": [
+   {
+    "text": "由 $p=2(1-p)$ 得 $p=2/3$，即 $F_\\xi(c)=2/3$。",
+    "points": 8
+   },
+   {
+    "text": "标准化：$\\Phi((c-\\mu)/\\sigma)=2/3$。",
+    "points": 7
+   },
+   {
+    "text": "故 $c=\\mu+\\sigma\\Phi^{-1}(2/3)$，其中 $\\Phi^{-1}(2/3)\\approx0.4307$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：$P\\{\\xi\\leqslant c\\}=2P\\{\\xi>c\\}$ 给出 $F_\\xi(c)=2/3$。标准化得 $$\\Phi\\left(\\frac{c-\\mu}{\\sigma}\\right)=\\frac23,$$ 所以 $$c=\\mu+\\sigma\\Phi^{-1}\\left(\\frac23\\right)\\approx\\mu+0.4307\\sigma.$$"
+ },
+ {
+  "num": "47",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\xi_1$ 与 $\\xi_2$ 相互独立，同分布，$\\xi_i\\sim N(0,\\sigma),\\ i=1,2$；令 $Z(t)=\\xi_1\\cos\\omega t+\\xi_2\\sin\\omega t$，其中 $\\omega$ 为常数，这一随机变量在研究随机信号时是有用的。(1) 对任一固定的 $t>0$，求 $Z(t)$ 之概率密度函数 $f_{Z(t)}(x)$；(2) 令 $V(t)=\\frac{\\mathrm{d}Z(t)}{\\mathrm{d}t}$，求 $V(t)$ 之概率密度函数。",
+  "hints": [
+   "独立正态变量的线性组合仍为正态，只需计算均值和方差。",
+   "先对 $Z(t)$ 求导得 $V(t)$，再重复线性组合的均值方差计算。"
+  ],
+  "steps": [
+   {
+    "text": "$E[Z(t)]=0$，$D[Z(t)]=\\sigma^2(\\cos^2\\omega t+\\sin^2\\omega t)=\\sigma^2$。",
+    "points": 7
+   },
+   {
+    "text": "故 $Z(t)\\sim N(0,\\sigma^2)$，密度为 $\\frac1{\\sqrt{2\\pi}\\sigma}\\mathrm{e}^{-x^2/(2\\sigma^2)}$。",
+    "points": 6
+   },
+   {
+    "text": "$V(t)=-\\omega\\xi_1\\sin\\omega t+\\omega\\xi_2\\cos\\omega t$，均值为0，方差为 $\\omega^2\\sigma^2$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：(1) $$f_{Z(t)}(x)=\\frac{1}{\\sqrt{2\\pi}\\sigma}\\exp\\left\\{-\\frac{x^2}{2\\sigma^2}\\right\\}.$$ (2) $$V(t)=\\frac{\\mathrm{d}Z(t)}{\\mathrm{d}t}=-\\omega\\xi_1\\sin\\omega t+\\omega\\xi_2\\cos\\omega t.$$ 当 $\\omega\\neq0$ 时，$V(t)\\sim N(0,\\omega^2\\sigma^2)$，故 $$f_{V(t)}(x)=\\frac{1}{\\sqrt{2\\pi}|\\omega|\\sigma}\\exp\\left\\{-\\frac{x^2}{2\\omega^2\\sigma^2}\\right\\}.$$ 若 $\\omega=0$，则 $V(t)\\equiv0$。"
+ },
+ {
+  "num": "48",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $\\{\\xi_i\\}_{i=1}^n$ 为相互独立同分布的随机变量，且 $\\xi_i\\sim N(a,\\sigma)$，$\\forall 1\\leqslant i\\leqslant n$。令 $$\\eta_1=\\sum_{k=1}^{n}\\xi_k,\\qquad \\eta_2=\\sum_{k=1}^{m}\\xi_k\\quad(m<n).$$ 求 $\\eta_1,\\eta_2$ 之二维概率密度函数。",
+  "hints": [
+   "$(\\eta_1,\\eta_2)$ 为独立正态变量的线性变换，仍服从二维正态分布。",
+   "只需计算均值、方差和协方差，再代入二维正态密度公式。"
+  ],
+  "steps": [
+   {
+    "text": "$E\\eta_1=na$，$E\\eta_2=ma$；$D\\eta_1=n\\sigma^2$，$D\\eta_2=m\\sigma^2$。",
+    "points": 6
+   },
+   {
+    "text": "$\\operatorname{Cov}(\\eta_1,\\eta_2)=\\sum_{k=1}^{m}D\\xi_k=m\\sigma^2$。",
+    "points": 6
+   },
+   {
+    "text": "协方差矩阵为 $\\sigma^2\\begin{pmatrix}n&m\\\\m&m\\end{pmatrix}$，其行列式为 $m(n-m)\\sigma^4$。",
+    "points": 4
+   },
+   {
+    "text": "代入二维正态密度并化简，得到以 $na,ma$ 为均值、上述协方差矩阵的密度。",
+    "points": 4
+   }
+  ],
+  "answer": "解：$\\eta_1,\\eta_2$ 的均值分别为 $na,ma$，协方差矩阵为 $$\\Sigma=\\sigma^2\\begin{pmatrix}n&m\\\\m&m\\end{pmatrix}.$$ 因此 $$f_{\\eta_1,\\eta_2}(u,v)=\\frac{1}{2\\pi\\sigma^2\\sqrt{m(n-m)}}\\exp\\left\\{-\\frac{1}{2(n-m)\\sigma^2}\\left[(u-na)^2-2(u-na)(v-ma)+\\frac{n}{m}(v-ma)^2\\right]\\right\\},$$ 其中 $m<n$。"
+ },
+ {
+  "num": "49",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $\\xi_1,\\xi_2$ 为相互独立随机变量，且均服从正态 $N(0,\\sigma)$。令 $\\eta_1=\\frac{\\xi_1}{\\xi_2}$，$\\eta_2=\\xi_1^2+\\xi_2^2$。试证：$\\eta_1$ 与 $\\eta_2$ 也相互独立。",
+  "hints": [
+   "作极坐标变换 $\\xi_1=R\\cos\\Theta,\\ \\xi_2=R\\sin\\Theta$。",
+   "独立同方差正态向量的方向角与半径独立，且 $\\eta_1$ 只依赖角，$\\eta_2$ 只依赖半径。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\xi_1=R\\cos\\Theta,\\ \\xi_2=R\\sin\\Theta$，则 $\\eta_1=\\cot\\Theta$，$\\eta_2=R^2$。",
+    "points": 7
+   },
+   {
+    "text": "联合密度为 $f(r,\\theta)=\\frac{r}{2\\pi\\sigma^2}\\mathrm{e}^{-r^2/(2\\sigma^2)}$，可分解为角的均匀分布与半径分布的乘积。",
+    "points": 8
+   },
+   {
+    "text": "故 $\\Theta$ 与 $R$ 独立，从而 $\\cot\\Theta$ 与 $R^2$ 独立，即 $\\eta_1$ 与 $\\eta_2$ 独立。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：令 $$\\xi_1=R\\cos\\Theta,\\qquad \\xi_2=R\\sin\\Theta,\\quad R>0,\\ 0\\leqslant\\Theta<2\\pi.$$ 由于 $\\xi_1,\\xi_2$ 独立同分布于 $N(0,\\sigma^2)$，极坐标下的联合密度为 $$f_{R,\\Theta}(r,\\theta)=\\frac{r}{2\\pi\\sigma^2}\\exp\\left\\{-\\frac{r^2}{2\\sigma^2}\\right\\}.$$ 它是 $\\Theta$ 的均匀密度与 $R$ 的密度的乘积，故 $\\Theta$ 与 $R$ 独立。而 $$\\eta_1=\\frac{\\xi_1}{\\xi_2}=\\cot\\Theta,\\qquad \\eta_2=\\xi_1^2+\\xi_2^2=R^2.$$ 因此 $\\eta_1$ 只依赖于 $\\Theta$，$\\eta_2$ 只依赖于 $R$，故二者相互独立。"
+ },
+ {
+  "num": "50",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $\\xi_1,\\xi_2$ 为相互独立随机变量，且 $$\\xi_1\\sim\\chi_m^2,\\qquad \\xi_2\\sim\\chi_n^2.$$ 令 $\\eta_1=\\xi_1/\\xi_2$，$\\eta_2=\\xi_1+\\xi_2$。试证：$\\eta_1$ 与 $\\eta_2$ 也是独立的。",
+  "hints": [
+   "写出 $\\chi_m^2,\\chi_n^2$ 的密度，作变量替换 $u=x/y,\\ v=x+y$。",
+   "证明变换后的联合密度可分解为只含 $u$ 的因子与只含 $v$ 的因子。"
+  ],
+  "steps": [
+   {
+    "text": "令 $u=x/y,\\ v=x+y$，反解得 $x=uv/(1+u),\\ y=v/(1+u)$，雅可比行列式为 $v/(1+u)^2$。",
+    "points": 7
+   },
+   {
+    "text": "代入两个 $\\chi^2$ 密度，指数部分为 $\\mathrm{e}^{-v/2}$，幂次部分中 $u$ 与 $v$ 分离。",
+    "points": 7
+   },
+   {
+    "text": "联合密度可写成只关于 $u$ 的函数与只关于 $v$ 的函数的乘积，故独立。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：$\\xi_1,\\xi_2$ 的密度分别为 $$f_{\\xi_1}(x)=\\frac{1}{2^{m/2}\\Gamma(m/2)}x^{m/2-1}\\mathrm{e}^{-x/2},\\quad x>0,$$ $$f_{\\xi_2}(y)=\\frac{1}{2^{n/2}\\Gamma(n/2)}y^{n/2-1}\\mathrm{e}^{-y/2},\\quad y>0.$$ 令 $$u=\\frac{x}{y},\\qquad v=x+y,$$ 则 $x=\\frac{uv}{1+u},\\ y=\\frac{v}{1+u}$，$|J|=\\frac{v}{(1+u)^2}$。于是 $$f_{\\eta_1,\\eta_2}(u,v)=\\frac{1}{2^{(m+n)/2}\\Gamma(m/2)\\Gamma(n/2)}\\cdot\\frac{u^{m/2-1}}{(1+u)^{(m+n)/2}}\\,v^{(m+n)/2-1}\\mathrm{e}^{-v/2},$$ $u>0,\\ v>0$。该式可分解为 $u$ 的函数与 $v$ 的函数的乘积，所以 $\\eta_1$ 与 $\\eta_2$ 独立。"
+ },
+ {
+  "num": "51",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi_1,\\xi_2$ 之分布函数分别是 $F_{\\xi_1}(x)$，$F_{\\xi_2}(x)$，且其二维分布函数是 $F_{\\xi_1,\\xi_2}(x,y)$。若 (1) $F_{\\xi_1,\\xi_2}(x,y)=F_{\\xi_1}(x)F_{\\xi_2}(y)+F_3(x)$；(2) $F_{\\xi_1,\\xi_2}(x,y)=F_{\\xi_1}(x)F_{\\xi_2}(y)+F_3(x)+F_4(y)$。试问 $F_3(x),F_4(x)$ 能否是任意的？$\\xi_1$ 与 $\\xi_2$ 是否独立？",
+  "hints": [
+   "利用边缘分布：$F(x,\\infty)=F_{\\xi_1}(x)$，$F(\\infty,y)=F_{\\xi_2}(y)$。",
+   "比较边缘极限可强制多余项为常数且相互抵消，再看联合分布能否分解。"
+  ],
+  "steps": [
+   {
+    "text": "情形(1)中令 $y\\to\\infty$，得 $F_{\\xi_1}(x)=F_{\\xi_1}(x)+F_3(x)$，故 $F_3(x)\\equiv0$。",
+    "points": 7
+   },
+   {
+    "text": "情形(2)中由两个边缘极限得 $F_3(x)+F_4(\\infty)=0$，$F_4(y)+F_3(\\infty)=0$。",
+    "points": 7
+   },
+   {
+    "text": "因此 $F_3\\equiv c,\\ F_4\\equiv-c$，联合分布化为 $F_{\\xi_1}(x)F_{\\xi_2}(y)$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) $F_3(x)$ 不能任意；由 $F(x,\\infty)=F_{\\xi_1}(x)$ 得 $F_3(x)\\equiv0$。于是 $F_{\\xi_1,\\xi_2}=F_{\\xi_1}F_{\\xi_2}$，故 $\\xi_1$ 与 $\\xi_2$ 独立。 (2) $F_3,F_4$ 也不能任意；由 $F(x,\\infty)$ 与 $F(\\infty,y)$ 得 $F_3(x)+F_4(\\infty)=0$，$F_4(y)+F_3(\\infty)=0$。所以 $F_3\\equiv c,\\ F_4\\equiv-c$，从而 $$F_{\\xi_1,\\xi_2}(x,y)=F_{\\xi_1}(x)F_{\\xi_2}(y),$$ $\\xi_1$ 与 $\\xi_2$ 独立。"
+ }
+]

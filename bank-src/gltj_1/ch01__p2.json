@@ -1,0 +1,458 @@
+[
+ {
+  "num": "18",
+  "sec": "",
+  "difficulty": 2,
+  "question": "一架电梯开始时有 $6$ 位乘客并等可能地停于 $10$ 层楼的每一层，求下列事件的概率（假定乘客离开的各种可能排列具有相同的概率）：\n\n(1) 某一层有两位乘客离开；\n\n(2) 没有两位及两位以上乘客在同一层离开；\n\n(3) 恰有两位乘客在同一层离开；\n\n(4) 至少有两位乘客在同一层离开。",
+  "hints": [
+   "把 $6$ 位乘客的离开楼层视为 $10^6$ 个等可能的有序结果，按各楼层人数的分布计数。",
+   "第 (1) 问对某一固定楼层考虑二项分布；第 (2)(3) 问用排列计数，第 (4) 问用对立事件。"
+  ],
+  "steps": [
+   {
+    "text": "样本空间 $|\\Omega|=10^6$，每位乘客独立等可能地选择 $10$ 层中的一层。",
+    "points": 4
+   },
+   {
+    "text": "(1) 对某一固定楼层（如第 1 层），恰有两位乘客离开的概率为 $P_1=\\binom62\\left(\\frac1{10}\\right)^2\\left(\\frac9{10}\\right)^4=\\frac{15\\cdot9^4}{10^6}=\\frac{19683}{200000}\\approx0.098415$。",
+    "points": 5
+   },
+   {
+    "text": "(2) 没有两位及以上乘客在同一层离开，即 6 人所选楼层互不相同，有利场合数为 $A_{10}^6=10\\cdot9\\cdot8\\cdot7\\cdot6\\cdot5=151200$，故 $P_2=\\frac{151200}{10^6}=0.1512$。",
+    "points": 5
+   },
+   {
+    "text": "(3) 恰有两位在同一层：先选这两位 $\\binom62$，再选所在楼层（$10$ 种），其余 4 人分到另外 9 层的不同楼层有 $A_9^4$ 种，$P_3=\\frac{\\binom62\\cdot10\\cdot A_9^4}{10^6}=0.4536$；(4) $P_4=1-P_2=0.8488$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：把 $6$ 位乘客的离开楼层看作在 $10$ 个楼层中可重复的排列，共有 $10^6$ 个等可能的样本点。\n\n(1) 对某一固定楼层，恰有两位乘客在该层离开的概率为\n$$P_1=\\binom62\\left(\\frac1{10}\\right)^2\\left(\\frac9{10}\\right)^4=\\frac{98415}{10^6}=\\frac{19683}{200000}\\approx0.0984.$$\n\n(2) 没有两位及两位以上乘客在同一层离开，即 6 人所选楼层互不相同：\n$$P_2=\\frac{A_{10}^6}{10^6}=\\frac{10\\cdot9\\cdot8\\cdot7\\cdot6\\cdot5}{10^6}=\\frac{151200}{10^6}=0.1512.$$\n\n(3) 恰有两位乘客在同一层离开：选出这两位有 $\\binom62$ 种，他们所在的楼层有 $10$ 种，其余 4 人分别在不同楼层且不同于该层，有 $A_9^4$ 种：\n$$P_3=\\frac{\\binom62\\cdot10\\cdot A_9^4}{10^6}=\\frac{15\\cdot10\\cdot9\\cdot8\\cdot7\\cdot6}{10^6}=0.4536.$$\n\n(4) 至少两位乘客在同一层离开是 (2) 的对立事件：\n$$P_4=1-P_2=1-0.1512=0.8488.$$"
+ },
+ {
+  "num": "19",
+  "sec": "",
+  "difficulty": 2,
+  "question": "一列火车共有 $n$ 节车厢，有 $k(k\\geqslant n)$ 个旅客上火车并随意地选择车厢，求每一节车厢内至少有一个旅客的概率。",
+  "hints": [
+   "以 $n^k$ 为总样本点数；直接计数“每节车厢都有人”较繁，改用对立事件与容斥原理。",
+   "设 $A_i$ 表示第 $i$ 节车厢没有旅客，则 $\\bigcap_{i=1}^n\\overline{A_i}$ 即所求事件。"
+  ],
+  "steps": [
+   {
+    "text": "每位旅客有 $n$ 种选择，样本点总数为 $n^k$，且各样本点等可能。",
+    "points": 4
+   },
+   {
+    "text": "设 $A_i=\\{$第 $i$ 节车厢无旅客$\\}$，则 $P(A_i)=\\left(\\frac{n-1}{n}\\right)^k$；对任意 $r$ 个不同的车厢 $i_1,\\dots,i_r$，有 $P(A_{i_1}\\cdots A_{i_r})=\\left(\\frac{n-r}{n}\\right)^k$。",
+    "points": 8
+   },
+   {
+    "text": "由容斥原理，$P\\left(\\bigcap_{i=1}^n\\overline{A_i}\\right)=1-\\sum_{i=1}^nP(A_i)+\\sum_{i<j}P(A_iA_j)-\\cdots+(-1)^nP(A_1\\cdots A_n)$。",
+    "points": 5
+   },
+   {
+    "text": "代入得 $P=\\sum_{i=0}^n(-1)^i\\binom ni\\left(\\frac{n-i}{n}\\right)^k=\\frac1{n^k}\\sum_{i=0}^n(-1)^i\\binom ni(n-i)^k$。",
+    "points": 3
+   }
+  ],
+  "answer": "解：把 $k$ 个旅客的选择看作 $n$ 个车厢的有序可重复排列，总样本点数为 $n^k$。设 $A_i$ 表示第 $i$ 节车厢没有旅客（$i=1,2,\\dots,n$），则对任意 $1\\leqslant i_1<\\cdots<i_r\\leqslant n$，\n$$P(A_{i_1}\\cdots A_{i_r})=\\left(\\frac{n-r}{n}\\right)^k.$$\n“每一节车厢至少有一个旅客”即事件 $\\bigcap_{i=1}^n\\overline{A_i}$。由容斥原理，\n$$P\\left(\\bigcap_{i=1}^n\\overline{A_i}\\right)=\\sum_{i=0}^n(-1)^i\\binom ni\\left(\\frac{n-i}{n}\\right)^k=\\frac{1}{n^k}\\sum_{i=0}^n(-1)^i\\binom ni(n-i)^k.$$"
+ },
+ {
+  "num": "20",
+  "sec": "",
+  "difficulty": 1,
+  "question": "某人从鱼池中捕得 $1200$ 条鱼，做了记号后放回该池中，经过适当时间后，再从池中捕 $1000$ 条鱼，数得有记号的鱼共有 $100$ 条。试估计鱼池中共有多少条鱼？",
+  "hints": [
+   "用“有记号的鱼在池中所占比例”近似等于第二次捕捞的样本中有记号鱼所占比例。"
+  ],
+  "steps": [
+   {
+    "text": "设鱼池中共有 $N$ 条鱼，则池中有记号鱼所占比例为 $\\frac{1200}{N}$。",
+    "points": 6
+   },
+   {
+    "text": "第二次捕得 $1000$ 条中有记号鱼 $100$ 条，样本中有记号鱼的比例为 $\\frac{100}{1000}=\\frac1{10}$。",
+    "points": 7
+   },
+   {
+    "text": "令 $\\frac{1200}{N}\\approx\\frac1{10}$，得 $N\\approx12000$，即估计鱼池中约有 $12000$ 条鱼。",
+    "points": 7
+   }
+  ],
+  "answer": "解：设鱼池中共有 $N$ 条鱼，其中有记号的鱼有 $1200$ 条，所占比例为 $\\frac{1200}{N}$。第二次捕出的 $1000$ 条鱼中有记号的 $100$ 条，所占比例为\n$$\\frac{100}{1000}=\\frac{1}{10}.$$\n用样本比例近似总体比例，得\n$$\\frac{1200}{N}\\approx\\frac{1}{10},$$\n解得 $N\\approx12000$。故估计鱼池中共有约 $12000$ 条鱼。"
+ },
+ {
+  "num": "21",
+  "sec": "",
+  "difficulty": 2,
+  "question": "将线段 $(0,a)$ 任意折成三折，试求此三折线段能构成三角形的概率。",
+  "hints": [
+   "设两个折点坐标为 $x,y$（$0<x<y<a$），样本空间是边长为 $a$ 的三角形区域；三边长为 $x,y-x,a-y$。",
+   "三条线段能构成三角形当且仅当最长的一条小于 $a/2$，即三条线段都小于 $a/2$。"
+  ],
+  "steps": [
+   {
+    "text": "取两个折点 $0<x<y<a$，样本点均匀分布于区域 $D=\\{(x,y)\\mid 0<x<y<a\\}$，其面积为 $\\frac{a^2}{2}$。",
+    "points": 5
+   },
+   {
+    "text": "三折线段长分别为 $x,\\ y-x,\\ a-y$，能构成三角形当且仅当 $x<\\frac a2,\\ y-x<\\frac a2,\\ a-y<\\frac a2$。",
+    "points": 7
+   },
+   {
+    "text": "上述条件等价于 $0<x<\\frac a2$，且 $\\frac a2<y<x+\\frac a2$，有利区域面积为 $\\int_0^{a/2}x\\,\\mathrm{d}x=\\frac{a^2}{8}$。",
+    "points": 5
+   },
+   {
+    "text": "故所求概率 $P=\\frac{a^2/8}{a^2/2}=\\frac14$。",
+    "points": 3
+   }
+  ],
+  "answer": "解：设两个折点的坐标分别为 $x,y$，且 $0<x<y<a$。样本点 $(x,y)$ 均匀分布在区域\n$$D=\\{(x,y)\\mid 0<x<y<a\\},\\qquad S_D=\\frac{a^2}{2}.$$\n三折线段的长分别为 $x,\\ y-x,\\ a-y$。三条线段能构成三角形当且仅当每条边都小于周长的一半，即\n$$x<\\frac a2,\\qquad y-x<\\frac a2,\\qquad a-y<\\frac a2.$$\n化简得\n$$0<x<\\frac a2,\\qquad \\frac a2<y<x+\\frac a2.$$\n有利区域面积为\n$$S=\\int_0^{a/2}\\left(x+\\frac a2-\\frac a2\\right)\\mathrm{d}x=\\int_0^{a/2}x\\,\\mathrm{d}x=\\frac{a^2}{8}.$$\n因此所求概率为\n$$P=\\frac{S}{S_D}=\\frac{a^2/8}{a^2/2}=\\frac14.$$"
+ },
+ {
+  "num": "22",
+  "sec": "",
+  "difficulty": 2,
+  "question": "甲、乙两艘轮船驶向一个不能同时停泊两艘轮船的码头停泊，它们在一昼夜内到达的时刻是等可能的。如果甲船的停泊时间是 $1\\,\\mathrm{h}$，乙船的停泊时间是 $2\\,\\mathrm{h}$，求它们中的任何一艘都不需要等待码头空出的概率。",
+  "hints": [
+   "以 $(x,y)$ 表示甲、乙两船的到达时刻，样本空间是 $24\\times24$ 的正方形；两船都不等待当且仅当两船在码头停留的时间段不相交。",
+   "分“甲先到”与“乙先到”两种情形，把有利区域表示为两个直角三角形。"
+  ],
+  "steps": [
+   {
+    "text": "设甲、乙到达时刻分别为 $x,y\\in[0,24]$，样本空间面积 $24^2=576$。",
+    "points": 4
+   },
+   {
+    "text": "两船都不需等待：若甲先到，须 $y>x+1$；若乙先到，须 $x>y+2$。",
+    "points": 7
+   },
+   {
+    "text": "有利区域为两个直角三角形，面积之和为 $\\frac{23^2}{2}+\\frac{22^2}{2}=\\frac{1013}{2}$。",
+    "points": 5
+   },
+   {
+    "text": "故 $P=\\frac{(23^2+22^2)/2}{24^2}=\\frac{1013}{1152}\\approx0.8793$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：设甲、乙两船在一昼夜内到达码头的时刻分别为 $x,y$，则 $0\\leqslant x,y\\leqslant24$，样本点为边长为 $24$ 的正方形内的点，面积为 $24^2=576$。\n\n两船都不需要等待码头空出，即两船在码头停泊的时间段不相交。若甲先到，则需 $y>x+1$；若乙先到，则需 $x>y+2$。有利区域为两个等腰直角三角形：\n$$0\\leqslant x\\leqslant23,\\ y>x+1\\quad(\\text{甲先到}),$$\n$$0\\leqslant y\\leqslant22,\\ x>y+2\\quad(\\text{乙先到}).$$\n其面积之和为\n$$S=\\frac{23^2}{2}+\\frac{22^2}{2}=\\frac{529+484}{2}=\\frac{1013}{2}.$$\n故所求概率为\n$$P=\\frac{S}{24^2}=\\frac{1013}{2\\times576}=\\frac{1013}{1152}\\approx0.8793.$$"
+ },
+ {
+  "num": "23",
+  "sec": "",
+  "difficulty": 2,
+  "question": "在一个半径为 $1$ 的圆周上，甲、乙两人各自独立地从圆周上随机地各取一点，将两点连成一条弦 $l$，求圆心到 $l$ 的距离不小于 $\\frac12$ 这一事件的概率。",
+  "hints": [
+   "固定甲所取的点，问题只依赖于乙所取点相对于甲点的圆心角；设较小的圆心角为 $\\theta\\in[0,\\pi]$。",
+   "半径为 $1$、圆心角为 $\\theta$ 的弦到圆心的距离为 $\\cos\\frac{\\theta}{2}$，由 $\\cos\\frac{\\theta}{2}\\geqslant\\frac12$ 求 $\\theta$ 的范围。"
+  ],
+  "steps": [
+   {
+    "text": "固定甲点，乙点与甲点的较小圆心角 $\\theta$ 在 $[0,\\pi]$ 上均匀分布。",
+    "points": 6
+   },
+   {
+    "text": "弦 $l$ 到圆心的距离为 $d=\\cos\\frac{\\theta}{2}$。",
+    "points": 6
+   },
+   {
+    "text": "$d\\geqslant\\frac12\\iff\\cos\\frac{\\theta}{2}\\geqslant\\frac12\\iff\\theta\\leqslant\\frac{2\\pi}{3}$。",
+    "points": 4
+   },
+   {
+    "text": "故 $P=\\frac{2\\pi/3}{\\pi}=\\frac23$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：不妨固定甲在圆周上所取的点，乙所取的点在圆周上均匀分布。设两点所对的较小圆心角为 $\\theta$，则 $\\theta$ 在 $[0,\\pi]$ 上均匀分布。半径为 $1$ 时，弦 $l$ 到圆心的距离为\n$$d=\\cos\\frac{\\theta}{2}.$$\n于是\n$$d\\geqslant\\frac12\\iff\\cos\\frac{\\theta}{2}\\geqslant\\frac12\\iff0\\leqslant\\frac{\\theta}{2}\\leqslant\\frac{\\pi}{3}\\iff\\theta\\leqslant\\frac{2\\pi}{3}.$$\n因此所求概率为\n$$P=\\frac{\\frac{2\\pi}{3}}{\\pi}=\\frac23.$$"
+ },
+ {
+  "num": "24",
+  "sec": "",
+  "difficulty": 3,
+  "question": "在平面上画有间隔为 $d(d>0)$ 的等距平行线，向该平面随机投掷一个边长为 $a,b,c$（均小于 $d$）的三角形，求三角形与平行线相交的概率。",
+  "hints": [
+   "把随机投掷分解为随机选取方向与随机平移；固定方向时，三角形与平行线相交的概率等于其在该方向上的投影宽度除以 $d$。",
+   "用 Cauchy 公式：凸图形各方向投影宽度在 $[0,\\pi]$ 上的积分等于其周长 $a+b+c$。"
+  ],
+  "steps": [
+   {
+    "text": "固定平行线方向，三角形在垂直于平行线方向上的投影宽度为 $w(\\theta)$；因最长边小于 $d$，有 $w(\\theta)<d$。",
+    "points": 5
+   },
+   {
+    "text": "随平移时，三角形与平行线相交的概率为 $\\frac{w(\\theta)}{d}$。",
+    "points": 5
+   },
+   {
+    "text": "方向 $\\theta$ 在 $[0,\\pi]$ 上均匀，由 Cauchy 公式 $\\int_0^\\pi w(\\theta)\\,\\mathrm{d}\\theta=a+b+c$。",
+    "points": 6
+   },
+   {
+    "text": "故 $P=\\frac1\\pi\\int_0^\\pi\\frac{w(\\theta)}{d}\\,\\mathrm{d}\\theta=\\frac{a+b+c}{\\pi d}$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：随机投掷三角形等价于随机选取三角形与平行线的夹角 $\\theta\\in[0,\\pi)$，再随机平移。固定 $\\theta$ 时，设三角形在垂直于平行线方向上的投影宽度为 $w(\\theta)$。由于三角形的直径（最长边）小于 $d$，故 $0\\leqslant w(\\theta)<d$，此时三角形与平行线相交的概率为 $\\frac{w(\\theta)}{d}$。\n\n由 Cauchy 公式，凸图形在各方向上的投影宽度满足\n$$\\int_0^\\pi w(\\theta)\\,\\mathrm{d}\\theta=a+b+c.$$\n因此所求概率为\n$$P=\\frac{1}{\\pi}\\int_0^\\pi\\frac{w(\\theta)}{d}\\,\\mathrm{d}\\theta=\\frac{a+b+c}{\\pi d}.$$"
+ },
+ {
+  "num": "25",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设一个质点落在 $xOy$ 平面上由 $x$ 轴、$y$ 轴和直线 $x+y=1$ 所围成的三角形内，而落在此三角形内的可能性相同。试求此质点落在直线 $x=\\frac13$ 左边的概率。",
+  "hints": [
+   "落点均匀分布，所求概率等于“直线 $x=\\frac13$ 左侧部分”与整个三角形的面积之比。"
+  ],
+  "steps": [
+   {
+    "text": "样本区域为顶点 $(0,0),(1,0),(0,1)$ 的三角形，面积为 $\\frac12$。",
+    "points": 6
+   },
+   {
+    "text": "直线 $x=\\frac13$ 左侧且位于三角形内的区域为 $0\\leqslant x\\leqslant\\frac13,\\ 0\\leqslant y\\leqslant1-x$，面积为 $\\int_0^{1/3}(1-x)\\,\\mathrm{d}x=\\frac{5}{18}$。",
+    "points": 8
+   },
+   {
+    "text": "故 $P=\\frac{5/18}{1/2}=\\frac59$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：质点等可能地落在由 $x=0,\\ y=0,\\ x+y=1$ 围成的三角形内，该三角形面积为\n$$S=\\frac12\\times1\\times1=\\frac12.$$\n落在直线 $x=\\frac13$ 左边的区域为\n$$0\\leqslant x\\leqslant\\frac13,\\qquad 0\\leqslant y\\leqslant1-x,$$\n其面积为\n$$S_1=\\int_0^{1/3}(1-x)\\,\\mathrm{d}x=\\left[x-\\frac{x^2}{2}\\right]_0^{1/3}=\\frac13-\\frac1{18}=\\frac5{18}.$$\n因此所求概率为\n$$P=\\frac{S_1}{S}=\\frac{5/18}{1/2}=\\frac59.$$"
+ },
+ {
+  "num": "26",
+  "sec": "",
+  "difficulty": 1,
+  "question": "甲、乙两人相约在 $7$ 点到 $8$ 点在某地见面，先到者等候另一人 $20\\,\\mathrm{min}$，过时就可离去，试求这两人能会面的概率。",
+  "hints": [
+   "以分钟为单位，设两人到达时刻为 $x,y\\in[0,60]$，能会面等价于 $|x-y|\\leqslant20$，用几何概型。"
+  ],
+  "steps": [
+   {
+    "text": "设甲、乙到达时刻分别为 $x,y\\in[0,60]$，样本空间为边长 $60$ 的正方形，面积 $3600$。",
+    "points": 5
+   },
+   {
+    "text": "两人能会面等价于 $|x-y|\\leqslant20$；其对立区域为两个直角边长为 $40$ 的等腰直角三角形。",
+    "points": 7
+   },
+   {
+    "text": "有利区域面积为 $3600-2\\times\\frac12\\times40^2=3600-1600=2000$。",
+    "points": 4
+   },
+   {
+    "text": "故 $P=\\frac{2000}{3600}=\\frac59$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：以 $7$ 点后经过的分钟数表示到达时刻，设甲、乙到达时刻分别为 $x,y\\in[0,60]$，则样本空间为面积为 $60^2=3600$ 的正方形。\n\n两人能会面当且仅当 $|x-y|\\leqslant20$。其对立事件为 $|x-y|>20$，在正方形中对应两个直角边长均为 $60-20=40$ 的等腰直角三角形，面积之和为\n$$2\\times\\frac12\\times40^2=1600.$$\n有利区域面积为 $3600-1600=2000$，故所求概率为\n$$P=\\frac{2000}{3600}=\\frac59.$$"
+ },
+ {
+  "num": "27",
+  "sec": "",
+  "difficulty": 2,
+  "question": "均匀的正六面体刻有 $1$ 至 $6$ 点（称为骰子），令\n$$A=\\{\\text{投掷一颗该六面体 4 次，至少得到一个 6 点}\\};$$\n$$B=\\{\\text{投掷两颗该六面体 24 次，至少得到一个双 6 点}\\}.$$\n试比较 $P(A)$ 与 $P(B)$ 的大小。",
+  "hints": [
+   "先求对立事件的概率：$A$ 的对立事件是 4 次都不得 6 点，$B$ 的对立事件是 24 次都不得双 6 点。",
+   "分别计算 $P(A)=1-\\left(\\frac56\\right)^4$ 与 $P(B)=1-\\left(\\frac{35}{36}\\right)^{24}$，再比较大小。"
+  ],
+  "steps": [
+   {
+    "text": "单次掷一颗骰子不得 6 点的概率为 $\\frac56$，故 $P(A)=1-\\left(\\frac56\\right)^4=1-\\frac{625}{1296}=\\frac{671}{1296}\\approx0.5177$。",
+    "points": 6
+   },
+   {
+    "text": "掷两颗骰子一次不得双 6 点的概率为 $\\frac{35}{36}$，故 $P(B)=1-\\left(\\frac{35}{36}\\right)^{24}\\approx0.4914$。",
+    "points": 6
+   },
+   {
+    "text": "比较 $(35/36)^{24}$ 与 $(5/6)^4$：等价于比较 $(35/36)^6$ 与 $5/6$。因 $(35/36)^6\\approx0.8445>\\frac56\\approx0.8333$，故 $(35/36)^{24}>(5/6)^4$，从而 $P(B)<P(A)$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：掷一颗骰子一次，不得 6 点的概率为 $\\frac56$，所以\n$$P(A)=1-\\left(\\frac56\\right)^4=1-\\frac{625}{1296}=\\frac{671}{1296}\\approx0.5177.$$\n掷两颗骰子一次，共有 $36$ 种等可能结果，其中双 6 点只有 $1$ 种，不得双 6 点的概率为 $\\frac{35}{36}$，所以\n$$P(B)=1-\\left(\\frac{35}{36}\\right)^{24}\\approx1-0.5086=0.4914.$$\n比较大小：\n$$\\left(\\frac{35}{36}\\right)^{24}>\\left(\\frac56\\right)^4\\iff\\left(\\frac{35}{36}\\right)^6>\\frac56,$$\n而 $\\left(\\frac{35}{36}\\right)^6\\approx0.8445>\\frac56\\approx0.8333$，故 $P(B)<P(A)$，即\n$$P(A)>P(B).$$"
+ },
+ {
+  "num": "28",
+  "sec": "",
+  "difficulty": 2,
+  "question": "一袋内装有 $n-1$ 个黑球和 $1$ 个白球，每次从袋内随机取出一球，并换入 $1$ 个黑球，这样继续下去，求第 $k$ 次取到黑球的概率。",
+  "hints": [
+   "每次取到白球的概率为 $\\frac1n$；一旦取到白球，它被换成黑球，此后袋中全为黑球。",
+   "先求第 $k$ 次取到白球的概率：白球必须在前 $k-1$ 次都未被取到，且第 $k$ 次被取到。"
+  ],
+  "steps": [
+   {
+    "text": "白球仍在袋中时，每次取到白球的概率为 $\\frac1n$，取到黑球的概率为 $\\frac{n-1}{n}$。",
+    "points": 6
+   },
+   {
+    "text": "第 $k$ 次取到白球，当且仅当前 $k-1$ 次都取到黑球且第 $k$ 次取到白球，概率为 $\\left(\\frac{n-1}{n}\\right)^{k-1}\\cdot\\frac1n$。",
+    "points": 8
+   },
+   {
+    "text": "故第 $k$ 次取到黑球的概率为 $1-\\frac1n\\left(\\frac{n-1}{n}\\right)^{k-1}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：袋中始终有 $n$ 个球。只要白球还在袋中，每次取到白球的概率为 $\\frac1n$，取到黑球后换入黑球，袋中球的情况不变；若某次取到白球，则换入黑球，此后袋中全为黑球。\n\n第 $k$ 次取到白球，当且仅当前 $k-1$ 次都取到黑球（白球一直留在袋中），且第 $k$ 次取到白球，其概率为\n$$\\left(\\frac{n-1}{n}\\right)^{k-1}\\cdot\\frac1n.$$\n因此第 $k$ 次取到黑球的概率为\n$$P=1-\\frac1n\\left(\\frac{n-1}{n}\\right)^{k-1}.$$"
+ },
+ {
+  "num": "29",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求本章习题 6 的 $P(A)$。\n\n（习题 6：从 $1,2,\\dots,9$ 这九个数中有放回地随机取 $n(n\\geqslant2)$ 个数，令 $A=\\{\\text{所取的 }n\\text{ 个数的乘积能被 }10\\text{ 整除}\\}$，$B=\\{\\text{所取的 }n\\text{ 个数中没有数字 }5\\}$，$C=\\{\\text{所取的 }n\\text{ 个数中没有偶数}\\}$。）",
+  "hints": [
+   "由习题 6，$A=\\overline{B\\cup C}$，所以先算 $P(B),P(C),P(B\\cap C)$。",
+   "每次从 $9$ 个数中等可能独立选取，按“不含 5”“不含偶数”“两者都不含”时可选的数字个数计算。"
+  ],
+  "steps": [
+   {
+    "text": "由习题 6 的结论 $A=\\overline{B}\\cap\\overline{C}=\\overline{B\\cup C}$，故 $P(A)=1-P(B)-P(C)+P(B\\cap C)$。",
+    "points": 6
+   },
+   {
+    "text": "每次有 $9$ 种等可能取法：不含 $5$ 有 $8$ 种，故 $P(B)=\\left(\\frac89\\right)^n$；不含偶数（即全为奇数 $1,3,5,7,9$）有 $5$ 种，故 $P(C)=\\left(\\frac59\\right)^n$；既不含 $5$ 又不含偶数（只取 $1,3,7,9$）有 $4$ 种，故 $P(B\\cap C)=\\left(\\frac49\\right)^n$。",
+    "points": 10
+   },
+   {
+    "text": "所以 $P(A)=1-\\left(\\frac89\\right)^n-\\left(\\frac59\\right)^n+\\left(\\frac49\\right)^n$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：由习题 6，$A=\\overline{B}\\cap\\overline{C}=\\overline{B\\cup C}$，故\n$$P(A)=1-P(B\\cup C)=1-P(B)-P(C)+P(B\\cap C).$$\n每次从 $9$ 个数中有放回等可能地取一个数：\n- 不含数字 $5$：每次有 $8$ 种取法，$P(B)=\\left(\\frac89\\right)^n$；\n- 不含偶数：每次只能取奇数 $1,3,5,7,9$，有 $5$ 种取法，$P(C)=\\left(\\frac59\\right)^n$；\n- 既不含 $5$ 又不含偶数：每次只能取 $1,3,7,9$，有 $4$ 种取法，$P(B\\cap C)=\\left(\\frac49\\right)^n$。\n\n因此\n$$P(A)=1-\\left(\\frac89\\right)^n-\\left(\\frac59\\right)^n+\\left(\\frac49\\right)^n.$$"
+ },
+ {
+  "num": "30",
+  "sec": "",
+  "difficulty": 1,
+  "question": "某彩票公司共发行了 $n$ 张彩票，其中有 $m$ 张中奖。某人买了 $r$ 张彩票，求至少有一张中彩的概率。",
+  "hints": [
+   "用对立事件“$r$ 张全部不中奖”，按不放回抽取计算组合数。"
+  ],
+  "steps": [
+   {
+    "text": "从 $n$ 张彩票中任取 $r$ 张共有 $\\binom nr$ 种等可能取法；$r$ 张全不中奖即全部取自 $n-m$ 张非中奖票，有 $\\binom{n-m}{r}$ 种。",
+    "points": 8
+   },
+   {
+    "text": "全不中奖的概率为 $\\frac{\\binom{n-m}{r}}{\\binom nr}$，故至少一张中奖的概率为 $1-\\frac{\\binom{n-m}{r}}{\\binom nr}$。",
+    "points": 8
+   },
+   {
+    "text": "当 $r>n-m$ 时，$\\binom{n-m}{r}=0$，概率为 $1$（约定 $\\binom{n-m}{r}=0$）。",
+    "points": 4
+   }
+  ],
+  "answer": "解：从 $n$ 张彩票中任取 $r$ 张，共有 $\\binom nr$ 种等可能的取法（不放回）。$r$ 张全部不中奖，即这 $r$ 张全部从 $n-m$ 张非中奖彩票中取出，共有 $\\binom{n-m}{r}$ 种取法。因此至少有一张中奖的概率为\n$$P=1-\\frac{\\binom{n-m}{r}}{\\binom nr}.$$\n当 $r>n-m$ 时，约定 $\\binom{n-m}{r}=0$，此时 $P=1$。"
+ },
+ {
+  "num": "31",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设 $P(A)=x$，$P(B)=y$ 且 $P(A\\cap B)=z$。用 $x,y,z$ 表示下列事件的概率：\n\n(1) $P(\\overline{A}\\cup\\overline{B})$；\n\n(2) $P(\\overline{A}\\cap B)$；\n\n(3) $P(\\overline{A}\\cup B)$；\n\n(4) $P(\\overline{A}\\cap\\overline{B})$。",
+  "hints": [
+   "利用德摩根律与加法公式，把待求事件化为 $A,B$ 及其交事件；画文氏图也有助于判断。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 由德摩根律 $\\overline{A}\\cup\\overline{B}=\\overline{A\\cap B}$，故 $P(\\overline{A}\\cup\\overline{B})=1-P(A\\cap B)=1-z$。",
+    "points": 4
+   },
+   {
+    "text": "(2) $\\overline{A}\\cap B=B\\setminus(A\\cap B)$，故 $P(\\overline{A}\\cap B)=P(B)-P(A\\cap B)=y-z$。",
+    "points": 5
+   },
+   {
+    "text": "(3) $\\overline{A}\\cup B=\\overline{A\\cap\\overline{B}}$，而 $P(A\\cap\\overline B)=P(A)-P(A\\cap B)=x-z$，故 $P(\\overline A\\cup B)=1-(x-z)=1-x+z$。",
+    "points": 6
+   },
+   {
+    "text": "(4) 由德摩根律 $\\overline{A}\\cap\\overline{B}=\\overline{A\\cup B}$，故 $P(\\overline A\\cap\\overline B)=1-P(A\\cup B)=1-(x+y-z)=1-x-y+z$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：由 $P(A)=x,\\ P(B)=y,\\ P(A\\cap B)=z$，得 $P(A\\cup B)=x+y-z$。\n\n(1) $\\overline{A}\\cup\\overline{B}=\\overline{A\\cap B}$，故\n$$P(\\overline{A}\\cup\\overline{B})=1-P(A\\cap B)=1-z.$$\n\n(2) $B=(A\\cap B)\\cup(\\overline{A}\\cap B)$ 且两部分互斥，故\n$$P(\\overline{A}\\cap B)=P(B)-P(A\\cap B)=y-z.$$\n\n(3) $P(A\\cap\\overline{B})=P(A)-P(A\\cap B)=x-z$，又 $\\overline{A}\\cup B=\\overline{A\\cap\\overline{B}}$，故\n$$P(\\overline{A}\\cup B)=1-P(A\\cap\\overline{B})=1-x+z.$$\n\n(4) $\\overline{A}\\cap\\overline{B}=\\overline{A\\cup B}$，故\n$$P(\\overline{A}\\cap\\overline{B})=1-P(A\\cup B)=1-x-y+z.$$"
+ },
+ {
+  "num": "32",
+  "sec": "",
+  "difficulty": 1,
+  "question": "证明 $P((A\\cap\\overline{B})\\cup(B\\cap\\overline{A}))=P(A)+P(B)-2P(A\\cap B)$，并解释此结果的概率意义。",
+  "hints": [
+   "事件 $A\\cap\\overline B$ 与 $B\\cap\\overline A$ 互不相容，且分别有 $P(A\\cap\\overline B)=P(A)-P(A\\cap B)$、$P(B\\cap\\overline A)=P(B)-P(A\\cap B)$。",
+   "左端对应“$A,B$ 中恰有一个发生”的概率。"
+  ],
+  "steps": [
+   {
+    "text": "$A\\cap\\overline B$ 与 $B\\cap\\overline A$ 互不相容，故左端 $=P(A\\cap\\overline B)+P(B\\cap\\overline A)$。",
+    "points": 6
+   },
+   {
+    "text": "$A=(A\\cap B)\\cup(A\\cap\\overline B)$ 且互斥，得 $P(A\\cap\\overline B)=P(A)-P(A\\cap B)$；同理 $P(B\\cap\\overline A)=P(B)-P(A\\cap B)$。",
+    "points": 8
+   },
+   {
+    "text": "相加得 $P(A)+P(B)-2P(A\\cap B)$。概率意义：它是事件 $A,B$ 中恰有一个发生的概率（对称差）。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：事件 $A\\cap\\overline{B}$ 与 $B\\cap\\overline{A}$ 互不相容，故\n$$P((A\\cap\\overline{B})\\cup(B\\cap\\overline{A}))=P(A\\cap\\overline{B})+P(B\\cap\\overline{A}).$$\n又 $A=(A\\cap B)\\cup(A\\cap\\overline{B})$ 且两部分互不相容，所以\n$$P(A\\cap\\overline{B})=P(A)-P(A\\cap B),$$\n同理\n$$P(B\\cap\\overline{A})=P(B)-P(A\\cap B).$$\n代入得\n$$P((A\\cap\\overline{B})\\cup(B\\cap\\overline{A}))=P(A)+P(B)-2P(A\\cap B).$$\n概率意义：事件 $(A\\cap\\overline B)\\cup(B\\cap\\overline A)$ 表示“$A,B$ 中恰有一个发生”，因此该公式说明 $A,B$ 中恰有一个发生的概率等于 $P(A)+P(B)$ 减去两倍的两者同时发生的概率；也可写成 $P(A\\triangle B)=P(A)+P(B)-2P(A\\cap B)$。"
+ },
+ {
+  "num": "33",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设事件 $A,B,C$ 满足：$P(A)=P(B)=P(C)=\\frac14$，$P(AB)=P(BC)=0$，$P(AC)=\\frac18$。试求事件 $A,B,C$ 至少有一个发生的概率以及 $A,B,C$ 均不发生的概率。",
+  "hints": [
+   "用三个事件的加法公式；注意 $AB=\\varnothing$ 蕴含 $ABC=\\varnothing$，故 $P(ABC)=0$。",
+   "“$A,B,C$ 均不发生”是“$A,B,C$ 至少有一个发生”的对立事件。"
+  ],
+  "steps": [
+   {
+    "text": "由 $AB=\\varnothing$ 得 $ABC\\subset AB=\\varnothing$，故 $P(ABC)=0$；又 $P(AB)=P(BC)=0$，$P(AC)=\\frac18$。",
+    "points": 5
+   },
+   {
+    "text": "由加法公式，$P(A\\cup B\\cup C)=P(A)+P(B)+P(C)-P(AB)-P(BC)-P(AC)+P(ABC)=\\frac34-\\frac18=\\frac58$。",
+    "points": 10
+   },
+   {
+    "text": "$A,B,C$ 均不发生的概率为 $P(\\overline A\\cap\\overline B\\cap\\overline C)=1-P(A\\cup B\\cup C)=1-\\frac58=\\frac38$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：因为 $AB=\\varnothing$，所以 $ABC\\subset AB$，从而 $P(ABC)=0$。由三个事件的加法公式，\n$$\\begin{aligned}\nP(A\\cup B\\cup C)&=P(A)+P(B)+P(C)-P(AB)-P(BC)-P(AC)+P(ABC)\\\\\n&=\\frac14+\\frac14+\\frac14-0-0-\\frac18+0=\\frac58.\n\\end{aligned}$$\n即 $A,B,C$ 至少有一个发生的概率为 $\\frac58$。\n\n$A,B,C$ 均不发生即 $\\overline{A}\\cap\\overline{B}\\cap\\overline{C}=\\overline{A\\cup B\\cup C}$，故\n$$P(\\overline{A}\\cap\\overline{B}\\cap\\overline{C})=1-P(A\\cup B\\cup C)=1-\\frac58=\\frac38.$$"
+ },
+ {
+  "num": "34",
+  "sec": "",
+  "difficulty": 2,
+  "question": "袋中有编号为 $1,2,\\dots,n$ 的 $n$ 个球，从中有放回随机选取 $m$ 次，求取出的 $m$ 个球的最大号码为 $k$ 的概率。并计算 $n=6,m=3$ 时，$k=1$ 和 $k=6$ 的值。",
+  "hints": [
+   "最大号码不超过 $k$ 的取法有 $k^m$ 种，最大号码恰为 $k$ 等于“都不超过 $k$”减去“都不超过 $k-1$”。",
+   "总取法为 $n^m$，其中 $1\\leqslant k\\leqslant n$。"
+  ],
+  "steps": [
+   {
+    "text": "有放回取 $m$ 次共有 $n^m$ 种等可能结果；最大号码不超过 $k$ 的取法有 $k^m$ 种。",
+    "points": 5
+   },
+   {
+    "text": "最大号码恰为 $k$ 的取法有 $k^m-(k-1)^m$ 种，故 $P=\\frac{k^m-(k-1)^m}{n^m}\\ (1\\leqslant k\\leqslant n)$。",
+    "points": 7
+   },
+   {
+    "text": "当 $n=6,m=3,k=1$ 时，$P=\\frac{1^3-0^3}{6^3}=\\frac1{216}$。",
+    "points": 4
+   },
+   {
+    "text": "当 $n=6,m=3,k=6$ 时，$P=\\frac{6^3-5^3}{6^3}=\\frac{216-125}{216}=\\frac{91}{216}$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：有放回地选取 $m$ 次，共有 $n^m$ 种等可能的结果。设取出的 $m$ 个球的最大号码为 $X$。事件 $\\{X\\leqslant k\\}$ 表示每次取出的号码都不超过 $k$，共有 $k^m$ 种取法；事件 $\\{X\\leqslant k-1\\}$ 共有 $(k-1)^m$ 种取法。因此\n$$P(X=k)=P(X\\leqslant k)-P(X\\leqslant k-1)=\\frac{k^m-(k-1)^m}{n^m},\\qquad k=1,2,\\dots,n.$$\n当 $n=6,\\ m=3$ 时：\n- $k=1$：$\\displaystyle P(X=1)=\\frac{1^3-0^3}{6^3}=\\frac{1}{216}$；\n- $k=6$：$\\displaystyle P(X=6)=\\frac{6^3-5^3}{6^3}=\\frac{216-125}{216}=\\frac{91}{216}$。"
+ }
+]

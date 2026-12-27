@@ -1,0 +1,100 @@
+[
+ {
+  "num": "1",
+  "sec": "§7.1 Galois 基本定理",
+  "difficulty": 2,
+  "question": "设 $F$ 是一个域，$K=F(\\alpha)$，且 $\\alpha^n=1$，其中 $n$ 是使等式 $\\alpha^n=1$ 成立的最小正整数。证明：\n\n1) $K=F(\\alpha)$ 是分裂域；\n\n2) $K/F$ 的 Galois 群是 Abel 群。",
+  "hints": [
+   "1) 说明 $x^n-1$ 的所有根都在 $K$ 中；2) 用自同构在生成元 $\\alpha$ 上的像来刻画它。"
+  ],
+  "steps": [
+   {
+    "text": "由 $n$ 的最小性知 $\\alpha$ 是本原 $n$ 次单位根，故 $x^n-1$ 的 $n$ 个根为 $1,\\alpha,\\ldots,\\alpha^{n-1}$，全部属于 $K=F(\\alpha)$。",
+    "points": 8
+   },
+   {
+    "text": "$K$ 由 $\\alpha$ 在 $F$ 上生成，且包含 $x^n-1$ 的全部根，因此 $K$ 是 $x^n-1$ 在 $F$ 上的分裂域。",
+    "points": 4
+   },
+   {
+    "text": "任意 $\\sigma\\in\\operatorname{Gal}(K/F)$ 由 $\\sigma(\\alpha)=\\alpha^{i_\\sigma}$ 决定，其中 $i_\\sigma\\in(\\mathbb Z/n\\mathbb Z)^\\times$；且 $\\sigma\\circ\\tau$ 对应指数 $i_\\sigma i_\\tau$，故该 Galois 群同构于单位群的一个子群，从而是 Abel 群。",
+    "points": 8
+   }
+  ],
+  "answer": "证明：1) 由于 $n$ 是使 $\\alpha^n=1$ 成立的最小正整数，$\\alpha$ 是本原 $n$ 次单位根。于是 $1,\\alpha,\\alpha^2,\\ldots,\\alpha^{n-1}$ 是 $x^n-1$ 的 $n$ 个互不相同的根，而 $x^n-1$ 至多有 $n$ 个根，所以 $x^n-1$ 在 $K=F(\\alpha)$ 中分裂，故 $K$ 是 $F$ 上多项式 $x^n-1$ 的分裂域。\n\n2) 设 $\\sigma\\in\\operatorname{Gal}(K/F)$，因 $\\sigma$ 保持 $F$ 且 $K=F(\\alpha)$，它由 $\\sigma(\\alpha)$ 唯一决定；又 $\\sigma(\\alpha)^n=1$，故 $\\sigma(\\alpha)=\\alpha^{i_\\sigma}$，且 $\\alpha^{i_\\sigma}$ 仍为本原 $n$ 次单位根，即 $i_\\sigma\\in(\\mathbb Z/n\\mathbb Z)^\\times$。若 $\\sigma,\\tau$ 对应 $i_\\sigma,i_\\tau$，则 $(\\sigma\\circ\\tau)(\\alpha)=\\sigma(\\alpha^{i_\\tau})=\\alpha^{i_\\sigma i_\\tau}$。因此 $\\sigma\\mapsto i_\\sigma$ 是 $\\operatorname{Gal}(K/F)$ 到交换群 $(\\mathbb Z/n\\mathbb Z)^\\times$ 的单同态，故 $\\operatorname{Gal}(K/F)$ 是 Abel 群。"
+ },
+ {
+  "num": "2",
+  "sec": "§7.1 Galois 基本定理",
+  "difficulty": 1,
+  "question": "设域 $K$ 为域 $F$ 的分裂域，$M,L$ 为中间域，证明：$$\\operatorname{Gal}(K/LM)=\\operatorname{Gal}(K/L)\\cap\\operatorname{Gal}(K/M).$$",
+  "hints": [
+   "比较两边自同构固定的子域；关键是固定 $LM$ 等价于同时固定 $L$ 与 $M$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\sigma\\in\\operatorname{Gal}(K/LM)$，则 $\\sigma$ 固定 $LM$，特别固定 $L$ 和 $M$，故 $\\sigma\\in\\operatorname{Gal}(K/L)\\cap\\operatorname{Gal}(K/M)$，得包含关系 $\\subset$。",
+    "points": 10
+   },
+   {
+    "text": "反之，若 $\\sigma\\in\\operatorname{Gal}(K/L)\\cap\\operatorname{Gal}(K/M)$，则它固定 $L$ 与 $M$；因固定子域是域且 $LM$ 是包含 $L,M$ 的最小子域，故 $\\sigma$ 固定 $LM$，即 $\\sigma\\in\\operatorname{Gal}(K/LM)$，得 $\\supset$。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：若 $\\sigma\\in\\operatorname{Gal}(K/LM)$，则 $\\sigma$ 固定 $LM$，从而固定 $L$ 与 $M$，所以 $\\sigma\\in\\operatorname{Gal}(K/L)\\cap\\operatorname{Gal}(K/M)$。\n\n反之，若 $\\sigma\\in\\operatorname{Gal}(K/L)\\cap\\operatorname{Gal}(K/M)$，则 $\\sigma$ 在 $L$ 与 $M$ 上均为恒等映射。于是 $\\sigma$ 在包含 $L$ 与 $M$ 的最小子域 $LM$ 上也恒等，即 $\\sigma\\in\\operatorname{Gal}(K/LM)$。\n\n故 $\\operatorname{Gal}(K/LM)=\\operatorname{Gal}(K/L)\\cap\\operatorname{Gal}(K/M)$。"
+ },
+ {
+  "num": "1",
+  "sec": "§7.2 一个例子",
+  "difficulty": 3,
+  "question": "$K=\\mathbb{Q}(\\sqrt{-3},\\sqrt[3]{2})$ 是 $\\mathbb Q$ 的分裂域。\n\n1) 写出 $\\operatorname{Gal}(K/\\mathbb Q)$；\n\n2) 找出 $\\operatorname{Gal}(K/\\mathbb Q)$ 的所有子群以及它们对应的中间域。",
+  "hints": [
+   "令 $\\alpha=\\sqrt[3]{2}$、$\\omega$ 为本原三次单位根，则 $K=\\mathbb Q(\\alpha,\\omega)$，它是 $x^3-2$ 的分裂域；自同构由 $\\alpha$ 和 $\\omega$ 的像决定。",
+   "用 Galois 对应：先列出 $S_3$ 的全部子群，再由固定元确定对应中间域。"
+  ],
+  "steps": [
+   {
+    "text": "将 $\\sqrt{-3}$ 换成 $\\omega$：$K=\\mathbb Q(\\alpha,\\omega)$，其中 $\\alpha^3=2$，$\\omega^3=1,\\omega\\ne1$。任意自同构为 $\\sigma_{i,s}:\\alpha\\mapsto\\omega^i\\alpha,\\ \\omega\\mapsto\\omega^s$，$i=0,1,2$，$s=\\pm1$，故 $G\\cong S_3$。",
+    "points": 8
+   },
+   {
+    "text": "$S_3$ 的全部子群为 $G$、$A_3$、三个二阶子群 $H_i=\\{1,\\sigma_{i,-1}\\}$（$i=0,1,2$）及平凡子群。",
+    "points": 6
+   },
+   {
+    "text": "用 $[K^H:\\mathbb Q]=[G:H]$ 及固定元素识别：$A_3$ 固定 $\\mathbb Q(\\omega)$；$H_0,H_1,H_2$ 分别固定三个三次子域；平凡子群固定 $K$，$G$ 固定 $\\mathbb Q$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $\\alpha=\\sqrt[3]{2}$，$\\omega=e^{2\\pi i/3}=\\frac{-1+\\sqrt{-3}}2$，则 $K=\\mathbb Q(\\alpha,\\omega)$，且 $K$ 是 $x^3-2$ 的分裂域。\n\n1) 任意 $\\sigma\\in\\operatorname{Gal}(K/\\mathbb Q)$ 由\n$$\\sigma(\\alpha)=\\omega^i\\alpha,\\qquad \\sigma(\\omega)=\\omega^s$$\n决定，其中 $i=0,1,2$，$s=\\pm1$。共有 $6$ 种且均实现，故\n$$\\operatorname{Gal}(K/\\mathbb Q)=\\{\\sigma_{i,s}\\mid i=0,1,2,\\ s=\\pm1\\}\\cong S_3.$$\n（等价地，它在三个根 $\\alpha,\\omega\\alpha,\\omega^2\\alpha$ 上的作用就是全部置换。）\n\n2) $G=\\operatorname{Gal}(K/\\mathbb Q)$ 的全部子群及对应固定域为：\n- $G\\leftrightarrow \\mathbb Q$；\n- $A_3=\\{1,\\sigma_{1,1},\\sigma_{2,1}\\}\\leftrightarrow \\mathbb Q(\\omega)=\\mathbb Q(\\sqrt{-3})$；\n- $H_0=\\{1,\\sigma_{0,-1}\\}\\leftrightarrow \\mathbb Q(\\alpha)=\\mathbb Q(\\sqrt[3]{2})$；\n- $H_1=\\{1,\\sigma_{1,-1}\\}\\leftrightarrow \\mathbb Q(\\omega^2\\alpha)$；\n- $H_2=\\{1,\\sigma_{2,-1}\\}\\leftrightarrow \\mathbb Q(\\omega\\alpha)$；\n- $\\{1\\}\\leftrightarrow K$。\n\n其中 $H_0,H_1,H_2$ 是 $G$ 的全部三个二阶子群，$A_3$ 是唯一的三阶子群；上述六个子群已穷尽 $G$ 的全部子群。"
+ },
+ {
+  "num": "2",
+  "sec": "§7.2 一个例子",
+  "difficulty": 3,
+  "question": "$K=\\mathbb{Q}(\\sqrt[4]{3},\\mathrm{i})$ 是 $\\mathbb Q$ 的分裂域。\n\n1) 写出 $\\operatorname{Gal}(K/\\mathbb Q)$；\n\n2) 找出 $\\operatorname{Gal}(K/\\mathbb Q)$ 的所有子群以及它们对应的中间域，并指出哪些是正规子群以及对应的正规扩域。",
+  "hints": [
+   "令 $a=\\sqrt[4]{3}$，则 $K=\\mathbb Q(a,\\mathrm{i})$；自同构由 $a\\mapsto\\mathrm{i}^m a$ 与 $\\mathrm{i}\\mapsto\\pm\\mathrm{i}$ 决定。",
+   "先认出群为 $D_4$，再按阶列出全部子群，并用固定元与 $[K^H:\\mathbb Q]=[G:H]$ 确定固定域。"
+  ],
+  "steps": [
+   {
+    "text": "由 $a=\\sqrt[4]3$ 与 $\\mathrm{i}$ 的极小多项式知 $[K:\\mathbb Q]=8$；任意自同构由 $a\\mapsto \\mathrm{i}^m a$ 和 $\\mathrm{i}\\mapsto\\pm\\mathrm{i}$ 决定，共 $8$ 个。",
+    "points": 5
+   },
+   {
+    "text": "令 $r(a)=\\mathrm{i} a,\\ r(\\mathrm{i})=\\mathrm{i}$，$s(a)=a,\\ s(\\mathrm{i})=-\\mathrm{i}$，则 $r^4=s^2=1,\\ srs=r^{-1}$，故 $G\\cong D_4$。",
+    "points": 5
+   },
+   {
+    "text": "按阶列出 $D_4$ 的全部 $10$ 个子群：$\\{1\\}$；五个二阶子群；三个四阶子群；$G$。",
+    "points": 5
+   },
+   {
+    "text": "用固定元（如 $a,\\mathrm{i},\\mathrm{i} a,(1\\pm\\mathrm{i})a,a^2$ 等）和 $[K^H:\\mathbb Q]=[G:H]$ 确定各固定域，并据指数 $2$ 子群与中心的正规性判断正规子群。",
+    "points": 5
+   }
+  ],
+  "answer": "解：令 $a=\\sqrt[4]{3}$，$\\mathrm{i}^2=-1$，则 $K=\\mathbb Q(a,\\mathrm{i})$。$x^4-3$ 的根为 $\\pm a,\\pm \\mathrm{i} a$，故 $K$ 是其分裂域，且 $[K:\\mathbb Q]=8$。\n\n1) 任意 $\\sigma\\in\\operatorname{Gal}(K/\\mathbb Q)$ 由\n$$\\sigma(a)=\\mathrm{i}^m a,\\qquad \\sigma(\\mathrm{i})=\\pm \\mathrm{i}\\quad(m=0,1,2,3)$$\n决定，八种选择均出现。令\n$$r:a\\mapsto \\mathrm{i} a,\\ \\mathrm{i}\\mapsto \\mathrm{i},\\qquad s:a\\mapsto a,\\ \\mathrm{i}\\mapsto -\\mathrm{i},$$\n则 $r^4=s^2=1,\\ srs=r^{-1}$，故\n$$\\operatorname{Gal}(K/\\mathbb Q)=\\langle r,s\\mid r^4=s^2=1,\\ srs=r^{-1}\\rangle\\cong D_4.$$\n\n2) 全部子群及对应固定域如下（$\\{1\\}$ 表示恒等子群）：\n- $\\{1\\}\\leftrightarrow K$；\n- $\\langle s\\rangle\\leftrightarrow \\mathbb Q(a)=\\mathbb Q(\\sqrt[4]{3})$；\n- $\\langle r^2s\\rangle\\leftrightarrow \\mathbb Q(\\mathrm{i} a)$；\n- $\\langle rs\\rangle\\leftrightarrow \\mathbb Q((1+\\mathrm{i})a)$；\n- $\\langle r^3s\\rangle\\leftrightarrow \\mathbb Q((1-\\mathrm{i})a)$；\n- $\\langle r^2\\rangle\\leftrightarrow \\mathbb Q(\\mathrm{i},a^2)=\\mathbb Q(\\mathrm{i},\\sqrt3)$；\n- $\\langle r\\rangle\\leftrightarrow \\mathbb Q(\\mathrm{i})$；\n- $\\langle r^2,s\\rangle\\leftrightarrow \\mathbb Q(a^2)=\\mathbb Q(\\sqrt3)$；\n- $\\langle r^2,rs\\rangle\\leftrightarrow \\mathbb Q(\\mathrm{i} a^2)=\\mathbb Q(\\mathrm{i}\\sqrt3)=\\mathbb Q(\\sqrt{-3})$；\n- $G\\leftrightarrow \\mathbb Q$。\n\n其中五个二阶子群是 $\\langle r^2\\rangle,\\langle s\\rangle,\\langle rs\\rangle,\\langle r^2s\\rangle,\\langle r^3s\\rangle$；三个四阶子群是 $\\langle r\\rangle,\\langle r^2,s\\rangle,\\langle r^2,rs\\rangle$。\n\n正规子群及对应正规扩域为：\n$$\\{1\\}\\leftrightarrow K,\\quad \\langle r^2\\rangle\\leftrightarrow \\mathbb Q(\\mathrm{i},\\sqrt3),\\quad \\langle r\\rangle\\leftrightarrow \\mathbb Q(\\mathrm{i}),$$\n$$\\langle r^2,s\\rangle\\leftrightarrow \\mathbb Q(\\sqrt3),\\quad \\langle r^2,rs\\rangle\\leftrightarrow \\mathbb Q(\\sqrt{-3}),\\quad G\\leftrightarrow \\mathbb Q.$$\n其余四个二阶子群 $\\langle s\\rangle,\\langle rs\\rangle,\\langle r^2s\\rangle,\\langle r^3s\\rangle$ 不是正规子群，对应的四次域 $\\mathbb Q(a),\\mathbb Q((1+\\mathrm{i})a),\\mathbb Q(\\mathrm{i} a),\\mathbb Q((1-\\mathrm{i})a)$ 不是 $\\mathbb Q$ 的正规扩域。"
+ }
+]

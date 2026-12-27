@@ -1,0 +1,466 @@
+[
+ {
+  "num": "3.17",
+  "sec": "习题3",
+  "difficulty": 3,
+  "question": "试利用 Gram-Schmidt 正交化方法，求 $[0,1]$ 上带权 $\\sqrt{x}$ 的三次正交多项式系，并利用它求 $f(x)=\\cos x$ 带权 $\\sqrt{x}$ 的最佳三次平方逼近多项式。",
+  "hints": [
+   "取权内积 $(f,g)=\\int_0^1\\sqrt{x}f(x)g(x)\\,dx$，由 $1,x,x^2,x^3$ 逐次正交化。",
+   "最佳平方逼近多项式按正交多项式系展开，系数为 $c_k=\\frac{(f,p_k)}{(p_k,p_k)}$。"
+  ],
+  "steps": [
+   {
+    "text": "取权内积 $(f,g)=\\int_0^1\\sqrt{x}f(x)g(x)\\,dx$，矩 $\\mu_k=\\int_0^1x^{k+1/2}dx=\\frac{2}{2k+3}$。",
+    "points": 5
+   },
+   {
+    "text": "由 Gram-Schmidt 正交化得首一正交系 $p_0=1$，$p_1=x-\\frac35$，$p_2=x^2-\\frac{10}{9}x+\\frac{5}{21}$，$p_3=x^3-\\frac{21}{13}x^2+\\frac{105}{143}x-\\frac{35}{429}$。",
+    "points": 7
+   },
+   {
+    "text": "计算 $c_k=\\frac{(f,p_k)}{(p_k,p_k)}$，得 $c_0\\approx0.796804,\\ c_1\\approx-0.515890,\\ c_2\\approx-0.422159,\\ c_3\\approx0.08308$。",
+    "points": 4
+   },
+   {
+    "text": "代入 $P_3=\\sum_{k=0}^3c_kp_k$，合并同类项得三次最佳平方逼近多项式。",
+    "points": 4
+   }
+  ],
+  "answer": "取首一正交系：$p_0=1$，$p_1=x-\\frac35$，$p_2=x^2-\\frac{10}{9}x+\\frac{5}{21}$，$p_3=x^3-\\frac{21}{13}x^2+\\frac{105}{143}x-\\frac{35}{429}$。于是最佳三次平方逼近多项式为 $P_3(x)=\\sum_{k=0}^3c_kp_k(x)$，其中 $c_k=\\frac{(\\cos x,p_k)}{(p_k,p_k)}$。数值计算得 $c_0\\approx0.796804$，$c_1\\approx-0.515890$，$c_2\\approx-0.422159$，$c_3\\approx0.08308$，故 $P_3(x)\\approx0.9990+0.0142x-0.5564x^2+0.0831x^3$。"
+ },
+ {
+  "num": "3.18",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "证明定理 3.10。",
+  "hints": [
+   "定理 3.10 讨论最佳平方逼近多项式的存在唯一性、法方程及正交多项式展开。",
+   "利用内积空间的正交投影和 Gram 矩阵的正定性。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\{\\varphi_j\\}_{j=0}^n$ 线性无关，记 Gram 矩阵 $G_{jk}=(\\varphi_j,\\varphi_k)$，法方程右端 $d_j=(f,\\varphi_j)$。",
+    "points": 5
+   },
+   {
+    "text": "对任意非零向量 $a$，$a^{T}Ga=\\left\\|\\sum_{j=0}^na_j\\varphi_j\\right\\|^2>0$，故 $G$ 对称正定，法方程有唯一解。",
+    "points": 7
+   },
+   {
+    "text": "由法方程得余项 $r=f-P_n^*$ 与所有 $\\varphi_j$ 正交；于是对任意 $P_n$，$\\|f-P_n\\|^2=\\|f-P_n^*\\|^2+\\|P_n-P_n^*\\|^2$，故 $P_n^*$ 为唯一最佳平方逼近。",
+    "points": 5
+   },
+   {
+    "text": "若 $\\{\\varphi_j\\}$ 两两正交，则法方程对角化，直接得 $P_n^*=\\sum_{j=0}^n\\frac{(f,\\varphi_j)}{(\\varphi_j,\\varphi_j)}\\varphi_j$。",
+    "points": 3
+   }
+  ],
+  "answer": "定理 3.10（最佳平方逼近多项式的存在唯一性及正交展开）的证明如下。取 $[a,b]$ 上权内积 $(f,g)=\\int_a^bw(x)f(x)g(x)\\,dx$，设 $\\{\\varphi_j\\}_{j=0}^n$ 线性无关。Gram 矩阵 $G=((\\varphi_j,\\varphi_k))$ 满足 $a^{T}Ga=\\|\\sum a_j\\varphi_j\\|^2$，故对称正定，法方程 $Ga=d$ 有唯一解 $a^*$。令 $P_n^*=\\sum a_j^*\\varphi_j$，则 $(f-P_n^*,\\varphi_k)=0$，从而对任意 $P_n=\\sum a_j\\varphi_j$，有 $\\|f-P_n\\|^2=\\|f-P_n^*\\|^2+\\|P_n-P_n^*\\|^2$，所以 $P_n^*$ 唯一使平方误差最小。若 $\\varphi_j$ 两两正交，则 $a_j^*=\\frac{(f,\\varphi_j)}{(\\varphi_j,\\varphi_j)}$，即得正交展开。"
+ },
+ {
+  "num": "3.19",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "证明：Chebyshev 多项式满足关系式 $$T_{n+m}(x)+T_{n-m}(x)=2T_n(x)T_m(x),\\quad n\\geqslant m.$$",
+  "hints": [
+   "令 $x=\\cos\\theta$，利用 $T_k(\\cos\\theta)=\\cos k\\theta$。",
+   "用和差化积公式。"
+  ],
+  "steps": [
+   {
+    "text": "对 $x\\in[-1,1]$，令 $x=\\cos\\theta$，则 $T_k(x)=\\cos k\\theta$。",
+    "points": 5
+   },
+   {
+    "text": "左边化为 $\\cos((n+m)\\theta)+\\cos((n-m)\\theta)$。",
+    "points": 5
+   },
+   {
+    "text": "由和差化积公式，$\\cos((n+m)\\theta)+\\cos((n-m)\\theta)=2\\cos n\\theta\\cos m\\theta=2T_n(x)T_m(x)$。",
+    "points": 5
+   },
+   {
+    "text": "两边均为 $x$ 的多项式，在无穷多个点 $x=\\cos\\theta$ 上相等，故恒等。",
+    "points": 5
+   }
+  ],
+  "answer": "令 $x=\\cos\\theta$，则 $T_k(x)=\\cos k\\theta$。于是 $T_{n+m}(x)+T_{n-m}(x)=\\cos((n+m)\\theta)+\\cos((n-m)\\theta)=2\\cos n\\theta\\cos m\\theta=2T_n(x)T_m(x)$。两边都是 $x$ 的多项式，且在 $[-1,1]$ 上恒等，因此多项式恒等式成立。"
+ },
+ {
+  "num": "3.20",
+  "sec": "习题3",
+  "difficulty": 3,
+  "question": "求函数 $f(x)=\\cos\\frac{\\pi}{2}x$ 在 $[-1,1]$ 上关于权函数 $(1-x^2)^{-1/2}$ 的三次最佳平方逼近多项式。",
+  "hints": [
+   "用 Chebyshev 正交系 $T_k$，令 $x=\\cos\\theta$ 化简内积。",
+   "注意 $f$ 为偶函数，故奇次 Chebyshev 系数为零。"
+  ],
+  "steps": [
+   {
+    "text": "权内积下 $T_k$ 正交，$\\|T_0\\|^2=\\pi$，$\\|T_k\\|^2=\\frac{\\pi}{2}\\ (k\\geqslant1)$。令 $x=\\cos\\theta$，则 $(f,T_k)=\\int_0^\\pi\\cos(\\frac{\\pi}{2}\\cos\\theta)\\cos k\\theta\\,d\\theta$。",
+    "points": 5
+   },
+   {
+    "text": "因 $f$ 与 $T_1,T_3$ 的乘积关于 $x$ 为奇函数，故 $c_1=c_3=0$。",
+    "points": 4
+   },
+   {
+    "text": "由 Bessel 展开 $\\cos(a\\cos\\theta)=J_0(a)+2\\sum_{m=1}^{\\infty}(-1)^mJ_{2m}(a)\\cos2m\\theta$，取 $a=\\frac{\\pi}{2}$，得 $(f,T_0)=\\pi J_0(\\frac{\\pi}{2})$，$(f,T_2)=-\\pi J_2(\\frac{\\pi}{2})$。",
+    "points": 6
+   },
+   {
+    "text": "于是 $c_0=J_0(\\frac{\\pi}{2})$，$c_2=-2J_2(\\frac{\\pi}{2})$，$P_3^*(x)=c_0+c_2T_2(x)$。",
+    "points": 5
+   }
+  ],
+  "answer": "令 $x=\\cos\\theta$，在 Chebyshev 正交系下展开 $f(x)=\\cos(\\frac{\\pi}{2}x)$。由于 $f$ 为偶函数，$c_1=c_3=0$。由 $\\cos(a\\cos\\theta)$ 的 Fourier-Bessel 展开可得 $c_0=J_0(\\frac{\\pi}{2})$，$c_2=-2J_2(\\frac{\\pi}{2})$，其中 $J_k$ 为第一类 Bessel 函数。因此 $$P_3^*(x)=J_0\\left(\\frac{\\pi}{2}\\right)-2J_2\\left(\\frac{\\pi}{2}\\right)T_2(x).$$ 数值上 $J_0(\\frac{\\pi}{2})\\approx0.4720$，$J_2(\\frac{\\pi}{2})\\approx0.2497$，$T_2(x)=2x^2-1$，故 $P_3^*(x)\\approx0.9714-0.9988x^2$。"
+ },
+ {
+  "num": "3.21",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "设 $f(x)\\in C[a,b]$，$M_n=\\max_{a\\leqslant x\\leqslant b}|f^{(n)}(x)|$，若取 $$x_k=\\frac{a+b}{2}+\\frac{b-a}{2}\\cos\\frac{(2k-1)\\pi}{2n},\\quad k=1,2,\\dots,n$$ 作节点，证明 Lagrange 插值余项有估计式 $$\\max_{a\\leqslant x\\leqslant b}|R(x)|\\leqslant\\frac{M_n}{n!}\\frac{(b-a)^n}{2^{2n-1}}.$$",
+  "hints": [
+   "将区间 $[a,b]$ 仿射变换到 $[-1,1]$，节点变为 $T_n$ 的零点。",
+   "利用 $T_n$ 的首项系数为 $2^{n-1}$ 来估计节点多项式。"
+  ],
+  "steps": [
+   {
+    "text": "插值余项为 $R(x)=\\frac{f^{(n)}(\\xi)}{n!}\\omega_n(x)$，其中 $\\omega_n(x)=\\prod_{k=1}^n(x-x_k)$。",
+    "points": 4
+   },
+   {
+    "text": "令 $x=\\frac{a+b}{2}+\\frac{b-a}{2}t$，则 $t_k=\\cos\\frac{(2k-1)\\pi}{2n}$ 是 $T_n(t)$ 的零点。",
+    "points": 6
+   },
+   {
+    "text": "$T_n(t)$ 的首项系数为 $2^{n-1}$，故 $\\prod_{k=1}^n(t-t_k)=2^{1-n}T_n(t)$，于是 $\\omega_n(x)=\\left(\\frac{b-a}{2}\\right)^n2^{1-n}T_n(t)$。",
+    "points": 5
+   },
+   {
+    "text": "因 $|T_n(t)|\\leqslant1$，得 $|\\omega_n(x)|\\leqslant\\frac{(b-a)^n}{2^{2n-1}}$，再乘 $\\frac{M_n}{n!}$ 即得结论。",
+    "points": 5
+   }
+  ],
+  "answer": "由 Lagrange 插值余项公式，$R(x)=\\frac{f^{(n)}(\\xi)}{n!}\\omega_n(x)$。作变换 $x=\\frac{a+b}{2}+\\frac{b-a}{2}t$，则节点对应 $t_k=\\cos\\frac{(2k-1)\\pi}{2n}$，它们是 $T_n(t)$ 的零点。由于 $T_n(t)$ 的首项系数为 $2^{n-1}$，$\\prod_{k=1}^n(t-t_k)=2^{1-n}T_n(t)$。因此 $|\\omega_n(x)|=\\left(\\frac{b-a}{2}\\right)^n2^{1-n}|T_n(t)|\\leqslant\\left(\\frac{b-a}{2}\\right)^n2^{1-n}=\\frac{(b-a)^n}{2^{2n-1}}$。又 $|f^{(n)}(\\xi)|\\leqslant M_n$，故 $\\max|R(x)|\\leqslant\\frac{M_n}{n!}\\frac{(b-a)^n}{2^{2n-1}}$。"
+ },
+ {
+  "num": "3.22",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "用最小二乘法，求拟合下列数据的一次和二次多项式，并判断哪个多项式逼近得更好。数据为：$x_i=0,0.15,0.31,0.5,0.6,0.75$，$y_i=1.0,1.004,1.031,1.117,1.223,1.422$。",
+  "hints": [
+   "分别建立一次、二次最小二乘的法方程，求出系数。",
+   "比较残差平方和 $\\sum(y_i-P(x_i))^2$，越小逼近越好。"
+  ],
+  "steps": [
+   {
+    "text": "计算 $\\sum x_i=2.31$，$\\sum x_i^2=1.2911$，$\\sum y_i=6.797$，$\\sum x_iy_i=2.82901$。",
+    "points": 5
+   },
+   {
+    "text": "解一次拟合法方程 $\\begin{pmatrix}6&2.31\\\\2.31&1.2911\\end{pmatrix}\\binom{a}{b}=\\binom{6.797}{2.82901}$，得 $a\\approx0.9295,b\\approx0.5281$。",
+    "points": 6
+   },
+   {
+    "text": "继续计算 $\\sum x_i^3=0.796041$，$\\sum x_i^4=0.51824771$，$\\sum x_i^2y_i=1.6410741$，解二次法方程得 $c_0\\approx1.0113,c_1\\approx-0.3257,c_2\\approx1.1473$。",
+    "points": 5
+   },
+   {
+    "text": "比较残差平方和：一次约为 $0.0246$，二次约为 $0.000945$，故二次拟合明显更好。",
+    "points": 4
+   }
+  ],
+  "answer": "一次最小二乘拟合为 $P_1(x)\\approx0.9295+0.5281x$，残差平方和约 $0.0246$。二次最小二乘拟合为 $P_2(x)\\approx1.0113-0.3257x+1.1473x^2$，残差平方和约 $0.000945$。因 $0.000945\\ll0.0246$，二次多项式逼近得更好。"
+ },
+ {
+  "num": "3.23",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "证明：(1) $l$ 阶线性代数方程组 (3.35) 的系数矩阵 $A$ 是对称正定矩阵；(2) 当 $l=n$ 时，向量 $Y$ 的离散情况的最佳平方逼近向量 $X^*$ 就是 $Y$ 本身，即 (3.36) 成立。",
+  "hints": [
+   "把法方程系数写成 $A_{jk}=\\sum w_i\\varphi_j(x_i)\\varphi_k(x_i)$。",
+   "正定性由二次型为平方和得到；$l=n$ 时逼近子空间等于全空间。"
+  ],
+  "steps": [
+   {
+    "text": "离散内积下 $A_{jk}=\\sum_{i=1}^nw_i\\varphi_j(x_i)\\varphi_k(x_i)$，显然 $A_{jk}=A_{kj}$。",
+    "points": 5
+   },
+   {
+    "text": "对任意 $c\\neq0$，$c^{T}Ac=\\sum_{i=1}^nw_i\\left(\\sum_jc_j\\varphi_j(x_i)\\right)^2\\geqslant0$；若等于零，则组合多项式在所有节点为零，由线性无关性推出 $c=0$，故正定。",
+    "points": 7
+   },
+   {
+    "text": "法方程 $AX=A^{T}Y$（或相应 Gram 方程）有唯一解，且 $X^*$ 是 $Y$ 在基函数张成子空间上的正交投影。",
+    "points": 4
+   },
+   {
+    "text": "当 $l=n$ 时，若插值矩阵非奇异，该子空间等于 $\\mathbb{R}^n$，故投影就是 $Y$ 本身，即 $X^*=Y$。",
+    "points": 4
+   }
+  ],
+  "answer": "(1) 设法方程的系数矩阵为 $A=((A_{jk}))$，其中 $A_{jk}=\\sum_{i=1}^nw_i\\varphi_j(x_i)\\varphi_k(x_i)$。则 $A_{jk}=A_{kj}$。对任意 $c=(c_0,\\dots,c_l)^T$，$c^TAc=\\sum_{i=1}^nw_i(\\sum_{j=0}^lc_j\\varphi_j(x_i))^2\\geqslant0$。若等于零，则由 $w_i>0$ 知组合在全部节点为零；在节点互异且基函数线性无关时只能 $c=0$，故 $A$ 正定。(2) $l=n$ 时，基函数在 $n$ 个节点上的值矩阵非奇异，张成整个 $\\mathbb{R}^n$。最佳平方逼近即 $Y$ 到该子空间的正交投影，而子空间为全空间，故 $X^*=Y$，即 (3.36) 成立。"
+ },
+ {
+  "num": "3.24",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "对给定数据表，确定数据拟合曲线 $y=a\\mathrm{e}^{bx}$，并利用它修正表中的数据。数据为：$x_i=1.0,1.25,1.50,1.75,2.00$，$y_i=5.10,5.79,6.53,7.45,8.48$。",
+  "hints": [
+   "两边取对数，化非线性拟合为 $\\ln y=\\ln a+bx$ 的线性最小二乘。",
+   "求出 $a,b$ 后，把各 $x_i$ 代回拟合曲线得到修正值。"
+  ],
+  "steps": [
+   {
+    "text": "令 $z=\\ln y$，则 $z=\\alpha+bx$，其中 $\\alpha=\\ln a$；计算得 $\\sum z_i\\approx9.407704$，$\\bar z\\approx1.881541$，$\\bar x=1.5$。",
+    "points": 5
+   },
+   {
+    "text": "计算 $S_{xx}=0.625$，$S_{xz}=0.317255$，故 $b=S_{xz}/S_{xx}\\approx0.507609$，$\\alpha=\\bar z-b\\bar x\\approx1.120128$。",
+    "points": 6
+   },
+   {
+    "text": "于是 $a=\\mathrm{e}^{\\alpha}\\approx3.0652$，拟合曲线为 $y\\approx3.0652\\mathrm{e}^{0.5076x}$。",
+    "points": 5
+   },
+   {
+    "text": "将 $x_i$ 代回曲线，修正表中原数据为相应拟合值。",
+    "points": 4
+   }
+  ],
+  "answer": "令 $z=\\ln y$，作线性最小二乘拟合 $z=\\alpha+bx$。计算得 $b\\approx0.507609$，$\\alpha\\approx1.120128$，故 $a=\\mathrm{e}^{\\alpha}\\approx3.0652$，拟合曲线为 $$y\\approx3.0652\\mathrm{e}^{0.5076x}.$$ 修正后的数据约为：$x_i=1.0,1.25,1.50,1.75,2.00$ 时，$\\hat y_i\\approx5.092,5.781,6.564,7.452,8.460$。"
+ },
+ {
+  "num": "3.25",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "求 $\\alpha$ 值，使 $\\int_0^1|\\mathrm{e}^x-\\alpha|\\,dx$ 达到极小，并求极小值。",
+  "hints": [
+   "这是 $\\mathrm{e}^x$ 在 $L^1$ 范数下用常数逼近的问题，最优值使正负误差的测度相等。",
+   "设 $\\ln\\alpha=x_0$，令导数为零。"
+  ],
+  "steps": [
+   {
+    "text": "令 $F(\\alpha)=\\int_0^1|\\mathrm{e}^x-\\alpha|dx$。若 $\\alpha\\in[1,\\mathrm{e}]$，记 $x_0=\\ln\\alpha$，分 $[0,x_0]$ 与 $[x_0,1]$ 去绝对值。",
+    "points": 6
+   },
+   {
+    "text": "$F'(\\alpha)=x_0-(1-x_0)=2x_0-1$，令其为零得 $x_0=\\frac12$，故 $\\alpha=\\sqrt{\\mathrm{e}}$。",
+    "points": 6
+   },
+   {
+    "text": "代回计算极小值：$F(\\sqrt{\\mathrm{e}})=\\int_0^{1/2}(\\sqrt{\\mathrm{e}}-\\mathrm{e}^x)dx+\\int_{1/2}^1(\\mathrm{e}^x-\\sqrt{\\mathrm{e}})dx$。",
+    "points": 4
+   },
+   {
+    "text": "化简得极小值 $1+\\mathrm{e}-2\\sqrt{\\mathrm{e}}=(\\sqrt{\\mathrm{e}}-1)^2$。",
+    "points": 4
+   }
+  ],
+  "answer": "设 $\\alpha\\in[1,\\mathrm{e}]$，$x_0=\\ln\\alpha$。则 $F'(\\alpha)=x_0-(1-x_0)=2x_0-1$，故 $x_0=\\frac12$，即 $\\alpha=\\sqrt{\\mathrm{e}}$。极小值为 $$F(\\sqrt{\\mathrm{e}})=1+\\mathrm{e}-2\\sqrt{\\mathrm{e}}=(\\sqrt{\\mathrm{e}}-1)^2\\approx0.42084.$$"
+ },
+ {
+  "num": "3.26",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "利用离散情况的最佳平方逼近，求解如下超定方程组：$$\\begin{cases}2x_1+x_2=3,\\\\ x_1+4x_2+x_3=5,\\\\ x_1+3x_3=4,\\\\ x_2+6x_3=8.\\end{cases}$$",
+  "hints": [
+   "把超定方程组写成 $Ax=b$，其最小二乘解满足法方程 $A^TAx=A^Tb$。",
+   "先算出 $A^TA$ 与 $A^Tb$，再解三元线性方程组。"
+  ],
+  "steps": [
+   {
+    "text": "取 $A=\\begin{pmatrix}2&1&0\\\\1&4&1\\\\1&0&3\\\\0&1&6\\end{pmatrix}$，$b=(3,5,4,8)^T$。",
+    "points": 5
+   },
+   {
+    "text": "计算得 $A^TA=\\begin{pmatrix}6&6&4\\\\6&18&10\\\\4&10&46\\end{pmatrix}$，$A^Tb=(15,31,65)^T$。",
+    "points": 6
+   },
+   {
+    "text": "解方程组得 $x_3=\\frac{141}{121}$，$x_2=\\frac{545}{726}$，$x_1=\\frac{353}{363}$。",
+    "points": 5
+   },
+   {
+    "text": "写出最小二乘解并说明其为离散最佳平方逼近解。",
+    "points": 4
+   }
+  ],
+  "answer": "最小二乘解满足法方程 $A^TAx=A^Tb$，即 $$\\begin{pmatrix}6&6&4\\\\6&18&10\\\\4&10&46\\end{pmatrix}\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=\\begin{pmatrix}15\\\\31\\\\65\\end{pmatrix}.$$ 解得 $$x_1=\\frac{353}{363}\\approx0.97245,\\quad x_2=\\frac{545}{726}\\approx0.75069,\\quad x_3=\\frac{141}{121}\\approx1.16529.$$"
+ },
+ {
+  "num": "3.27",
+  "sec": "习题3",
+  "difficulty": 3,
+  "question": "证明：中矩形公式的 Peano（佩亚诺）核误差公式为 $$\\int_0^h f(x)\\,\\mathrm{d}x-hf\\left(\\frac h2\\right)=\\int_0^hk(t)f''(t)\\,\\mathrm{d}t,$$ 其中 $$k(t)=\\begin{cases}\\dfrac{t^2}{2},&0\\leqslant t\\leqslant h/2,\\\\[4pt]\\dfrac{(h-t)^2}{2},&h/2\\leqslant t\\leqslant h,\\end{cases}$$ 并由此导出误差形式 $$\\int_0^hf(x)\\,\\mathrm{d}x=hf\\left(\\frac h2\\right)+\\frac{h^3}{24}f''(\\xi),\\quad \\xi\\in[0,h].$$",
+  "hints": [
+   "对线性函数 $1,x$ 该求积公式精确，可用 Peano 核定理。",
+   "Peano 核为 $k(t)=L_x[(x-t)_+]$；再对 $k(t)$ 使用积分中值定理。"
+  ],
+  "steps": [
+   {
+    "text": "记 $L(f)=\\int_0^hf(x)dx-hf(\\frac h2)$，验证 $L(1)=L(x)=0$，故对 $f\\in C^2[0,h]$ 有 Peano 表示 $L(f)=\\int_0^hk(t)f''(t)dt$。",
+    "points": 5
+   },
+   {
+    "text": "计算 Peano 核 $k(t)=L_x[(x-t)_+]=\\frac{(h-t)^2}{2}-h(\\frac h2-t)_+$。",
+    "points": 6
+   },
+   {
+    "text": "当 $0\\leqslant t\\leqslant h/2$ 时得 $k(t)=t^2/2$；当 $h/2\\leqslant t\\leqslant h$ 时得 $k(t)=(h-t)^2/2$。",
+    "points": 5
+   },
+   {
+    "text": "因 $k(t)\\geqslant0$，由积分中值定理 $\\int_0^hk(t)f''(t)dt=f''(\\xi)\\int_0^hk(t)dt$，而 $\\int_0^hk(t)dt=h^3/24$，即得结论。",
+    "points": 4
+   }
+  ],
+  "answer": "记 $L(f)=\\int_0^hf(x)dx-hf(\\frac h2)$。对 $1$ 与 $x$ 均有 $L=0$，故 Peano 核公式成立，且 $k(t)=L_x[(x-t)_+]=\\int_0^h(x-t)_+dx-h(\\frac h2-t)_+$。当 $t\\in[0,h/2]$ 时，$k(t)=\\frac{(h-t)^2}{2}-h(\\frac h2-t)=\\frac{t^2}{2}$；当 $t\\in[h/2,h]$ 时，$k(t)=\\frac{(h-t)^2}{2}$。又 $k(t)\\geqslant0$，且 $\\int_0^hk(t)dt=2\\int_0^{h/2}\\frac{t^2}{2}dt=\\frac{h^3}{24}$。由积分中值定理，存在 $\\xi\\in[0,h]$，使 $L(f)=f''(\\xi)\\frac{h^3}{24}$，即 $\\int_0^hf(x)dx=hf(\\frac h2)+\\frac{h^3}{24}f''(\\xi)$。"
+ },
+ {
+  "num": "3.28",
+  "sec": "习题3",
+  "difficulty": 3,
+  "question": "导出 $$I(f)=\\int_0^1f(x)\\ln\\left(\\frac1x\\right)\\,\\mathrm{d}x$$ 的两点 Gauss 求积公式，其中权函数为 $w(x)=\\ln(1/x)$。",
+  "hints": [
+   "先算权矩 $m_k=\\int_0^1x^k\\ln(1/x)dx=\\frac1{(k+1)^2}$。",
+   "两点 Gauss 节点是二次正交多项式的两个零点，权由 $A_1+A_2=m_0$、$A_1x_1+A_2x_2=m_1$ 确定。"
+  ],
+  "steps": [
+   {
+    "text": "计算矩 $m_k=\\frac1{(k+1)^2}$，即 $m_0=1,m_1=\\frac14,m_2=\\frac19,m_3=\\frac1{16}$。",
+    "points": 5
+   },
+   {
+    "text": "求二次正交多项式 $p_2(x)=x^2+ax+b$，由 $(p_2,1)=0,(p_2,x)=0$ 得 $a=-\\frac57,b=\\frac{17}{252}$。",
+    "points": 6
+   },
+   {
+    "text": "解 $x^2-\\frac57x+\\frac{17}{252}=0$，得节点 $x_{1,2}=\\frac{15\\mp\\sqrt{106}}{42}$。",
+    "points": 5
+   },
+   {
+    "text": "由 $A_1+A_2=1$、$A_1x_1+A_2x_2=\\frac14$ 解得 $A_1=\\frac12+\\frac9{4\\sqrt{106}}$，$A_2=\\frac12-\\frac9{4\\sqrt{106}}$。",
+    "points": 4
+   }
+  ],
+  "answer": "权矩为 $m_k=\\int_0^1x^k\\ln(1/x)dx=\\frac1{(k+1)^2}$。二次正交多项式为 $p_2(x)=x^2-\\frac57x+\\frac{17}{252}$，其零点为 $$x_1=\\frac{15-\\sqrt{106}}{42}\\approx0.11201,\\quad x_2=\\frac{15+\\sqrt{106}}{42}\\approx0.60228.$$ 相应求积系数为 $$A_1=\\frac12+\\frac9{4\\sqrt{106}}\\approx0.71854,\\quad A_2=\\frac12-\\frac9{4\\sqrt{106}}\\approx0.28146.$$ 故两点 Gauss 公式为 $$\\int_0^1f(x)\\ln\\left(\\frac1x\\right)dx\\approx A_1f(x_1)+A_2f(x_2).$$"
+ },
+ {
+  "num": "3.29",
+  "sec": "习题3",
+  "difficulty": 3,
+  "question": "记 $I_n(f)$ 为求积分 $I(f)=\\int_{-1}^1f(x)\\,\\mathrm{d}x$ 的 $n$ 点 Gauss-Legendre 公式。证明：对任何连续函数 $f(x)$，当 $n\\to\\infty$ 时，$I_n(f)\\to I(f)$。",
+  "hints": [
+   "利用 Weierstrass 定理用多项式一致逼近连续函数。",
+   "Gauss 型求积系数均为正，且其和等于 $2$。"
+  ],
+  "steps": [
+   {
+    "text": "Gauss-Legendre 公式精确到 $2n-1$ 次多项式；其系数 $A_{k,n}>0$，因为 $A_{k,n}=\\int_{-1}^1l_k^2(x)dx$，且 $\\sum_{k=1}^nA_{k,n}=2$。",
+    "points": 5
+   },
+   {
+    "text": "任给 $\\varepsilon>0$，由 Weierstrass 定理存在多项式 $p$，使 $\\max_{[-1,1]}|f-p|<\\varepsilon/4$。",
+    "points": 6
+   },
+   {
+    "text": "固定 $p$，当 $2n-1\\geqslant\\deg p$ 时 $I_n(p)=I(p)$。于是 $|I_n(f)-I(f)|\\leqslant|I_n(f-p)|+|I_n(p)-I(p)|+|I(p-f)|$。",
+    "points": 5
+   },
+   {
+    "text": "$|I_n(f-p)|\\leqslant\\sum A_{k,n}\\|f-p\\|_\\infty\\leqslant2\\cdot\\varepsilon/4$，$|I(p-f)|\\leqslant2\\cdot\\varepsilon/4$，故总误差小于 $\\varepsilon$。",
+    "points": 4
+   }
+  ],
+  "answer": "Gauss-Legendre 系数均为正且和为 $2$：由精确性，$A_{k,n}=\\int_{-1}^1l_k^2(x)dx>0$，取 $f\\equiv1$ 得 $\\sum A_{k,n}=2$。任给 $\\varepsilon>0$，由 Weierstrass 定理存在多项式 $p$，使 $\\|f-p\\|_\\infty<\\varepsilon/4$。当 $2n-1\\geqslant\\deg p$ 时，Gauss 公式对 $p$ 精确，即 $I_n(p)=I(p)$。因此 $$|I_n(f)-I(f)|\\leqslant\\sum_{k=1}^nA_{k,n}\\|f-p\\|_\\infty+\\int_{-1}^1|f-p|dx\\leqslant 2\\cdot\\frac{\\varepsilon}{4}+2\\cdot\\frac{\\varepsilon}{4}<\\varepsilon.$$ 故 $n\\to\\infty$ 时 $I_n(f)\\to I(f)$。"
+ },
+ {
+  "num": "3.30",
+  "sec": "习题3",
+  "difficulty": 3,
+  "question": "建立 Gauss 型求积公式：$\\displaystyle\\int_0^1\\frac{f(x)}{\\sqrt{x}}\\,\\mathrm{d}x\\approx A_1f(x_1)+A_2f(x_2)$。",
+  "hints": [
+   "权函数为 $w(x)=x^{-1/2}$，矩 $m_k=\\frac{2}{2k+1}$。",
+   "求二次正交多项式的零点作为 Gauss 节点，再由矩方程求权系数。"
+  ],
+  "steps": [
+   {
+    "text": "计算矩 $m_k=\\int_0^1x^{k-1/2}dx=\\frac{2}{2k+1}$，即 $m_0=2,m_1=\\frac23,m_2=\\frac25,m_3=\\frac27$。",
+    "points": 5
+   },
+   {
+    "text": "求 $p_2(x)=x^2+ax+b$ 与 $1,x$ 正交，得 $a=-\\frac67,b=\\frac3{35}$。",
+    "points": 6
+   },
+   {
+    "text": "解 $x^2-\\frac67x+\\frac3{35}=0$，得节点 $x_{1,2}=\\frac{15\\mp2\\sqrt{30}}{35}$。",
+    "points": 5
+   },
+   {
+    "text": "由 $A_1+A_2=2$、$A_1x_1+A_2x_2=\\frac23$ 解得 $A_1=1+\\frac{\\sqrt{30}}{18}$，$A_2=1-\\frac{\\sqrt{30}}{18}$。",
+    "points": 4
+   }
+  ],
+  "answer": "权矩 $m_k=\\frac{2}{2k+1}$。二次正交多项式为 $p_2(x)=x^2-\\frac67x+\\frac3{35}$，零点为 $$x_1=\\frac{15-2\\sqrt{30}}{35}\\approx0.11559,\\quad x_2=\\frac{15+2\\sqrt{30}}{35}\\approx0.74156.$$ 相应权系数为 $$A_1=1+\\frac{\\sqrt{30}}{18}\\approx1.30429,\\quad A_2=1-\\frac{\\sqrt{30}}{18}\\approx0.69571.$$ 因此 $$\\int_0^1\\frac{f(x)}{\\sqrt{x}}dx\\approx\\left(1+\\frac{\\sqrt{30}}{18}\\right)f(x_1)+\\left(1-\\frac{\\sqrt{30}}{18}\\right)f(x_2).$$"
+ },
+ {
+  "num": "3.31",
+  "sec": "习题3",
+  "difficulty": 2,
+  "question": "编写 FFT 算法程序，并利用该程序求解如下 DFT 问题：$$c_l=\\sum_{k=0}^7x_kw^{kl},\\quad l=0,1,2,\\dots,N-1,$$ 这里 $w=\\mathrm{e}^{-\\mathrm{i}\\frac{2\\pi}{N}}$，$N=8$，而 DFT 系数序列为 $\\{x_k\\}=\\{9,7,5,3,1,4,6,8\\}$。",
+  "hints": [
+   "按时间抽取将 8 点 DFT 分成两个 4 点 DFT（偶序号与奇序号）。",
+   "用蝶形公式 $c_l=E_{l\\bmod4}+w^lO_{l\\bmod4}$，$c_{l+4}=E_{l\\bmod4}-w^lO_{l\\bmod4}$。"
+  ],
+  "steps": [
+   {
+    "text": "偶序号子序列为 $(9,5,1,6)$，其 4 点 DFT 为 $E_0=21,E_1=8+\\mathrm{i},E_2=-1,E_3=8-\\mathrm{i}$。",
+    "points": 4
+   },
+   {
+    "text": "奇序号子序列为 $(7,3,4,8)$，其 4 点 DFT 为 $O_0=22,O_1=3+5\\mathrm{i},O_2=0,O_3=3-5\\mathrm{i}$。",
+    "points": 6
+   },
+   {
+    "text": "取 $w=\\mathrm{e}^{-\\mathrm{i}\\pi/4}$，按蝶形公式合并：$c_l=E_l+w^lO_l$，$c_{l+4}=E_l-w^lO_l$（下标按模 4）。",
+    "points": 5
+   },
+   {
+    "text": "计算各 $w^lO_l$ 并整理实部、虚部，得到 8 个 DFT 系数。",
+    "points": 5
+   }
+  ],
+  "answer": "按基 2 FFT 递推编写程序：先分别计算偶、奇子序列的 4 点 DFT，$E=(21,8+\\mathrm{i},-1,8-\\mathrm{i})$，$O=(22,3+5\\mathrm{i},0,3-5\\mathrm{i})$，再用蝶形公式合并。结果为 $$\\begin{aligned}c_0&=43,\\\\ c_1&=(8+4\\sqrt2)+(1+\\sqrt2)\\mathrm{i},\\\\ c_2&=-1,\\\\ c_3&=(8-4\\sqrt2)+(\\sqrt2-1)\\mathrm{i},\\\\ c_4&=-1,\\\\ c_5&=(8-4\\sqrt2)+(1-\\sqrt2)\\mathrm{i},\\\\ c_6&=-1,\\\\ c_7&=(8+4\\sqrt2)-(1+\\sqrt2)\\mathrm{i}.\\end{aligned}$$"
+ },
+ {
+  "num": "3.32",
+  "sec": "习题3",
+  "difficulty": 3,
+  "question": "设 $N=3^m$，试建立 DFT 问题 (3.47) 的 FFT 算法相应的递推公式。",
+  "hints": [
+   "令 $N=3M$，按 $k=3r+s$（$s=0,1,2$）分解，得到三个 $M$ 点 DFT。",
+   "合并时出现三次单位根，形成基 3 蝶形公式。"
+  ],
+  "steps": [
+   {
+    "text": "记 $w_N=\\mathrm{e}^{-\\mathrm{i}2\\pi/N}$，$N=3M$，将 $k=3r+s$（$s=0,1,2$，$r=0,\\dots,M-1$）代入 DFT。",
+    "points": 4
+   },
+   {
+    "text": "因 $w_N^3=w_M$，定义三个 $M$ 点 DFT：$Y_s(j)=\\sum_{r=0}^{M-1}x_{3r+s}w_M^{rj}$，$j=0,\\dots,M-1$。",
+    "points": 6
+   },
+   {
+    "text": "把输出下标写成 $l=j+tM$（$t=0,1,2$），利用 $w_N^M=\\omega=\\mathrm{e}^{-\\mathrm{i}2\\pi/3}$，得 $c_{j+tM}=\\sum_{s=0}^2w_N^{sj}\\omega^{st}Y_s(j)$。",
+    "points": 5
+   },
+   {
+    "text": "令 $a=Y_0(j),b=w_N^jY_1(j),c=w_N^{2j}Y_2(j)$，得基 3 蝶形递推：$c_j=a+b+c$，$c_{j+M}=a+\\omega b+\\omega^2c$，$c_{j+2M}=a+\\omega^2b+\\omega c$。",
+    "points": 5
+   }
+  ],
+  "answer": "设 $N=3^m=3M$，$w_N=\\mathrm{e}^{-\\mathrm{i}2\\pi/N}$。将 $k=3r+s$（$s=0,1,2$），$l=j+tM$（$j=0,\\dots,M-1$，$t=0,1,2$），并令 $w_M=w_N^3$，$\\omega=w_N^M=\\mathrm{e}^{-\\mathrm{i}2\\pi/3}$。定义三个 $M$ 点 DFT $$Y_s(j)=\\sum_{r=0}^{M-1}x_{3r+s}w_M^{rj},\\quad s=0,1,2.$$ 则递推公式为 $$c_{j+tM}=\\sum_{s=0}^2w_N^{sj}\\omega^{st}Y_s(j).$$ 记 $a=Y_0(j),\\ b=w_N^jY_1(j),\\ c=w_N^{2j}Y_2(j)$，蝶形形式为 $$\\begin{cases}c_j=a+b+c,\\\\ c_{j+M}=a+\\omega b+\\omega^2c,\\\\ c_{j+2M}=a+\\omega^2b+\\omega c,\\end{cases}\\quad j=0,1,\\dots,M-1.$$ 对每个 $Y_s$ 递归使用同一递推，直至 $m=0$（$N=1$ 时 $c_0=x_0$）。"
+ }
+]

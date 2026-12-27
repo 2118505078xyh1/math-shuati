@@ -1,0 +1,571 @@
+[
+ {
+  "num": "22",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi$ 服从瑞利分布，其密度函数为 $f(x)=\\frac{x}{a}\\mathrm{e}^{-\\frac{x^2}{2a}}$（$x\\geqslant 0$），$f(x)=0$（$x<0$），其中 $a>0$。求 $E(\\xi)$ 及 $D(\\xi)$。",
+  "hints": [
+   "由定义 $E(\\xi^k)=\\int_{-\\infty}^{+\\infty}x^kf(x)\\,\\mathrm{d}x$，化为 $0$ 到 $+\\infty$ 上的积分。",
+   "计算 $x^2\\mathrm{e}^{-x^2/(2a)}$ 型积分时作代换 $u=\\frac{x^2}{2a}$，并用 $\\int_0^\\infty u^{\\alpha-1}\\mathrm{e}^{-u}\\mathrm{d}u=\\Gamma(\\alpha)$。"
+  ],
+  "steps": [
+   {
+    "text": "写出 $E(\\xi)=\\int_0^{+\\infty}\\frac{x^2}{a}\\mathrm{e}^{-x^2/(2a)}\\mathrm{d}x$，令 $u=\\frac{x^2}{2a}$ 化为 $\\frac{(2a)^{3/2}}{2a}\\int_0^\\infty u^{1/2}\\mathrm{e}^{-u}\\mathrm{d}u$",
+    "points": 6
+   },
+   {
+    "text": "利用 $\\Gamma\\left(\\frac{3}{2}\\right)=\\frac{\\sqrt{\\pi}}{2}$ 得 $E(\\xi)=\\sqrt{\\frac{\\pi a}{2}}$",
+    "points": 5
+   },
+   {
+    "text": "计算 $E(\\xi^2)=\\int_0^{+\\infty}\\frac{x^3}{a}\\mathrm{e}^{-x^2/(2a)}\\mathrm{d}x=\\frac{(2a)^2}{2}\\Gamma(2)=2a$",
+    "points": 5
+   },
+   {
+    "text": "$D(\\xi)=E(\\xi^2)-[E(\\xi)]^2=2a-\\frac{\\pi a}{2}=\\frac{(4-\\pi)a}{2}$",
+    "points": 4
+   }
+  ],
+  "answer": "解：由定义\n$$E(\\xi)=\\int_0^{+\\infty}x\\cdot\\frac{x}{a}\\mathrm{e}^{-x^2/(2a)}\\mathrm{d}x=\\frac{1}{a}\\cdot\\frac{(2a)^{3/2}}{2}\\Gamma\\left(\\frac{3}{2}\\right)=\\sqrt{\\frac{\\pi a}{2}},$$\n其中用了 $\\Gamma\\left(\\frac{3}{2}\\right)=\\frac{\\sqrt{\\pi}}{2}$。同理\n$$E(\\xi^2)=\\frac{1}{a}\\int_0^{+\\infty}x^3\\mathrm{e}^{-x^2/(2a)}\\mathrm{d}x=\\frac{(2a)^2}{2}\\Gamma(2)=2a.$$\n故\n$$D(\\xi)=E(\\xi^2)-[E(\\xi)]^2=2a-\\frac{\\pi a}{2}=\\frac{(4-\\pi)a}{2}.$$"
+ },
+ {
+  "num": "23",
+  "sec": "",
+  "difficulty": 1,
+  "question": "随机变量 $\\xi$ 的密度函数为 $f(x)=\\frac{1}{2}\\mathrm{e}^{-|x|}$，$-\\infty<x<+\\infty$，求 $E(\\xi)$ 及 $D(\\xi)$。",
+  "hints": [
+   "密度关于原点对称，先判断 $E(\\xi)$ 是否为零。",
+   "计算二阶矩时用 $\\int_0^\\infty x^2\\mathrm{e}^{-x}\\mathrm{d}x=2!$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $f(x)$ 关于 $x=0$ 对称得 $E(\\xi)=\\int_{-\\infty}^{+\\infty}xf(x)\\,\\mathrm{d}x=0$",
+    "points": 6
+   },
+   {
+    "text": "$E(\\xi^2)=2\\int_0^{+\\infty}x^2\\cdot\\frac{1}{2}\\mathrm{e}^{-x}\\mathrm{d}x=\\int_0^\\infty x^2\\mathrm{e}^{-x}\\mathrm{d}x=\\Gamma(3)=2$",
+    "points": 7
+   },
+   {
+    "text": "$D(\\xi)=E(\\xi^2)-[E(\\xi)]^2=2$",
+    "points": 7
+   }
+  ],
+  "answer": "解：$f(x)=\\frac{1}{2}\\mathrm{e}^{-|x|}$ 关于原点对称，故\n$$E(\\xi)=\\int_{-\\infty}^{+\\infty}xf(x)\\mathrm{d}x=0.$$\n又\n$$E(\\xi^2)=\\int_{-\\infty}^{+\\infty}x^2\\cdot\\frac{1}{2}\\mathrm{e}^{-|x|}\\mathrm{d}x=\\int_0^{+\\infty}x^2\\mathrm{e}^{-x}\\mathrm{d}x=\\Gamma(3)=2.$$\n所以\n$$D(\\xi)=E(\\xi^2)-[E(\\xi)]^2=2.$$"
+ },
+ {
+  "num": "24",
+  "sec": "",
+  "difficulty": 2,
+  "question": "气体分子的速度 $\\xi$ 服从麦克斯韦分布，其密度函数为 $f(x)=Ax^2\\mathrm{e}^{-\\frac{x^2}{a^2}}$（$x\\geqslant 0$），$f(x)=0$（$x<0$），其中 $a>0$ 为常数。求：(1) 系数 $A$；(2) 气体分子速度的均值及方差。",
+  "hints": [
+   "先由密度函数等于 1 求出常数 $A$。",
+   "各阶矩的计算用代换 $u=\\frac{x^2}{a^2}$ 并利用 $\\Gamma$ 函数的性质。"
+  ],
+  "steps": [
+   {
+    "text": "归一化：$1=A\\int_0^\\infty x^2\\mathrm{e}^{-x^2/a^2}\\mathrm{d}x=A\\cdot\\frac{a^3\\sqrt{\\pi}}{4}$，故 $A=\\frac{4}{a^3\\sqrt{\\pi}}$",
+    "points": 6
+   },
+   {
+    "text": "$E(\\xi)=A\\int_0^\\infty x^3\\mathrm{e}^{-x^2/a^2}\\mathrm{d}x=A\\cdot\\frac{a^4}{2}=\\frac{2a}{\\sqrt{\\pi}}$",
+    "points": 5
+   },
+   {
+    "text": "$E(\\xi^2)=A\\int_0^\\infty x^4\\mathrm{e}^{-x^2/a^2}\\mathrm{d}x=A\\cdot\\frac{3a^5\\sqrt{\\pi}}{8}=\\frac{3a^2}{2}$",
+    "points": 5
+   },
+   {
+    "text": "$D(\\xi)=E(\\xi^2)-[E(\\xi)]^2=\\frac{3a^2}{2}-\\frac{4a^2}{\\pi}=\\frac{(3\\pi-8)a^2}{2\\pi}$",
+    "points": 4
+   }
+  ],
+  "answer": "解：(1) 由密度等于 1，\n$$1=A\\int_0^{+\\infty}x^2\\mathrm{e}^{-x^2/a^2}\\mathrm{d}x=A\\cdot\\frac{a^3}{2}\\Gamma\\left(\\frac{3}{2}\\right)=A\\cdot\\frac{a^3\\sqrt{\\pi}}{4},$$\n故 $A=\\frac{4}{a^3\\sqrt{\\pi}}$。\n(2)\n$$E(\\xi)=A\\int_0^{+\\infty}x^3\\mathrm{e}^{-x^2/a^2}\\mathrm{d}x=A\\cdot\\frac{a^4}{2}\\Gamma(2)=\\frac{2a}{\\sqrt{\\pi}},$$\n$$E(\\xi^2)=A\\int_0^{+\\infty}x^4\\mathrm{e}^{-x^2/a^2}\\mathrm{d}x=A\\cdot\\frac{a^5}{2}\\Gamma\\left(\\frac{5}{2}\\right)=\\frac{3a^2}{2},$$\n故\n$$D(\\xi)=\\frac{3a^2}{2}-\\left(\\frac{2a}{\\sqrt{\\pi}}\\right)^2=\\frac{3a^2}{2}-\\frac{4a^2}{\\pi}=\\frac{(3\\pi-8)a^2}{2\\pi}.$$"
+ },
+ {
+  "num": "25",
+  "sec": "",
+  "difficulty": 2,
+  "question": "若随机变量 $\\xi$ 有密度 $f(x)=\\frac{1}{2a}\\mathrm{e}^{-\\frac{|x-a|}{a}}$（$a>0$），称 $\\xi$ 服从拉普拉斯分布。求 $E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "作代换 $y=x-a$，把密度化为关于原点对称的形式。",
+   "方差可由 $D\\xi=E\\xi^2-(E\\xi)^2$ 求出，也可用 $D\\xi=E[(\\xi-a)^2]$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $y=x-a$，则 $\\xi-a$ 的密度为 $\\frac{1}{2a}\\mathrm{e}^{-|y|/a}$，关于 $0$ 对称，故 $E(\\xi-a)=0$，即 $E\\xi=a$",
+    "points": 6
+   },
+   {
+    "text": "$E[(\\xi-a)^2]=2\\int_0^{+\\infty}y^2\\cdot\\frac{1}{2a}\\mathrm{e}^{-y/a}\\mathrm{d}y=\\frac{1}{a}\\cdot 2a^3\\Gamma(3)=2a^2$",
+    "points": 8
+   },
+   {
+    "text": "于是 $E\\xi^2=E[(a+(\\xi-a))^2]=a^2+2a^2=3a^2$，$D\\xi=E\\xi^2-(E\\xi)^2=2a^2$",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $Y=\\xi-a$，则 $Y$ 的密度为 $\\frac{1}{2a}\\mathrm{e}^{-|y|/a}$，关于 0 对称，故 $E(Y)=0$，从而 $E(\\xi)=a$。又\n$$E(Y^2)=2\\int_0^{+\\infty}y^2\\cdot\\frac{1}{2a}\\mathrm{e}^{-y/a}\\mathrm{d}y=\\frac{1}{a}\\int_0^\\infty y^2\\mathrm{e}^{-y/a}\\mathrm{d}y=\\frac{1}{a}\\cdot 2a^3=2a^2,$$\n于是\n$$E(\\xi^2)=E[(a+Y)^2]=a^2+E(Y^2)=3a^2,$$\n$$D(\\xi)=E(\\xi^2)-[E(\\xi)]^2=3a^2-a^2=2a^2.$$"
+ },
+ {
+  "num": "26",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设随机变量 $(\\xi,\\eta)$ 的密度函数为 $f(x,y)=A\\sin(x+y)$，$0\\leqslant x\\leqslant\\frac{\\pi}{2}$，$0\\leqslant y\\leqslant\\frac{\\pi}{2}$。求：(1) 系数 $A$；(2) $E(\\xi)$、$E(\\eta)$、$D(\\xi)$、$D(\\eta)$；(3) 协方差及相关系数 $\\rho$。",
+  "hints": [
+   "先由密度函数等于 1 求常数 $A$。",
+   "密度关于 $x\\leftrightarrow y$ 对称，可减少计算量；求矩时注意积分次序与三角函数的和差公式。"
+  ],
+  "steps": [
+   {
+    "text": "$1=A\\int_0^{\\pi/2}\\int_0^{\\pi/2}\\sin(x+y)\\,\\mathrm{d}y\\,\\mathrm{d}x=A\\int_0^{\\pi/2}(\\cos x+\\sin x)\\mathrm{d}x=2A$，故 $A=\\frac12$",
+    "points": 5
+   },
+   {
+    "text": "由对称性 $E(\\eta)=E(\\xi)$，且 $E(\\xi)=\\frac12\\int_0^{\\pi/2}\\int_0^{\\pi/2}x\\sin(x+y)\\,\\mathrm{d}y\\,\\mathrm{d}x=\\frac12\\int_0^{\\pi/2}x(\\cos x+\\sin x)\\mathrm{d}x=\\frac{\\pi}{4}$",
+    "points": 5
+   },
+   {
+    "text": "$E(\\xi^2)=E(\\eta^2)=\\frac12\\int_0^{\\pi/2}x^2(\\cos x+\\sin x)\\mathrm{d}x=\\frac{\\pi^2}{8}+\\frac{\\pi}{2}-2$，故 $D(\\xi)=D(\\eta)=\\frac{\\pi^2}{16}+\\frac{\\pi}{2}-2$",
+    "points": 5
+   },
+   {
+    "text": "$E(\\xi\\eta)=\\frac12\\int\\int xy\\sin(x+y)\\,\\mathrm{d}y\\,\\mathrm{d}x=\\frac{\\pi}{2}-1$，故 $\\operatorname{Cov}(\\xi,\\eta)=\\frac{\\pi}{2}-1-\\frac{\\pi^2}{16}$，$\\rho=\\frac{8\\pi-\\pi^2-16}{\\pi^2+8\\pi-32}\\approx-0.2454$",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) $1=A\\int_0^{\\pi/2}\\int_0^{\\pi/2}\\sin(x+y)\\mathrm{d}y\\mathrm{d}x=A\\int_0^{\\pi/2}(\\cos x+\\sin x)\\mathrm{d}x=2A$，故 $A=\\frac12$。\n(2) 由 $x,y$ 的对称性 $E(\\eta)=E(\\xi)$，且\n$$E(\\xi)=\\frac12\\int_0^{\\pi/2}\\int_0^{\\pi/2}x\\sin(x+y)\\mathrm{d}y\\mathrm{d}x=\\frac12\\int_0^{\\pi/2}x(\\cos x+\\sin x)\\mathrm{d}x=\\frac{\\pi}{4},$$\n$$E(\\xi^2)=E(\\eta^2)=\\frac12\\int_0^{\\pi/2}x^2(\\cos x+\\sin x)\\mathrm{d}x=\\frac{\\pi^2}{8}+\\frac{\\pi}{2}-2,$$\n$$D(\\xi)=D(\\eta)=\\frac{\\pi^2}{8}+\\frac{\\pi}{2}-2-\\frac{\\pi^2}{16}=\\frac{\\pi^2}{16}+\\frac{\\pi}{2}-2.$$\n(3)\n$$E(\\xi\\eta)=\\frac12\\int_0^{\\pi/2}\\int_0^{\\pi/2}xy\\sin(x+y)\\mathrm{d}y\\mathrm{d}x=\\frac{\\pi-2}{2}=\\frac{\\pi}{2}-1,$$\n$$\\operatorname{Cov}(\\xi,\\eta)=E(\\xi\\eta)-E(\\xi)E(\\eta)=\\frac{\\pi}{2}-1-\\frac{\\pi^2}{16},$$\n$$\\rho=\\frac{\\frac{\\pi}{2}-1-\\frac{\\pi^2}{16}}{\\frac{\\pi^2}{16}+\\frac{\\pi}{2}-2}=\\frac{8\\pi-\\pi^2-16}{\\pi^2+8\\pi-32}\\approx-0.2454.$$"
+ },
+ {
+  "num": "27",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi$ 服从正态分布 $N(a,\\sigma)$，求 $E|\\xi-a|$。",
+  "hints": [
+   "标准化：令 $Z=\\frac{\\xi-a}{\\sigma}$，则 $Z\\sim N(0,1)$，且 $E|\\xi-a|=\\sigma E|Z|$。",
+   "利用正态密度关于原点的对称性，$E|Z|=2\\int_0^\\infty z\\varphi(z)\\,\\mathrm{d}z$。"
+  ],
+  "steps": [
+   {
+    "text": "标准化：$Z=\\frac{\\xi-a}{\\sigma}\\sim N(0,1)$，故 $E|\\xi-a|=\\sigma E|Z|$",
+    "points": 5
+   },
+   {
+    "text": "$E|Z|=2\\int_0^\\infty z\\frac{1}{\\sqrt{2\\pi}}\\mathrm{e}^{-z^2/2}\\mathrm{d}z=\\frac{2}{\\sqrt{2\\pi}}\\cdot 1=\\sqrt{\\frac{2}{\\pi}}$",
+    "points": 8
+   },
+   {
+    "text": "因此 $E|\\xi-a|=\\sigma\\sqrt{\\frac{2}{\\pi}}\\approx0.7979\\,\\sigma$",
+    "points": 7
+   }
+  ],
+  "answer": "解：按教材常用记号 $N(a,\\sigma^2)$，$\\sigma$ 为标准差（若题中 $\\sigma$ 表示方差，则结果为 $\\sqrt{2\\sigma/\\pi}$）。令\n$$Z=\\frac{\\xi-a}{\\sigma}\\sim N(0,1),$$\n则 $E|\\xi-a|=\\sigma E|Z|$。利用标准正态密度 $\\varphi(z)=\\frac{1}{\\sqrt{2\\pi}}\\mathrm{e}^{-z^2/2}$ 的对称性，\n$$E|Z|=2\\int_0^{+\\infty}z\\varphi(z)\\mathrm{d}z=\\frac{2}{\\sqrt{2\\pi}}\\int_0^{+\\infty}z\\mathrm{e}^{-z^2/2}\\mathrm{d}z=\\frac{2}{\\sqrt{2\\pi}}=\\sqrt{\\frac{2}{\\pi}},$$\n故\n$$E|\\xi-a|=\\sigma\\sqrt{\\frac{2}{\\pi}}=\\sqrt{\\frac{2\\sigma^2}{\\pi}}\\approx0.7979\\,\\sigma.$$"
+ },
+ {
+  "num": "28",
+  "sec": "",
+  "difficulty": 3,
+  "question": "已知 $(\\xi,\\eta)$ 的联合密度函数为 $f(x,y)=3x$（当 $0<y<x<1$），其他情形下为 0。求 $E\\left(\\xi\\mid\\eta=\\frac{1}{2}\\right)$ 及 $D\\left(\\xi\\mid\\eta=\\frac{1}{2}\\right)$。",
+  "hints": [
+   "先求 $\\eta$ 的边缘密度 $f_\\eta(y)$，再用条件密度 $f_{\\xi|\\eta}(x|y)=\\frac{f(x,y)}{f_\\eta(y)}$。",
+   "条件方差用 $D\\left(\\xi\\mid\\eta=\\frac12\\right)=E\\left[\\left(\\xi-E\\left(\\xi\\mid\\eta=\\frac12\\right)\\right)^2\\mid\\eta=\\frac12\\right]=E\\left(\\xi^2\\mid\\eta=\\frac12\\right)-\\left[E\\left(\\xi\\mid\\eta=\\frac12\\right)\\right]^2$。"
+  ],
+  "steps": [
+   {
+    "text": "$f_\\eta(y)=\\int_y^1 3x\\,\\mathrm{d}x=\\frac{3}{2}(1-y^2)$（$0<y<1$），故 $f_\\eta\\left(\\frac{1}{2}\\right)=\\frac{9}{8}$",
+    "points": 6
+   },
+   {
+    "text": "条件密度 $f_{\\xi|\\eta}\\left(x\\mid\\eta=\\frac{1}{2}\\right)=\\frac{3x}{9/8}=\\frac{8}{3}x$，$\\frac{1}{2}<x<1$",
+    "points": 4
+   },
+   {
+    "text": "$E\\left(\\xi\\mid\\eta=\\frac{1}{2}\\right)=\\int_{1/2}^1 x\\cdot\\frac{8}{3}x\\,\\mathrm{d}x=\\frac{7}{9}$",
+    "points": 5
+   },
+   {
+    "text": "$E\\left(\\xi^2\\mid\\eta=\\frac{1}{2}\\right)=\\int_{1/2}^1 x^2\\cdot\\frac{8}{3}x\\,\\mathrm{d}x=\\frac{5}{8}$，故 $D\\left(\\xi\\mid\\eta=\\frac{1}{2}\\right)=\\frac{5}{8}-\\left(\\frac{7}{9}\\right)^2=\\frac{13}{648}$",
+    "points": 5
+   }
+  ],
+  "answer": "解：$\\eta$ 的边缘密度为\n$$f_\\eta(y)=\\int_y^1 3x\\mathrm{d}x=\\frac{3}{2}(1-y^2),\\quad 0<y<1,$$\n故 $f_\\eta\\left(\\frac{1}{2}\\right)=\\frac{9}{8}$。于是条件密度\n$$f_{\\xi|\\eta}\\left(x\\mid\\eta=\\frac{1}{2}\\right)=\\frac{f\\left(x,\\frac{1}{2}\\right)}{f_\\eta\\left(\\frac{1}{2}\\right)}=\\frac{3x}{9/8}=\\frac{8}{3}x,\\quad \\frac{1}{2}<x<1.$$\n所以\n$$E\\left(\\xi\\mid\\eta=\\frac{1}{2}\\right)=\\int_{1/2}^1 x\\cdot\\frac{8}{3}x\\mathrm{d}x=\\frac{7}{9},$$\n$$E\\left(\\xi^2\\mid\\eta=\\frac{1}{2}\\right)=\\int_{1/2}^1 x^2\\cdot\\frac{8}{3}x\\mathrm{d}x=\\frac{5}{8},$$\n故\n$$D\\left(\\xi\\mid\\eta=\\frac{1}{2}\\right)=\\frac{5}{8}-\\left(\\frac{7}{9}\\right)^2=\\frac{13}{648}\\approx0.0201.$$"
+ },
+ {
+  "num": "29",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设随机变量 $(\\xi,\\eta)$ 服从二维正态分布：$E(\\xi)=E(\\eta)=0$，$D(\\xi)=D(\\eta)=1$，$\\rho=R$。试证 $E[\\max(\\xi,\\eta)]=\\sqrt{\\frac{1-R}{\\pi}}$。并求 $E[\\min(\\xi,\\eta)]$、$E[\\max(-\\xi,-\\eta)]$ 及 $E[\\min(-\\xi,-\\eta)]$。",
+  "hints": [
+   "利用恒等式 $\\max(\\xi,\\eta)=\\frac{\\xi+\\eta+|\\xi-\\eta|}{2}$。",
+   "注意到 $\\xi-\\eta\\sim N\\left(0,2(1-R)\\right)$，对正态变量用 $E|Z|=\\sigma\\sqrt{2/\\pi}$。"
+  ],
+  "steps": [
+   {
+    "text": "恒等式 $\\max(\\xi,\\eta)=\\frac{\\xi+\\eta+|\\xi-\\eta|}{2}$，故 $E[\\max(\\xi,\\eta)]=\\frac{1}{2}E|\\xi-\\eta|$",
+    "points": 6
+   },
+   {
+    "text": "$\\xi-\\eta\\sim N\\left(0,D(\\xi)+D(\\eta)-2\\operatorname{Cov}(\\xi,\\eta)\\right)=N\\left(0,2(1-R)\\right)$，其标准差为 $\\sqrt{2(1-R)}$",
+    "points": 4
+   },
+   {
+    "text": "$E|\\xi-\\eta|=\\sqrt{2(1-R)}\\cdot\\sqrt{\\frac{2}{\\pi}}=2\\sqrt{\\frac{1-R}{\\pi}}$，于是 $E[\\max(\\xi,\\eta)]=\\sqrt{\\frac{1-R}{\\pi}}$",
+    "points": 5
+   },
+   {
+    "text": "由 $\\min(\\xi,\\eta)=\\frac{\\xi+\\eta-|\\xi-\\eta|}{2}$ 及 $\\max(-\\xi,-\\eta)=-\\min(\\xi,\\eta)$、$\\min(-\\xi,-\\eta)=-\\max(\\xi,\\eta)$ 得 $E[\\min(\\xi,\\eta)]=-\\sqrt{\\frac{1-R}{\\pi}}$，$E[\\max(-\\xi,-\\eta)]=\\sqrt{\\frac{1-R}{\\pi}}$，$E[\\min(-\\xi,-\\eta)]=-\\sqrt{\\frac{1-R}{\\pi}}$",
+    "points": 5
+   }
+  ],
+  "answer": "解：由恒等式\n$$\\max(\\xi,\\eta)=\\frac{\\xi+\\eta+|\\xi-\\eta|}{2},$$\n得\n$$E[\\max(\\xi,\\eta)]=\\frac{E(\\xi)+E(\\eta)+E|\\xi-\\eta|}{2}=\\frac{1}{2}E|\\xi-\\eta|.$$\n由于 $\\xi-\\eta\\sim N\\left(0,D(\\xi)+D(\\eta)-2\\operatorname{Cov}(\\xi,\\eta)\\right)=N\\left(0,2(1-R)\\right)$，\n$$E|\\xi-\\eta|=\\sqrt{2(1-R)}\\cdot\\sqrt{\\frac{2}{\\pi}}=2\\sqrt{\\frac{1-R}{\\pi}},$$\n故\n$$E[\\max(\\xi,\\eta)]=\\sqrt{\\frac{1-R}{\\pi}}.$$\n同理\n$$E[\\min(\\xi,\\eta)]=\\frac{E(\\xi)+E(\\eta)-E|\\xi-\\eta|}{2}=-\\sqrt{\\frac{1-R}{\\pi}},$$\n又 $\\max(-\\xi,-\\eta)=-\\min(\\xi,\\eta)$，$\\min(-\\xi,-\\eta)=-\\max(\\xi,\\eta)$，故\n$$E[\\max(-\\xi,-\\eta)]=\\sqrt{\\frac{1-R}{\\pi}},\\qquad E[\\min(-\\xi,-\\eta)]=-\\sqrt{\\frac{1-R}{\\pi}}.$$"
+ },
+ {
+  "num": "30",
+  "sec": "",
+  "difficulty": 3,
+  "question": "在长为 $l$ 的线段上任意取两点。求：(1) 两点间距离的期望及方差；(2) 两点间距离的 $n$ 次方的期望及方差。",
+  "hints": [
+   "设两点坐标为 $U,V$，独立且在 $[0,l]$ 上均匀分布，距离为 $D=|U-V|$。",
+   "$D$ 的密度为 $\\frac{l-|w|}{l^2}$（$|w|\\leqslant l$），用它可求任意阶原点矩。"
+  ],
+  "steps": [
+   {
+    "text": "设 $U,V$ 独立且在 $[0,l]$ 上均匀分布，$D=|U-V|$，其密度为 $f_D(w)=\\frac{l-|w|}{l^2}$，$|w|\\leqslant l$",
+    "points": 4
+   },
+   {
+    "text": "$E(D^n)=\\int_{-l}^{l}|w|^n\\frac{l-|w|}{l^2}\\mathrm{d}w=\\frac{2}{l^2}\\int_0^l w^n(l-w)\\mathrm{d}w=\\frac{2l^n}{(n+1)(n+2)}$",
+    "points": 6
+   },
+   {
+    "text": "取 $n=1$ 得 $E(D)=\\frac{l}{3}$，取 $n=2$ 得 $E(D^2)=\\frac{l^2}{6}$，故 $D(D)=\\frac{l^2}{6}-\\frac{l^2}{9}=\\frac{l^2}{18}$",
+    "points": 5
+   },
+   {
+    "text": "$D(D^n)=E(D^{2n})-[E(D^n)]^2=\\frac{2l^{2n}}{(2n+1)(2n+2)}-\\frac{4l^{2n}}{(n+1)^2(n+2)^2}=\\frac{n^2(n+5)l^{2n}}{(2n+1)(n+1)^2(n+2)^2}$",
+    "points": 5
+   }
+  ],
+  "answer": "解：设两点坐标 $U,V$ 独立且在 $[0,l]$ 上均匀分布，距离 $D=|U-V|$。$D$ 的密度为\n$$f_D(w)=\\frac{l-|w|}{l^2},\\quad |w|\\leqslant l,$$\n故任意阶原点矩\n$$E(D^n)=\\int_{-l}^{l}|w|^n\\frac{l-|w|}{l^2}\\mathrm{d}w=\\frac{2}{l^2}\\int_0^l w^n(l-w)\\mathrm{d}w=\\frac{2l^n}{(n+1)(n+2)}.$$\n(1) 取 $n=1$：$E(D)=\\frac{l}{3}$；取 $n=2$：$E(D^2)=\\frac{l^2}{6}$，故\n$$D(D)=E(D^2)-[E(D)]^2=\\frac{l^2}{6}-\\frac{l^2}{9}=\\frac{l^2}{18}.$$\n(2)\n$$E(D^n)=\\frac{2l^n}{(n+1)(n+2)},$$\n$$D(D^n)=E(D^{2n})-[E(D^n)]^2=\\frac{2l^{2n}}{(2n+1)(2n+2)}-\\frac{4l^{2n}}{(n+1)^2(n+2)^2}=\\frac{n^2(n+5)l^{2n}}{(2n+1)(n+1)^2(n+2)^2}.$$"
+ },
+ {
+  "num": "31",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试问：连接以 $R$ 为半径的圆周上一已知点与圆周上任意点的弦长的数学期望是多少？",
+  "hints": [
+   "设所取点与已知点所对应的圆心角为 $\\theta$，它在 $[0,2\\pi)$ 上均匀分布。",
+   "弦长与 $\\theta$ 的关系为 $L=2R\\left|\\sin\\frac{\\theta}{2}\\right|$。"
+  ],
+  "steps": [
+   {
+    "text": "设圆心角 $\\theta\\sim U(0,2\\pi)$，弦长 $L=2R\\left|\\sin\\frac{\\theta}{2}\\right|$",
+    "points": 6
+   },
+   {
+    "text": "令 $u=\\frac{\\theta}{2}\\sim U(0,\\pi)$，则 $E(L)=\\frac{1}{\\pi}\\int_0^\\pi 2R\\sin u\\,\\mathrm{d}u=\\frac{4R}{\\pi}$",
+    "points": 8
+   },
+   {
+    "text": "所以所求数学期望为 $\\frac{4R}{\\pi}\\approx1.2732R$（它大于 $R$，因较大的弦在分布中占的比重更大）",
+    "points": 6
+   }
+  ],
+  "answer": "解：设已知点为 $A$，任取点为 $B$，圆心角 $\\theta=\\angle AOB$ 在 $[0,2\\pi)$ 上均匀分布，则弦长\n$$L=2R\\left|\\sin\\frac{\\theta}{2}\\right|.$$\n令 $u=\\frac{\\theta}{2}$，则 $u$ 在 $[0,\\pi)$ 上均匀分布，故\n$$E(L)=\\frac{1}{\\pi}\\int_0^\\pi 2R\\sin u\\,\\mathrm{d}u=\\frac{4R}{\\pi}\\approx1.2732R.$$\n所以所求弦长的数学期望为 $\\frac{4R}{\\pi}$。"
+ },
+ {
+  "num": "32",
+  "sec": "",
+  "difficulty": 2,
+  "question": "如果放射性物质在初始瞬间的质量为 $m_0$，而在单位时间内任一原子进行核分裂的概率为一常数 $p$。试求经过 $t$ 时刻后，其质量的数学期望。",
+  "hints": [
+   "设初始时有 $N_0$ 个原子，每个原子在每个单位时间内以概率 $p$ 分裂，且各原子的分裂相互独立。",
+   "一个原子经过 $t$ 个单位时间仍未分裂的概率是 $(1-p)^t$。"
+  ],
+  "steps": [
+   {
+    "text": "设初始原子数为 $N_0$，每个原子在每个单位时间内以概率 $p$ 分裂且各原子独立",
+    "points": 4
+   },
+   {
+    "text": "一个原子在 $t$ 时刻仍未分裂的概率为 $(1-p)^t$，故 $N(t)$ 满足 $E[N(t)]=N_0(1-p)^t$",
+    "points": 8
+   },
+   {
+    "text": "设初始单原子质量为 $\\frac{m_0}{N_0}$，则 $t$ 时刻的质量 $M(t)=\\frac{m_0}{N_0}N(t)$，由期望的线性性 $E[M(t)]=m_0(1-p)^t$",
+    "points": 8
+   }
+  ],
+  "answer": "解：设初始时有 $N_0$ 个原子，每个原子在每个单位时间内以概率 $p$ 分裂，且各原子的分裂相互独立。任一原子在 $t$ 时刻仍未分裂的概率为\n$$(1-p)^t,$$\n于是未分裂原子数 $N(t)$（其分布为 $N(t)\\sim B\\left(N_0,(1-p)^t\\right)$）满足\n$$E[N(t)]=N_0(1-p)^t.$$\n设初始单原子质量为 $\\frac{m_0}{N_0}$，则 $t$ 时刻的质量 $M(t)=\\frac{m_0}{N_0}N(t)$，由期望的线性性\n$$E[M(t)]=\\frac{m_0}{N_0}E[N(t)]=m_0(1-p)^t.$$"
+ },
+ {
+  "num": "33",
+  "sec": "",
+  "difficulty": 3,
+  "question": "不动点 $O$ 以高度 $h$ 位于一长为 $l$ 的水平线段 $AK$ 的端点 $A$ 的上方。在 $AK$ 线段上有一随机点 $X$，它在 $AK$ 线段的所有的位置上等概率。求 $OA$ 与 $OX$ 线间夹角 $\\varphi$ 的期望。",
+  "hints": [
+   "建立直角坐标系：取 $A$ 为原点，$AK$ 沿 $x$ 轴正向，$O$ 在 $A$ 的正上方 $h$ 处。",
+   "设 $X$ 的坐标为 $(x,0)$，则 $\\tan\\varphi=\\frac{x}{h}$，且 $x$ 在 $[0,l]$ 上均匀分布。"
+  ],
+  "steps": [
+   {
+    "text": "取 $A=(0,0)$，$K=(l,0)$，$O=(0,h)$，随机点 $X=(x,0)$，$x$ 在 $[0,l]$ 上均匀分布，密度为 $\\frac{1}{l}$",
+    "points": 4
+   },
+   {
+    "text": "由直角三角形 $OAX$ 得 $\\tan\\varphi=\\frac{x}{h}$，即 $\\varphi=\\arctan\\frac{x}{h}$，$0\\leqslant\\varphi\\leqslant\\arctan\\frac{l}{h}$",
+    "points": 5
+   },
+   {
+    "text": "$E\\varphi=\\frac{1}{l}\\int_0^l\\arctan\\frac{x}{h}\\mathrm{d}x=\\frac{1}{l}\\left[l\\arctan\\frac{l}{h}-\\frac{h}{2}\\ln\\frac{l^2+h^2}{h^2}\\right]$",
+    "points": 6
+   },
+   {
+    "text": "整理得 $E\\varphi=\\arctan\\frac{l}{h}-\\frac{h}{2l}\\ln\\left(1+\\frac{l^2}{h^2}\\right)$",
+    "points": 5
+   }
+  ],
+  "answer": "解：取 $A$ 为原点，$AK$ 为 $x$ 轴正向，$O=(0,h)$，随机点 $X=(x,0)$，$x$ 在 $[0,l]$ 上均匀分布（密度 $\\frac{1}{l}$）。在直角三角形 $OAX$ 中\n$$\\tan\\varphi=\\frac{x}{h},\\qquad \\varphi=\\arctan\\frac{x}{h}.$$\n故\n$$E\\varphi=\\frac{1}{l}\\int_0^l\\arctan\\frac{x}{h}\\mathrm{d}x=\\frac{1}{l}\\left[x\\arctan\\frac{x}{h}-\\frac{h}{2}\\ln(x^2+h^2)\\right]_0^l=\\arctan\\frac{l}{h}-\\frac{h}{2l}\\ln\\left(1+\\frac{l^2}{h^2}\\right).$$"
+ },
+ {
+  "num": "34",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\phi(t)>0$，且当 $t>0$ 时是单调上升函数。又设 $E[\\phi(|\\xi|)]=M$ 存在。证明：对任意 $t>0$，有 $P\\{|\\xi|\\geqslant t\\}\\leqslant\\frac{M}{\\phi(t)}$。",
+  "hints": [
+   "在事件 $\\{|\\xi|\\geqslant t\\}$ 上有 $\\phi(|\\xi|)\\geqslant\\phi(t)$。",
+   "用期望的积分表示把概率写成积分的下界。"
+  ],
+  "steps": [
+   {
+    "text": "记 $A=\\{|\\xi|\\geqslant t\\}$，由 $\\phi$ 单调上升知在 $A$ 上 $\\phi(|\\xi|)\\geqslant\\phi(t)$",
+    "points": 6
+   },
+   {
+    "text": "$M=E[\\phi(|\\xi|)]\\geqslant E\\left[\\phi(|\\xi|)\\cdot\\mathbf{1}_{A}\\right]=\\int_A\\phi(|\\xi|)\\,\\mathrm{d}P\\geqslant\\phi(t)P(A)$",
+    "points": 8
+   },
+   {
+    "text": "因 $\\phi(t)>0$，两边除以 $\\phi(t)$ 得 $P\\{|\\xi|\\geqslant t\\}\\leqslant\\frac{M}{\\phi(t)}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：记 $A=\\{|\\xi|\\geqslant t\\}$。因 $\\phi$ 当 $t>0$ 时单调上升，在 $A$ 上有 $\\phi(|\\xi|)\\geqslant\\phi(t)$。于是\n$$M=E[\\phi(|\\xi|)]\\geqslant E\\left[\\phi(|\\xi|)\\cdot\\mathbf{1}_{A}\\right]=\\int_A\\phi(|\\xi|)\\,\\mathrm{d}P\\geqslant\\phi(t)P(A),$$\n其中用到了随机变量非负时期望的非负性。因 $\\phi(t)>0$，两边除以 $\\phi(t)$，得\n$$P\\{|\\xi|\\geqslant t\\}\\leqslant\\frac{M}{\\phi(t)}.$$"
+ },
+ {
+  "num": "35",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求证：若 $E(\\mathrm{e}^{a\\xi})<\\infty$（$a>0$），则 $P(\\xi\\geqslant x)\\leqslant\\mathrm{e}^{-ax}\\cdot E(\\mathrm{e}^{a\\xi})$。",
+  "hints": [
+   "在事件 $\\{\\xi\\geqslant x\\}$ 上有 $\\mathrm{e}^{a\\xi}\\geqslant\\mathrm{e}^{ax}$。",
+   "用期望的线性性与非负性即可。"
+  ],
+  "steps": [
+   {
+    "text": "记 $A=\\{\\xi\\geqslant x\\}$，因 $a>0$，在 $A$ 上 $\\mathrm{e}^{a\\xi}\\geqslant\\mathrm{e}^{ax}>0$",
+    "points": 6
+   },
+   {
+    "text": "$\\mathrm{e}^{ax}P(A)\\leqslant E\\left[\\mathrm{e}^{a\\xi}\\cdot\\mathbf{1}_{A}\\right]\\leqslant E\\left(\\mathrm{e}^{a\\xi}\\right)<\\infty$",
+    "points": 8
+   },
+   {
+    "text": "两边除以 $\\mathrm{e}^{ax}$ 得 $P(\\xi\\geqslant x)\\leqslant\\mathrm{e}^{-ax}E\\left(\\mathrm{e}^{a\\xi}\\right)$",
+    "points": 6
+   }
+  ],
+  "answer": "解：记 $A=\\{\\xi\\geqslant x\\}$。因 $a>0$，在 $A$ 上 $\\mathrm{e}^{a\\xi}\\geqslant\\mathrm{e}^{ax}$。故\n$$\\mathrm{e}^{ax}P(A)\\leqslant E\\left[\\mathrm{e}^{a\\xi}\\cdot\\mathbf{1}_{A}\\right]\\leqslant E\\left(\\mathrm{e}^{a\\xi}\\right)<\\infty,$$\n其中第二步用到了期望的线性性与非负性。两边除以 $\\mathrm{e}^{ax}$，得\n$$P(\\xi\\geqslant x)\\leqslant\\mathrm{e}^{-ax}E\\left(\\mathrm{e}^{a\\xi}\\right).$$"
+ },
+ {
+  "num": "36",
+  "sec": "",
+  "difficulty": 1,
+  "question": "证明：事件在一次试验中发生的次数的方差不超过 $\\frac{1}{4}$。",
+  "hints": [
+   "设事件的概率为 $p$，用伯努利分布写出期望与方差。",
+   "用二次函数 $p(1-p)=\\frac14-\\left(p-\\frac12\\right)^2$。"
+  ],
+  "steps": [
+   {
+    "text": "设事件 $A$ 的概率为 $p$，一次试验中该事件发生的次数 $\\xi$ 取 1（$A$ 发生）或 0（$A$ 不发生）",
+    "points": 6
+   },
+   {
+    "text": "$P(\\xi=1)=p$，$P(\\xi=0)=1-p$，故 $E\\xi=p$，$E\\xi^2=p$，从而 $D\\xi=p-p^2=p(1-p)$",
+    "points": 7
+   },
+   {
+    "text": "$p(1-p)=\\frac14-\\left(p-\\frac12\\right)^2\\leqslant\\frac14$，故 $D\\xi\\leqslant\\frac14$",
+    "points": 7
+   }
+  ],
+  "answer": "解：设事件 $A$ 的概率为 $p$。一次试验中事件发生的次数 $\\xi$ 取 1（$A$ 发生）或 0（$A$ 不发生），即 $P(\\xi=1)=p$，$P(\\xi=0)=1-p$。于是\n$$E\\xi=p,\\qquad E\\xi^2=p,$$\n$$D\\xi=E\\xi^2-(E\\xi)^2=p-p^2=p(1-p).$$\n而\n$$p(1-p)=\\frac14-\\left(p-\\frac12\\right)^2\\leqslant\\frac14,$$\n故事件在一次试验中发生的次数的方差不超过 $\\frac14$。"
+ },
+ {
+  "num": "37",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明：对取值于区间 $(a,b)$ 内的随机变量 $\\xi$，恒成立不等式 $a\\leqslant E(\\xi)\\leqslant b$；$D(\\xi)\\leqslant\\frac{(b-a)^2}{4}$。",
+  "hints": [
+   "注意逐点成立的不等式 $(\\xi-a)(b-\\xi)\\geqslant0$。",
+   "把逐点不等式取期望，再用 $D(\\xi)=E\\xi^2-(E\\xi)^2$ 与 $(u-v)^2\\geqslant0$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $a<\\xi<b$ 逐点成立，取期望得 $a\\leqslant E(\\xi)\\leqslant b$",
+    "points": 5
+   },
+   {
+    "text": "逐点有 $(\\xi-a)(b-\\xi)\\geqslant0$，取期望得 $(a+b)E\\xi-E\\xi^2-ab\\geqslant0$，即 $E\\xi^2\\leqslant(a+b)E\\xi-ab$",
+    "points": 6
+   },
+   {
+    "text": "$D(\\xi)=E\\xi^2-(E\\xi)^2\\leqslant(a+b)E\\xi-ab-(E\\xi)^2=(E\\xi-a)(b-E\\xi)$",
+    "points": 5
+   },
+   {
+    "text": "由 $(E\\xi-a)+(b-E\\xi)=b-a$ 及 $(u-v)^2\\geqslant0$ 得 $(E\\xi-a)(b-E\\xi)\\leqslant\\frac{(b-a)^2}{4}$",
+    "points": 4
+   }
+  ],
+  "answer": "解：由 $a<\\xi<b$ 逐点成立，取期望得 $a\\leqslant E(\\xi)\\leqslant b$。又对一切取值有 $(\\xi-a)(b-\\xi)\\geqslant0$，取期望得\n$$E[(\\xi-a)(b-\\xi)]=(a+b)E\\xi-E\\xi^2-ab\\geqslant0,$$\n即 $E\\xi^2\\leqslant(a+b)E\\xi-ab$。故\n$$D(\\xi)=E\\xi^2-(E\\xi)^2\\leqslant(a+b)E\\xi-ab-(E\\xi)^2=(E\\xi-a)(b-E\\xi).$$\n由于 $(E\\xi-a)+(b-E\\xi)=b-a$，由 $(u-v)^2\\geqslant0$ 得 $4(E\\xi-a)(b-E\\xi)\\leqslant(b-a)^2$，即\n$$D(\\xi)\\leqslant\\frac{(b-a)^2}{4}.$$"
+ },
+ {
+  "num": "38",
+  "sec": "",
+  "difficulty": 3,
+  "question": "如果随机变量 $\\xi$ 有分布函数 $F(x)$ 且有连续密度函数 $f(x)$，证明：当 $c$ 为 $\\xi$ 的中位数时，$E|\\xi-c|$ 达到最小值（$\\xi$ 的中位数即方程 $F(x)=\\frac{1}{2}$ 的根）。",
+  "hints": [
+   "把 $g(c)=E|\\xi-c|$ 写成两个积分并对 $c$ 求导。",
+   "求导后得 $g'(c)=2F(c)-1$，$g'$ 单调不减，故在 $F(c)=\\frac12$ 处取最小值。"
+  ],
+  "steps": [
+   {
+    "text": "$g(c)=E|\\xi-c|=\\int_{-\\infty}^{c}(c-x)f(x)\\,\\mathrm{d}x+\\int_{c}^{+\\infty}(x-c)f(x)\\,\\mathrm{d}x$",
+    "points": 6
+   },
+   {
+    "text": "由 $f$ 连续可交换求导与积分：$g'(c)=\\int_{-\\infty}^{c}f(x)\\,\\mathrm{d}x-\\int_{c}^{+\\infty}f(x)\\,\\mathrm{d}x=F(c)-[1-F(c)]=2F(c)-1$",
+    "points": 7
+   },
+   {
+    "text": "因 $F$ 单调不减，$g'$ 单调不减，故 $g$ 为凸函数；当中位数 $c_0$ 满足 $F(c_0)=\\frac12$ 时 $g'(c_0)=0$，于是 $g$ 在 $c_0$ 处取最小值",
+    "points": 7
+   }
+  ],
+  "answer": "解：令 $g(c)=E|\\xi-c|$。由 $f$ 连续，\n$$g(c)=\\int_{-\\infty}^{c}(c-x)f(x)\\mathrm{d}x+\\int_{c}^{+\\infty}(x-c)f(x)\\mathrm{d}x,$$\n对 $c$ 求导得\n$$g'(c)=\\int_{-\\infty}^{c}f(x)\\mathrm{d}x-\\int_{c}^{+\\infty}f(x)\\mathrm{d}x=F(c)-[1-F(c)]=2F(c)-1.$$\n由于 $F$ 单调不减，$g'$ 单调不减，故 $g$ 为凸函数。设 $c_0$ 为中位数，即 $F(c_0)=\\frac12$，则 $g'(c_0)=0$，于是 $g$ 在 $c_0$ 处取最小值，即\n$$E|\\xi-c_0|=\\min_c E|\\xi-c|.$$"
+ },
+ {
+  "num": "39",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明：如果随机变量 $\\xi,\\eta$ 相互独立，则 $D(\\xi\\eta)=D(\\xi)D(\\eta)+[E(\\xi)]^2D(\\eta)+[E(\\eta)]^2D(\\xi)$。",
+  "hints": [
+   "用 $D(\\xi\\eta)=E(\\xi^2\\eta^2)-[E(\\xi\\eta)]^2$，并把二阶乘积的期望拆成乘积。",
+   "独立性给出 $E(\\xi\\eta)=E\\xi\\,E\\eta$ 与 $E(\\xi^2\\eta^2)=E\\xi^2\\,E\\eta^2$。"
+  ],
+  "steps": [
+   {
+    "text": "由独立性，$E(\\xi\\eta)=E\\xi\\,E\\eta$，$E(\\xi^2\\eta^2)=E\\xi^2\\,E\\eta^2$",
+    "points": 6
+   },
+   {
+    "text": "$D(\\xi\\eta)=E\\xi^2E\\eta^2-[E\\xi E\\eta]^2=(D\\xi+[E\\xi]^2)(D\\eta+[E\\eta]^2)-[E\\xi]^2[E\\eta]^2$",
+    "points": 8
+   },
+   {
+    "text": "展开并合并同类项得 $D(\\xi\\eta)=D\\xi\\,D\\eta+[E\\xi]^2D\\eta+[E\\eta]^2D\\xi$",
+    "points": 6
+   }
+  ],
+  "answer": "解：由 $\\xi,\\eta$ 相互独立，\n$$E(\\xi\\eta)=E\\xi\\,E\\eta,\\qquad E(\\xi^2\\eta^2)=E\\xi^2\\,E\\eta^2.$$\n于是\n$$D(\\xi\\eta)=E(\\xi^2\\eta^2)-[E(\\xi\\eta)]^2=E\\xi^2E\\eta^2-(E\\xi E\\eta)^2.$$\n记 $m_1=E\\xi$，$m_2=E\\eta$，$\\sigma_1^2=D\\xi$，$\\sigma_2^2=D\\eta$，则 $E\\xi^2=\\sigma_1^2+m_1^2$，$E\\eta^2=\\sigma_2^2+m_2^2$，故\n$$D(\\xi\\eta)=(\\sigma_1^2+m_1^2)(\\sigma_2^2+m_2^2)-m_1^2m_2^2=\\sigma_1^2\\sigma_2^2+m_1^2\\sigma_2^2+m_2^2\\sigma_1^2,$$\n即\n$$D(\\xi\\eta)=D(\\xi)D(\\eta)+[E(\\xi)]^2D(\\eta)+[E(\\eta)]^2D(\\xi).$$"
+ },
+ {
+  "num": "40",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $x_1,x_2,\\cdots,x_k$ 是随机变量 $\\xi$ 的可能值并且均为正值。求证：当 $n\\to\\infty$ 时，(a) $\\frac{E(\\xi^{n+1})}{E(\\xi^n)}\\to\\max_{1\\leqslant j\\leqslant k}x_j$；(b) $\\sqrt[n]{E(\\xi^n)}\\to\\max_{1\\leqslant j\\leqslant k}x_j$。",
+  "hints": [
+   "记 $M=\\max_{1\\leqslant j\\leqslant k}x_j$，注意 $E(\\xi^n)=\\sum_{j=1}^kp_jx_j^n$，其中 $p_j=P(\\xi=x_j)$。",
+   "(a) 中比值可看作以 $p_jx_j^n$ 为权重的 $x_j$ 的加权平均，权重集中到最大的 $x_j$ 上。"
+  ],
+  "steps": [
+   {
+    "text": "记 $M=\\max x_j$，$p_j=P(\\xi=x_j)>0$，则 $E(\\xi^n)=\\sum_{j=1}^kp_jx_j^n$，且 $E(\\xi^{n+1})/E(\\xi^n)\\leqslant M$",
+    "points": 5
+   },
+   {
+    "text": "设 $S=\\{j:x_j=M\\}$，$p_S=\\sum_{j\\in S}p_j>0$，若其余 $x_j$ 的最大值为 $M'<M$，则 $E(\\xi^n)\\leqslant p_SM^n+(1-p_S)(M')^n$",
+    "points": 5
+   },
+   {
+    "text": "又 $E(\\xi^{n+1})\\geqslant p_SM^{n+1}$，故 $\\frac{E(\\xi^{n+1})}{E(\\xi^n)}\\geqslant\\frac{p_SM}{p_S+(1-p_S)(M'/M)^n}\\to M$，结合上界得 (a)",
+    "points": 5
+   },
+   {
+    "text": "对 (b)：$Mp_S^{1/n}=\\left(p_SM^n\\right)^{1/n}\\leqslant E(\\xi^n)^{1/n}\\leqslant\\left(\\sum_{j=1}^kp_jM^n\\right)^{1/n}=M$，夹逼得极限为 $M$",
+    "points": 5
+   }
+  ],
+  "answer": "解：记 $M=\\max_{1\\leqslant j\\leqslant k}x_j$，$p_j=P(\\xi=x_j)>0$，则 $E(\\xi^n)=\\sum_{j=1}^kp_jx_j^n$。\n(a) 因 $x_j\\leqslant M$，有 $E(\\xi^{n+1})=\\sum_{j=1}^kp_jx_j^{n+1}\\leqslant M\\sum_{j=1}^kp_jx_j^n=ME(\\xi^n)$，故比值不超过 $M$。设 $S=\\{j:x_j=M\\}$，$p_S=\\sum_{j\\in S}p_j>0$，若 $S$ 不是全体指标，记其余 $x_j$ 的最大值为 $M'<M$，则\n$$E(\\xi^n)\\leqslant p_SM^n+(1-p_S)(M')^n,\\qquad E(\\xi^{n+1})\\geqslant p_SM^{n+1},$$\n故\n$$\\frac{E(\\xi^{n+1})}{E(\\xi^n)}\\geqslant\\frac{p_SM}{p_S+(1-p_S)(M'/M)^n}\\xrightarrow[n\\to\\infty]{}M.$$\n结合上界即得 $\\frac{E(\\xi^{n+1})}{E(\\xi^n)}\\to M$，(a) 得证。\n(b) 由\n$$\\left(p_SM^n\\right)^{1/n}\\leqslant E(\\xi^n)^{1/n}\\leqslant\\left(\\sum_{j=1}^kp_jM^n\\right)^{1/n}=M,$$\n而左边为 $Mp_S^{1/n}\\to M$，夹逼得 $\\sqrt[n]{E(\\xi^n)}\\to M=\\max_{1\\leqslant j\\leqslant k}x_j$。"
+ },
+ {
+  "num": "41",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi_1,\\xi_2,\\cdots,\\xi_{n+m}$（$n>m$）独立同分布且有有限方差。求 $\\eta=\\sum_{k=1}^{n}\\xi_k$ 与 $\\zeta=\\sum_{k=1}^{n}\\xi_{m+k}$ 之间的相关系数。",
+  "hints": [
+   "把 $\\eta$、$\\zeta$ 展开成 $\\xi_i$ 的线性组合，注意两个求和指标的重叠部分。",
+   "独立同分布时 $\\operatorname{Cov}(\\xi_i,\\xi_j)=0$（$i\\ne j$），$\\operatorname{Cov}(\\xi_i,\\xi_i)=D(\\xi)$。"
+  ],
+  "steps": [
+   {
+    "text": "记 $\\sigma^2=D(\\xi)$，则 $\\eta$ 与 $\\zeta$ 的指标集合分别为 $\\{1,\\dots,n\\}$ 与 $\\{m+1,\\dots,m+n\\}$，重叠部分为 $\\{m+1,\\dots,n\\}$，共 $n-m$ 项",
+    "points": 5
+   },
+   {
+    "text": "$\\operatorname{Cov}(\\eta,\\zeta)=\\sum_{i=1}^n\\sum_{j=1}^n\\operatorname{Cov}(\\xi_i,\\xi_{m+j})=(n-m)\\sigma^2$",
+    "points": 7
+   },
+   {
+    "text": "$D(\\eta)=D(\\zeta)=n\\sigma^2$",
+    "points": 4
+   },
+   {
+    "text": "$\\rho=\\frac{(n-m)\\sigma^2}{\\sqrt{n\\sigma^2\\cdot n\\sigma^2}}=\\frac{n-m}{n}$",
+    "points": 4
+   }
+  ],
+  "answer": "解：记 $\\sigma^2=D(\\xi)<\\infty$。展开\n$$\\eta=\\sum_{i=1}^n\\xi_i,\\qquad \\zeta=\\sum_{j=1}^n\\xi_{m+j},$$\n两者的指标集合分别为 $\\{1,\\dots,n\\}$ 与 $\\{m+1,\\dots,m+n\\}$，其重叠部分为 $\\{m+1,\\dots,n\\}$，共有 $n-m$ 项。由独立同分布，\n$$\\operatorname{Cov}(\\eta,\\zeta)=\\sum_{i=1}^n\\sum_{j=1}^n\\operatorname{Cov}(\\xi_i,\\xi_{m+j})=(n-m)\\sigma^2,$$\n$$D(\\eta)=D(\\zeta)=n\\sigma^2.$$\n故相关系数\n$$\\rho=\\frac{(n-m)\\sigma^2}{\\sqrt{n\\sigma^2\\cdot n\\sigma^2}}=\\frac{n-m}{n}=1-\\frac{m}{n}.$$"
+ },
+ {
+  "num": "42",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明：对随机变量 $\\xi,\\eta$，$E(\\xi\\eta)=E(\\xi)\\cdot E(\\eta)$ 或 $D(\\xi+\\eta)=D(\\xi)+D(\\eta)$ 的充要条件为 $\\rho=0$（设 $D(\\xi)>0$，$D(\\eta)>0$）。",
+  "hints": [
+   "$\\operatorname{Cov}(\\xi,\\eta)=E(\\xi\\eta)-E\\xi E\\eta$，且 $D(\\xi+\\eta)=D\\xi+D\\eta+2\\operatorname{Cov}(\\xi,\\eta)$。",
+   "$\\rho=\\operatorname{Cov}(\\xi,\\eta)/\\sqrt{D\\xi D\\eta}$，故 $\\rho=0\\Leftrightarrow\\operatorname{Cov}(\\xi,\\eta)=0$。"
+  ],
+  "steps": [
+   {
+    "text": "$\\operatorname{Cov}(\\xi,\\eta)=E(\\xi\\eta)-E(\\xi)E(\\eta)$，故 $E(\\xi\\eta)=E(\\xi)E(\\eta)\\Leftrightarrow\\operatorname{Cov}(\\xi,\\eta)=0$",
+    "points": 6
+   },
+   {
+    "text": "$D(\\xi+\\eta)=D(\\xi)+D(\\eta)+2\\operatorname{Cov}(\\xi,\\eta)$，故 $D(\\xi+\\eta)=D(\\xi)+D(\\eta)\\Leftrightarrow\\operatorname{Cov}(\\xi,\\eta)=0$",
+    "points": 6
+   },
+   {
+    "text": "由 $\\rho=\\frac{\\operatorname{Cov}(\\xi,\\eta)}{\\sqrt{D(\\xi)D(\\eta)}}$ 及 $D(\\xi)D(\\eta)>0$ 得 $\\rho=0\\Leftrightarrow\\operatorname{Cov}(\\xi,\\eta)=0$",
+    "points": 4
+   },
+   {
+    "text": "两条件都与 $\\operatorname{Cov}(\\xi,\\eta)=0$ 等价，故均为 $\\rho=0$ 的充要条件",
+    "points": 4
+   }
+  ],
+  "answer": "解：由协方差的定义\n$$\\operatorname{Cov}(\\xi,\\eta)=E(\\xi\\eta)-E(\\xi)E(\\eta),$$\n故条件 $E(\\xi\\eta)=E(\\xi)E(\\eta)$ 与 $\\operatorname{Cov}(\\xi,\\eta)=0$ 等价。又由方差公式\n$$D(\\xi+\\eta)=D(\\xi)+D(\\eta)+2\\operatorname{Cov}(\\xi,\\eta),$$\n故条件 $D(\\xi+\\eta)=D(\\xi)+D(\\eta)$ 也与 $\\operatorname{Cov}(\\xi,\\eta)=0$ 等价。而相关系数\n$$\\rho=\\frac{\\operatorname{Cov}(\\xi,\\eta)}{\\sqrt{D(\\xi)D(\\eta)}},$$\n在 $D(\\xi)>0$，$D(\\eta)>0$ 时，$\\rho=0$ 当且仅当 $\\operatorname{Cov}(\\xi,\\eta)=0$。因此题中两个条件都是 $\\rho=0$ 的充要条件。"
+ }
+]

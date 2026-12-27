@@ -1,0 +1,409 @@
+[
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 1,
+  "question": "某球员投篮，投中篮筐即止。设其命中的概率为 $p(0<p<1)$，求其投篮次数的概率分布。",
+  "hints": [
+   "设投篮次数为 $X$，把“第 $k$ 次才首次投中”翻译成前 $k-1$ 次均未中。"
+  ],
+  "steps": [
+   {
+    "text": "令 $X$ 表示投篮次数，则 $X$ 的可能取值为 $1,2,\\dots$。",
+    "points": 8
+   },
+   {
+    "text": "前 $k-1$ 次未中、第 $k$ 次命中的概率为 $(1-p)^{k-1}p$，且所有概率之和为 1。",
+    "points": 12
+   }
+  ],
+  "answer": "$X$ 服从参数为 $p$ 的几何分布：$$P\\{X=k\\}=(1-p)^{k-1}p,\\quad k=1,2,\\dots.$$"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "甲、乙两名篮球队员独立地轮流投篮，直至某人投中篮筐为止。今让甲先投，如果甲投中的概率为 $0.4$，乙为 $0.6$。求各队员投篮次数的概率分布。",
+  "hints": [
+   "分别按“甲最后投中”和“乙最后投中”两种互斥情形分解。",
+   "注意若乙在第 $k$ 次投中，则甲此前也已投了 $k$ 次。"
+  ],
+  "steps": [
+   {
+    "text": "设 $X,Y$ 分别为甲、乙的投篮次数；一轮双方都未中的概率为 $0.6\\times0.4=0.24$。",
+    "points": 7
+   },
+   {
+    "text": "对甲：$P\\{X=k\\}=0.4(0.24)^{k-1}+0.36(0.24)^{k-1}$，其中两项分别对应甲中与乙中结束。",
+    "points": 7
+   },
+   {
+    "text": "对乙：先单独算出 $P\\{Y=0\\}=0.4$，再对 $k\\ge1$ 合并“甲第 $k+1$ 次中”和“乙第 $k$ 次中”两种情形。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $X,Y$ 分别为甲、乙的投篮次数。则 $$P\\{X=k\\}=0.4(0.24)^{k-1}+0.36(0.24)^{k-1}=0.76(0.24)^{k-1},\\quad k=1,2,\\dots;$$ $$P\\{Y=0\\}=0.4,\\qquad P\\{Y=k\\}=0.4(0.24)^k+0.36(0.24)^{k-1}=0.456(0.24)^{k-1},\\quad k=1,2,\\dots.$$"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 1,
+  "question": "向上抛硬币三次。已知其出现正面与反面之比为 $3:1$，求其出现正面次数 $\\xi$ 的分布列与分布函数，并作图。",
+  "hints": [
+   "先由正面与反面之比得正面概率为 $3/4$。",
+   "三次独立，$\\xi$ 服从二项分布。"
+  ],
+  "steps": [
+   {
+    "text": "设正面概率为 $p$，由 $p:(1-p)=3:1$ 得 $p=\\frac34$，故 $\\xi\\sim B(3,\\frac34)$。",
+    "points": 6
+   },
+   {
+    "text": "计算 $P\\{\\xi=k\\}=\\binom{3}{k}(\\frac34)^k(\\frac14)^{3-k}$，得到 $\\frac1{64},\\frac9{64},\\frac{27}{64},\\frac{27}{64}$。",
+    "points": 7
+   },
+   {
+    "text": "按 $0,1,2,3$ 处的跳跃高度累加，写出阶梯形分布函数。",
+    "points": 7
+   }
+  ],
+  "answer": "出现正面的概率为 $p=\\frac34$，故 $\\xi\\sim B(3,\\frac34)$。分布列为 $$P\\{\\xi=k\\}=\\binom{3}{k}\\left(\\frac34\\right)^k\\left(\\frac14\\right)^{3-k},\\quad k=0,1,2,3,$$ 即 $P\\{\\xi=0\\}=\\frac1{64},P\\{\\xi=1\\}=\\frac9{64},P\\{\\xi=2\\}=\\frac{27}{64},P\\{\\xi=3\\}=\\frac{27}{64}$。分布函数为 $$F(x)=0\\ (x<0),\\quad F(x)=\\frac1{64}\\ (0\\le x<1),\\quad F(x)=\\frac{10}{64}\\ (1\\le x<2),\\quad F(x)=\\frac{37}{64}\\ (2\\le x<3),\\quad F(x)=1\\ (x\\ge3).$$ 图形为在 $0,1,2,3$ 处依次跳跃的阶梯函数。"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 2,
+  "question": "画出下列随机变量的分布函数：(1) $\\xi$ 的分布列为 $P\\{\\xi=0\\}=\\frac14,\\ P\\{\\xi=\\frac{\\pi}{2}\\}=\\frac12,\\ P\\{\\xi=\\pi\\}=\\frac14$；(2) $\\eta=\\frac{2}{3}\\xi+2$，其中 $\\xi$ 同 (1)；(3) $\\zeta=\\cos\\xi$，其中 $\\xi$ 同 (1)。",
+  "hints": [
+   "先按变换把原取值映射成新取值，概率不变。",
+   "离散型随机变量的分布函数是阶梯函数，在取值点处跳跃。"
+  ],
+  "steps": [
+   {
+    "text": "对 (1)，按 $0,\\frac\\pi2,\\pi$ 从小到大的概率累加。",
+    "points": 6
+   },
+   {
+    "text": "对 (2)，线性变换后的取值为 $2,2+\\frac\\pi3,2+\\frac{2\\pi}3$，概率仍为 $\\frac14,\\frac12,\\frac14$。",
+    "points": 7
+   },
+   {
+    "text": "对 (3)，$\\cos\\xi$ 的取值为 $-1,0,1$，对应概率为 $\\frac14,\\frac12,\\frac14$。",
+    "points": 7
+   }
+  ],
+  "answer": "(1) $$F_\\xi(x)=0\\ (x<0),\\quad F_\\xi(x)=\\frac14\\ (0\\le x<\\frac\\pi2),\\quad F_\\xi(x)=\\frac34\\ (\\frac\\pi2\\le x<\\pi),\\quad F_\\xi(x)=1\\ (x\\ge\\pi).$$ (2) $$F_\\eta(y)=0\\ (y<2),\\quad F_\\eta(y)=\\frac14\\ (2\\le y<2+\\frac\\pi3),\\quad F_\\eta(y)=\\frac34\\ (2+\\frac\\pi3\\le y<2+\\frac{2\\pi}3),\\quad F_\\eta(y)=1\\ (y\\ge2+\\frac{2\\pi}3).$$ (3) $$F_\\zeta(z)=0\\ (z<-1),\\quad F_\\zeta(z)=\\frac14\\ (-1\\le z<0),\\quad F_\\zeta(z)=\\frac34\\ (0\\le z<1),\\quad F_\\zeta(z)=1\\ (z\\ge1).$$ 图形均为相应阶梯函数。"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设某动物生下 $r$ 个蛋的概率是 $P\\{\\xi=r\\}=\\frac{\\lambda^r}{r!}\\mathrm{e}^{-\\lambda}$。若每一个蛋能发育成小动物的概率是 $p$，且各个蛋能否发育成小动物彼此独立。证明恰有 $k$ 个后代的概率分布是具有参数为 $\\lambda p$ 的泊松分布。",
+  "hints": [
+   "先固定产蛋数 $r$，此时发育成的后代数服从二项分布。",
+   "再用全概率公式并对 $r$ 求和。"
+  ],
+  "steps": [
+   {
+    "text": "设后代数为 $\\eta$。当 $\\xi=r$ 时，$\\eta\\mid\\xi=r\\sim B(r,p)$。",
+    "points": 7
+   },
+   {
+    "text": "用全概率公式：$P\\{\\eta=k\\}=\\sum_{r=k}^{\\infty}P\\{\\xi=r\\}P\\{\\eta=k\\mid\\xi=r\\}$。",
+    "points": 7
+   },
+   {
+    "text": "令 $q=1-p$，利用 $\\sum_{r=k}^{\\infty}\\frac{(\\lambda q)^{r-k}}{(r-k)!}=\\mathrm{e}^{\\lambda q}$ 化简求和。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $\\eta$ 为发育成小动物的个数。当 $\\xi=r$ 时，$\\eta\\sim B(r,p)$，即 $$P\\{\\eta=k\\mid\\xi=r\\}=\\binom{r}{k}p^k(1-p)^{r-k},\\quad r\\ge k.$$ 由全概率公式，令 $q=1-p$，得 $$P\\{\\eta=k\\}=\\sum_{r=k}^{\\infty}\\mathrm{e}^{-\\lambda}\\frac{\\lambda^r}{r!}\\binom{r}{k}p^kq^{r-k}=\\mathrm{e}^{-\\lambda}\\frac{(\\lambda p)^k}{k!}\\sum_{r=k}^{\\infty}\\frac{(\\lambda q)^{r-k}}{(r-k)!}=\\mathrm{e}^{-\\lambda p}\\frac{(\\lambda p)^k}{k!}.$$ 故 $\\eta$ 服从参数为 $\\lambda p$ 的泊松分布。"
+ },
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $\\xi_1$ 与 $\\xi_2$ 相互独立，并具有共同的几何分布 $P\\{\\xi_i=k\\}=pq^k$（$i=1,2;k=0,1,2,\\dots$，其中 $q=1-p$）。(1) 证明：$$P\\{\\xi_1=k\\mid\\xi_1+\\xi_2=n\\}=\\frac1{n+1}\\quad(k=0,1,\\dots,n);$$ (2) 求 $\\eta=\\max\\{\\xi_1,\\xi_2\\}$ 的分布；(3) 求 $\\eta$ 与 $\\xi_1$ 的联合分布。",
+  "hints": [
+   "几何分布具有无记忆性；固定和 $n$ 后，各对非负整数解的联合概率相同。",
+   "求最大值分布可用 $P\\{\\eta\\le n\\}=P\\{\\xi_1\\le n,\\xi_2\\le n\\}$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 用条件概率定义，注意 $P\\{\\xi_1+\\xi_2=n\\}=(n+1)p^2q^n$。",
+    "points": 6
+   },
+   {
+    "text": "(2) 先求 $P\\{\\xi_i\\le n\\}=1-q^{n+1}$，再对最大值取概率。",
+    "points": 7
+   },
+   {
+    "text": "(3) 分 $k=m$ 与 $0\\le k<m$ 讨论 $P\\{\\eta=m,\\xi_1=k\\}$。",
+    "points": 7
+   }
+  ],
+  "answer": "记 $q=1-p$。(1) 当 $0\\le k\\le n$ 时，$$P\\{\\xi_1=k,\\xi_1+\\xi_2=n\\}=p q^k\\cdot p q^{n-k}=p^2 q^n,$$ 而 $$P\\{\\xi_1+\\xi_2=n\\}=\\sum_{j=0}^{n}p^2q^n=(n+1)p^2q^n,$$ 故 $P\\{\\xi_1=k\\mid\\xi_1+\\xi_2=n\\}=\\frac1{n+1}$。(2) $P\\{\\eta\\le n\\}=P\\{\\xi_1\\le n,\\xi_2\\le n\\}=(1-q^{n+1})^2$；故 $$F_\\eta(x)=0\\ (x<0),\\quad F_\\eta(x)=(1-q^{\\lfloor x\\rfloor+1})^2\\ (x\\ge0),$$ 且 $$P\\{\\eta=n\\}=p\\left[2q^n-(1+q)q^{2n}\\right],\\quad n=0,1,2,\\dots.$$ (3) $$P\\{\\eta=m,\\xi_1=k\\}=p q^m(1-q^{m+1})\\ (k=m),$$ $$P\\{\\eta=m,\\xi_1=k\\}=p^2q^{m+k}\\ (0\\le k<m),$$ $$P\\{\\eta=m,\\xi_1=k\\}=0\\ (k>m).$$"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi,\\eta$ 相互独立，且都服从泊松分布：$$f_\\xi(m)=\\frac{\\lambda_1^m}{m!}\\mathrm{e}^{-\\lambda_1},\\ m=0,1,2,\\dots;\\qquad f_\\eta(n)=\\frac{\\lambda_2^n}{n!}\\mathrm{e}^{-\\lambda_2},\\ n=0,1,2,\\dots.$$ 求证：$\\xi+\\eta$ 也服从泊松分布，并且对于给定的 $\\xi+\\eta$，$\\xi$ 的条件分布是二项分布：$$P\\{\\xi=k\\mid\\xi+\\eta=N\\}=b\\left(k,N,\\frac{\\lambda_1}{\\lambda_1+\\lambda_2}\\right).$$",
+  "hints": [
+   "先求 $\\xi+\\eta=N$ 的无条件概率，可用二项式定理合并和式。",
+   "求条件概率时，把联合概率除以 $P\\{\\xi+\\eta=N\\}$。"
+  ],
+  "steps": [
+   {
+    "text": "写出 $P\\{\\xi+\\eta=N\\}=\\sum_{k=0}^{N}P\\{\\xi=k\\}P\\{\\eta=N-k\\}$。",
+    "points": 7
+   },
+   {
+    "text": "利用二项式定理得到 $P\\{\\xi+\\eta=N\\}=\\mathrm{e}^{-(\\lambda_1+\\lambda_2)}\\frac{(\\lambda_1+\\lambda_2)^N}{N!}$。",
+    "points": 7
+   },
+   {
+    "text": "相除并整理组合系数，得到参数为 $\\lambda_1/(\\lambda_1+\\lambda_2)$ 的二项分布。",
+    "points": 6
+   }
+  ],
+  "answer": "对 $N=0,1,2,\\dots$，由独立性 $$P\\{\\xi+\\eta=N\\}=\\sum_{k=0}^{N}\\frac{\\lambda_1^k}{k!}\\mathrm{e}^{-\\lambda_1}\\frac{\\lambda_2^{N-k}}{(N-k)!}\\mathrm{e}^{-\\lambda_2}=\\mathrm{e}^{-(\\lambda_1+\\lambda_2)}\\frac{(\\lambda_1+\\lambda_2)^N}{N!},$$ 故 $\\xi+\\eta\\sim P(\\lambda_1+\\lambda_2)$。又 $$P\\{\\xi=k\\mid\\xi+\\eta=N\\}=\\frac{\\mathrm{e}^{-(\\lambda_1+\\lambda_2)}\\frac{\\lambda_1^k\\lambda_2^{N-k}}{k!(N-k)!}}{\\mathrm{e}^{-(\\lambda_1+\\lambda_2)}\\frac{(\\lambda_1+\\lambda_2)^N}{N!}}=\\binom{N}{k}\\left(\\frac{\\lambda_1}{\\lambda_1+\\lambda_2}\\right)^k\\left(\\frac{\\lambda_2}{\\lambda_1+\\lambda_2}\\right)^{N-k}=b\\left(k,N,\\frac{\\lambda_1}{\\lambda_1+\\lambda_2}\\right).$$"
+ },
+ {
+  "num": "8",
+  "sec": "",
+  "difficulty": 2,
+  "question": "对任一大学生，他的生日在一年中任一天的概率均为 $1/365$。若某一学校有 730 名大学生，问有 4 名大学生的生日为元旦的概率是多少？",
+  "hints": [
+   "把生日是否为元旦看成一次成功概率 $1/365$ 的伯努利试验。",
+   "730 较大、概率较小，可用泊松近似。"
+  ],
+  "steps": [
+   {
+    "text": "设 $X$ 为生日为元旦的人数，则 $X\\sim B(730,\\frac1{365})$。",
+    "points": 8
+   },
+   {
+    "text": "写出 $P\\{X=4\\}$ 的二项概率公式。",
+    "points": 6
+   },
+   {
+    "text": "取泊松参数 $\\lambda=730\\cdot\\frac1{365}=2$ 作近似。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $X$ 为 730 名学生中生日为元旦的人数，则 $X\\sim B\\left(730,\\frac1{365}\\right)$。故 $$P\\{X=4\\}=\\binom{730}{4}\\left(\\frac1{365}\\right)^4\\left(\\frac{364}{365}\\right)^{726}.$$ 用泊松近似 $\\lambda=2$，得 $$P\\{X=4\\}\\approx \\frac{2^4}{4!}\\mathrm{e}^{-2}=\\frac{2}{3}\\mathrm{e}^{-2}\\approx0.0902.$$"
+ },
+ {
+  "num": "9",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设某车间有 200 台同一型号的车床。由于种种原因，每台车床时常需要停车。假定各台车床的停车或开动是相互独立的，且每台车床有 $60\\%$ 的时间开动，开动时需要消耗的电能为 $E$。问至少要供给这个车间多少电能，才能以 $99.9\\%$ 的概率保证这个车间不致因为供电不足而影响生产。",
+  "hints": [
+   "设同时开动的车床数为 $X$，则 $X$ 服从二项分布。",
+   "用棣莫弗—拉普拉斯中心极限定理作近似，并考虑连续性修正。"
+  ],
+  "steps": [
+   {
+    "text": "令 $X\\sim B(200,0.6)$，需找最小整数 $m$ 使 $P\\{X\\le m\\}\\ge0.999$，所需电能为 $mE$。",
+    "points": 6
+   },
+   {
+    "text": "标准化并用连续性修正：$P\\{X\\le m\\}\\approx\\Phi\\left(\\frac{m+0.5-120}{\\sqrt{48}}\\right)$。",
+    "points": 7
+   },
+   {
+    "text": "由 $\\Phi(3.090)\\approx0.999$，解出 $m=141$。",
+    "points": 7
+   }
+  ],
+  "answer": "设 $X$ 为开动的车床数，则 $X\\sim B(200,0.6)$，供给 $mE$ 电能需满足 $P\\{X\\le m\\}\\ge0.999$。由棣莫弗—拉普拉斯中心极限定理并用连续性修正，$$P\\{X\\le m\\}\\approx\\Phi\\left(\\frac{m+0.5-120}{\\sqrt{48}}\\right).$$ 取 $z_{0.999}\\approx3.090$，得 $m+0.5\\ge120+3.090\\sqrt{48}\\approx141.41$，故最小整数 $m=141$。答：至少供给 $141E$ 电能。"
+ },
+ {
+  "num": "10",
+  "sec": "",
+  "difficulty": 2,
+  "question": "某公司有 400 台电脑。设在一天中任一台电脑要求修理的概率是 $0.01$，求在某一指定的日子里，有 3 台或少于 3 台电脑需维修的概率。又问：当天，最大可能需维修的电脑是多少台？其概率是多少？",
+  "hints": [
+   "维修台数服从二项分布 $B(400,0.01)$。",
+   "可用泊松近似 $\\lambda=4$ 计算，并用众数判断最可能台数。"
+  ],
+  "steps": [
+   {
+    "text": "设 $X\\sim B(400,0.01)$，则 $P\\{X\\le3\\}=\\sum_{k=0}^{3}\\binom{400}{k}(0.01)^k(0.99)^{400-k}$。",
+    "points": 7
+   },
+   {
+    "text": "用泊松近似 $\\lambda=4$ 得 $P\\{X\\le3\\}\\approx\\mathrm{e}^{-4}(1+4+8+\\frac{32}{6})$。",
+    "points": 6
+   },
+   {
+    "text": "二项分布众数为 $\\lfloor(400+1)0.01\\rfloor=4$，再计算 $P\\{X=4\\}$。",
+    "points": 7
+   }
+  ],
+  "answer": "设 $X$ 为需维修的电脑数，$X\\sim B(400,0.01)$。则 $$P\\{X\\le3\\}=\\sum_{k=0}^{3}\\binom{400}{k}(0.01)^k(0.99)^{400-k}\\approx0.4325.$$ 用泊松近似 $\\lambda=4$ 得 $\\approx \\mathrm{e}^{-4}\\sum_{k=0}^{3}\\frac{4^k}{k!}\\approx0.4335$。二项分布的众数为 $\\lfloor(400+1)0.01\\rfloor=4$，即最可能需维修 4 台；$$P\\{X=4\\}=\\binom{400}{4}(0.01)^4(0.99)^{396}\\approx0.1964$$（泊松近似约 $0.1954$）。"
+ },
+ {
+  "num": "11",
+  "sec": "",
+  "difficulty": 2,
+  "question": "某维修站每周售出的消音器服从 $\\lambda=2$ 的泊松分布。每周一它才能从消音器生产厂家取回消音器供一周内销售。试问它应在周一取回多少台消音器，才能保证在一周内以 $95\\%$ 以上的概率满足销售的需要？最大可能一周内销售几台？其概率又是多少？",
+  "hints": [
+   "先求泊松分布 $P(2)$ 的累积概率，找最小的库存量使其不小于 $0.95$。",
+   "泊松分布众数可按 $\\lfloor\\lambda\\rfloor$ 并结合整数参数情形判断。"
+  ],
+  "steps": [
+   {
+    "text": "设 $X\\sim P(2)$，计算 $P\\{X\\le4\\}=7\\mathrm{e}^{-2}\\approx0.9473<0.95$。",
+    "points": 7
+   },
+   {
+    "text": "再算 $P\\{X\\le5\\}\\approx0.9834>0.95$，故至少取回 5 台。",
+    "points": 7
+   },
+   {
+    "text": "因 $\\lambda=2$ 为整数，众数为 1 和 2，概率均为 $P\\{X=1\\}=P\\{X=2\\}=2\\mathrm{e}^{-2}$。",
+    "points": 6
+   }
+  ],
+  "answer": "设一周需求 $X\\sim P(2)$。计算得 $$P\\{X\\le4\\}=7\\mathrm{e}^{-2}\\approx0.9473<0.95,\\qquad P\\{X\\le5\\}\\approx0.9834>0.95.$$ 故周一应取回 5 台。泊松分布 $\\lambda=2$ 的众数为 1 和 2，故一周最可能销售 1 台或 2 台，各概率为 $$P\\{X=1\\}=P\\{X=2\\}=2\\mathrm{e}^{-2}\\approx0.2707.$$"
+ },
+ {
+  "num": "12",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设每天到达炼油厂的油船数服从 $\\lambda=2$ 的泊松分布。现港口的设备在一天内只能为三艘油船服务。如果在一天内有多于三艘油船到达，超过三艘的油船必须调往其他港口。求：(1) 在一个给定的日子，必须调油船离开的概率；(2) 为 $90\\%$ 的日子里能容许安排所有的油船，现在的设备应增至几台？(设一台设备只能给一艘船服务。) (3) 每天最可能到达的油船数是几艘？并求其概率。",
+  "hints": [
+   "(1) 求 $P\\{X>3\\}$；(2) 求最小的 $m$ 使 $P\\{X\\le m\\}\\ge0.9$；(3) 找泊松分布 $P(2)$ 的众数。"
+  ],
+  "steps": [
+   {
+    "text": "设 $X\\sim P(2)$，先算 $P\\{X\\le3\\}=\\frac{19}{3}\\mathrm{e}^{-2}$。",
+    "points": 6
+   },
+   {
+    "text": "$P\\{X>3\\}=1-P\\{X\\le3\\}\\approx0.1429$。",
+    "points": 6
+   },
+   {
+    "text": "$P\\{X\\le3\\}<0.9$，而 $P\\{X\\le4\\}=7\\mathrm{e}^{-2}\\approx0.9473>0.9$，故设备需增至 4 台。",
+    "points": 8
+   }
+  ],
+  "answer": "设每天到达数为 $X\\sim P(2)$。(1) $$P\\{X>3\\}=1-\\mathrm{e}^{-2}\\left(1+2+2+\\frac{4}{3}\\right)=1-\\frac{19}{3}\\mathrm{e}^{-2}\\approx0.1429.$$ (2) $P\\{X\\le3\\}<0.90<P\\{X\\le4\\}=7\\mathrm{e}^{-2}\\approx0.9473$，故设备应增至 4 台。(3) 最可能到达 1 艘或 2 艘，概率均为 $$P\\{X=1\\}=P\\{X=2\\}=2\\mathrm{e}^{-2}\\approx0.2707.$$"
+ },
+ {
+  "num": "13",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设随机变量 $\\xi$ 具有连续型分布 $$F(x)=\\int_{-\\infty}^{x}f(t)\\,\\mathrm{d}t,$$ 试求下列随机变量的分布函数和密度函数：(1) $\\eta=1/\\xi$；(2) $\\zeta=|\\xi|$；(3) $U=\\mathrm{e}^{-\\xi}$。特别，若 $$f(x)=2x\\ (0<x\\le1),\\qquad f(x)=0\\ (\\text{其他}),$$ 求 (1)、(2)、(3) 的密度函数。",
+  "hints": [
+   "连续型随机变量可用分布函数法：先写 $P\\{g(\\xi)\\le y\\}$，再对 $y$ 求导。",
+   "对 $1/\\xi$ 要注意 $\\xi$ 的正负分区间讨论。"
+  ],
+  "steps": [
+   {
+    "text": "对 $\\eta=1/\\xi$：分 $y>0$ 与 $y<0$ 把 $1/\\xi\\le y$ 化成关于 $\\xi$ 的区间，求 $F_\\eta$ 后求导。",
+    "points": 7
+   },
+   {
+    "text": "对 $\\zeta=|\\xi|$：$P\\{\\zeta\\le z\\}=P\\{-z\\le\\xi\\le z\\}=F(z)-F(-z)$，密度为 $f(z)+f(-z)$。",
+    "points": 7
+   },
+   {
+    "text": "对 $U=\\mathrm{e}^{-\\xi}$：$P\\{U\\le u\\}=P\\{\\xi\\ge-\\ln u\\}=1-F(-\\ln u)$，再求导。",
+    "points": 6
+   }
+  ],
+  "answer": "记 $F(0^-)=P\\{\\xi<0\\}$。一般地：(1) $$F_\\eta(y)=F(0^-)+1-F(1/y)\\ (y>0),\\quad F_\\eta(y)=F(0^-)-F(1/y)\\ (y<0),\\quad F_\\eta(0)=F(0^-);$$ $$f_\\eta(y)=\\frac1{y^2}f\\left(\\frac1y\\right),\\quad y\\ne0.$$ (2) $$F_\\zeta(z)=0\\ (z<0),\\quad F_\\zeta(z)=F(z)-F(-z)\\ (z\\ge0);$$ $$f_\\zeta(z)=f(z)+f(-z)\\ (z>0),\\quad f_\\zeta(z)=0\\ (z<0).$$ (3) $$F_U(u)=0\\ (u\\le0),\\quad F_U(u)=1-F(-\\ln u)\\ (u>0);$$ $$f_U(u)=\\frac1u f(-\\ln u)\\ (u>0),\\quad f_U(u)=0\\ (u\\le0).$$ 特别当 $f(x)=2x\\ (0<x\\le1)$、其余为 0，且 $F(x)=x^2\\ (0\\le x\\le1)$ 时：(1) $$f_\\eta(y)=\\frac{2}{y^3}\\ (y\\ge1),\\quad f_\\eta(y)=0\\ (y<1);$$ $$F_\\eta(y)=0\\ (y<1),\\quad F_\\eta(y)=1-\\frac1{y^2}\\ (y\\ge1).$$ (2) $$f_\\zeta(z)=2z\\ (0<z\\le1),\\quad f_\\zeta(z)=0\\ (\\text{其他});$$ $$F_\\zeta(z)=0\\ (z<0),\\quad F_\\zeta(z)=z^2\\ (0\\le z<1),\\quad F_\\zeta(z)=1\\ (z\\ge1).$$ (3) $$f_U(u)=-\\frac{2\\ln u}{u}\\ (\\mathrm{e}^{-1}\\le u<1),\\quad f_U(u)=0\\ (\\text{其他});$$ $$F_U(u)=0\\ (u<\\mathrm{e}^{-1}),\\quad F_U(u)=1-(\\ln u)^2\\ (\\mathrm{e}^{-1}\\le u<1),\\quad F_U(u)=1\\ (u\\ge1).$$"
+ },
+ {
+  "num": "14",
+  "sec": "",
+  "difficulty": 2,
+  "question": "随机变量 $\\xi$ 的密度函数为 $$f(x)=a\\cos x\\quad\\left(-\\frac{\\pi}{2}\\le x<\\frac{\\pi}{2}\\right),\\qquad f(x)=0\\ (\\text{其他}).$$ (1) 求系数 $a$；(2) 作出 $f(x)$ 及 $F(x)$ 的图形；(3) 求 $P\\left\\{0\\le\\xi\\le\\frac{\\pi}{4}\\right\\}$。",
+  "hints": [
+   "利用密度函数在全实轴上的积分为 1 求 $a$。",
+   "分布函数由 $F(x)=\\int_{-\\infty}^x f(t)\\,\\mathrm{d}t$ 分段积分得到。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\int_{-\\pi/2}^{\\pi/2}a\\cos x\\,dx=2a=1$，得 $a=\\frac12$。",
+    "points": 6
+   },
+   {
+    "text": "当 $-\\frac\\pi2\\le x<\\frac\\pi2$ 时，$F(x)=\\int_{-\\pi/2}^{x}\\frac12\\cos t\\,dt=\\frac12(1+\\sin x)$。",
+    "points": 8
+   },
+   {
+    "text": "$P\\{0\\le\\xi\\le\\frac\\pi4\\}=\\int_0^{\\pi/4}\\frac12\\cos x\\,dx=\\frac{\\sqrt2}{4}$。",
+    "points": 6
+   }
+  ],
+  "answer": "(1) 由 $2a=1$ 得 $a=\\frac12$。(2) $$f(x)=\\frac12\\cos x\\quad\\left(-\\frac\\pi2\\le x<\\frac\\pi2\\right),\\qquad f(x)=0\\ (\\text{其他});$$ $$F(x)=0\\ \\left(x<-\\frac\\pi2\\right),\\quad F(x)=\\frac12(1+\\sin x)\\ \\left(-\\frac\\pi2\\le x<\\frac\\pi2\\right),\\quad F(x)=1\\ \\left(x\\ge\\frac\\pi2\\right).$$ 图形上，$f$ 在区间内为余弦峰，$F$ 从 0 单调升到 1。(3) $$P\\left\\{0\\le\\xi\\le\\frac\\pi4\\right\\}=\\int_0^{\\pi/4}\\frac12\\cos x\\,dx=\\frac{\\sqrt2}{4}.$$"
+ },
+ {
+  "num": "15",
+  "sec": "",
+  "difficulty": 1,
+  "question": "问 $A$ 为何值时，$F(x)=A-\\mathrm{e}^{-x}\\ (0\\le x<\\infty)$ 是一随机变量 $\\xi$ 的分布函数（设当 $x<0$ 时，$F(x)=0$）？",
+  "hints": [
+   "分布函数必须满足 $\\lim_{x\\to\\infty}F(x)=1$。",
+   "还要检查在 $x=0$ 处的非负性与连续性。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\lim_{x\\to\\infty}(A-\\mathrm{e}^{-x})=A$，分布函数要求 $A=1$。",
+    "points": 12
+   },
+   {
+    "text": "当 $x\\ge0$ 时 $F(x)=1-\\mathrm{e}^{-x}$ 单调不减且 $F(0)=0$，满足分布函数条件。",
+    "points": 8
+   }
+  ],
+  "answer": "必须 $A=1$。此时 $$F(x)=0\\ (x<0),\\qquad F(x)=1-\\mathrm{e}^{-x}\\ (x\\ge0),$$ 这是参数为 1 的指数分布函数，满足单调不减、右连续以及 $\\lim_{x\\to-\\infty}F(x)=0,\\ \\lim_{x\\to\\infty}F(x)=1$。"
+ },
+ {
+  "num": "16",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设 $\\xi$ 是 $[0,1]$ 上的连续型随机变量，且 $P\\{\\xi\\le0.29\\}=0.75$，如果 $\\eta=1-\\xi$，试决定 $k$，使得 $P\\{\\eta\\le k\\}=0.25$。",
+  "hints": [
+   "把 $\\eta\\le k$ 转化为关于 $\\xi$ 的不等式。",
+   "利用连续型随机变量没有点质量。"
+  ],
+  "steps": [
+   {
+    "text": "$P\\{\\eta\\le k\\}=P\\{1-\\xi\\le k\\}=P\\{\\xi\\ge1-k\\}=1-P\\{\\xi\\le1-k\\}$。",
+    "points": 10
+   },
+   {
+    "text": "令 $1-P\\{\\xi\\le1-k\\}=0.25$，得 $P\\{\\xi\\le1-k\\}=0.75=P\\{\\xi\\le0.29\\}$，故 $k=0.71$。",
+    "points": 10
+   }
+  ],
+  "answer": "由连续性，$$P\\{\\eta\\le k\\}=P\\{1-\\xi\\le k\\}=P\\{\\xi\\ge1-k\\}=1-P\\{\\xi\\le1-k\\}.$$ 令其等于 $0.25$，得 $$P\\{\\xi\\le1-k\\}=0.75=P\\{\\xi\\le0.29\\}.$$ 因此 $1-k=0.29$，即 $$k=0.71.$$"
+ },
+ {
+  "num": "17",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $(\\xi,\\eta)$ 具有下述联合分布密度函数，问 $\\xi$ 与 $\\eta$ 是否相互独立？(1) $$f(x,y)=x\\mathrm{e}^{-x}\\frac{1}{(1+y)^2}\\quad(x>0,y>0),\\qquad f(x,y)=0\\ (\\text{其他});$$ (2) $$f(x,y)=8xy,\\quad 0\\le x\\le y\\le1.$$",
+  "hints": [
+   "联合密度若能分解为只含 $x$ 与只含 $y$ 的因子，并且支撑集为乘积形，则一般独立。",
+   "第 (2) 的支撑集是三角形，要先求边际密度再比较。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 中 $f(x,y)=[x\\mathrm{e}^{-x}][(1+y)^{-2}]$，且支撑集 $x>0,y>0$ 为乘积形。",
+    "points": 10
+   },
+   {
+    "text": "(2) 的支撑集满足 $x\\le y$，不是乘积形；求边际密度后可得 $f_\\xi(x)f_\\eta(y)\\ne f(x,y)$。",
+    "points": 10
+   }
+  ],
+  "answer": "(1) 相互独立。因为 $$f_\\xi(x)=x\\mathrm{e}^{-x}\\ (x>0),\\qquad f_\\eta(y)=\\frac1{(1+y)^2}\\ (y>0),$$ 且 $f(x,y)=f_\\xi(x)f_\\eta(y)$。 (2) 不相互独立。边际密度为 $$f_\\xi(x)=\\int_x^1 8xy\\,dy=4x(1-x^2)\\ (0\\le x\\le1),$$ $$f_\\eta(y)=\\int_0^y 8xy\\,dx=4y^3\\ (0\\le y\\le1).$$ 在 $0<x<y<1$ 上 $f_\\xi(x)f_\\eta(y)=16x(1-x^2)y^4\\ne8xy=f(x,y)$，故 $\\xi$ 与 $\\eta$ 不独立。"
+ }
+]

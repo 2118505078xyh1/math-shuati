@@ -1,0 +1,338 @@
+[
+ {
+  "num": "1（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "将下列各函数在指定圆环内展为洛朗级数。\n(1) $\\frac{\\ln(2-z)}{z(z-1)},\\ 0<|z-1|<1$；\n(2) $\\frac{1}{z^{2}\\left(z^{2}-\\frac{5}{2}z+1\\right)},\\ 0<|z|<\\frac{1}{2}$；\n(3) $\\sin\\frac{1}{z-2},\\ 0<|z-2|<+\\infty$。",
+  "hints": [
+   "(1) 令 $w=z-1$，利用 $\\ln(1-w)$ 在 $|w|<1$ 内的幂级数；(2) 分解分母并作部分分式；(3) 直接用 $\\sin w$ 的幂级数。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 令 $w=z-1$，则 $\\ln(2-z)=\\ln(1-w)=-\\sum_{n=1}^{\\infty}\\frac{w^n}{n}$，且分母为 $w(1+w)$。",
+    "points": 6
+   },
+   {
+    "text": "(2) 由 $z^{2}-\\frac52z+1=(z-\\frac12)(z-2)=(1-2z)(1-\\frac z2)$，作部分分式并在 $|z|<\\frac12$ 内展开。",
+    "points": 7
+   },
+   {
+    "text": "(3) 令 $w=z-2$，将 $\\sin(1/w)$ 按 $\\sin u$ 的幂级数展开。",
+    "points": 7
+   }
+  ],
+  "answer": "解：\n(1) 令 $w=z-1$，则 $|w|<1$，且\n$$\\frac{\\ln(2-z)}{z(z-1)}=\\frac{\\ln(1-w)}{w(1+w)}=-\\frac{1}{1+w}\\sum_{n=1}^{\\infty}\\frac{w^{n-1}}{n}=-\\sum_{m=0}^{\\infty}\\left(\\sum_{j=0}^{m}\\frac{(-1)^{m-j}}{j+1}\\right)w^m,$$\n即 $-1+\\frac12(z-1)-\\frac56(z-1)^2+\\frac7{12}(z-1)^3-\\cdots$，其中 $w=z-1$。\n(2) 因 $z^{2}-\\frac52z+1=(1-2z)(1-\\frac z2)$，且\n$$\\frac1{(1-2z)(1-\\frac z2)}=\\frac{4/3}{1-2z}-\\frac{1/3}{1-\\frac z2},$$\n故在 $0<|z|<\\frac12$ 内\n$$\\frac1{z^2(z^2-\\frac52z+1)}=\\frac{4}{3z^2}\\sum_{n=0}^{\\infty}(2z)^n-\\frac{1}{3z^2}\\sum_{n=0}^{\\infty}\\left(\\frac z2\\right)^n=\\sum_{n=0}^{\\infty}\\left(\\frac43 2^n-\\frac13 2^{-n}\\right)z^{n-2}.$$\n(3) 令 $w=z-2$，则\n$$\\sin\\frac1{z-2}=\\sum_{n=0}^{\\infty}\\frac{(-1)^n}{(2n+1)!(z-2)^{2n+1}},\\quad 0<|z-2|<+\\infty.$$"
+ },
+ {
+  "num": "2（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "将下列各函数在指定点的去心邻域内展成洛朗级数，并指出其收敛范围。\n(1) $\\frac{1}{(z^{2}+1)^{2}},\\ z=i$；\n(2) $z^{2}e^{\\frac{1}{z}},\\ z=0$ 及 $z=\\infty$；\n(3) $e^{\\frac{1}{1-z}},\\ z=1$ 及 $z=\\infty$。",
+  "hints": [
+   "分别取局部变量 $w=z-i$、$w=\\frac1z$ 或 $w=z-1$；用 $(1+x)^{-2}$ 的二项式展开和 $e^u$ 的幂级数，注意各展开的中心与内、外半径。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 令 $w=z-i$，则 $z^2+1=w(w+2i)$，把 $(2i+w)^{-2}$ 在 $|w|<2$ 内展开后除以 $w^2$。",
+    "points": 6
+   },
+   {
+    "text": "(2) 利用 $e^{1/z}=\\sum_{n=0}^{\\infty}\\frac1{n!z^n}$ 乘 $z^2$；对 $z=\\infty$ 令 $w=1/z$，同一级数在 $0<|z|<+\\infty$ 内收敛。",
+    "points": 8
+   },
+   {
+    "text": "(3) 在 $z=1$ 令 $w=z-1$，化为 $e^{-1/w}$；在 $z=\\infty$ 令 $w=1/z$，化为 $e^{-w/(1-w)}$ 并在 $|w|<1$ 内展开。",
+    "points": 6
+   }
+  ],
+  "answer": "解：\n(1) 令 $w=z-i$，则 $0<|w|<2$，且\n$$\\frac1{(z^2+1)^2}=\\frac1{w^2(w+2i)^2}=-\\sum_{n=0}^{\\infty}\\frac{(n+1)i^n}{2^{n+2}}w^{n-2}.$$\n收敛范围为 $0<|z-i|<2$。\n(2) 在 $z=0$ 处\n$$z^2e^{1/z}=z^2\\sum_{n=0}^{\\infty}\\frac1{n!z^n}=z^2+z+\\frac12+\\frac1{3!z}+\\frac1{4!z^2}+\\cdots,\\quad 0<|z|<+\\infty.$$\n在 $z=\\infty$ 处令 $w=1/z$，则 $z^2e^{1/z}=w^{-2}e^w=w^{-2}+w^{-1}+\\frac12+\\frac w6+\\frac{w^2}{24}+\\cdots$，即\n$$z^2+z+\\frac12+\\frac1{6z}+\\frac1{24z^2}+\\cdots,\\quad |z|>0.$$\n（顺便可见 $z=\\infty$ 是二阶极点。）\n(3) 在 $z=1$ 处令 $w=z-1$，则\n$$e^{1/(1-z)}=e^{-1/w}=\\sum_{n=0}^{\\infty}\\frac{(-1)^n}{n!}w^{-n},\\quad 0<|z-1|<+\\infty.$$\n在 $z=\\infty$ 处令 $w=1/z$，则 $e^{1/(1-z)}=e^{-w/(1-w)}$ 在 $|w|<1$ 内可展为\n$$e^{-w/(1-w)}=\\sum_{n=0}^{\\infty}c_nw^n,\\quad c_0=1,\\quad c_n=\\sum_{k=1}^{n}\\frac{(-1)^k}{k!}\\binom{n-1}{k-1}\\ (n\\ge1),$$\n即\n$$e^{1/(1-z)}=1-\\frac1z-\\frac1{2z^2}-\\frac1{6z^3}+\\frac1{24z^4}-\\cdots,\\quad |z|>1.$$\n（$z=\\infty$ 为可去奇点，$f(\\infty)=1$。）"
+ },
+ {
+  "num": "3（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $\\lambda$ 为复数，试证\n$$e^{\\frac12\\lambda\\left(z+\\frac1z\\right)}=a_0+\\sum_{n=1}^{\\infty}a_n(z^n+z^{-n}),\\quad 0<|z|<+\\infty,$$\n$$e^{\\frac12\\lambda\\left(z-\\frac1z\\right)}=b_0+\\sum_{n=1}^{\\infty}b_n\\left[z^n+(-1)^n z^{-n}\\right],\\quad 0<|z|<+\\infty,$$\n其中\n$$a_n=\\frac1\\pi\\int_0^\\pi e^{\\lambda\\cos\\theta}\\cos n\\theta\\,\\mathrm{d}\\theta\\quad(n=0,1,2,\\dots),$$\n$$b_n=\\frac1\\pi\\int_0^\\pi \\cos(n\\theta-\\lambda\\sin\\theta)\\,\\mathrm{d}\\theta\\quad(n=0,1,2,\\dots).$$",
+  "hints": [
+   "在单位圆 $z=e^{i\\theta}$ 上用柯西积分公式求洛朗系数；第二个式子注意比较 $z^n$ 与 $z^{-n}$ 的系数，或利用 $G(-1/z)=G(z)$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $F(z)=e^{\\frac{\\lambda}{2}(z+z^{-1})}=\\sum c_nz^n$，在 $|z|=1$ 上算得 $c_n=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}e^{\\lambda\\cos\\theta}e^{-in\\theta}\\,\\mathrm{d}\\theta$。",
+    "points": 7
+   },
+   {
+    "text": "由 $e^{\\lambda\\cos\\theta}$ 为偶函数、$\\sin n\\theta$ 为奇函数，得 $c_n=c_{-n}=a_n$。",
+    "points": 7
+   },
+   {
+    "text": "令 $G(z)=e^{\\frac{\\lambda}{2}(z-z^{-1})}=\\sum d_nz^n$，同法得 $d_n=b_n$；又 $G(-1/z)=G(z)$ 给出 $d_{-n}=(-1)^n d_n$。",
+    "points": 6
+   }
+  ],
+  "answer": "证：令 $F(z)=e^{\\frac{\\lambda}{2}(z+z^{-1})}$，它在 $0<|z|<+\\infty$ 内解析，故 $F(z)=\\sum_{n=-\\infty}^{\\infty}c_nz^n$。取 $|z|=1$，令 $z=e^{i\\theta}$，则\n$$c_n=\\frac1{2\\pi i}\\oint_{|z|=1}\\frac{F(z)}{z^{n+1}}\\,\\mathrm{d}z=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}e^{\\lambda\\cos\\theta}e^{-in\\theta}\\,\\mathrm{d}\\theta.$$\n因 $e^{\\lambda\\cos\\theta}$ 为偶函数、$\\sin n\\theta$ 为奇函数，故\n$$c_n=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}e^{\\lambda\\cos\\theta}\\cos n\\theta\\,\\mathrm{d}\\theta=\\frac1\\pi\\int_0^\\pi e^{\\lambda\\cos\\theta}\\cos n\\theta\\,\\mathrm{d}\\theta=a_n,$$\n同理 $c_{-n}=a_n$。于是\n$$F(z)=a_0+\\sum_{n=1}^{\\infty}a_n(z^n+z^{-n}),\\quad 0<|z|<+\\infty.$$\n再令 $G(z)=e^{\\frac{\\lambda}{2}(z-z^{-1})}=\\sum_{n=-\\infty}^{\\infty}d_nz^n$，同样\n$$d_n=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}e^{i\\lambda\\sin\\theta}e^{-in\\theta}\\,\\mathrm{d}\\theta=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}e^{i(\\lambda\\sin\\theta-n\\theta)}\\,\\mathrm{d}\\theta.$$\n虚部关于 $\\theta$ 为奇函数，故\n$$d_n=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}\\cos(\\lambda\\sin\\theta-n\\theta)\\,\\mathrm{d}\\theta=\\frac1\\pi\\int_0^\\pi\\cos(n\\theta-\\lambda\\sin\\theta)\\,\\mathrm{d}\\theta=b_n.$$\n又 $G(-1/z)=G(z)$，比较系数得 $d_{-n}=(-1)^nd_n=(-1)^nb_n$。因此\n$$G(z)=b_0+\\sum_{n=1}^{\\infty}b_n\\left[z^n+(-1)^nz^{-n}\\right],\\quad 0<|z|<+\\infty.$$"
+ },
+ {
+  "num": "4（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求出下列函数的奇点，并确定它们的类别（对于极点，要指出它们的阶），对无穷远点也要加以讨论。\n(1) $\\frac{z-1}{z(z^{2}+4)^{2}}$；\n(2) $\\frac{1}{\\sin z+\\cos z}$；\n(3) $\\frac{1-e^{z}}{1+e^{z}}$；\n(4) $\\frac{1}{(z^{2}+i)^{3}}$；\n(5) $\\tan^{2}z$；\n(6) $\\cos\\frac{1}{z+i}$；\n(7) $\\frac{1-\\cos z}{z^{2}}$；\n(8) $\\frac{1}{e^{z}-1}$。",
+  "hints": [
+   "有限奇点看分母（或函数本身）零点的阶数并检查分子是否相消；$\\infty$ 可用 $w=1/z$ 讨论，或观察奇点是否无界地聚集到 $\\infty$。"
+  ],
+  "steps": [
+   {
+    "text": "(1)(4) 为有理函数：分解分母得到有限极点阶数，再由分子、分母次数判断 $\\infty$ 处是可去奇点还是极点，并确定零点阶数。",
+    "points": 5
+   },
+   {
+    "text": "(2)(3)(5)(8) 令分母为零，验证零点均为单零点，从而得到一级或二级极点；这些极点无界，故 $\\infty$ 为非孤立奇点。",
+    "points": 6
+   },
+   {
+    "text": "(6) 令 $u=z+i$，$\\cos(1/u)$ 在 $u=0$ 有无限多个负幂项，故 $z=-i$ 为本性奇点；$z\\to\\infty$ 时函数趋于 $1$，$\\infty$ 可去。",
+    "points": 4
+   },
+   {
+    "text": "(7) 展开 $1-\\cos z$ 知 $z=0$ 可去；用 $w=1/z$ 后展开含无限多个负幂项，故 $\\infty$ 为本性奇点。",
+    "points": 5
+   }
+  ],
+  "answer": "解：\n(1) $z(z^{2}+4)^{2}=z(z-2i)^{2}(z+2i)^{2}$。$z=0$ 为一级极点，$z=\\pm2i$ 为二级极点；当 $z\\to\\infty$ 时 $f(z)\\sim z^{-4}$，故 $\\infty$ 为可去奇点（四阶零点）。\n(2) $\\sin z+\\cos z=\\sqrt2\\sin(z+\\frac\\pi4)$，其零点 $z=k\\pi-\\frac\\pi4\\ (k\\in\\mathbb Z)$ 均为简单零点，故为一级极点；极点无界，$\\infty$ 为非孤立奇点。\n(3) $1+e^z=0$ 给出 $z=(2k+1)\\pi i\\ (k\\in\\mathbb Z)$，均为简单零点且分子不为零，故为一级极点；$\\infty$ 为非孤立奇点。\n(4) $z^{2}+i=0$ 的根为 $z=\\pm\\frac{1-i}{\\sqrt2}$，每个都是 $z^2+i$ 的简单零点，故为 $\\frac1{(z^2+i)^3}$ 的三级极点；又 $f(z)\\sim z^{-6}\\ (z\\to\\infty)$，故 $\\infty$ 为可去奇点（六阶零点）。\n(5) $\\cos z=0$ 给出 $z=\\frac\\pi2+k\\pi$，这些是 $\\cos z$ 的简单零点而 $\\sin z\\neq0$，故 $\\tan^2z$ 以它们为二级极点；$\\infty$ 为非孤立奇点。\n(6) 令 $u=z+i$，则 $f=\\cos(1/u)$，在 $u=0$（即 $z=-i$）的洛朗展式含无限多个负幂项，故 $z=-i$ 为本性奇点；当 $z\\to\\infty$ 时 $f(z)\\to1$，且 $f(1/w)=\\cos\\frac{w}{1+iw}$ 在 $w=0$ 解析，故 $\\infty$ 为可去奇点，$f(\\infty)=1$。\n(7) $1-\\cos z=\\frac{z^2}{2}-\\frac{z^4}{4!}+\\cdots$，故 $z=0$ 为可去奇点，$f(0)=\\frac12$；$w=1/z$ 后 $f(1/w)=w^2(1-\\cos\\frac1w)$ 含无限多个 $w$ 的负幂项，故 $\\infty$ 为本性奇点。\n(8) $e^z-1=0$ 给出 $z=2k\\pi i\\ (k\\in\\mathbb Z)$，均为简单零点，故为一级极点；$\\infty$ 为非孤立奇点。"
+ },
+ {
+  "num": "5（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "下列函数在指定点的去心邻域内能否展为洛朗级数？\n(1) $\\cos\\frac1z,\\ z=0$；\n(2) $\\cos\\frac1z,\\ z=\\infty$；\n(3) $\\frac1{\\sin\\frac1z},\\ z=0$；\n(4) $\\cot z,\\ z=\\infty$。",
+  "hints": [
+   "能否展成洛朗级数的关键是看指定点是否为孤立奇点：是否存在一个不含其他奇点的去心邻域。"
+  ],
+  "steps": [
+   {
+    "text": "(1)(2) $\\cos(1/z)$ 在 $0<|z|<+\\infty$ 解析，$z=0$ 为孤立奇点，$z=\\infty$ 为孤立可去奇点，均可展开。",
+    "points": 10
+   },
+   {
+    "text": "(3) $\\sin(1/z)$ 的零点 $z=1/(k\\pi)\\ (k\\in\\mathbb Z\\setminus\\{0\\})$ 聚集于 $0$，故 $0$ 非孤立，不能展开。",
+    "points": 5
+   },
+   {
+    "text": "(4) $\\cot z$ 的极点 $z=k\\pi$ 无界地聚集到 $\\infty$，故 $\\infty$ 非孤立，不能展开。",
+    "points": 5
+   }
+  ],
+  "answer": "解：\n(1) 能。$z=0$ 为孤立奇点，且\n$$\\cos\\frac1z=\\sum_{n=0}^{\\infty}\\frac{(-1)^n}{(2n)!z^{2n}},\\quad 0<|z|<+\\infty.$$\n(2) 能。$z=\\infty$ 为可去奇点；令 $w=1/z$，$\\cos w$ 在 $w=0$ 解析，故\n$$\\cos\\frac1z=\\sum_{n=0}^{\\infty}\\frac{(-1)^n}{(2n)!}z^{-2n},\\quad |z|>0.$$\n(3) 不能。函数 $\\frac1{\\sin(1/z)}$ 在 $z=\\frac1{k\\pi}\\ (k=\\pm1,\\pm2,\\dots)$ 有极点，而这些点聚集于 $0$，所以 $0$ 的任何去心邻域内都含有奇点，$0$ 不是孤立奇点，不能展成洛朗级数。\n(4) 不能。$\\cot z$ 在 $z=k\\pi\\ (k\\in\\mathbb Z)$ 有极点，这些极点无界，故 $\\infty$ 的任何邻域内都有奇点，$\\infty$ 不是孤立奇点，不能展成洛朗级数。"
+ },
+ {
+  "num": "6（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "函数 $f(z),g(z)$ 分别以 $z=a$ 为 $m$ 阶极点及 $n$ 阶极点。试问：$z=a$ 为 $f(z)+g(z)$、$f(z)g(z)$ 及 $f(z)/g(z)$ 的什么点？",
+  "hints": [
+   "写 $f(z)=(z-a)^{-m}\\varphi(z)$、$g(z)=(z-a)^{-n}\\psi(z)$，其中 $\\varphi,\\psi$ 在 $a$ 解析且不为零，再比较最低幂次。注意 $f+g$ 可能发生系数相消。"
+  ],
+  "steps": [
+   {
+    "text": "写出 $f=(z-a)^{-m}\\varphi$、$g=(z-a)^{-n}\\psi$，其中 $\\varphi(a)\\psi(a)\\neq0$。",
+    "points": 6
+   },
+   {
+    "text": "讨论 $f+g$：比较 $m,n$，当 $m=n$ 时注意 $\\varphi+\\psi$ 在 $a$ 可能相消；$fg$ 的极点阶数为 $m+n$。",
+    "points": 7
+   },
+   {
+    "text": "化 $f/g=(z-a)^{n-m}\\varphi/\\psi$，按 $n-m$ 的正、零、负分别判断为零点、可去奇点或极点。",
+    "points": 7
+   }
+  ],
+  "answer": "解：令 $f(z)=(z-a)^{-m}\\varphi(z)$，$g(z)=(z-a)^{-n}\\psi(z)$，其中 $\\varphi,\\psi$ 在 $a$ 解析且 $\\varphi(a)\\psi(a)\\neq0$。\n(1) $f+g$：若 $m\\neq n$，则 $a$ 为 $\\max(m,n)$ 阶极点；若 $m=n$，则 $f+g=(z-a)^{-m}(\\varphi+\\psi)$。当 $\\varphi(a)+\\psi(a)\\neq0$ 时为 $m$ 阶极点；当 $\\varphi+\\psi$ 在 $a$ 有 $s$ 阶零点（$s\\ge1$）时，若 $s<m$ 则为 $m-s$ 阶极点，若 $s\\ge m$ 则为可去奇点（$s>m$ 时为零点）。总之，可能为低于或等于 $m$ 阶的极点，也可能为可去奇点。\n(2) $fg=(z-a)^{-(m+n)}\\varphi\\psi$，且 $\\varphi(a)\\psi(a)\\neq0$，故 $a$ 为 $m+n$ 阶极点。\n(3) $f/g=(z-a)^{n-m}\\varphi/\\psi$，故：若 $n>m$，$a$ 为 $n-m$ 阶零点；若 $n=m$，为可去奇点（解析点，且极限为 $\\varphi(a)/\\psi(a)$）；若 $n<m$，为 $m-n$ 阶极点。"
+ },
+ {
+  "num": "7（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设函数 $f(z)$ 不恒为零且以 $z=a$ 为解析点或极点，而函数 $\\varphi(z)$ 以 $z=a$ 为本质奇点，试证：$z=a$ 是 $\\varphi(z)\\pm f(z)$、$\\varphi(z)f(z)$ 及 $\\varphi(z)/f(z)$ 的本质奇点。",
+  "hints": [
+   "把 $f$ 在 $a$ 附近写成 $(z-a)^k h(z)$（$h(a)\\neq0$），从而 $f$ 与 $1/f$ 在 $a$ 都至多是极点或解析点；再用反证法。"
+  ],
+  "steps": [
+   {
+    "text": "因 $f$ 不恒为零且在 $a$ 解析或为极点，可写 $f(z)=(z-a)^kh(z)$，其中 $k\\in\\mathbb Z$，$h$ 在 $a$ 解析且 $h(a)\\neq0$，故 $f$ 与 $1/f$ 在 $a$ 均亚纯。",
+    "points": 7
+   },
+   {
+    "text": "若 $\\varphi\\pm f$ 不是本质奇点，则它在 $a$ 为可去奇点或极点；与 $f$ 经加、减后得 $\\varphi$ 在 $a$ 亚纯，矛盾。",
+    "points": 6
+   },
+   {
+    "text": "若 $\\varphi f$ 不是本质奇点，则 $\\varphi=(\\varphi f)(1/f)$ 在 $a$ 亚纯；若 $\\varphi/f$ 不是本质奇点，则 $\\varphi=(\\varphi/f)f$ 在 $a$ 亚纯，均矛盾。",
+    "points": 7
+   }
+  ],
+  "answer": "证：因 $f(z)$ 不恒为零且在 $z=a$ 解析或为极点，故 $f$ 在 $a$ 附近可写成\n$$f(z)=(z-a)^k h(z),$$\n其中 $k\\in\\mathbb Z$（解析点或零点时 $k\\ge0$，极点时 $k<0$），$h(z)$ 在 $a$ 解析且 $h(a)\\neq0$。于是 $f$ 与 $1/f$ 在 $a$ 都只有可去奇点或极点，即均为亚纯。\n若 $\\varphi\\pm f$ 在 $a$ 不是本质奇点，则它在 $a$ 为可去奇点或极点。由于 $f$ 在 $a$ 亚纯，函数\n$$\\varphi=(\\varphi\\pm f)\\mp f$$\n在 $a$ 也亚纯，这与 $\\varphi$ 以 $a$ 为本质奇点矛盾。故 $\\varphi\\pm f$ 以 $a$ 为本质奇点。\n同理，若 $\\varphi f$ 在 $a$ 不是本质奇点，则\n$$\\varphi=(\\varphi f)\\cdot\\frac1f$$\n在 $a$ 亚纯，矛盾；若 $\\varphi/f$ 在 $a$ 不是本质奇点，则\n$$\\varphi=\\frac{\\varphi}{f}\\cdot f$$\n在 $a$ 亚纯，矛盾。故 $\\varphi f$ 及 $\\varphi/f$ 也都以 $a$ 为本质奇点。"
+ },
+ {
+  "num": "8（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "试证在扩充 $z$ 平面上解析的函数 $f(z)$ 必为常数（刘维尔定理）。",
+  "hints": [
+   "先由 $f$ 在 $\\infty$ 解析得到 $f$ 在整个复平面有界，再用泰勒系数估计。"
+  ],
+  "steps": [
+   {
+    "text": "$f$ 在 $\\infty$ 解析，故存在 $R>0$ 使 $|z|>R$ 时 $|f(z)|$ 有界；再由 $|z|\\le R$ 上的连续性，得 $f$ 在全平面有界，设 $|f(z)|\\le M$。",
+    "points": 8
+   },
+   {
+    "text": "写 $f(z)=\\sum_{n=0}^{\\infty}a_nz^n$（全平面收敛），由柯西估计 $|a_n|\\le M/\\rho^n$ 对任意 $\\rho>0$ 成立。",
+    "points": 7
+   },
+   {
+    "text": "令 $\\rho\\to\\infty$，对 $n\\ge1$ 得 $a_n=0$，故 $f(z)=a_0$ 为常数。",
+    "points": 5
+   }
+  ],
+  "answer": "证：因为 $f(z)$ 在扩充 $z$ 平面上解析，所以它在有限复平面内处处解析，且 $z=\\infty$ 是解析点。于是存在 $R>0$ 及 $M_1>0$，使 $|z|>R$ 时 $|f(z)|\\le M_1$；又 $f$ 在闭圆盘 $|z|\\le R$ 上连续，故有界。因此存在常数 $M>0$，使对一切 $z\\in\\mathbb C$ 有 $|f(z)|\\le M$。\n$f$ 为整函数，故\n$$f(z)=\\sum_{n=0}^{\\infty}a_nz^n,\\quad a_n=\\frac{f^{(n)}(0)}{n!}.$$\n由柯西估计，对任意 $\\rho>0$，\n$$|a_n|\\le\\frac{M}{\\rho^n}.$$\n当 $n\\ge1$ 时令 $\\rho\\to\\infty$，得 $a_n=0$。所以 $f(z)=a_0$ 为常数。"
+ },
+ {
+  "num": "9（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "刘维尔定理的几何意义是“非常数整函数的值不能全含于一圆之内”，试证非常数整函数的值不能全含于一圆之外。",
+  "hints": [
+   "反设所有函数值都落在某圆外，考虑 $1/(f(z)-c)$ 的整性与有界性。"
+  ],
+  "steps": [
+   {
+    "text": "反设存在圆 $|w-c|=R$，使一切 $z$ 都有 $|f(z)-c|\\ge R$（或 $>R$）。",
+    "points": 8
+   },
+   {
+    "text": "令 $g(z)=1/(f(z)-c)$，则 $f-c$ 无零点，故 $g$ 为整函数，且 $|g(z)|\\le1/R$。",
+    "points": 6
+   },
+   {
+    "text": "由刘维尔定理，$g$ 为常数，从而 $f$ 为常数，与 $f$ 非常数矛盾。",
+    "points": 6
+   }
+  ],
+  "answer": "证：反设非常数整函数 $f(z)$ 的值全含于某圆 $|w-c|=R$ 之外，即存在常数 $c$ 及 $R>0$，使对一切 $z\\in\\mathbb C$ 有\n$$|f(z)-c|\\ge R\\quad(\\text{或 }>R).$$\n则 $f(z)-c$ 在复平面上无零点，函数\n$$g(z)=\\frac1{f(z)-c}$$\n为整函数，且\n$$|g(z)|\\le\\frac1R.$$\n由刘维尔定理，$g(z)$ 必为常数，于是 $f(z)=c+1/g(z)$ 也为常数，矛盾。因此非常数整函数的值不能全含于任何一圆之外。"
+ },
+ {
+  "num": "10（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设幂级数 $f(z)=\\sum_{n=0}^{\\infty}a_nz^n$ 所表示的和函数 $f(z)$ 在其收敛圆周上只有惟一的一阶极点 $z_0$。试证 $\\frac{a_n}{a_{n+1}}\\to z_0$，因而 $\\left|\\frac{a_n}{a_{n+1}}\\right|\\to|z_0|$（$|z_0|=r$ 是收敛半径）。",
+  "hints": [
+   "在 $z_0$ 附近减去主部 $\\frac{A}{z-z_0}$，余项可在比收敛圆更大的圆内解析，其系数比 $z_0^{-n}$ 更快趋于零。"
+  ],
+  "steps": [
+   {
+    "text": "收敛圆周上除 $z_0$ 外处处正则，$z_0$ 是一阶极点；由紧性可把 $f$ 延拓为 $|z|<\\rho$（$\\rho>r$）内的亚纯函数，且仅有 $z_0$ 这一个简单极点。",
+    "points": 7
+   },
+   {
+    "text": "写 $f(z)=\\frac{A}{z-z_0}+h(z)$，其中 $A\\neq0$，$h$ 在 $|z|<\\rho$ 解析；展开得 $a_n=b_n-\\frac{A}{z_0^{n+1}}$，$|b_n|=o(r^{-n})$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $a_n=-\\frac{A}{z_0^{n+1}}(1+o(1))$，相除得 $a_n/a_{n+1}\\to z_0$，取模得 $|a_n/a_{n+1}|\\to|z_0|=r$。",
+    "points": 6
+   }
+  ],
+  "answer": "证：设收敛半径为 $r=|z_0|$。由于 $f$ 在收敛圆周 $|z|=r$ 上除 $z_0$ 外都解析，而 $z_0$ 是一阶极点，由紧性可延拓 $f$ 到某个圆 $|z|<\\rho$（$\\rho>r$）内，使它在该圆内除 $z_0$ 外解析，且 $z_0$ 是唯一的一阶极点。因此可写\n$$f(z)=\\frac{A}{z-z_0}+h(z),\\quad A\\neq0,$$\n其中 $h(z)=\\sum_{n=0}^{\\infty}b_nz^n$ 在 $|z|<\\rho$ 内解析。对 $|z|<r$，\n$$\\frac{A}{z-z_0}=-\\frac{A}{z_0}\\cdot\\frac1{1-z/z_0}=-\\sum_{n=0}^{\\infty}\\frac{A}{z_0^{n+1}}z^n,$$\n故\n$$a_n=b_n-\\frac{A}{z_0^{n+1}}.$$\n因 $h$ 的收敛半径 $\\rho>r$，由柯西估计知 $b_n=o(r^{-n})$，从而\n$$a_n=-\\frac{A}{z_0^{n+1}}(1+o(1)).$$\n同理 $a_{n+1}=-\\frac{A}{z_0^{n+2}}(1+o(1))$。于是\n$$\\lim_{n\\to\\infty}\\frac{a_n}{a_{n+1}}=z_0,$$\n取模即得\n$$\\lim_{n\\to\\infty}\\left|\\frac{a_n}{a_{n+1}}\\right|=|z_0|=r.$$"
+ },
+ {
+  "num": "1（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "下列多值函数在指定点的去心邻域内能否有分支可展成洛朗级数？\n(1) $\\sqrt{z},\\ z=0$；\n(2) $\\sqrt{z(z-2)},\\ z=1$；\n(3) $\\sqrt{\\frac{z}{(z-1)(z-2)}},\\ z=\\infty$；\n(4) $\\operatorname{Ln}\\frac{1}{z-1},\\ z=\\infty$；\n(5) $\\ln\\frac{(z-1)(z-3)}{(z-2)(z-4)},\\ z=\\infty$。",
+  "hints": [
+   "能否展成洛朗级数取决于是否存在单值解析分支；分别考察根式与对数的分支点，以及绕指定点一周后函数值是否改变。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 绕 $0$ 一周 $\\sqrt z$ 变号，无单值分支；(2) $z=1$ 处 $z(z-2)=-1\\neq0$，不是分支点，有局部解析分支；(3) $z\\to\\infty$ 时被开方式 $\\sim1/z$，绕 $\\infty$ 一周变号，无单值分支。",
+    "points": 8
+   },
+   {
+    "text": "(4) 绕 $z=1$（即绕 $\\infty$）一周时 $1/(z-1)$ 的辐角改变 $2\\pi$，对数改变 $2\\pi i$，无单值分支。",
+    "points": 5
+   },
+   {
+    "text": "(5) 被开方式 $R(z)=\\frac{(z-1)(z-3)}{(z-2)(z-4)}=1+\\frac{2z-5}{(z-2)(z-4)}\\to1$，当 $|z|$ 充分大时 $|R(z)-1|<1$，在 $1$ 附近取对数主支即可。",
+    "points": 7
+   }
+  ],
+  "answer": "解：\n(1) 不能。绕 $z=0$ 一周，$\\arg z$ 增加 $2\\pi$，$\\sqrt z$ 变号，故在 $0$ 的去心邻域内不存在单值解析分支。\n(2) 能。$z=1$ 时 $z(z-2)=1\\cdot(-1)=-1\\neq0$，所以 $z=1$ 不是分支点。在 $z=1$ 的充分小邻域内可取解析分支（如取 $\\sqrt{-1}=i$），因而可在 $z=1$ 的去心邻域（事实上全邻域）内展成洛朗级数（实际为幂级数）。\n(3) 不能。当 $z\\to\\infty$ 时\n$$\\sqrt{\\frac{z}{(z-1)(z-2)}}\\sim z^{-1/2}.$$\n沿充分大的圆周绕 $\\infty$ 一周，$z^{-1/2}$ 变号，故 $\\infty$ 为分支点，不存在单值解析分支。\n(4) 不能。沿绕 $z=1$ 一周的闭路（即绕 $\\infty$ 一周），$\\frac1{z-1}$ 绕原点一周，$\\operatorname{Ln}\\frac1{z-1}$ 改变 $2\\pi i$，故在 $\\infty$ 的去心邻域内不存在单值解析分支。\n(5) 能。令\n$$R(z)=\\frac{(z-1)(z-3)}{(z-2)(z-4)}=1+\\frac{2z-5}{(z-2)(z-4)}.$$\n当 $z\\to\\infty$ 时 $R(z)\\to1$。取 $R_0$ 充分大，使 $|z|>R_0$ 时 $|R(z)-1|<1$，则可在 $1$ 的邻域内取对数主值，得到 $\\ln R(z)$ 在 $|z|>R_0$ 内的单值解析分支，故可在 $\\infty$ 的去心邻域内展成洛朗级数（此时 $\\infty$ 为可去奇点，分支值为 $0$）。"
+ },
+ {
+  "num": "2（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试问用洛朗级数\n$$\\left(\\cdots+\\frac{1}{z^{n}}+\\cdots+\\frac{1}{z}\\right)+\\left(\\frac12+\\frac{z}{2^{2}}+\\frac{z^{2}}{2^{3}}+\\cdots+\\frac{z^{n}}{2^{n+1}}+\\cdots\\right)$$\n所表示的函数 $f(z)$，是否以点 $z=0$ 为本质奇点？为什么？",
+  "hints": [
+   "先求两个级数各自的收敛范围与和函数；注意该洛朗级数并不在 $0$ 的去心邻域内收敛。"
+  ],
+  "steps": [
+   {
+    "text": "负幂部分 $\\sum_{n=1}^{\\infty}z^{-n}$ 在 $|z|>1$ 收敛，和为 $1/(z-1)$。",
+    "points": 7
+   },
+   {
+    "text": "正幂部分 $\\sum_{n=0}^{\\infty}\\frac{z^n}{2^{n+1}}$ 在 $|z|<2$ 收敛，和为 $1/(2-z)$；公共收敛圆环为 $1<|z|<2$。",
+    "points": 7
+   },
+   {
+    "text": "在公共圆环内 $f(z)=\\frac1{z-1}+\\frac1{2-z}$，它可解析延拓到 $z=0$，且 $f(0)=-\\frac12$，故 $0$ 不是本质奇点。",
+    "points": 6
+   }
+  ],
+  "answer": "解：否。两级数的收敛范围分别为\n$$\\sum_{n=1}^{\\infty}\\frac1{z^n}=\\frac1{z-1}\\quad(|z|>1),$$\n$$\\sum_{n=0}^{\\infty}\\frac{z^n}{2^{n+1}}=\\frac1{2-z}\\quad(|z|<2).$$\n因此在公共圆环 $1<|z|<2$ 内\n$$f(z)=\\frac1{z-1}+\\frac1{2-z}=\\frac1{(z-1)(2-z)}.$$\n该函数在 $z=0$ 解析，且 $f(0)=-\\frac12$。原级数的负幂部分只在 $|z|>1$ 收敛，所以它有无限多个负幂项并不意味着 $z=0$ 是本质奇点；实际上 $z=0$ 是 $f$ 的可去奇点（解析点），$f$ 的奇点只是 $z=1,2$ 处的一阶极点。"
+ },
+ {
+  "num": "3（二）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设函数 $f(z)$ 在点 $a$ 解析，试证函数\n$$g(z)=\\begin{cases}\\frac{f(z)-f(a)}{z-a},&z\\neq a,\\\\ f'(a),&z=a\\end{cases}$$\n在点 $a$ 也解析。",
+  "hints": [
+   "把 $f$ 在 $a$ 处展开成泰勒级数，再在 $z\\neq a$ 时作商。"
+  ],
+  "steps": [
+   {
+    "text": "$f$ 在 $a$ 解析，故存在 $r>0$，在 $|z-a|<r$ 内有 $f(z)=f(a)+f'(a)(z-a)+\\sum_{n=2}^{\\infty}\\frac{f^{(n)}(a)}{n!}(z-a)^n$。",
+    "points": 10
+   },
+   {
+    "text": "当 $z\\neq a$ 时，$g(z)=f'(a)+\\sum_{n=2}^{\\infty}\\frac{f^{(n)}(a)}{n!}(z-a)^{n-1}$；该幂级数在 $a$ 收敛且代 $z=a$ 正好为 $f'(a)=g(a)$。",
+    "points": 10
+   }
+  ],
+  "answer": "证：因为 $f(z)$ 在 $a$ 解析，所以在某个圆 $|z-a|<r$ 内可展开为泰勒级数\n$$f(z)=f(a)+f'(a)(z-a)+\\sum_{n=2}^{\\infty}\\frac{f^{(n)}(a)}{n!}(z-a)^n.$$\n当 $z\\neq a$ 时，两边减去 $f(a)$ 并除以 $z-a$，得\n$$g(z)=\\frac{f(z)-f(a)}{z-a}=f'(a)+\\sum_{n=2}^{\\infty}\\frac{f^{(n)}(a)}{n!}(z-a)^{n-1}.$$\n右端的幂级数在 $|z-a|<r$ 内收敛，且当 $z=a$ 时其值为 $f'(a)$，恰等于定义中的 $g(a)$。因此 $g(z)$ 在 $|z-a|<r$ 内可表示为一个收敛幂级数，故它在点 $a$ 解析。"
+ },
+ {
+  "num": "4（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "任意给定一点列 $\\{a_n\\}$，$0<|a_1|\\le|a_2|\\le|a_3|\\le\\cdots\\le|a_n|\\le\\cdots\\to+\\infty$，以及任意的有限值 $\\{b_n\\}$，证明存在整函数 $f(z)$，满足 $f(a_n)=b_n\\ (n=1,2,3,\\cdots)$。",
+  "hints": [
+   "用魏尔斯特拉斯乘积定理作一个以 $a_n$ 为零点的整函数 $P(z)$，再用米塔-列夫勒定理作出在 $a_n$ 处具有适当主部的亚纯函数 $M(z)$，令 $f=PM$。"
+  ],
+  "steps": [
+   {
+    "text": "由魏尔斯特拉斯乘积定理，存在整函数 $P(z)$，它的零点恰为 $a_n$ 且均为简单零点，故 $P'(a_n)\\neq0$。",
+    "points": 5
+   },
+   {
+    "text": "令 $c_n=b_n/P'(a_n)$；由米塔-列夫勒定理（或加多项式修正使级数在紧集上一致收敛），存在亚纯函数 $M(z)$，其极点恰为各 $a_n$，且在 $a_n$ 的主部为 $c_n/(z-a_n)$。",
+    "points": 7
+   },
+   {
+    "text": "令 $f(z)=P(z)M(z)$。$M$ 在 $a_n$ 的一阶极点与 $P$ 的简单零点相消，故 $f$ 为整函数；且在 $a_n$ 处 $f(a_n)=P'(a_n)c_n=b_n$。",
+    "points": 8
+   }
+  ],
+  "answer": "证：（通常按 $a_n$ 互不相同理解；若存在重复项，则对应 $b_n$ 必须相同，合并后同样处理。）\n由魏尔斯特拉斯乘积定理，存在整函数 $P(z)$，它以 $a_n\\ (n=1,2,\\dots)$ 为全部零点，且每个零点均为简单零点（取适当的典范乘积收敛因子即可），因此 $P'(a_n)\\neq0$。令\n$$c_n=\\frac{b_n}{P'(a_n)}.$$\n由于 $a_n\\to\\infty$，由米塔-列夫勒定理，存在亚纯函数 $M(z)$，其极点恰为各 $a_n$，且在每个 $a_n$ 处的主部为\n$$\\frac{c_n}{z-a_n}.$$\n具体地，可选取多项式\n$$Q_n(z)=\\sum_{j=0}^{k_n-1}\\frac{c_nz^j}{a_n^{j+1}}$$\n（$k_n$ 充分大），使\n$$M(z)=\\sum_{n=1}^{\\infty}\\left(\\frac{c_n}{z-a_n}+Q_n(z)\\right)$$\n在任一紧集上（除去极点外）一致收敛，从而 $M$ 为所要求的亚纯函数。\n现在令\n$$f(z)=P(z)M(z).$$\n在 $z\\neq a_n$ 处，$P$ 与 $M$ 均解析，故 $f$ 解析；在 $a_n$ 附近，$P(z)=P'(a_n)(z-a_n)+O((z-a_n)^2)$，而 $M(z)=\\frac{c_n}{z-a_n}+O(1)$，所以 $f$ 在 $a_n$ 的奇性相消，$f$ 为整函数，且\n$$f(a_n)=\\lim_{z\\to a_n}P(z)M(z)=P'(a_n)c_n=b_n.$$\n故存在所求整函数 $f(z)$。"
+ }
+]

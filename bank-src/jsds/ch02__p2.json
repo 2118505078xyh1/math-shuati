@@ -1,0 +1,422 @@
+[
+ {
+  "num": "4",
+  "sec": "§2.7 有限群",
+  "difficulty": 2,
+  "question": "设 $S$ 是有限群 $G$ 的子集。记 $O(S)=\\{gSg^{-1}\\mid g\\in G\\}$，即 $O(S)$ 是 $G$ 中所有与 $S$ 共轭的子集的集合。证明：$|O(S)|=[G:N(S)]$，其中 $|O(S)|$ 表示集合 $O(S)$ 中元素的个数。",
+  "hints": [
+   "把 $G$ 对子集的共轭作用看成群作用，$S$ 的稳定子就是 $N(S)$。",
+   "轨道 $O(S)$ 的元素个数等于稳定子的指数。"
+  ],
+  "steps": [
+   {
+    "text": "令 $G$ 通过共轭作用作用于 $G$ 的子集集合：$g\\cdot S=gSg^{-1}$，$S$ 的稳定子为 $N(S)=\\{g\\in G\\mid gSg^{-1}=S\\}$。",
+    "points": 7
+   },
+   {
+    "text": "映射 $gN(S)\\mapsto gSg^{-1}$ 给出 $G/N(S)$ 到 $O(S)$ 的双射；若 $g'=gn$（$n\\in N(S)$），则 $g'Sg'^{-1}=gSg^{-1}$，反之由 $gSg^{-1}=hSh^{-1}$ 得 $h^{-1}g\\in N(S)$。",
+    "points": 8
+   },
+   {
+    "text": "因此 $|O(S)|$ 等于 $N(S)$ 在 $G$ 中的指数，即 $|O(S)|=[G:N(S)]$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：令 $G$ 通过共轭作用作用于 $G$ 的子集集合：$g\\cdot S=gSg^{-1}$。$S$ 的稳定子为\n$$N(S)=\\{g\\in G\\mid gSg^{-1}=S\\}.$$\n映射 $gN(S)\\mapsto gSg^{-1}$ 给出 $G/N(S)$ 到 $O(S)$ 的双射：若 $g'=gn$（$n\\in N(S)$），则 $g'Sg'^{-1}=gSg^{-1}$；反之若 $gSg^{-1}=hSh^{-1}$，则 $h^{-1}g\\in N(S)$，故 $gN(S)=hN(S)$。因此 $|O(S)|=[G:N(S)]$。"
+ },
+ {
+  "num": "1",
+  "sec": "§2.8 单群",
+  "difficulty": 2,
+  "question": "证明：当 $n\\geqslant 3$ 时，对称群 $S_n$ 中不存在 2 阶正规子群。",
+  "hints": [
+   "2 阶正规子群的非单位元必须与 $S_n$ 中所有元素可交换，考察 $S_n$ 的中心。",
+   "也可用换位共轭说明该 2 阶元不可能中心化整个 $S_n$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $N\\trianglelefteq S_n$ 且 $|N|=2$，记 $N=\\{e,a\\}$。对任意 $g\\in S_n$，$gag^{-1}\\in N$ 且仍为 2 阶元，故 $gag^{-1}=a$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $a\\in Z(S_n)$。但当 $n\\geqslant3$ 时 $Z(S_n)=\\{e\\}$：若 $a(i)=j\\neq i$，取 $k\\notin\\{i,j\\}$ 及换位 $(i\\,k)$，由 $a$ 与 $(i\\,k)$ 可交换推出 $a(k)=j=a(i)$，与 $a$ 为双射矛盾。",
+    "points": 8
+   },
+   {
+    "text": "故不存在这样的非单位元 $a$，即 $S_n$ 中不存在 2 阶正规子群。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：设 $N\\trianglelefteq S_n$ 且 $|N|=2$，写 $N=\\{e,a\\}$。对任意 $g\\in S_n$，有 $gag^{-1}\\in N$；因 $gag^{-1}$ 仍为 2 阶元，只能等于 $a$，故 $a\\in Z(S_n)$。\n下面说明 $n\\geqslant3$ 时 $Z(S_n)=\\{e\\}$。若 $a\\neq e$，取 $i$ 使 $a(i)=j\\neq i$；因 $n\\geqslant3$，可取 $k\\notin\\{i,j\\}$，令 $\\sigma=(i\\,k)$。由 $a\\sigma=\\sigma a$，得\n$$a(k)=a(\\sigma(i))=\\sigma(a(i))=\\sigma(j)=j,$$\n这与 $a(i)=j$ 及 $a$ 为双射矛盾（$k\\neq i$）。故 $a=e$，矛盾。所以不存在 2 阶正规子群。"
+ },
+ {
+  "num": "2",
+  "sec": "§2.8 单群",
+  "difficulty": 3,
+  "question": "设 $n\\neq 4$。证明：对称群 $S_n$ 的正规子群只有 $S_n$、$A_n$ 和 $\\{(1)\\}$。",
+  "hints": [
+   "先考虑 $N\\cap A_n$，并利用 $A_n$ 在 $n\\geqslant5$ 时为单群；小阶情形单独验证。",
+   "若 $N$ 含奇置换，则 $N A_n=S_n$，再考察交。"
+  ],
+  "steps": [
+   {
+    "text": "设 $N\\trianglelefteq S_n$，则 $N\\cap A_n\\trianglelefteq A_n$。",
+    "points": 5
+   },
+   {
+    "text": "对 $n\\geqslant5$，$A_n$ 是单群，故 $N\\cap A_n=\\{e\\}$ 或 $A_n$。",
+    "points": 7
+   },
+   {
+    "text": "若 $N\\subseteq A_n$，则 $N=N\\cap A_n$ 为 $\\{e\\}$ 或 $A_n$；若 $N\\not\\subseteq A_n$，则 $N A_n=S_n$。后者中交为 $A_n$ 得 $N=S_n$，交为 $\\{e\\}$ 得 $|N|=2$，与上一题矛盾。",
+    "points": 8
+   }
+  ],
+  "answer": "证明：设 $N\\trianglelefteq S_n$。先设 $n\\geqslant3$，则 $N\\cap A_n\\trianglelefteq A_n$。\n对 $n\\geqslant5$，$A_n$ 是单群，故 $N\\cap A_n=\\{e\\}$ 或 $A_n$。若 $N\\subseteq A_n$，则 $N=N\\cap A_n$ 为 $\\{e\\}$ 或 $A_n$。若 $N\\not\\subseteq A_n$，则 $N A_n=S_n$：当 $N\\cap A_n=A_n$ 时 $N$ 含 $A_n$ 及奇置换，故 $N=S_n$；当 $N\\cap A_n=\\{e\\}$ 时 $|N|=2$，与上一题矛盾。\n$n=3$ 时 $A_3$ 为 3 阶循环群，同样是单群，上述论证仍适用；$n=2$ 时 $S_2$ 的正规子群仅 $\\{e\\}$ 与 $S_2$，而 $A_2=\\{e\\}$；$n=1$ 时三者均为平凡群。故当 $n\\neq4$ 时，正规子群只有 $S_n$、$A_n$、$\\{(1)\\}$。"
+ },
+ {
+  "num": "1",
+  "sec": "§2.9 群在集上的作用",
+  "difficulty": 2,
+  "question": "设 $G$ 是群，$M$ 是 $G$ 的子群全体的集合。定义 $G$-集 $M$：对任意 $g\\in G$ 和 $H\\in M$，规定 $g\\times H=gHg^{-1}$。\n(1) 说明上述定义了群 $G$ 在集合 $M$ 上的作用。\n(2) 证明：$H\\in M$ 是 $G$ 的正规子群当且仅当 $H$ 的对称群 $S_H=G$。",
+  "hints": [
+   "逐条验证群作用的两个公理：单位元作用为恒等、结合律成立。",
+   "第 (2) 问把 $S_H=G$ 翻译成：对任意 $g$ 有 $gHg^{-1}=H$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 对任意 $H$，$e\\times H=eHe^{-1}=H$；对 $g,h\\in G$，$(gh)\\times H=(gh)H(gh)^{-1}=g(hHh^{-1})g^{-1}=g\\times(h\\times H)$，故为群作用。",
+    "points": 10
+   },
+   {
+    "text": "(2) 按定义 $S_H=\\{g\\in G\\mid gHg^{-1}=H\\}$。$H\\trianglelefteq G$ 的定义正是对任意 $g\\in G$ 有 $gHg^{-1}=H$，即 $G\\subseteq S_H$；又 $S_H\\subseteq G$，故等价于 $S_H=G$。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：(1) 对任意 $H\\in M$，$e\\times H=eHe^{-1}=H$；对任意 $g,h\\in G$，\n$$(gh)\\times H=(gh)H(gh)^{-1}=g(hHh^{-1})g^{-1}=g\\times(h\\times H),$$\n故上述规定定义了 $G$ 在 $M$ 上的作用。\n(2) $H$ 的对称群为 $S_H=\\{g\\in G\\mid g\\times H=H\\}=\\{g\\in G\\mid gHg^{-1}=H\\}$。而 $H$ 是 $G$ 的正规子群当且仅当对所有 $g\\in G$ 有 $gHg^{-1}=H$，这等价于 $S_H=G$。"
+ },
+ {
+  "num": "2",
+  "sec": "§2.9 群在集上的作用",
+  "difficulty": 2,
+  "question": "设 $G$ 是有限群，$m$ 是正整数且 $m\\leqslant |G|$，设 $M$ 是集 $G$ 中元素个数为 $m$ 的子集全体的集合。对任意 $g\\in G$ 和 $A\\in M$，定义 $g\\times A=gA$。\n(1) 说明上述定义了群 $G$ 在集 $M$ 上的作用。\n(2) 对任意 $A\\in M$，记 $S_A$ 是 $A$ 的对称群，证明：$|S_A|\\mid m$。",
+  "hints": [
+   "验证 $(gh)\\times A=g\\times(h\\times A)$ 时注意 $g(hA)=(gh)A$。",
+   "$S_A$ 保持 $A$ 不变，因而在 $A$ 上有作用；该作用是自由的，轨道长为 $|S_A|$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $eA=A$，且 $(gh)\\times A=(gh)A=g(hA)=g\\times(h\\times A)$，故 $M$ 是 $G$-集。",
+    "points": 8
+   },
+   {
+    "text": "(2) 对 $g\\in S_A$，$gA=A$，故 $S_A$ 在 $A$ 上有作用。若 $g\\in S_A$ 且对某个 $a\\in A$ 有 $ga=a$，由群中消去律得 $g=e$，即作用自由。",
+    "points": 7
+   },
+   {
+    "text": "因此 $A$ 分解为若干长度为 $|S_A|$ 的轨道，故 $|A|=m$ 是 $|S_A|$ 的倍数，即 $|S_A|\\mid m$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：(1) $e\\times A=eA=A$；对 $g,h\\in G$，\n$$(gh)\\times A=(gh)A=g(hA)=g\\times(h\\times A),$$\n故 $M$ 是 $G$-集。\n(2) 对 $g\\in S_A$，有 $gA=A$，因此 $S_A$ 在 $A$ 上诱导作用。若 $g\\in S_A$ 且对某 $a\\in A$ 有 $ga=a$，则 $g=e$，所以这个作用是自由的。于是 $A$ 是若干个长度为 $|S_A|$ 的轨道之并，故 $|S_A|\\mid |A|=m$。"
+ },
+ {
+  "num": "1",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $G$ 是群，$a\\in G$，任取两自然数 $s,t$。证明：\n(1) $\\langle a^s\\rangle\\cap\\langle a^t\\rangle=\\langle a^{[s,t]}\\rangle$；\n(2) $\\langle a^s\\rangle\\cdot\\langle a^t\\rangle=\\langle a^{(s,t)}\\rangle$。\n这里 $[s,t]$ 是 $s,t$ 的最小公倍数，$(s,t)$ 是 $s,t$ 的最大公约数。",
+  "hints": [
+   "所有子群都包含在循环群 $\\langle a\\rangle$ 中，可用 $a$ 的阶统一处理有限阶与无限阶情形。",
+   "利用 $\\langle a^r\\rangle=\\langle a^{\\gcd(o(a),r)}\\rangle$（无限阶时右端理解为 $\\langle a^r\\rangle$）以及子群交与积的指数判据。"
+  ],
+  "steps": [
+   {
+    "text": "记 $N=o(a)$。对任意正整数 $r$，有 $\\langle a^r\\rangle=\\langle a^{(N,r)}\\rangle$（$N=\\infty$ 时右端理解为 $\\langle a^r\\rangle$）。",
+    "points": 6
+   },
+   {
+    "text": "有限阶情形用恒等式 $\\gcd(N,[s,t])=\\operatorname{lcm}(\\gcd(N,s),\\gcd(N,t))$，结合 $\\langle a^{d_1}\\rangle\\cap\\langle a^{d_2}\\rangle=\\langle a^{[d_1,d_2]}\\rangle$ 得第 (1) 问；无限阶时两者指数都要求为 $s,t$ 的公倍数，结论直接。",
+    "points": 8
+   },
+   {
+    "text": "因 $\\langle a\\rangle$ 交换，$\\langle a^s\\rangle\\langle a^t\\rangle=\\langle a^s,a^t\\rangle$；由 Bézout 等式 $\\{si+tj\\mid i,j\\in\\mathbb Z\\}=(s,t)\\mathbb Z$，故等于 $\\langle a^{(s,t)}\\rangle$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：记 $N=o(a)$（$N=\\infty$ 表示 $a$ 为无限阶）。先注意：对正整数 $u,v$，由 Bézout 等式得\n$$\\langle a^u\\rangle\\langle a^v\\rangle=\\langle a^u,a^v\\rangle=\\langle a^{(u,v)}\\rangle,$$\n因为 $\\{ui+vj\\mid i,j\\in\\mathbb Z\\}=(u,v)\\mathbb Z$。\n对于交，若 $N=\\infty$，则 $a^k\\in\\langle a^u\\rangle\\cap\\langle a^v\\rangle$ 当且仅当 $u\\mid k$ 且 $v\\mid k$，即 $[u,v]\\mid k$，故交为 $\\langle a^{[u,v]}\\rangle$。若 $N<\\infty$，则 $\\langle a^u\\rangle=\\langle a^{d_u}\\rangle$，其中 $d_u=\\gcd(N,u)$；并且\n$$\\gcd(N,[u,v])=\\operatorname{lcm}(\\gcd(N,u),\\gcd(N,v)).$$\n于是\n$$\\langle a^u\\rangle\\cap\\langle a^v\\rangle=\\langle a^{\\operatorname{lcm}(d_u,d_v)}\\rangle=\\langle a^{\\gcd(N,[u,v])}\\rangle=\\langle a^{[u,v]}\\rangle.$$\n取 $u=s$、$v=t$，即得 (1)(2)。"
+ },
+ {
+  "num": "2",
+  "sec": "本章习题",
+  "difficulty": 1,
+  "question": "如果 $G$ 中每个元的阶都小于或等于 2，证明：$G$ 是交换群。",
+  "hints": [
+   "利用 $(ab)^2=e$，把 $ab$ 与 $(ab)^{-1}$ 比较。"
+  ],
+  "steps": [
+   {
+    "text": "对任意 $a,b\\in G$，由条件 $a^2=b^2=e$，故 $a^{-1}=a,\\ b^{-1}=b$。",
+    "points": 6
+   },
+   {
+    "text": "又 $(ab)^2=e$，即 $ab=(ab)^{-1}$。",
+    "points": 7
+   },
+   {
+    "text": "而 $(ab)^{-1}=b^{-1}a^{-1}=ba$，所以 $ab=ba$，$G$ 交换。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：任取 $a,b\\in G$。由条件 $a^2=b^2=e$，故 $a^{-1}=a,\\ b^{-1}=b$。又 $(ab)^2=e$，所以\n$$ab=(ab)^{-1}=b^{-1}a^{-1}=ba.$$\n因此 $G$ 是交换群。"
+ },
+ {
+  "num": "3",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $H$ 是群 $G$ 的子群，且 $H$ 含于 $G$ 的中心，如果商群 $G/H$ 是循环群，证明：$G$ 是交换群。",
+  "hints": [
+   "取 $aH$ 为 $G/H$ 的生成元，将任意元素写成 $a^i h$ 的形式。",
+   "$H\\subseteq Z(G)$ 保证 $h$ 与所有元素可交换。"
+  ],
+  "steps": [
+   {
+    "text": "设 $G/H=\\langle aH\\rangle$。则对任意 $x\\in G$，存在 $i\\in\\mathbb Z$ 使 $xH=a^iH$，故 $x=a^i h$，其中 $h\\in H$。",
+    "points": 7
+   },
+   {
+    "text": "任取 $x=a^i h,\\ y=a^j k$（$h,k\\in H$）。由于 $H\\subseteq Z(G)$，$h,k$ 与 $a$ 及彼此可交换。",
+    "points": 6
+   },
+   {
+    "text": "$xy=a^i h a^j k=a^{i+j}hk=a^j k a^i h=yx$，故 $G$ 交换。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $G/H=\\langle aH\\rangle$。任取 $x\\in G$，有 $xH=a^iH$（某 $i\\in\\mathbb Z$），故 $x=a^i h$，$h\\in H$。对任意 $x=a^i h,\\ y=a^j k$（$h,k\\in H$），由于 $H\\subseteq Z(G)$，$h,k$ 与 $a$ 及彼此可交换，所以\n$$xy=a^i h a^j k=a^{i+j}hk=a^j k a^i h=yx.$$\n故 $G$ 交换。"
+ },
+ {
+  "num": "4",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "证明：阶为 $p^2$（$p$ 为素数）的群为交换群。",
+  "hints": [
+   "先由共轭作用的轨道分解证明 $p$-群的中心非平凡。",
+   "若中心只有 $p$ 个元素，则 $G/Z(G)$ 是 $p$ 阶循环群，用上一题。"
+  ],
+  "steps": [
+   {
+    "text": "设 $|G|=p^2$。$G$ 在自身上的共轭作用中，非中心元素的轨道长是 $p$ 的幂，故 $|Z(G)|\\equiv |G|\\equiv0\\pmod p$，于是 $Z(G)\\neq\\{e\\}$。",
+    "points": 8
+   },
+   {
+    "text": "若 $Z(G)=G$ 则已证。若 $|Z(G)|=p$，则 $|G/Z(G)|=p$ 为素数阶群，故 $G/Z(G)$ 循环。",
+    "points": 6
+   },
+   {
+    "text": "对 $H=Z(G)$ 用上一题得 $G$ 交换，于是 $Z(G)=G$，与 $|Z(G)|=p$ 矛盾；故只能 $Z(G)=G$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $|G|=p^2$。考虑 $G$ 在自身上的共轭作用。非中心元所在的共轭类长度为 $|G:C_G(x)|$，它是 $p$ 的幂且大于 1，因此被 $p$ 整除。由轨道分解知\n$$|Z(G)|\\equiv |G|=p^2\\equiv0\\pmod p,$$\n故 $Z(G)\\neq\\{e\\}$。\n若 $Z(G)=G$ 则已证。若 $|Z(G)|=p$，则 $|G/Z(G)|=p$ 为素数阶群，因而 $G/Z(G)$ 循环。对 $H=Z(G)$ 用上一题得 $G$ 交换，于是 $Z(G)=G$，与 $|Z(G)|=p$ 矛盾。故只能 $Z(G)=G$，即 $G$ 是交换群。"
+ },
+ {
+  "num": "5",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $G$ 是交换群，且 $|G|=p_1p_2\\cdots p_t$，其中 $p_1,p_2,\\cdots,p_t$ 是两两不同的素数。证明：$G$ 是循环群。",
+  "hints": [
+   "对每个 $p_i$ 用 Cauchy 定理取得 $p_i$ 阶元。",
+   "互素阶元素在交换群中的乘积阶等于各阶之积。"
+  ],
+  "steps": [
+   {
+    "text": "由 Cauchy 定理，对每个 $p_i$ 存在 $x_i\\in G$ 使 $o(x_i)=p_i$。",
+    "points": 7
+   },
+   {
+    "text": "因 $G$ 交换，$x_1,\\ldots,x_t$ 两两可交换；且各 $o(x_i)$ 两两互素，故 $x=x_1x_2\\cdots x_t$ 的阶为 $p_1p_2\\cdots p_t=|G|$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $\\langle x\\rangle$ 的阶为 $|G|$，故 $\\langle x\\rangle=G$，$G$ 是循环群。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：对每个 $i$，由 Cauchy 定理存在 $x_i\\in G$ 使 $o(x_i)=p_i$。因 $G$ 交换，$x_1,\\ldots,x_t$ 两两可交换；又 $p_1,\\ldots,p_t$ 两两互素，故 $x=x_1x_2\\cdots x_t$ 的阶为\n$$o(x)=o(x_1)\\cdots o(x_t)=p_1p_2\\cdots p_t=|G|.$$\n于是 $|\\langle x\\rangle|=|G|$，故 $\\langle x\\rangle=G$，$G$ 是循环群。"
+ },
+ {
+  "num": "6",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $S$ 是有限群 $G$ 的真子群，证明：$G\\neq\\bigcup_{g\\in G}gSg^{-1}$。",
+  "hints": [
+   "把不同共轭子群数记为 $m$，它不超过 $[G:S]$。",
+   "所有 $gSg^{-1}$ 都含单位元，估算并集元素个数，注意去重。"
+  ],
+  "steps": [
+   {
+    "text": "记 $S$ 的不同共轭子群个数为 $m$。由共轭作用，$m=[G:N_G(S)]\\leqslant [G:S]=k$，其中 $k=|G|/|S|\\geqslant2$。",
+    "points": 8
+   },
+   {
+    "text": "每个共轭子群含 $e$，且去掉 $e$ 后有 $|S|-1$ 个元素，所以并集元素数不超过 $1+m(|S|-1)$。",
+    "points": 7
+   },
+   {
+    "text": "$1+m(|S|-1)\\leqslant 1+k(|S|-1)=|G|+1-k\\leqslant |G|-1<|G|$，故并集不能等于 $G$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：记 $S$ 的不同共轭子群个数为 $m$。由共轭作用，$m=[G:N_G(S)]\\leqslant [G:S]=k$，其中 $k=|G|/|S|\\geqslant2$。每个 $gSg^{-1}$ 都含 $e$，且除 $e$ 外有 $|S|-1$ 个元素，故\n$$\\left|\\bigcup_{g\\in G}gSg^{-1}\\right|\\leqslant 1+m(|S|-1)\\leqslant 1+k(|S|-1)=|G|+1-k\\leqslant |G|-1<|G|.$$\n所以 $G\\neq\\bigcup_{g\\in G}gSg^{-1}$。"
+ },
+ {
+  "num": "7",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $A,B$ 是群 $G$ 的两个有限子群，证明：$|AB|=\\frac{|A|\\cdot |B|}{|A\\cap B|}$。",
+  "hints": [
+   "考察映射 $A\\times B\\to AB,\\ (a,b)\\mapsto ab$，计算每个像的原像个数。",
+   "若 $ab=a'b'$，则 $a'^{-1}a=b'b^{-1}\\in A\\cap B$。"
+  ],
+  "steps": [
+   {
+    "text": "定义满射 $f:A\\times B\\to AB$，$f(a,b)=ab$。",
+    "points": 5
+   },
+   {
+    "text": "若 $f(a,b)=f(a',b')$，则 $a'^{-1}a=b'b^{-1}\\in A\\cap B$；令 $c=a'^{-1}a\\in A\\cap B$，则 $a'=ac^{-1}$，$b'=cb$，故同一纤维由 $c\\in A\\cap B$ 唯一决定，含 $|A\\cap B|$ 个元素。",
+    "points": 10
+   },
+   {
+    "text": "由计数原理 $|AB|=|A\\times B|/|A\\cap B|=|A||B|/|A\\cap B|$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：定义映射 $f:A\\times B\\to AB,\\ (a,b)\\mapsto ab$。它是满射。若 $ab=a'b'$，则\n$$c=a'^{-1}a=b'b^{-1}\\in A\\cap B,$$\n从而 $a'=ac^{-1},\\ b'=cb$；反之每个 $c\\in A\\cap B$ 都给出同一像的原像 $(ac^{-1},cb)$。故每个纤维恰有 $|A\\cap B|$ 个元素。于是\n$$|AB|=\\frac{|A\\times B|}{|A\\cap B|}=\\frac{|A||B|}{|A\\cap B|}.$$"
+ },
+ {
+  "num": "8",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $K,H$ 是群 $G$ 的两个子群，且 $H\\subseteq K$，如果 $[G:H]$ 有限，证明：\n$$[G:H]=[G:K][K:H].$$",
+  "hints": [
+   "取 $G$ 关于 $K$ 的陪集代表元和 $K$ 关于 $H$ 的陪集代表元。",
+   "证明 $g_i k_j$ 给出 $G/H$ 的互不相交的陪集分解。"
+  ],
+  "steps": [
+   {
+    "text": "由 $[G:H]$ 有限知 $[G:K]$ 与 $[K:H]$ 都有限。取 $G=\\bigsqcup_{i=1}^r g_iK$，$K=\\bigsqcup_{j=1}^s k_jH$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $G=\\bigcup_{i,j} g_i k_j H$，且 $g_i k_j H\\subseteq g_iK$；不同 $i$ 时这些集合不相交。",
+    "points": 7
+   },
+   {
+    "text": "固定 $i$，若 $g_i k_jH=g_i k_{j'}H$，则 $k_jH=k_{j'}H$，故 $j=j'$。所以共有 $rs$ 个不同陪集，$[G:H]=[G:K][K:H]$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由 $[G:H]$ 有限可知 $[G:K]$、$[K:H]$ 均有限。取左陪集代表元使\n$$G=\\bigsqcup_{i=1}^{r}g_iK,\\qquad K=\\bigsqcup_{j=1}^{s}k_jH,$$\n其中 $r=[G:K],\\ s=[K:H]$。则\n$$G=\\bigcup_{i=1}^{r}\\bigcup_{j=1}^{s}g_i k_j H.$$\n这些左陪集互不相交：$g_i k_j H\\subseteq g_iK$，不同 $i$ 对应不同的 $g_iK$；固定 $i$ 时若 $g_i k_jH=g_i k_{j'}H$，消去 $g_i$ 得 $k_jH=k_{j'}H$，故 $j=j'$。因此共有 $rs$ 个 $H$ 的左陪集，$[G:H]=[G:K][K:H]$。"
+ },
+ {
+  "num": "9",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $A,B$ 是群 $G$ 的两个指数有限的子群，证明：$[G:A\\cap B]\\leqslant [G:A][G:B]$，且等号成立当且仅当 $G=AB=BA$。",
+  "hints": [
+   "把 $A\\cap B$ 的左陪集 $g(A\\cap B)$ 映射到 $(gA,gB)$，证明是单射。",
+   "等号对应这个映射满射；满射条件可翻译为任意两个左陪集相交，即 $G=BA=AB$。"
+  ],
+  "steps": [
+   {
+    "text": "定义 $\\Phi:g(A\\cap B)\\mapsto(gA,gB)$。若 $g(A\\cap B)=g'(A\\cap B)$，则 $g'^{-1}g\\in A\\cap B$，故 $gA=g'A$ 且 $gB=g'B$，所以 $\\Phi$ 良定义且为单射。",
+    "points": 8
+   },
+   {
+    "text": "由单射得 $[G:A\\cap B]\\leqslant |G/A||G/B|=[G:A][G:B]$。",
+    "points": 5
+   },
+   {
+    "text": "等号当且仅当 $\\Phi$ 满射：对任意 $x,y\\in G$，$xA$ 与 $yB$ 有公共元 $g$，即 $g\\in xA\\cap yB$；等价于 $y^{-1}x\\in BA$。对所有 $x,y$ 成立即 $BA=G$，等价于 $AB=G$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：对任意 $g\\in G$，令 $\\Phi(g(A\\cap B))=(gA,gB)$。若 $g(A\\cap B)=g'(A\\cap B)$，则 $g'^{-1}g\\in A\\cap B$，于是 $gA=g'A,\\ gB=g'B$，故 $\\Phi$ 是良定义的单射。因此\n$$[G:A\\cap B]\\leqslant |G/A||G/B|=[G:A][G:B].$$\n等号成立当且仅当 $\\Phi$ 是满射。满射意味着对任意 $x,y\\in G$，存在 $g$ 使 $gA=xA,\\ gB=yB$，即 $xA\\cap yB\\neq\\varnothing$。这等价于对任意 $x,y$ 有 $y^{-1}x\\in BA$，也就是 $BA=G$。又 $(BA)^{-1}=AB$，故 $BA=G\\iff AB=G$。所以等号当且仅当 $G=AB=BA$。"
+ },
+ {
+  "num": "10",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $G=\\langle a\\rangle$ 是 $n$ 阶循环群，求 $\\operatorname{Aut}(G)$。",
+  "hints": [
+   "自同构把生成元 $a$ 送到生成元 $a^r$。",
+   "$a^r$ 生成 $G$ 当且仅当 $(r,n)=1$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\sigma\\in\\operatorname{Aut}(G)$，则 $\\sigma(a)=a^r$，且 $\\sigma(a^k)=a^{rk}$ 由 $\\sigma(a)$ 唯一决定。",
+    "points": 6
+   },
+   {
+    "text": "$\\sigma$ 为自同构当且仅当 $a^r$ 仍是 $G$ 的生成元，即 $(r,n)=1$；此时逆映射由 $r^{-1}\\pmod n$ 给出。",
+    "points": 8
+   },
+   {
+    "text": "故 $\\operatorname{Aut}(G)=\\{\\sigma_r:a^k\\mapsto a^{rk}\\mid 1\\leqslant r\\leqslant n,\\ (r,n)=1\\}$，且 $\\sigma_r\\circ\\sigma_s=\\sigma_{rs}$，从而 $\\operatorname{Aut}(G)\\cong(\\mathbb Z/n\\mathbb Z)^\\times$，$|\\operatorname{Aut}(G)|=\\varphi(n)$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：设 $\\sigma\\in\\operatorname{Aut}(G)$。由于 $a$ 生成 $G$，$\\sigma$ 由 $\\sigma(a)=a^r$ 唯一决定，且 $\\sigma(a^k)=a^{rk}$。该映射是自同构当且仅当 $a^r$ 仍生成 $G$，即 $(r,n)=1$；此时其逆由 $r^{-1}\\pmod n$ 给出。因此\n$$\\operatorname{Aut}(G)=\\{\\sigma_r\\mid a^k\\mapsto a^{rk},\\ 1\\leqslant r\\leqslant n,\\ (r,n)=1\\}\\cong(\\mathbb Z/n\\mathbb Z)^\\times,$$\n所以 $|\\operatorname{Aut}(G)|=\\varphi(n)$。"
+ },
+ {
+  "num": "11",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $G$ 是群，证明有群同构 $G/C\\cong\\operatorname{Inn}(G)$，其中 $C$ 是 $G$ 的中心。",
+  "hints": [
+   "考虑映射 $\\varphi:g\\mapsto \\operatorname{Int}_g$，其中 $\\operatorname{Int}_g(x)=gxg^{-1}$。",
+   "计算核：$\\operatorname{Int}_g=\\mathrm{id}$ 当且仅当 $g\\in Z(G)$。"
+  ],
+  "steps": [
+   {
+    "text": "对 $g\\in G$ 定义内自同构 $\\operatorname{Int}_g:G\\to G,\\ x\\mapsto gxg^{-1}$，并令 $\\varphi(g)=\\operatorname{Int}_g$。",
+    "points": 6
+   },
+   {
+    "text": "$\\operatorname{Int}_{gh}(x)=(gh)x(gh)^{-1}=g(hxh^{-1})g^{-1}=(\\operatorname{Int}_g\\circ\\operatorname{Int}_h)(x)$，故 $\\varphi$ 是同态；由内自同构定义知它满射到 $\\operatorname{Inn}(G)$。",
+    "points": 7
+   },
+   {
+    "text": "$\\operatorname{Int}_g=\\mathrm{id}$ 当且仅当 $gxg^{-1}=x$ 对所有 $x$，即 $g\\in Z(G)=C$，故 $\\ker\\varphi=C$。由同构基本定理 $G/C\\cong\\operatorname{Inn}(G)$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：对 $g\\in G$，定义 $\\operatorname{Int}_g(x)=gxg^{-1}$，则 $\\operatorname{Int}_g\\in\\operatorname{Aut}(G)$。令 $\\varphi:G\\to\\operatorname{Inn}(G),\\ g\\mapsto\\operatorname{Int}_g$。对 $g,h\\in G$，\n$$\\operatorname{Int}_{gh}(x)=(gh)x(gh)^{-1}=g(hxh^{-1})g^{-1}=(\\operatorname{Int}_g\\circ\\operatorname{Int}_h)(x),$$\n所以 $\\varphi$ 是同态，且由定义它是满射。又\n$$\\ker\\varphi=\\{g\\in G\\mid gxg^{-1}=x\\text{ 对所有 }x\\in G\\}=Z(G)=C.$$\n由群同态基本定理，$G/C\\cong\\operatorname{Inn}(G)$。"
+ },
+ {
+  "num": "12",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $H$ 是群 $G$ 的子群，记 $M=\\{H_g\\mid g\\in G\\}$ 和 $T(M)$ 是 $M$ 上全体变换在合成下形成的群（此时记变换的作用在右边）。对任意 $a\\in G$，定义：$\\tau_a:M\\to M,\\ H_g\\mapsto H_{ga}$。证明：\n(1) 对任意 $a,b\\in G$，$\\tau_a$ 是 $M$ 上的一个变换，且 $\\tau_a\\tau_b=\\tau_{ab}$；\n(2) 如果定义 $\\phi:G\\to T(M),\\ a\\mapsto\\tau_a$，那么 $\\phi$ 是群同态且 $\\operatorname{Ker}\\phi=\\bigcap_{g\\in G}g^{-1}Hg$。",
+  "hints": [
+   "$H_g$ 是右陪集 $Hg$；先验证定义与代表元选取无关，并用 $\\tau_{a^{-1}}$ 说明 $\\tau_a$ 可逆。",
+   "核中的元素满足对所有 $g$ 都有 $Hga=Hg$，将其翻译为 $gag^{-1}\\in H$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 若 $H_g=H_{g'}$，则 $g'=hg$（$h\\in H$），故 $H_{g'a}=H_{hga}=H_{ga}$，$\\tau_a$ 良定义；且 $\\tau_a\\tau_{a^{-1}}=\\mathrm{id}_M$，所以 $\\tau_a$ 是 $M$ 上的双射变换。",
+    "points": 8
+   },
+   {
+    "text": "(1) 按右作用计算：$H_g\\tau_a\\tau_b=H_{ga}\\tau_b=H_{gab}=H_g\\tau_{ab}$，故 $\\tau_a\\tau_b=\\tau_{ab}$；于是 (2) 中 $\\phi(ab)=\\tau_{ab}=\\tau_a\\tau_b=\\phi(a)\\phi(b)$，$\\phi$ 为同态。",
+    "points": 6
+   },
+   {
+    "text": "$\\tau_a\\in\\operatorname{Ker}\\phi$ 当且仅当对一切 $g\\in G$，$H_{ga}=H_g$，即 $Hga=Hg$，等价于 $(ga)g^{-1}=gag^{-1}\\in H$，即 $a\\in g^{-1}Hg$ 对所有 $g$ 成立，故核为 $\\bigcap_{g\\in G}g^{-1}Hg$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：以下把 $H_g$ 记为右陪集 $Hg$。\n(1) 若 $Hg=Hg'$，则 $g'=hg$（$h\\in H$），于是 $Hg'a=Hhga=Hga$，所以 $\\tau_a$ 良定义；又 $H_g\\tau_a\\tau_{a^{-1}}=H_{gaa^{-1}}=Hg$，故 $\\tau_a$ 是 $M$ 上的双射变换。对任意 $g\\in G$，\n$$H_g(\\tau_a\\tau_b)=H_{ga}\\tau_b=H_{gab}=H_g\\tau_{ab},$$\n按右作用合成约定得 $\\tau_a\\tau_b=\\tau_{ab}$。\n(2) 由 (1)，$\\phi(ab)=\\tau_{ab}=\\tau_a\\tau_b=\\phi(a)\\phi(b)$，故 $\\phi$ 是群同态。又有\n$$a\\in\\operatorname{Ker}\\phi\\iff \\tau_a=\\mathrm{id}_M\\iff \\forall g\\in G,\\ Hga=Hg\\iff \\forall g\\in G,\\ gag^{-1}\\in H\\iff a\\in\\bigcap_{g\\in G}g^{-1}Hg.$$\n故 $\\operatorname{Ker}\\phi=\\bigcap_{g\\in G}g^{-1}Hg$。"
+ }
+]

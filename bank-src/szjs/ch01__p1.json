@@ -1,0 +1,220 @@
+[
+ {
+  "num": "1.1",
+  "sec": "习题1",
+  "difficulty": 2,
+  "question": "假设原始数据是精确的。试按三位舍入运算计算 $$(164+0.913)-(143+21)$$ 和 $$(164-143)+(0.913-21)$$ 的近似值，并确定它们各有几位有效数字。",
+  "hints": [
+   "每一步运算后都保留三位有效数字；注意两种运算次序在相减时可能发生严重抵消。",
+   "把所得近似值与精确值 $0.913$ 比较来判断有效数字位数。"
+  ],
+  "steps": [
+   {
+    "text": "按三位有效数字舍入：$164+0.913=164.913\\approx165$，$143+21=164$，故第一式得 $165-164=1.00$。",
+    "points": 7
+   },
+   {
+    "text": "第二式先算 $164-143=21.0$，$0.913-21=-20.087\\approx-20.1$，故得 $21.0-20.1=0.900$。",
+    "points": 7
+   },
+   {
+    "text": "两式的精确值均为 $0.913$；误差分别为 $0.087$ 与 $0.013$，据此判断有效数字位数。",
+    "points": 6
+   }
+  ],
+  "answer": "解：按三位有效数字逐次舍入。\n(1) $164+0.913\\approx165$，$143+21=164$，故 $(164+0.913)-(143+21)\\approx165-164=1.00$。它与精确值 $0.913$ 的绝对误差为 $0.087$，不能保证一位有效数字（可记为 0 位有效数字）。\n(2) $164-143=21.0$，$0.913-21\\approx-20.1$，故 $(164-143)+(0.913-21)\\approx21.0-20.1=0.900$。它与精确值 $0.913$ 的绝对误差约为 $0.013$，有 1 位有效数字。\n可见改变运算次序可以避免相近数相减造成的严重抵消。"
+ },
+ {
+  "num": "1.2",
+  "sec": "习题1",
+  "difficulty": 1,
+  "question": "证明：$\\sqrt{x}$ 的相对误差约等于 $x$ 的相对误差的 $1/2$。",
+  "hints": [
+   "设 $x>0$，对 $f(x)=\\sqrt{x}$ 作一阶微分近似，再用相对误差的定义。"
+  ],
+  "steps": [
+   {
+    "text": "设精确值为 $x>0$，近似值为 $x^*=x+\\Delta x$，且 $|\\Delta x/x|\\ll1$。",
+    "points": 6
+   },
+   {
+    "text": "对 $f(x)=\\sqrt{x}$ 作一阶近似：$\\Delta f\\approx f'(x)\\Delta x=\\frac{\\Delta x}{2\\sqrt{x}}$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $\\frac{\\Delta f}{f(x)}\\approx\\frac{\\Delta x/(2\\sqrt{x})}{\\sqrt{x}}=\\frac12\\frac{\\Delta x}{x}$，即相对误差约为原来的 $1/2$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $x>0$，$x$ 的近似值为 $x^*=x+\\Delta x$，且 $|\\Delta x/x|\\ll1$。令 $f(x)=\\sqrt{x}$，则\n$$\\Delta f=f(x^*)-f(x)\\approx f'(x)\\Delta x=\\frac{\\Delta x}{2\\sqrt{x}}.$$\n因此 $\\sqrt{x}$ 的相对误差为\n$$\\frac{\\Delta f}{f(x)}\\approx\\frac{\\Delta x/(2\\sqrt{x})}{\\sqrt{x}}=\\frac12\\frac{\\Delta x}{x}.$$\n略去高阶小量后，$\\sqrt{x}$ 的相对误差约等于 $x$ 的相对误差的 $1/2$。"
+ },
+ {
+  "num": "1.3",
+  "sec": "习题1",
+  "difficulty": 2,
+  "question": "设 $\\operatorname{fl}(a)$ 为实数 $a$ 的 $t$ 位 $\\beta$ 进制浮点机器数。试证明：$$\\operatorname{fl}(a*b)=\\frac{a*b}{1+\\delta},\\quad |\\delta|\\leqslant\\frac{1}{2}\\beta^{1-t},$$ 其中记号 $*$ 表示加、减、乘、除中的一种运算。",
+  "hints": [
+   "先证明任意非零实数舍入到 $t$ 位 $\\beta$ 进制浮点数时，相对误差不超过 $\\frac12\\beta^{1-t}$，再对运算结果 $a*b$ 应用该估计。"
+  ],
+  "steps": [
+   {
+    "text": "若 $|x|\\in[\\beta^e,\\beta^{e+1})$，则相邻 $t$ 位 $\\beta$ 进制浮点数间距为 $\\beta^{e-t+1}$，故 $|\\operatorname{fl}(x)-x|\\leqslant\\frac12\\beta^{e-t+1}$。",
+    "points": 7
+   },
+   {
+    "text": "又 $|\\operatorname{fl}(x)|\\geqslant\\beta^e$，所以 $\\frac{|x-\\operatorname{fl}(x)|}{|\\operatorname{fl}(x)|}\\leqslant\\frac12\\beta^{1-t}$。",
+    "points": 7
+   },
+   {
+    "text": "对 $x=a*b$ 应用上述估计，令 $\\delta=\\frac{x-\\operatorname{fl}(x)}{\\operatorname{fl}(x)}$，则 $1+\\delta=x/\\operatorname{fl}(x)$，即得 $\\operatorname{fl}(x)=x/(1+\\delta)$ 及所需界。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：先考虑任意非零实数 $x$ 舍入为 $t$ 位 $\\beta$ 进制浮点数。设 $|x|\\in[\\beta^e,\\beta^{e+1})$，则相邻机器数的间距为 $\\beta^{e-t+1}$，按最近舍入有\n$$|\\operatorname{fl}(x)-x|\\leqslant\\frac12\\beta^{e-t+1}.$$\n同时 $|\\operatorname{fl}(x)|\\geqslant\\beta^e$，故\n$$\\left|\\frac{x-\\operatorname{fl}(x)}{\\operatorname{fl}(x)}\\right|\\leqslant\\frac{\\frac12\\beta^{e-t+1}}{\\beta^e}=\\frac12\\beta^{1-t}.$$\n对运算结果 $x=a*b$（$*$ 为加、减、乘、除之一）应用此结论，令\n$$\\delta=\\frac{x-\\operatorname{fl}(x)}{\\operatorname{fl}(x)},$$\n则 $1+\\delta=x/\\operatorname{fl}(x)$，于是\n$$\\operatorname{fl}(a*b)=\\operatorname{fl}(x)=\\frac{x}{1+\\delta}=\\frac{a*b}{1+\\delta},$$\n且 $|\\delta|\\leqslant\\frac12\\beta^{1-t}$。"
+ },
+ {
+  "num": "1.4",
+  "sec": "习题1",
+  "difficulty": 2,
+  "question": "改变下列表达式使计算结果比较精确：\n(1) $\\frac{1}{1+2x}-\\frac{1-x}{1+x}$，对 $|x|\\ll1$；\n(2) $\\sqrt{x+\\frac{1}{x}}-\\sqrt{x-\\frac{1}{x}}$，对 $x\\gg1$；\n(3) $\\frac{1-\\cos x}{x}$，对 $x\\neq0,\\ |x|\\ll1$。",
+  "hints": [
+   "第 (1) 题通分，第 (2) 题分子有理化，第 (3) 题使用 $1-\\cos x=2\\sin^2(x/2)$，把相近数之差改写掉。"
+  ],
+  "steps": [
+   {
+    "text": "对 (1) 通分：$\\frac1{1+2x}-\\frac{1-x}{1+x}=\\frac{(1+x)-(1-x)(1+2x)}{(1+2x)(1+x)}$。",
+    "points": 6
+   },
+   {
+    "text": "化简得 $\\frac{2x^2}{(1+2x)(1+x)}$，避免了 $|x|\\ll1$ 时的相近项相减。",
+    "points": 7
+   },
+   {
+    "text": "对 (2) 分子有理化得 $\\frac{2/x}{\\sqrt{x+1/x}+\\sqrt{x-1/x}}$；对 (3) 用 $1-\\cos x=2\\sin^2(x/2)$，得 $\\frac{2\\sin^2(x/2)}{x}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：\n(1) 通分化简：\n$$\\frac{1}{1+2x}-\\frac{1-x}{1+x}=\\frac{(1+x)-(1-x)(1+2x)}{(1+2x)(1+x)}=\\frac{2x^2}{(1+2x)(1+x)}.$$\n(2) 分子有理化：\n$$\\sqrt{x+\\frac1x}-\\sqrt{x-\\frac1x}=\\frac{\\frac{2}{x}}{\\sqrt{x+\\frac1x}+\\sqrt{x-\\frac1x}}=\\frac{2}{x\\left(\\sqrt{x+\\frac1x}+\\sqrt{x-\\frac1x}\\right)}.$$\n(3) 利用 $1-\\cos x=2\\sin^2\\frac{x}{2}$：\n$$\\frac{1-\\cos x}{x}=\\frac{2\\sin^2(x/2)}{x}.$$\n这些形式都避免了原式中的相近数相减，从而减小舍入误差。"
+ },
+ {
+  "num": "1.5",
+  "sec": "习题1",
+  "difficulty": 2,
+  "question": "求方程 $x^2-56x+1=0$ 的两个根，使它至少具有四位有效数字。",
+  "hints": [
+   "求根公式中的小根 $28-\\sqrt{783}$ 会发生相近数相减，应利用两根之积为 $1$ 或稳定公式计算小根。"
+  ],
+  "steps": [
+   {
+    "text": "由求根公式 $x=28\\pm\\sqrt{783}$，其中 $\\sqrt{783}\\approx27.98213716$。",
+    "points": 7
+   },
+   {
+    "text": "大根 $x_1=28+\\sqrt{783}\\approx55.98213716$，取四位有效数字为 $55.98$。",
+    "points": 6
+   },
+   {
+    "text": "因 $x_1x_2=1$，小根用 $x_2=1/x_1\\approx0.01786284$，取四位有效数字为 $0.01786$，避免 $28-\\sqrt{783}$ 的抵消。",
+    "points": 7
+   }
+  ],
+  "answer": "解：由求根公式\n$$x=\\frac{56\\pm\\sqrt{56^2-4}}{2}=28\\pm\\sqrt{783}.$$\n因为 $\\sqrt{783}\\approx27.98213716$，所以大根为\n$$x_1=28+\\sqrt{783}\\approx55.98213716\\approx55.98.$$\n两根之积为 $1$，故小根应写成\n$$x_2=\\frac1{x_1}=\\frac1{28+\\sqrt{783}}\\approx0.01786284\\approx0.01786.$$\n因此两个根为 $x_1\\approx55.98$，$x_2\\approx0.01786$，均至少具有四位有效数字。"
+ },
+ {
+  "num": "1.6",
+  "sec": "习题1",
+  "difficulty": 2,
+  "question": "设 $a=0.937$ 关于精确数 $x$ 有 3 位有效数字，估计 $a$ 的相对误差。对于 $f(x)=\\sqrt{1-x}$，估计 $f(a)$ 对于 $f(x)$ 的误差和相对误差。",
+  "hints": [
+   "先由有效数字定义得 $|x-a|\\leqslant0.5\\times10^{-3}$，再用一阶误差传播公式估计 $f(a)$ 的误差。"
+  ],
+  "steps": [
+   {
+    "text": "因 $a=0.937$ 有 3 位有效数字，$|x-a|\\leqslant\\frac12\\times10^{-3}=5\\times10^{-4}$，故 $|e_r(a)|\\lesssim\\frac{5\\times10^{-4}}{0.937}\\approx5.34\\times10^{-4}$。",
+    "points": 7
+   },
+   {
+    "text": "$f'(x)=-\\frac1{2\\sqrt{1-x}}$，在 $a$ 处 $f(a)=\\sqrt{0.063}\\approx0.250998$，$f'(a)\\approx-1.99205$。",
+    "points": 6
+   },
+   {
+    "text": "误差传播：$|f(a)-f(x)|\\approx|f'(a)||a-x|\\lesssim1.99205\\times5\\times10^{-4}\\approx9.96\\times10^{-4}$；相对误差约 $9.96\\times10^{-4}/0.250998\\approx3.97\\times10^{-3}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：$a=0.937$ 有 3 位有效数字，故\n$$|x-a|\\leqslant0.5\\times10^{-3}.$$\n于是 $a$ 的相对误差约为\n$$\\frac{|x-a|}{|a|}\\leqslant\\frac{5\\times10^{-4}}{0.937}\\approx5.34\\times10^{-4}=0.0534\\%.$$\n对于 $f(x)=\\sqrt{1-x}$，有\n$$f(a)=\\sqrt{1-0.937}=\\sqrt{0.063}\\approx0.250998,$$\n$$f'(a)=-\\frac1{2\\sqrt{0.063}}\\approx-1.99205.$$\n由一阶误差传播公式，\n$$|f(a)-f(x)|\\approx|f'(a)||a-x|\\leqslant1.99205\\times5\\times10^{-4}\\approx9.96\\times10^{-4}.$$\n相对误差约为\n$$\\frac{|f(a)-f(x)|}{f(a)}\\leqslant\\frac{9.96\\times10^{-4}}{0.250998}\\approx3.97\\times10^{-3}=0.397\\%.$$\n所以 $f(a)$ 的绝对误差约为 $1.0\\times10^{-3}$，相对误差约为 $4.0\\times10^{-3}$。"
+ },
+ {
+  "num": "1.7",
+  "sec": "习题1",
+  "difficulty": 3,
+  "question": "设 $A$ 为 $n\\times n$ 矩阵，$x$ 为 $n$ 维向量，而且 $nu\\leqslant0.01$。证明：$$\\operatorname{fl}(Ax)=(A+E)x,$$ 其中 $E=(e_{ij})$ 的元素满足：$$|e_{i1}|\\leqslant1.01n|a_{i1}|u,\\quad i=1,2,\\dots,n,$$ $$|e_{ij}|\\leqslant1.01(n-j+2)|a_{ij}|u,\\quad i,j=1,2,\\dots,n.$$",
+  "hints": [
+   "把 $Ax$ 的第 $i$ 个分量写成按 $j=1,2,\\dots,n$ 顺序计算的内积，并逐个记录乘法与加法的舍入因子。",
+   "展开递推式后，把每个 $a_{ij}x_j$ 的系数误差收集成 $e_{ij}$。"
+  ],
+  "steps": [
+   {
+    "text": "记 $p_j=\\operatorname{fl}(a_{ij}x_j)=a_{ij}x_j/(1+\\delta_j)$，$s_1=p_1$，$s_j=\\operatorname{fl}(s_{j-1}+p_j)=(s_{j-1}+p_j)/(1+\\eta_j)$，其中 $|\\delta_j|,|\\eta_j|\\leqslant u$。",
+    "points": 7
+   },
+   {
+    "text": "展开递推式得 $s_n=\\sum_{j=1}^n a_{ij}x_j/P_j$，其中 $P_1=(1+\\delta_1)\\prod_{r=2}^n(1+\\eta_r)$，$P_j=(1+\\delta_j)\\prod_{r=j}^n(1+\\eta_r)\\ (j\\geqslant2)$。",
+    "points": 7
+   },
+   {
+    "text": "$P_1$ 含 $n$ 个因子，$P_j\\ (j\\geqslant2)$ 含 $n-j+2$ 个因子；由 $|\\delta|,|\\eta|\\leqslant u$ 及 $nu\\leqslant0.01$ 得 $|1/P_j-1|\\leqslant1.01k_ju$，令 $e_{ij}=a_{ij}(1/P_j-1)$ 即得结论。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：记 $u$ 为单位舍入误差，由题设每个浮点运算满足\n$$\\operatorname{fl}(r*s)=\\frac{r*s}{1+\\delta},\\qquad |\\delta|\\leqslant u.$$\n固定 $i$，按 $j=1,2,\\dots,n$ 的顺序计算内积。令\n$$p_j=\\operatorname{fl}(a_{ij}x_j)=\\frac{a_{ij}x_j}{1+\\delta_j},\\qquad |\\delta_j|\\leqslant u,$$\n并令\n$$s_1=p_1,\\qquad s_j=\\operatorname{fl}(s_{j-1}+p_j)=\\frac{s_{j-1}+p_j}{1+\\eta_j}\\quad (j=2,\\dots,n),$$\n其中 $|\\eta_j|\\leqslant u$。逐项展开可得\n$$s_n=\\frac{a_{i1}x_1}{P_1}+\\sum_{j=2}^n\\frac{a_{ij}x_j}{P_j},$$\n其中\n$$P_1=(1+\\delta_1)\\prod_{r=2}^n(1+\\eta_r),\\qquad P_j=(1+\\delta_j)\\prod_{r=j}^n(1+\\eta_r).$$\n于是可写成 $s_n=\\sum_{j=1}^n(a_{ij}+e_{ij})x_j$，其中\n$$e_{i1}=a_{i1}\\left(\\frac1{P_1}-1\\right),\\qquad e_{ij}=a_{ij}\\left(\\frac1{P_j}-1\\right)\\quad(j\\geqslant2).$$\n若 $P_j$ 含 $k_j$ 个因子，则\n$$\\left|\\frac1{P_j}-1\\right|\\leqslant\\frac1{(1-u)^{k_j}}-1\\leqslant1.01k_ju,$$\n这里用了 $k_ju\\leqslant nu\\leqslant0.01$。当 $j=1$ 时 $k_1=n$，故\n$$|e_{i1}|\\leqslant1.01n|a_{i1}|u.$$\n当 $j\\geqslant2$ 时 $k_j=n-j+2$，故\n$$|e_{ij}|\\leqslant1.01(n-j+2)|a_{ij}|u.$$\n（若第二式也允许 $j=1$，则因 $n<n+1$ 更显然成立。）对每个 $i$ 合并即得\n$$\\operatorname{fl}(Ax)=(A+E)x.$$"
+ },
+ {
+  "num": "1.8",
+  "sec": "习题1",
+  "difficulty": 2,
+  "question": "真空中自由落体距离 $s$ 与时间 $t$ 的关系由下面公式确定：$$s=\\frac12gt^2,$$ 其中 $g$ 是重力加速度。现设 $g$ 是准确的，而 $t$ 的测量有 $\\pm0.1\\mathrm{s}$ 的误差。证明：当 $t$ 增加时距离的绝对误差增加，而相对误差却减少。",
+  "hints": [
+   "设时间误差为 $\\Delta t$，对 $s(t)$ 作一阶误差传播；绝对误差约含因子 $t$，相对误差约含因子 $1/t$。"
+  ],
+  "steps": [
+   {
+    "text": "设时间误差为 $\\Delta t$（$|\\Delta t|\\leqslant0.1$），则距离误差 $\\Delta s=\\frac12g[(t+\\Delta t)^2-t^2]=gt\\Delta t+\\frac12g(\\Delta t)^2$。",
+    "points": 7
+   },
+   {
+    "text": "误差限 $|\\Delta s|_{\\max}=gt|\\Delta t|+\\frac12g(\\Delta t)^2$ 随 $t$ 增大而增大，故绝对误差增加。",
+    "points": 6
+   },
+   {
+    "text": "相对误差限 $\\frac{|\\Delta s|_{\\max}}{s}=\\frac{2|\\Delta t|}{t}+\\frac{(\\Delta t)^2}{t^2}$ 对 $t>0$ 单调减小；一阶近似为 $2|\\Delta t|/t$，同样随 $t$ 减小。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $t$ 的测量误差为 $\\Delta t$，$|\\Delta t|\\leqslant0.1$。由 $s=\\frac12gt^2$，\n$$\\Delta s=s(t+\\Delta t)-s(t)=\\frac12g[(t+\\Delta t)^2-t^2]=gt\\Delta t+\\frac12g(\\Delta t)^2.$$\n其绝对值上界为\n$$|\\Delta s|_{\\max}=gt|\\Delta t|+\\frac12g(\\Delta t)^2,$$\n当 $t$ 增加时显然增加，故绝对误差增加。\n相对误差为\n$$\\frac{|\\Delta s|}{s}\\approx\\frac{gt|\\Delta t|}{\\frac12gt^2}=\\frac{2|\\Delta t|}{t},$$\n若保留二阶项，则误差限为\n$$\\frac{|\\Delta s|_{\\max}}{s}=\\frac{2|\\Delta t|}{t}+\\frac{(\\Delta t)^2}{t^2},$$\n它对 $t>0$ 单调减小。因此当 $t$ 增加时，距离的绝对误差增加，而相对误差减少。"
+ },
+ {
+  "num": "1.9",
+  "sec": "习题1",
+  "difficulty": 2,
+  "question": "序列 $\\{y_n\\}$ 满足递推关系：$y_{n+1}=100.01y_n-y_{n-1}$。取 $y_0=1,\\ y_1=0.01$ 及 $y_0=1+10^{-5},\\ y_1=0.01$，试分别计算 $y_5$，从而说明该递推公式对于计算是不稳定的。",
+  "hints": [
+   "直接逐项递推计算 $y_2,\\dots,y_5$；注意第二组初值只改变了 $10^{-5}$，观察误差如何被放大。"
+  ],
+  "steps": [
+   {
+    "text": "第一组：$y_2=10^{-4}$，$y_3=10^{-6}$，$y_4=10^{-8}$，$y_5=10^{-10}$。",
+    "points": 7
+   },
+   {
+    "text": "第二组：$y_2=9\\times10^{-5}$，$y_3=-9.991\\times10^{-4}$，$y_4=-0.100009991$，$y_5=-10.00100009991$。",
+    "points": 7
+   },
+   {
+    "text": "初值误差 $10^{-5}$ 经 5 步被放大到约 $10$，相对误差极大；特征根为 $100$ 与 $0.01$，舍入误差会沿 $100^n$ 模式迅速增长，故递推不稳定。",
+    "points": 6
+   }
+  ],
+  "answer": "解：\n(1) 当 $y_0=1,\\ y_1=0.01$ 时：\n$$y_2=100.01\\times0.01-1=10^{-4},$$\n$$y_3=100.01\\times10^{-4}-0.01=10^{-6},$$\n$$y_4=100.01\\times10^{-6}-10^{-4}=10^{-8},$$\n$$y_5=100.01\\times10^{-8}-10^{-6}=10^{-10}.$$\n(2) 当 $y_0=1+10^{-5},\\ y_1=0.01$ 时：\n$$y_2=100.01\\times0.01-(1+10^{-5})=9\\times10^{-5},$$\n$$y_3=100.01\\times9\\times10^{-5}-0.01=-9.991\\times10^{-4},$$\n$$y_4=100.01\\times(-9.991\\times10^{-4})-9\\times10^{-5}=-0.100009991,$$\n$$y_5=100.01\\times(-0.100009991)+9.991\\times10^{-4}\\approx-10.00100009991.$$\n两组初值仅相差 $10^{-5}$，但 $y_5$ 从 $10^{-10}$ 变成约 $-10$，误差被放大到约 $10^{11}$ 倍。该递推的特征根为 $100$ 和 $0.01$，计算中产生的舍入误差会沿 $100^n$ 模式迅速增长，因此该递推公式对于计算是不稳定的。"
+ }
+]

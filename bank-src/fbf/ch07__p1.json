@@ -1,0 +1,394 @@
+[
+ {
+  "num": "1（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $z$ 平面上有两条有向曲线 $C_1$ 和 $C_2$，其中 $C_1$ 是以原点为圆心、以 $\\sqrt{2}$ 为半径的圆周，取逆时针方向；$C_2$ 是从原点出发、倾角为 $\\frac{\\pi}{4}$ 的射线。它们相交于 $z_0=1+i$。求通过映射 (1) $w=f_1(z)=(z-2)^2$；(2) $w=f_2(z)=2\\overline{z}$，曲线 $C_1$ 与 $C_2$ 在 $z_0$ 的伸长率，以及在 $w$ 平面上 $z_0$ 的像点处，从 $C_1$ 的像转到 $C_2$ 的像的交角。",
+  "hints": [
+   "解析映射的伸缩率为 $|f'(z_0)|$ 且保向；反解析映射 $2\\overline z$ 的伸缩率不变，但交角反向。"
+  ],
+  "steps": [
+   {
+    "text": "对 $f_1$，$f_1'(z_0)=2(z_0-2)=-2+2i$，故伸缩率 $|f_1'(z_0)|=2\\sqrt2$。",
+    "points": 7
+   },
+   {
+    "text": "对 $f_2=2\\overline z$，任意方向的长度比均为 $2$；它是反解析映射，会改变有向交角的符号。",
+    "points": 7
+   },
+   {
+    "text": "原曲线在 $z_0$ 的切线方向分别为 $\\frac{3\\pi}{4}$ 与 $\\frac{\\pi}{4}$，从 $C_1$ 到 $C_2$ 的有向角为 $-\\frac{\\pi}{2}$；故(1)像交角 $-\\frac{\\pi}{2}$，(2)像交角 $\\frac{\\pi}{2}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) $f_1'(z_0)=2(1+i-2)=-2+2i$，$|f_1'(z_0)|=2\\sqrt2$。$f_1$ 解析且导数非零，保角保向，故从 $C_1$ 的像到 $C_2$ 的像的有向交角为 $-\\frac{\\pi}{2}$。 (2) $f_2$ 为反解析映射，伸缩率为 $2$，且反向，故从 $C_1$ 的像到 $C_2$ 的像的有向交角为 $\\frac{\\pi}{2}$。像点为 $w_0=2\\overline{z_0}=2-2i$。"
+ },
+ {
+  "num": "2（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "试利用保域定理 7.1 简捷地证明第二章习题(一)6(4),(5)。",
+  "hints": [
+   "保域定理说明：非常数解析函数的像集是开区域，不可能含在圆周或射线上。"
+  ],
+  "steps": [
+   {
+    "text": "保域定理：若 $f$ 在区域 $D$ 内解析且非常数，则 $f(D)$ 是区域（开集）。",
+    "points": 8
+   },
+   {
+    "text": "若 $|f(z)|=R$ 为常数，则 $f(D)$ 含于圆周 $|w|=R$，该集合无内点，与开集矛盾。",
+    "points": 6
+   },
+   {
+    "text": "若 $\\arg f(z)=\\theta_0$ 为常数（且 $f\\not\\equiv0$），则 $f(D)$ 含于射线 $\\arg w=\\theta_0$，同样不是开集，矛盾。",
+    "points": 6
+   }
+  ],
+  "answer": "证明（按该教材第二章习题(一)6的通常表述）：(4) 若 $f$ 在区域 $D$ 内解析且 $|f(z)|$ 为常数，则 $f$ 为常数。若 $f$ 非常数，由保域定理 $f(D)$ 为开区域；但 $f(D)$ 含于某个圆周，圆周没有内点，矛盾，故 $f$ 为常数。 (5) 若 $f$ 在 $D$ 内解析且 $\\arg f(z)$ 为常数，则 $f$ 为常数。若 $f$ 不恒为零且非常数，则 $f(D)$ 为含于某条射线内的开区域，也不可能；若 $f\\equiv0$ 则已为常数。"
+ },
+ {
+  "num": "3（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "在整线性变换 $w=iz$ 下，下列图形分别变成什么图形？ (1) 以 $z_1=i,\\ z_2=-1,\\ z_3=1$ 为顶点的三角形； (2) 闭圆 $|z-1|\\leqslant1$。",
+  "hints": [
+   "$w=iz$ 是绕原点逆时针旋转 $\\frac{\\pi}{2}$ 的相似变换。"
+  ],
+  "steps": [
+   {
+    "text": "三个顶点分别变为 $w_1=iz_1=-1,\\ w_2=-i,\\ w_3=i$，故三角形只改变位置与方向。",
+    "points": 10
+   },
+   {
+    "text": "闭圆 $|z-1|\\leqslant1$ 的圆心 $1$ 变为 $i$，半径不变，故像为 $|w-i|\\leqslant1$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：(1) 像三角形的三个顶点为 $-1,-i,i$。 (2) 像为闭圆 $|w-i|\\leqslant1$。"
+ },
+ {
+  "num": "4（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "下列各题中，给出了三对对应点 $z_1\\leftrightarrow w_1,\\ z_2\\leftrightarrow w_2,\\ z_3\\leftrightarrow w_3$ 的具体数值，写出相应的分式线性变换，并指出此变换把通过 $z_1,z_2,z_3$ 的圆周的内部，或直线左边（顺着 $z_1,z_2,z_3$ 观察）变成什么区域。 (1) $1\\leftrightarrow1,\\ i\\leftrightarrow0,\\ -i\\leftrightarrow-1$； (2) $1\\leftrightarrow\\infty,\\ i\\leftrightarrow-1,\\ -1\\leftrightarrow0$； (3) $\\infty\\leftrightarrow0,\\ i\\leftrightarrow i,\\ 0\\leftrightarrow\\infty$； (4) $\\infty\\leftrightarrow0,\\ 0\\leftrightarrow1,\\ 1\\leftrightarrow\\infty$。",
+  "hints": [
+   "用交比公式求分式线性变换；再用一个内点（如圆心或半平面中的测试点）的像判断像区域。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 由交比求得 $w=\\frac{z-i}{(2+i)-(1+2i)z}$；取 $z=0$ 得像点 $w=\\frac{-1-2i}{5}$，故像区域为 $\\operatorname{Im}w<0$。",
+    "points": 5
+   },
+   {
+    "text": "(2) 由 $z=1\\mapsto\\infty$ 设 $w=i\\frac{z+1}{1-z}$；取 $z=0$ 得 $w=i$，故像区域为 $\\operatorname{Im}w>0$。",
+    "points": 5
+   },
+   {
+    "text": "(3) 由 $0\\mapsto\\infty,\\ \\infty\\mapsto0$ 得 $w=-\\frac1z$；取 $z=1$ 知原区域为右半平面，像为左半平面。",
+    "points": 5
+   },
+   {
+    "text": "(4) 设 $w=\\frac1{1-z}$，检验三点；取 $z=i$ 得 $w=\\frac{1+i}{2}$，故像区域为 $\\operatorname{Im}w>0$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) $w=\\frac{z-i}{(2+i)-(1+2i)z}$，单位圆内部 $|z|<1$ 变为 $\\operatorname{Im}w<0$。 (2) $w=i\\frac{z+1}{1-z}$，单位圆内部 $|z|<1$ 变为 $\\operatorname{Im}w>0$。 (3) $w=-\\frac1z$，直线 $\\operatorname{Re}z=0$ 的右侧（$\\operatorname{Re}z>0$）变为 $\\operatorname{Re}w<0$。 (4) $w=\\frac1{1-z}$，上半平面 $\\operatorname{Im}z>0$ 变为 $\\operatorname{Im}w>0$。"
+ },
+ {
+  "num": "5（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求分式线性变换 $w=\\frac{az+b}{cz+d}\\ (ad-bc\\neq0)$ 的不动点。",
+  "hints": [
+   "令 $w=z$，得到关于 $z$ 的二次方程；再对 $c=0$ 的整线性情形单独讨论。"
+  ],
+  "steps": [
+   {
+    "text": "不动点满足 $z=w$，即 $cz^2+(d-a)z-b=0$。",
+    "points": 7
+   },
+   {
+    "text": "当 $c\\neq0$ 时，由二次方程求根，得到两个不动点（重根算一个）。",
+    "points": 7
+   },
+   {
+    "text": "当 $c=0$ 时，变换为整线性；除平移情形外，除有限不动点外还有不动点 $\\infty$，平移时仅有 $\\infty$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：不动点方程是 $cz^2+(d-a)z-b=0$。 若 $c\\neq0$，不动点为 $$z_{1,2}=\\frac{a-d\\pm\\sqrt{(a-d)^2+4bc}}{2c}$$（重根算一个）。 若 $c=0$，则 $w=\\frac{az+b}{d}\\ (d\\neq0)$。当 $a\\neq d$ 时，有限不动点为 $z=\\frac{b}{d-a}$，另有不动点 $\\infty$；当 $a=d$ 且 $b\\neq0$ 时，无有限不动点，$\\infty$ 为唯一不动点；当 $a=d,\\ b=0$ 时为恒等变换，所有点均为不动点。"
+ },
+ {
+  "num": "6（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "如果 $w=\\frac{az+b}{cz+d}$ 将单位圆周变成直线，其系数应满足什么条件？",
+  "hints": [
+   "分式线性变换把圆周变成直线，当且仅当圆周上某点被映成 $\\infty$。"
+  ],
+  "steps": [
+   {
+    "text": "分式线性变换把圆映成直线，当且仅当圆的极点（映为 $\\infty$ 的点）落在该圆上。",
+    "points": 10
+   },
+   {
+    "text": "单位圆对应极点 $z=-d/c$（$c\\neq0$），条件 $|-d/c|=1$，即 $|c|=|d|$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：需 $c\\neq0$ 且 $|c|=|d|$。若 $c=0$，整线性变换把单位圆仍变成圆，不能成为直线。"
+ },
+ {
+  "num": "7（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "分别求将上半 $z$ 平面 $\\operatorname{Im}z>0$ 共形映射成单位圆 $|w|<1$ 的分式线性变换 $w=L(z)$，使符合条件： (1) $L(i)=0,\\ L'(i)>0$； (2) $L(i)=0,\\ \\arg L'(i)=\\frac{\\pi}{2}$。",
+  "hints": [
+   "上半平面到单位圆且把 $i$ 映到 $0$ 的一般形式为 $L(z)=e^{i\\theta}\\frac{z-i}{z+i}$。"
+  ],
+  "steps": [
+   {
+    "text": "因 $L(i)=0$，标准形式为 $L(z)=e^{i\\theta}\\frac{z-i}{z+i}$。",
+    "points": 7
+   },
+   {
+    "text": "计算 $L'(i)=-\\frac{i}{2}e^{i\\theta}$，故 $\\arg L'(i)=\\theta-\\frac{\\pi}{2}\\pmod{2\\pi}$。",
+    "points": 7
+   },
+   {
+    "text": "(1) 需 $\\theta=\\frac{\\pi}{2}$；(2) 需 $\\theta=\\pi$，代回即可。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) $w=L(z)=i\\frac{z-i}{z+i}$，此时 $L'(i)=\\frac12>0$。 (2) $w=L(z)=-\\frac{z-i}{z+i}$，此时 $L'(i)=\\frac{i}{2}$，故 $\\arg L'(i)=\\frac{\\pi}{2}$。"
+ },
+ {
+  "num": "8（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "分别求将单位圆 $|z|<1$ 共形映射成单位圆 $|w|<1$ 的分式线性变换 $w=L(z)$，使符合条件： (1) $L\\left(\\frac12\\right)=0,\\ L(1)=-1$； (2) $L\\left(\\frac12\\right)=0,\\ \\arg L'\\left(\\frac12\\right)=-\\frac{\\pi}{2}$。",
+  "hints": [
+   "单位圆到单位圆且把 $a=\\frac12$ 映到 $0$ 的一般形式为 $L(z)=e^{i\\theta}\\frac{z-\\frac12}{1-\\frac12 z}$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $L\\left(\\frac12\\right)=0$ 得 $L(z)=e^{i\\theta}\\frac{z-\\frac12}{1-\\frac12 z}$。",
+    "points": 7
+   },
+   {
+    "text": "在 $z=\\frac12$ 处 $L'\\left(\\frac12\\right)=\\frac43 e^{i\\theta}$，故导数辐角为 $\\theta$。",
+    "points": 7
+   },
+   {
+    "text": "(1) 由 $L(1)=e^{i\\theta}=-1$ 得 $\\theta=\\pi$；(2) 由 $\\arg L'\\left(\\frac12\\right)=-\\frac\\pi2$ 得 $\\theta=-\\frac\\pi2$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) $L(z)=-\\frac{z-\\frac12}{1-\\frac12 z}=\\frac{1-2z}{2-z}$。 (2) $L(z)=-i\\frac{z-\\frac12}{1-\\frac12 z}=\\frac{-i(2z-1)}{2-z}$。"
+ },
+ {
+  "num": "9（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求出将圆 $|z-4i|<2$ 变成半平面 $v>u$ 的共形映射，使得圆心变到 $-4$，而圆周上的点 $2i$ 变到 $w=0$。",
+  "hints": [
+   "边界圆过 $2i$，设 $w=K\\frac{z-2i}{z-\\alpha}$，取 $\\alpha$ 在边界圆上；再由圆心像与切线方向确定 $K,\\alpha$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $w=K\\frac{z-2i}{z-\\alpha}$，其中 $\\alpha$ 在圆 $|z-4i|=2$ 上，以保证边界圆变为过 $0$ 的直线。",
+    "points": 7
+   },
+   {
+    "text": "由 $w(4i)=-4$ 得 $K=-4ie^{i\\varphi}$（其中 $\\alpha=4i+2e^{i\\varphi}$）。",
+    "points": 7
+   },
+   {
+    "text": "边界在 $2i$ 的切线角为 $0$，要求像直线 $v=u$ 的方向为 $\\frac{\\pi}{4}$，得 $\\varphi=0$，故 $\\alpha=2+4i,\\ K=-4i$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：$\\displaystyle w=-4i\\frac{z-2i}{z-(2+4i)}$。验证：$w(4i)=-4$，$w(2i)=0$；边界圆 $|z-4i|=2$ 映为直线 $v=u$，且圆心 $4i$ 的像 $-4$ 满足 $-4>-4$ 的内部侧，故圆内映为 $v>u$。"
+ },
+ {
+  "num": "10（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $w=f(z)$ 在右半平面 $\\operatorname{Re}z>0$ 内单叶解析，且 $\\operatorname{Re}f(z)>0,\\ f(a)=a\\ (a>0)$，证明 $|f'(a)|\\leqslant1$。",
+  "hints": [
+   "用 $\\varphi(z)=\\frac{z-a}{z+a}$ 把右半平面映成单位圆，并应用 Schwarz 引理。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\varphi(z)=\\frac{z-a}{z+a}$，它是右半平面到单位圆的分式线性映射，且 $\\varphi(a)=0$。",
+    "points": 7
+   },
+   {
+    "text": "令 $g(\\zeta)=\\varphi(f(\\varphi^{-1}(\\zeta)))$，则 $g$ 把单位圆映入自身且 $g(0)=0$。",
+    "points": 7
+   },
+   {
+    "text": "由 Schwarz 引理 $|g'(0)|\\leqslant1$；链式法则给出 $g'(0)=f'(a)$，故 $|f'(a)|\\leqslant1$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：令 $\\varphi(z)=\\frac{z-a}{z+a}$，则 $\\varphi$ 将右半平面映为单位圆，$\\varphi(a)=0$。由 $f$ 把右半平面映入右半平面且 $f(a)=a$，知 $g=\\varphi\\circ f\\circ\\varphi^{-1}$ 是单位圆到自身且固定 $0$ 的解析函数。由 Schwarz 引理，$|g'(0)|\\leqslant1$。而 $g'(0)=\\varphi'(a)f'(a)(\\varphi^{-1})'(0)=f'(a)$，故 $|f'(a)|\\leqslant1$。"
+ },
+ {
+  "num": "11（一）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "求分式线性变换 $w=f(z)$，它将 $|z|<1$ 变到 $|w|<1$，并将 $z=\\frac12$ 变到 $w=0$，且满足 $f'\\left(\\frac12\\right)>0$。",
+  "hints": [
+   "先写出单位圆自同构且把 $\\frac12$ 映到 $0$ 的一般形式，再用导数条件定旋转因子。"
+  ],
+  "steps": [
+   {
+    "text": "单位圆自同构且把 $\\frac12$ 映到 $0$ 的一般形式为 $f(z)=e^{i\\theta}\\frac{z-\\frac12}{1-\\frac12 z}$。",
+    "points": 10
+   },
+   {
+    "text": "在 $z=\\frac12$ 处 $f'\\left(\\frac12\\right)=\\frac43 e^{i\\theta}>0$，故 $e^{i\\theta}=1$。",
+    "points": 10
+   }
+  ],
+  "answer": "解：$\\displaystyle f(z)=\\frac{z-\\frac12}{1-\\frac12 z}=\\frac{2z-1}{2-z}$。"
+ },
+ {
+  "num": "12（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求出圆 $|z|<2$ 到半平面 $\\operatorname{Re}w>0$ 的共形映射 $w=f(z)$，使符合条件 $f(0)=1,\\ \\arg f'(0)=\\frac{\\pi}{2}$。",
+  "hints": [
+   "先用 $w=\\frac{1+\\zeta}{1-\\zeta}$ 把单位圆映成右半平面，再取 $\\zeta=e^{i\\alpha}z/2$ 调整导数辐角。"
+  ],
+  "steps": [
+   {
+    "text": "标准映射 $w=\\frac{2+z}{2-z}$ 将 $|z|<2$ 映到右半平面且 $0\\mapsto1$，但 $f'(0)=1$。",
+    "points": 7
+   },
+   {
+    "text": "复合旋转 $z\\mapsto e^{i\\alpha}z$ 保持圆盘，得 $w=\\frac{2+e^{i\\alpha}z}{2-e^{i\\alpha}z}$，其 $f'(0)=e^{i\\alpha}$。",
+    "points": 7
+   },
+   {
+    "text": "由 $\\arg f'(0)=\\frac{\\pi}{2}$ 取 $e^{i\\alpha}=i$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：$\\displaystyle w=f(z)=\\frac{2+iz}{2-iz}$。此时 $f(0)=1$，且 $f'(0)=i$，故 $\\arg f'(0)=\\frac{\\pi}{2}$。"
+ },
+ {
+  "num": "13（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "试求以下各区域（除去阴影的部分）到上半平面的一个共形映射。 (1) $|z+i|<2,\\ \\operatorname{Im}z>0$（图7.20）； (2) $|z+i|>\\sqrt2,\\ |z-i|<\\sqrt2$（图7.21）； (3) $|z|<2,\\ |z-1|>1$（图7.22）。",
+  "hints": [
+   "(1)(2) 先用分式线性变换把两边界交点映成 $0,\\infty$，化为角形区域；(3) 把内切点映成 $\\infty$，化为带形区域。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 把两交点 $-\\sqrt3,\\sqrt3$ 分别映到 $0,\\infty$，区域变为角宽 $\\frac{\\pi}{3}$ 的角形，再用立方映射展平。",
+    "points": 5
+   },
+   {
+    "text": "(2) 把两交点 $-1,1$ 分别映到 $0,\\infty$，区域变为角宽 $\\frac{\\pi}{2}$ 的角形，再用平方映射。",
+    "points": 5
+   },
+   {
+    "text": "(3) 用 $\\zeta=\\frac1{z-2}$ 将内切点 $2$ 映到 $\\infty$，区域变为宽 $\\frac14$ 的竖带。",
+    "points": 5
+   },
+   {
+    "text": "分别取适当旋转、幂函数与指数映射，使所得开区域恰为上半平面。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) $\\displaystyle w=\\left(\\frac{z+\\sqrt3}{\\sqrt3-z}\\right)^3$ 将区域映为上半平面。 (2) $\\displaystyle w=-i\\left(\\frac{z-1}{z+1}\\right)^2$ 将区域映为上半平面。 (3) $\\displaystyle w=\\exp\\left(\\frac{4\\pi i}{z-2}\\right)$ 将区域映为上半平面。"
+ },
+ {
+  "num": "14（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求出角形区域 $0<\\arg z<\\frac{\\pi}{4}$ 到单位圆 $|w|<1$ 的一个共形映射。",
+  "hints": [
+   "先用 $z^4$ 把角形区域展成上半平面，再用 Cayley 变换把上半平面映成单位圆。"
+  ],
+  "steps": [
+   {
+    "text": "$z^4$ 将角形 $0<\\arg z<\\frac\\pi4$ 映成上半平面。",
+    "points": 10
+   },
+   {
+    "text": "再用 $w=\\frac{\\zeta-i}{\\zeta+i}$ 将上半平面映成单位圆。",
+    "points": 10
+   }
+  ],
+  "answer": "解：$\\displaystyle w=\\frac{z^4-i}{z^4+i}$。"
+ },
+ {
+  "num": "15（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求出将上半单位圆变成上半平面的共形映射，使 $z=1,-1,0$ 分别变成 $w=-1,1,\\infty$。",
+  "hints": [
+   "由 $0\\mapsto\\infty$ 可设 $w=a+\\frac bz$，再由另外两对对应点确定 $a,b$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $w=a+\\frac bz$。由 $z=1\\mapsto-1$ 与 $z=-1\\mapsto1$ 得 $a+b=-1,\\ a-b=1$。",
+    "points": 10
+   },
+   {
+    "text": "解得 $a=0,\\ b=-1$，并检验内部点 $z=\\frac i2$ 的像为 $2i$，故映到上半平面。",
+    "points": 10
+   }
+  ],
+  "answer": "解：$\\displaystyle w=-\\frac1z$。"
+ },
+ {
+  "num": "16（一）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求出第一象限到上半平面的共形映射，使 $z=\\sqrt{2}i,0,1$ 对应地变成 $w=0,\\infty,-1$。",
+  "hints": [
+   "由 $0\\mapsto\\infty$ 可设 $w=A+\\frac Bz$，代入 $z=\\sqrt2 i$ 与 $z=1$ 确定系数。"
+  ],
+  "steps": [
+   {
+    "text": "设 $w=A+\\frac Bz$，由 $w(\\sqrt2 i)=0$ 得 $A+\\frac B{\\sqrt2 i}=0$。",
+    "points": 10
+   },
+   {
+    "text": "由 $w(1)=-1$ 解出 $A=-\\frac1{1-\\sqrt2 i},\\ B=-A\\sqrt2 i$，并检验第一象限内点的像在上半平面。",
+    "points": 10
+   }
+  ],
+  "answer": "解：$\\displaystyle w=\\frac{z-\\sqrt2 i}{(\\sqrt2 i-1)z}=\\frac{z-\\sqrt2 i}{z(\\sqrt2 i-1)}$。"
+ },
+ {
+  "num": "17（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "将扩充 $z$ 平面割去 $1+i$ 到 $2+2i$ 的线段后剩下的区域共形映射成上半平面。",
+  "hints": [
+   "先旋转使所割线段落在实轴上，再用分式线性变换把线段两端映成 $0,\\infty$，最后用平方根和旋转得到上半平面。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\zeta=e^{-i\\pi/4}z$，所割线段变为实轴区间 $[\\sqrt2,2\\sqrt2]$。",
+    "points": 7
+   },
+   {
+    "text": "令 $T=\\frac{\\zeta-\\sqrt2}{\\zeta-2\\sqrt2}$，该区间映为非正实轴，余区域变为 $\\mathbb C\\setminus(-\\infty,0]$。",
+    "points": 7
+   },
+   {
+    "text": "取 $\\sqrt T$ 的主值支，像为右半平面；再乘以 $i$ 即得上半平面。",
+    "points": 6
+   }
+  ],
+  "answer": "解：可取 $$w=i\\sqrt{\\frac{e^{-i\\pi/4}z-\\sqrt2}{e^{-i\\pi/4}z-2\\sqrt2}}=i\\sqrt{\\frac{(1-i)z-2}{(1-i)z-4}},$$ 其中平方根取使像落到上半平面的单值支（如 $\\sqrt T$ 取主值，再乘 $i$）。"
+ }
+]

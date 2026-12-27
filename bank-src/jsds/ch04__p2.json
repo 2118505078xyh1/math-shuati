@@ -1,0 +1,464 @@
+[
+ {
+  "num": "1",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $[F(\\alpha):F]$ 为奇数，证明 $F(\\alpha)=F(\\alpha^{2})$。",
+  "hints": [
+   "比较 $F(\\alpha^2)\\subseteq F(\\alpha)$ 的扩张次数。",
+   "注意 $\\alpha$ 在 $F(\\alpha^2)$ 上满足二次方程 $x^2-\\alpha^2=0$。"
+  ],
+  "steps": [
+   {
+    "text": "$F(\\alpha^2)\\subseteq F(\\alpha)$，且 $\\alpha$ 在 $F(\\alpha^2)$ 上满足 $x^2-\\alpha^2=0$，故 $[F(\\alpha):F(\\alpha^2)]\\leqslant 2$。",
+    "points": 7
+   },
+   {
+    "text": "由塔公式 $[F(\\alpha):F]=[F(\\alpha):F(\\alpha^2)]\\,[F(\\alpha^2):F]$，左端为奇数，故 $[F(\\alpha):F(\\alpha^2)]$ 为奇数。",
+    "points": 7
+   },
+   {
+    "text": "奇数且不超过 $2$，只能等于 $1$，因此 $F(\\alpha)=F(\\alpha^2)$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：因为 $F(\\alpha^2)\\subseteq F(\\alpha)$，且 $\\alpha$ 满足 $x^2-\\alpha^2=0$，所以 $[F(\\alpha):F(\\alpha^2)]\\leqslant 2$。又 $[F(\\alpha):F]=[F(\\alpha):F(\\alpha^2)][F(\\alpha^2):F]$ 为奇数，故 $[F(\\alpha):F(\\alpha^2)]$ 是奇数；结合其不超过 $2$，得 $[F(\\alpha):F(\\alpha^2)]=1$，即 $F(\\alpha)=F(\\alpha^2)$。"
+ },
+ {
+  "num": "2",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $\\mu=\\mathrm{i}$，$\\nu=\\frac{2\\mathrm{i}+1}{\\mathrm{i}-1}$，求 $\\mu,\\nu$ 在 $\\mathbb{Q}$ 上的极小多项式。问 $\\mathbb{Q}(\\mu)$ 与 $\\mathbb{Q}(\\nu)$ 是否同构？",
+  "hints": [
+   "先化简 $\\nu$，再分别消去虚数单位。",
+   "比较两个域是否都等于 $\\mathbb{Q}(\\mathrm{i})$。"
+  ],
+  "steps": [
+   {
+    "text": "化简 $\\nu=\\frac{2\\mathrm{i}+1}{\\mathrm{i}-1}=\\frac12-\\frac32\\mathrm{i}$。",
+    "points": 6
+   },
+   {
+    "text": "$\\mu=\\mathrm{i}$ 满足 $x^2+1=0$，故极小多项式为 $x^2+1$。",
+    "points": 5
+   },
+   {
+    "text": "由 $\\nu=\\frac12-\\frac32\\mathrm{i}$ 消去 $\\mathrm{i}$ 得 $2x^2-2x+5=0$，其判别式为 $-36$，故 $\\nu$ 的极小多项式为 $x^2-x+\\frac52$（等价地 $2x^2-2x+5$）。",
+    "points": 5
+   },
+   {
+    "text": "由 $\\nu=\\frac12-\\frac32\\mathrm{i}$ 得 $\\mathrm{i}=\\frac{1-2\\nu}{3}\\in\\mathbb{Q}(\\nu)$，且 $\\nu\\in\\mathbb{Q}(\\mathrm{i})$，故两域相等，从而同构。",
+    "points": 4
+   }
+  ],
+  "answer": "解：$\\mu=\\mathrm{i}$ 的极小多项式为 $x^2+1$。化简得 $\\nu=\\frac12-\\frac32\\mathrm{i}$，故 $\\left(\\nu-\\frac12\\right)^2=-\\frac94$，即 $2\\nu^2-2\\nu+5=0$，其极小多项式为 $x^2-x+\\frac52$（或 $2x^2-2x+5$）。又 $\\mathrm{i}=\\frac{1-2\\nu}{3}\\in\\mathbb{Q}(\\nu)$，且 $\\nu\\in\\mathbb{Q}(\\mathrm{i})$，所以 $\\mathbb{Q}(\\mu)=\\mathbb{Q}(\\nu)=\\mathbb{Q}(\\mathrm{i})$，两域同构。"
+ },
+ {
+  "num": "3",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $K/F$ 是域扩张，$L$ 是中间域，$\\alpha\\in K$ 是 $F$ 上的代数元，且 $\\alpha$ 在 $F$ 上的极小多项式为 $p(x)$。若 $p(x)$ 在 $L$ 上不可约，证明 $F(\\alpha)\\cap L=F$。",
+  "hints": [
+   "利用 $p$ 在 $L$ 上不可约，比较两组基 $1,\\alpha,\\dots,\\alpha^{n-1}$。",
+   "把交集中的元素用 $F$-基表示，再用 $L$-线性无关性。"
+  ],
+  "steps": [
+   {
+    "text": "设 $n=\\deg p$。$p$ 在 $F$ 与 $L$ 上均不可约，故 $1,\\alpha,\\dots,\\alpha^{n-1}$ 分别是 $F(\\alpha)/F$ 与 $L(\\alpha)/L$ 的基。",
+    "points": 7
+   },
+   {
+    "text": "任取 $\\beta\\in F(\\alpha)\\cap L$，写成 $\\beta=\\sum_{i=0}^{n-1}c_i\\alpha^i$，其中 $c_i\\in F$。",
+    "points": 6
+   },
+   {
+    "text": "因为 $\\beta\\in L$，又有 $\\beta=\\beta\\cdot1+0\\alpha+\\cdots$；由 $1,\\alpha,\\dots,\\alpha^{n-1}$ 在 $L$ 上线性无关，得 $c_1=\\cdots=c_{n-1}=0$，且 $\\beta=c_0\\in F$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $n=\\deg p$。由于 $p$ 在 $F$ 与 $L$ 上均不可约，$1,\\alpha,\\dots,\\alpha^{n-1}$ 既是 $F(\\alpha)/F$ 的基，也是 $L(\\alpha)/L$ 的基。任取 $\\beta\\in F(\\alpha)\\cap L$，可写 $\\beta=\\sum_{i=0}^{n-1}c_i\\alpha^i$，其中 $c_i\\in F$。又因 $\\beta\\in L$，在 $L(\\alpha)$ 中有 $\\beta=\\beta\\cdot1+0\\alpha+\\cdots+0\\alpha^{n-1}$。由 $1,\\alpha,\\dots,\\alpha^{n-1}$ 在 $L$ 上线性无关，得 $c_0=\\beta$ 且 $c_1=\\cdots=c_{n-1}=0$，故 $\\beta\\in F$。因此 $F(\\alpha)\\cap L=F$。"
+ },
+ {
+  "num": "4",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设有域扩张链 $F\\subseteq L\\subseteq E$，$E/L$ 是代数扩域，$L/F$ 是代数扩域。证明 $E/F$ 也是代数扩域。",
+  "hints": [
+   "任取 $\\alpha\\in E$，先看它在 $L$ 上的代数方程。",
+   "系数都在 $L$ 中，而 $L/F$ 代数；有限个系数生成有限扩域。"
+  ],
+  "steps": [
+   {
+    "text": "任取 $\\alpha\\in E$。因 $E/L$ 代数，存在非零多项式 $g(x)=x^m+b_{m-1}x^{m-1}+\\cdots+b_0\\in L[x]$ 使 $g(\\alpha)=0$。",
+    "points": 6
+   },
+   {
+    "text": "因 $L/F$ 代数，$b_0,\\dots,b_{m-1}$ 均在 $F$ 上代数；它们生成的域 $M=F(b_0,\\dots,b_{m-1})$ 是 $F$ 的有限扩域。",
+    "points": 7
+   },
+   {
+    "text": "于是 $\\alpha$ 在 $M$ 上代数，$M(\\alpha)/M$ 有限，故 $[M(\\alpha):F]=[M(\\alpha):M][M:F]<\\infty$，从而 $\\alpha$ 在 $F$ 上代数。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：任取 $\\alpha\\in E$。因 $E/L$ 代数，$\\alpha$ 在 $L$ 上满足某个非零多项式 $g(x)=x^m+b_{m-1}x^{m-1}+\\cdots+b_0\\in L[x]$。由于 $L/F$ 代数，$b_0,\\dots,b_{m-1}$ 都在 $F$ 上代数，故 $M=F(b_0,\\dots,b_{m-1})$ 是 $F$ 的有限扩域。于是 $\\alpha$ 在 $M$ 上代数，$M(\\alpha)/M$ 有限，从而 $M(\\alpha)/F$ 有限，所以 $\\alpha$ 在 $F$ 上代数。由 $\\alpha\\in E$ 任意，$E/F$ 是代数扩域。"
+ },
+ {
+  "num": "5",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $K/F$ 是扩域，求证下面条件是等价的：(1) $K/F$ 是代数扩域；(2) 满足 $F\\subseteq A\\subseteq K$ 的 $K$ 的任意子环 $A$ 是域。",
+  "hints": [
+   "(1)$\\Rightarrow$(2)：用极小多项式把 $a^{-1}$ 写成 $a$ 的多项式。",
+   "(2)$\\Rightarrow$(1)：考察 $F[\\alpha]$ 是否为域。"
+  ],
+  "steps": [
+   {
+    "text": "设 (1) 成立。任取子环 $A$ 及 $0\\neq a\\in A$。由 $a$ 在 $F$ 上代数，极小多项式给出 $a^{-1}\\in F[a]\\subseteq A$，故 $A$ 为域。",
+    "points": 8
+   },
+   {
+    "text": "设 (2) 成立。任取 $\\alpha\\in K$，则 $F[\\alpha]$ 是满足 $F\\subseteq F[\\alpha]\\subseteq K$ 的子环，因此是域。",
+    "points": 6
+   },
+   {
+    "text": "若 $\\alpha\\neq0$，则 $\\alpha^{-1}\\in F[\\alpha]$，可写为 $\\alpha$ 的多项式，于是 $\\alpha$ 满足某个非零 $F$-多项式；$\\alpha=0$ 时显然代数。故 $K/F$ 代数。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：(1)$\\Rightarrow$(2)：设 $A$ 是满足 $F\\subseteq A\\subseteq K$ 的子环，$0\\neq a\\in A$。因 $a$ 在 $F$ 上代数，其极小多项式为 $x^n+c_{n-1}x^{n-1}+\\cdots+c_0$，其中 $c_0\\neq0$。于是 $a^{-1}=-c_0^{-1}(a^{n-1}+c_{n-1}a^{n-2}+\\cdots+c_1)\\in F[a]\\subseteq A$，故 $A$ 是域。\n(2)$\\Rightarrow$(1)：任取 $\\alpha\\in K$，子环 $F[\\alpha]$ 是域。若 $\\alpha\\neq0$，则 $\\alpha^{-1}\\in F[\\alpha]$，故存在 $f(x)\\in F[x]$ 使 $\\alpha^{-1}=f(\\alpha)$，从而 $\\alpha f(\\alpha)-1=0$，即 $\\alpha$ 在 $F$ 上代数；$\\alpha=0$ 也代数。因此 $K/F$ 是代数扩域。"
+ },
+ {
+  "num": "6",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "域 $F$ 的代数扩张 $K$ 的单 $F$-自同构（单的 $F$-同态）必是自同构。",
+  "hints": [
+   "任取 $\\beta\\in K$，考察 $\\beta$ 的极小多项式在 $K$ 中的根集。",
+   "单射在有限根集上必为满射。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\sigma:K\\to K$ 是单的 $F$-同态，任取 $\\beta\\in K$，令 $p(x)$ 为 $\\beta$ 在 $F$ 上的极小多项式，设 $R$ 为 $p$ 在 $K$ 中的全部根。",
+    "points": 6
+   },
+   {
+    "text": "$\\sigma$ 固定 $F$，故 $p(\\sigma(\\gamma))=\\sigma(p(\\gamma))=0$，即 $\\sigma(R)\\subseteq R$；$\\sigma$ 在有限集 $R$ 上单射，故 $\\sigma(R)=R$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $\\beta\\in R$ 有原像 $\\gamma\\in R$，即 $\\sigma(\\gamma)=\\beta$。由 $\\beta$ 任意，$\\sigma$ 满射，从而是自同构。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $\\sigma:K\\to K$ 是单的 $F$-同态。任取 $\\beta\\in K$，设 $p(x)\\in F[x]$ 是 $\\beta$ 在 $F$ 上的极小多项式，$R$ 为 $p$ 在 $K$ 中的全部根。由于 $\\sigma$ 固定 $F$，对任意 $\\gamma\\in R$ 有 $p(\\sigma(\\gamma))=\\sigma(p(\\gamma))=0$，故 $\\sigma(R)\\subseteq R$。因 $R$ 有限且 $\\sigma$ 是单射，必有 $\\sigma(R)=R$。于是 $\\beta$ 是某个 $\\gamma\\in R$ 的像。由 $\\beta$ 任意，$\\sigma$ 是满射，因此 $\\sigma$ 是 $K$ 的 $F$-自同构。"
+ },
+ {
+  "num": "7",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设域 $F$ 的特征不是 $2$，$E/F$ 是扩域，并且 $[E:F]=4$。证明：存在一个满足条件 $F\\subseteq I\\subseteq E$ 的 $F$ 的二次扩域 $I$ 的充分与必要条件是：$E=F(\\alpha)$，而 $\\alpha$ 在 $F$ 上有极小多项式 $x^4+ax^2+b$。",
+  "hints": [
+   "若 $E=F(\\alpha)$ 且极小多项式为偶四次式，直接取 $I=F(\\alpha^2)$。",
+   "反之先写 $I=F(\\sqrt d)$、$E=I(\\sqrt u)$，按 $u\\notin F$ 与 $u\\in F$ 两种情形构造 $\\alpha$。"
+  ],
+  "steps": [
+   {
+    "text": "若 $E=F(\\alpha)$ 且 $\\alpha$ 的极小多项式为 $x^4+ax^2+b$，取 $I=F(\\alpha^2)$，则 $[I:F]=2$。",
+    "points": 5
+   },
+   {
+    "text": "反之设存在二次中间域 $I$。因 $\\operatorname{char}F\\ne2$，可写 $I=F(\\delta),\\delta^2=d\\in F$，$E=I(\\beta),\\beta^2=u\\in I$。",
+    "points": 5
+   },
+   {
+    "text": "若 $u\\notin F$，则 $F(u)=I$，取 $\\alpha=\\beta$，有 $E=F(\\alpha)$；若 $u\\in F$，取 $\\alpha=\\sqrt u+\\delta$，可由 $\\alpha^{-1}=(\\sqrt u-\\delta)/(u-d)$ 反解出 $\\sqrt u,\\delta$，故 $E=F(\\alpha)$，且 $\\alpha^2=u+d+2\\sqrt{ud}$ 是二次元。",
+    "points": 5
+   },
+   {
+    "text": "两种情形中 $\\alpha$ 的次数均为 $4$，且 $\\alpha^2$ 的二次极小多项式为 $y^2+ay+b$，故 $\\alpha$ 的极小多项式为 $x^4+ax^2+b$。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：若 $E=F(\\alpha)$ 且 $\\alpha$ 的极小多项式为 $p(x)=x^4+ax^2+b$，令 $I=F(\\alpha^2)$。$\\alpha^2$ 满足 $y^2+ay+b=0$；若 $\\alpha^2\\in F$，则 $[F(\\alpha):F]\\leqslant2$，矛盾，故 $[I:F]=2$，即 $I$ 为所求二次中间域。\n反之，设存在 $F\\subset I\\subset E$ 且 $[I:F]=2$。因 $\\operatorname{char}F\\ne2$，可写 $I=F(\\delta)$，$\\delta^2=d\\in F$；又 $E/I$ 为二次，可写 $E=I(\\beta)$，$\\beta^2=u=r+s\\delta\\in I$。若 $s\\ne0$，则 $u\\notin F$，$F(u)=I$，取 $\\alpha=\\beta$，于是 $F(\\alpha)=E$；$u$ 在 $F$ 上二次，故 $\\alpha$ 的极小多项式为 $x^4+ax^2+b$。若 $s=0$，则 $u\\in F$。此时 $u,d$ 的平方类不同（否则 $E=I$），取 $\\alpha=\\sqrt u+\\delta$。由 $\\alpha^{-1}=(\\sqrt u-\\delta)/(u-d)$ 得 $\\sqrt u,\\delta\\in F(\\alpha)$，故 $F(\\alpha)=E$；而 $\\alpha^2=u+d+2\\sqrt{ud}$ 是 $F$ 上二次元，设其极小多项式为 $y^2+ay+b$，则 $\\alpha$ 的极小多项式为 $x^4+ax^2+b$。"
+ },
+ {
+  "num": "8",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $K/F$ 为有限次扩域，且 $L,H$ 为中间域，使得 $L(H)=K$。证明：$[K:L]\\leqslant [H:F]$。",
+  "hints": [
+   "取 $H/F$ 的一组基 $h_1,\\dots,h_m$。",
+   "证明 $L(H)=\\sum_{i=1}^m Lh_i$，并用有限维整环是域。"
+  ],
+  "steps": [
+   {
+    "text": "设 $m=[H:F]$，取 $H/F$ 的基 $h_1,\\dots,h_m$。令 $A=\\sum_{i=1}^m Lh_i$。",
+    "points": 6
+   },
+   {
+    "text": "由于 $H$ 中乘法由基的双线性表出且系数在 $F\\subseteq L$，$A$ 是含 $L,H$ 的 $L$-代数，且 $\\dim_L A\\leqslant m$。",
+    "points": 7
+   },
+   {
+    "text": "$A$ 是域 $K$ 的子环，故为整环；有限维 $L$-代数整环中每个非零元素的乘法是单射，因而是满射，故 $A$ 是域。于是 $A=L(H)=K$，从而 $[K:L]\\leqslant m=[H:F]$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $m=[H:F]$，取 $H/F$ 的基 $h_1,\\dots,h_m$，令 $A=\\sum_{i=1}^m Lh_i$。因为 $H$ 中任意两个基元素的乘积仍是基元素的 $F$-线性组合，且 $F\\subseteq L$，所以 $A$ 是包含 $L$ 与 $H$ 的 $L$-子代数，并且 $\\dim_L A\\leqslant m$。又 $A$ 是域 $K$ 的子环，故为整环；有限维 $L$-代数整环中，任一非零元素 $a$ 的乘法映射是单射，从而是满射，故 $a^{-1}\\in A$，即 $A$ 是域。于是 $L(H)\\subseteq A$，而 $A\\subseteq L(H)$，故 $A=L(H)=K$。因此 $[K:L]=\\dim_L A\\leqslant m=[H:F]$。"
+ },
+ {
+  "num": "9",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $f(x)=x^4+x^3+x^2+x+1\\in\\mathbb{Z}_2[x]$。求证：(1) $f(x)$ 在 $\\mathbb{Z}_2[x]$ 内是不可约的；(2) 设 $\\alpha$ 是 $f(x)$ 在 $\\mathbb{Z}_2$ 的某个扩域内的一个根，则 $\\mathbb{Z}_2(\\alpha)=GF(2^4)$ 且 $\\alpha$ 不是 $15$ 阶乘法群 $(\\mathbb{Z}_2(\\alpha)\\setminus\\{0\\},\\cdot)$ 的生成元。",
+  "hints": [
+   "$f$ 无一次、二次因式；也可注意 $(x-1)f=x^5-1$。",
+   "由 $\\alpha^5=1$ 且 $\\alpha\\ne1$ 判断乘法阶。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $f(0)=f(1)=1$，无一次因式；$\\mathbb{Z}_2$ 上唯一二次不可约多项式 $x^2+x+1$ 不整除 $f$（其根满足 $x^3=1$，而 $f$ 的根满足 $x^5=1$ 且 $x\\ne1$），故 $f$ 不可约。",
+    "points": 7
+   },
+   {
+    "text": "(2) 由 $f$ 不可约且 $\\alpha$ 为根，$[\\mathbb{Z}_2(\\alpha):\\mathbb{Z}_2]=4$，故该域含 $2^4=16$ 个元素，即 $GF(2^4)$。",
+    "points": 6
+   },
+   {
+    "text": "由 $(x-1)f(x)=x^5-1$ 得 $\\alpha^5=1$；又 $\\alpha\\ne1$，$5$ 为素数，故 $\\alpha$ 的乘法阶为 $5$，不可能是阶为 $15$ 的乘法群的生成元。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：(1) $f(0)=1$，$f(1)=1+1+1+1+1=1$，故 $f$ 在 $\\mathbb{Z}_2$ 中无根，没有一次因式。$\\mathbb{Z}_2$ 上唯一的二次不可约多项式为 $x^2+x+1$，其根满足 $x^3=1$；而 $f$ 的任一非 $1$ 根 $\\alpha$ 满足 $(\\alpha-1)f(\\alpha)=\\alpha^5-1=0$，即 $\\alpha^5=1$，故 $x^2+x+1\\nmid f$。因此 $f$ 不可约。\n(2) 因 $f$ 不可约且 $\\alpha$ 是 $f$ 的根，$[\\mathbb{Z}_2(\\alpha):\\mathbb{Z}_2]=4$，所以 $|\\mathbb{Z}_2(\\alpha)|=2^4=16$，即 $\\mathbb{Z}_2(\\alpha)=GF(2^4)$。由 $(x-1)f(x)=x^5-1$ 得 $\\alpha^5=1$，又 $f(1)\\ne0$，故 $\\alpha\\ne1$。由于 $5$ 是素数，$\\alpha$ 的乘法阶为 $5$。而 $\\mathbb{Z}_2(\\alpha)\\setminus\\{0\\}$ 的阶为 $15$，其生成元阶应为 $15$，故 $\\alpha$ 不是生成元。"
+ },
+ {
+  "num": "10",
+  "sec": "本章习题",
+  "difficulty": 1,
+  "question": "构造一个有 $9$ 个元素的域，并且给出它的加法及乘法。",
+  "hints": [
+   "取 $\\mathbb{F}_3[x]/(x^2+1)$，先验证 $x^2+1$ 在 $\\mathbb{F}_3$ 上不可约。",
+   "把元素写成 $a+b\\mathrm{i}$，按模 $3$ 运算且 $\\mathrm{i}^2=-1$。"
+  ],
+  "steps": [
+   {
+    "text": "在 $\\mathbb{F}_3$ 上 $x^2+1$ 无根（$0,1,2$ 代入均不为 $0$），故不可约；令 $K=\\mathbb{F}_3[x]/(x^2+1)$。",
+    "points": 6
+   },
+   {
+    "text": "记 $\\mathrm{i}=x\\bmod(x^2+1)$，则 $\\mathrm{i}^2=-1=2$，$K=\\{a+b\\mathrm{i}:a,b\\in\\mathbb{F}_3\\}$，共 $3^2=9$ 个元素。",
+    "points": 7
+   },
+   {
+    "text": "加法为 $(a+b\\mathrm{i})+(c+d\\mathrm{i})=(a+c)+(b+d)\\mathrm{i}$（系数模 $3$）；乘法为 $(a+b\\mathrm{i})(c+d\\mathrm{i})=(ac-bd)+(ad+bc)\\mathrm{i}$（系数模 $3$）。",
+    "points": 7
+   }
+  ],
+  "answer": "解：在 $\\mathbb{F}_3$ 上 $x^2+1$ 无根，故不可约。令 $K=\\mathbb{F}_3[x]/(x^2+1)$，记 $\\mathrm{i}=x\\bmod(x^2+1)$，则 $\\mathrm{i}^2=-1=2$，于是 $K=\\{a+b\\mathrm{i}:a,b\\in\\mathbb{F}_3\\}$，共有 $3^2=9$ 个元素：$0,1,2,\\mathrm{i},1+\\mathrm{i},2+\\mathrm{i},2\\mathrm{i},1+2\\mathrm{i},2+2\\mathrm{i}$。加法为 $(a+b\\mathrm{i})+(c+d\\mathrm{i})=(a+c\\bmod3)+(b+d\\bmod3)\\mathrm{i}$；乘法为 $(a+b\\mathrm{i})(c+d\\mathrm{i})=(ac-bd\\bmod3)+(ad+bc\\bmod3)\\mathrm{i}$。"
+ },
+ {
+  "num": "11",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "$p$ 为素数，$n\\geqslant1$ 且 $n\\nmid p^n$。设 $a\\in GF(p)$。证明：$x^{p^n}-x-a$ 在 $GF(p)$ 上可约。",
+  "hints": [
+   "在代数闭包中取一根 $\\alpha$，利用 Frobenius 映射估计 $\\alpha$ 在 $GF(p)$ 上的次数。",
+   "由条件证明 $np<p^n$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $n\\nmid p^n$ 知 $n$ 不是 $p$ 的幂，且 $n\\ge2$；可验证 $np<p^n$（$n=2$ 时 $p$ 为奇素数，$p>2$；$n\\ge3$ 时 $p^{n-1}\\ge2^{n-1}>n$）。",
+    "points": 5
+   },
+   {
+    "text": "在代数闭包中取根 $\\alpha$，则 $\\alpha^{p^n}=\\alpha+a$。反复作用 Frobenius 映射 $\\varphi(x)=x^p$ 得 $\\varphi^{kn}(\\alpha)=\\alpha+ka$。",
+    "points": 7
+   },
+   {
+    "text": "取 $k=p$，因 $pa=0$（特征 $p$），有 $\\alpha^{p^{np}}=\\alpha$，故 $[GF(p)(\\alpha):GF(p)]\\leqslant np<p^n$；于是 $\\alpha$ 的极小多项式是原多项式的真因式，原多项式可约。",
+    "points": 8
+   }
+  ],
+  "answer": "证明：由 $n\\nmid p^n$ 知 $n$ 不是 $p$ 的幂，故 $n\\ge2$，且可验证 $np<p^n$。在 $GF(p)$ 的代数闭包中取 $x^{p^n}-x-a$ 的一个根 $\\alpha$，则 $\\alpha^{p^n}=\\alpha+a$。令 $\\varphi(x)=x^p$，则 $\\varphi^n(\\alpha)=\\alpha+a$，又 $\\varphi^n(a)=a^{p^n}=a$（因 $a\\in GF(p)$），故 $\\varphi^{kn}(\\alpha)=\\alpha+ka$。取 $k=p$，由特征为 $p$ 得 $\\varphi^{pn}(\\alpha)=\\alpha+pa=\\alpha$，即 $\\alpha^{p^{np}}=\\alpha$。因此 $\\alpha$ 在 $GF(p)$ 上的次数不超过 $np$。而 $\\deg(x^{p^n}-x-a)=p^n$，且 $np<p^n$，所以 $\\alpha$ 的极小多项式是 $x^{p^n}-x-a$ 的真因式，故该多项式在 $GF(p)$ 上可约。"
+ },
+ {
+  "num": "12",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "令 $x^3-a\\in\\mathbb{Q}[x]$ 是不可约多项式，而 $\\alpha$ 是 $x^3-a$ 的一个根。证明：$\\mathbb{Q}(\\alpha)$ 不是 $x^3-a$ 在 $\\mathbb{Q}$ 上的分裂域。",
+  "hints": [
+   "三次方程的三个根为 $\\alpha,\\alpha\\omega,\\alpha\\omega^2$，其中 $\\omega$ 是本原三次单位根。",
+   "若 $\\mathbb{Q}(\\alpha)$ 是分裂域，则它含 $\\omega$，但 $[\\mathbb{Q}(\\omega):\\mathbb{Q}]=2\\nmid3$。"
+  ],
+  "steps": [
+   {
+    "text": "因 $x^3-a$ 在 $\\mathbb{Q}$ 上不可约，$[\\mathbb{Q}(\\alpha):\\mathbb{Q}]=3$。",
+    "points": 6
+   },
+   {
+    "text": "设 $\\omega=\\frac{-1+\\sqrt{-3}}2$，则 $x^3-a$ 的三个根为 $\\alpha,\\alpha\\omega,\\alpha\\omega^2$。",
+    "points": 6
+   },
+   {
+    "text": "若 $\\mathbb{Q}(\\alpha)$ 是分裂域，则 $\\alpha\\omega/\\alpha=\\omega\\in\\mathbb{Q}(\\alpha)$，从而 $\\mathbb{Q}(\\omega)\\subseteq\\mathbb{Q}(\\alpha)$；但 $[\\mathbb{Q}(\\omega):\\mathbb{Q}]=2$ 应整除 $3$，矛盾。",
+    "points": 8
+   }
+  ],
+  "answer": "证明：因 $x^3-a$ 在 $\\mathbb{Q}$ 上不可约，$[\\mathbb{Q}(\\alpha):\\mathbb{Q}]=3$。设 $\\omega=\\frac{-1+\\sqrt{-3}}2$，则 $\\omega$ 是本原三次单位根，$x^3-a$ 的三个根为 $\\alpha,\\alpha\\omega,\\alpha\\omega^2$。若 $\\mathbb{Q}(\\alpha)$ 是分裂域，则它应包含这三个根，于是 $\\omega=(\\alpha\\omega)/\\alpha\\in\\mathbb{Q}(\\alpha)$，从而 $\\mathbb{Q}(\\omega)\\subseteq\\mathbb{Q}(\\alpha)$。但 $[\\mathbb{Q}(\\omega):\\mathbb{Q}]=2$，由塔公式 $2$ 应整除 $[\\mathbb{Q}(\\alpha):\\mathbb{Q}]=3$，矛盾。故 $\\mathbb{Q}(\\alpha)$ 不是 $x^3-a$ 在 $\\mathbb{Q}$ 上的分裂域。"
+ },
+ {
+  "num": "13",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $p_1,p_2,\\dots,p_r$ 是 $r$ 个不同的素数，且 $E=\\mathbb{Q}(\\sqrt{p_1},\\dots,\\sqrt{p_r})$，求 $\\operatorname{Gal}(E/\\mathbb{Q})$。",
+  "hints": [
+   "说明 $[E:\\mathbb{Q}]=2^r$。",
+   "每个自同构由 $\\sqrt{p_i}\\mapsto\\pm\\sqrt{p_i}$ 决定。"
+  ],
+  "steps": [
+   {
+    "text": "不同素数的平方根在 $\\mathbb{Q}$ 上生成 $2^r$ 次扩域，即 $[E:\\mathbb{Q}]=2^r$（$\\sqrt{p_i}$ 的平方类彼此独立）。",
+    "points": 7
+   },
+   {
+    "text": "任意 $\\sigma\\in\\operatorname{Gal}(E/\\mathbb{Q})$ 必把 $\\sqrt{p_i}$ 送到 $\\pm\\sqrt{p_i}$，且这些符号可独立选取。",
+    "points": 7
+   },
+   {
+    "text": "因此 $\\sigma\\leftrightarrow(\\varepsilon_1,\\dots,\\varepsilon_r)\\in\\{\\pm1\\}^r$ 给出群同构 $\\operatorname{Gal}(E/\\mathbb{Q})\\cong C_2^r\\cong(\\mathbb{Z}/2\\mathbb{Z})^r$，阶为 $2^r$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：不同素数的平方根在 $\\mathbb{Q}$ 上给出 $2^r$ 次扩域，故 $[E:\\mathbb{Q}]=2^r$。任一 $\\sigma\\in\\operatorname{Gal}(E/\\mathbb{Q})$ 满足 $\\sigma(\\sqrt{p_i})=\\varepsilon_i\\sqrt{p_i}$，其中 $\\varepsilon_i\\in\\{\\pm1\\}$，且各 $\\varepsilon_i$ 可独立选取。因此 $\\operatorname{Gal}(E/\\mathbb{Q})\\cong(\\mathbb{Z}/2\\mathbb{Z})^r$，即由 $r$ 个二循环直积得到的初等阿贝尔 $2$-群，阶为 $2^r$。"
+ },
+ {
+  "num": "14",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设域 $F$ 的特征不为 $3$，$K$ 是域 $F$ 上一个三次不可约多项式的一个分裂域。证明：$\\operatorname{Gal}(K/F)$ 同构于对称群 $S_3$ 或交代群 $A_3$。",
+  "hints": [
+   "Galois 群忠实作用在三个根上，故嵌入 $S_3$。",
+   "不可约性使作用传递；三次多项式在特征不等于 $3$ 时有三不同根。"
+  ],
+  "steps": [
+   {
+    "text": "设三次不可约多项式为 $f$，其三个根为 $\\alpha_1,\\alpha_2,\\alpha_3$。因 $\\operatorname{char}F\\ne3$，$f$ 无重根，且 $K$ 由三根生成。",
+    "points": 6
+   },
+   {
+    "text": "$\\operatorname{Gal}(K/F)$ 在根集上忠实作用，故嵌入 $S_3$；$f$ 不可约使该作用传递。",
+    "points": 7
+   },
+   {
+    "text": "传递子群只有 $A_3$（阶 $3$）和 $S_3$（阶 $6$），故 $\\operatorname{Gal}(K/F)\\cong A_3$ 或 $S_3$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $f$ 是 $F$ 上的三次不可约多项式，其三个根为 $\\alpha_1,\\alpha_2,\\alpha_3$。由于 $\\operatorname{char}F\\ne3$，$f$ 是可分的，三根互异，且 $K=F(\\alpha_1,\\alpha_2,\\alpha_3)$。于是 $\\operatorname{Gal}(K/F)$ 在集合 $\\{\\alpha_1,\\alpha_2,\\alpha_3\\}$ 上忠实作用，故可嵌入 $S_3$。又因 $f$ 不可约，该作用在三个根上是传递的。$S_3$ 的传递子群只有 $A_3$ 与 $S_3$，所以 $\\operatorname{Gal}(K/F)\\cong A_3$ 或 $\\operatorname{Gal}(K/F)\\cong S_3$。"
+ },
+ {
+  "num": "15",
+  "sec": "本章习题",
+  "difficulty": 1,
+  "question": "证明：代数闭域必是无限域。",
+  "hints": [
+   "反设域 $F$ 有限，设 $|F|=q$。",
+   "构造一个在 $F$ 中无根的非恒定多项式。"
+  ],
+  "steps": [
+   {
+    "text": "反设 $F$ 为有限域，$|F|=q$。对任意 $a\\in F$，有 $a^q=a$。",
+    "points": 6
+   },
+   {
+    "text": "考虑多项式 $f(x)=x^q-x+1\\in F[x]$。对每个 $a\\in F$，$f(a)=a^q-a+1=1\\ne0$。",
+    "points": 7
+   },
+   {
+    "text": "$f(x)$ 是非恒定多项式却在 $F$ 中无根，与代数闭域定义矛盾，故代数闭域必为无限域。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：反设 $F$ 是有限域，$|F|=q$。对任意 $a\\in F$，有 $a^q=a$。考虑 $f(x)=x^q-x+1\\in F[x]$，则对每个 $a\\in F$ 都有 $f(a)=a^q-a+1=1\\ne0$，即 $f$ 在 $F$ 中无根。但 $\\deg f=q\\geqslant1$，这与 $F$ 代数闭矛盾。因此代数闭域必为无限域。"
+ },
+ {
+  "num": "16",
+  "sec": "本章习题",
+  "difficulty": 2,
+  "question": "设 $p$ 是素数，记 $\\mathbb{F}_p$ 为 $p$ 元有限域，$GL_n(\\mathbb{F}_p)$ 为所有可逆 $n$ 阶 $\\mathbb{F}_p$ 方阵所形成的群。求：(1) 群 $GL_n(\\mathbb{F}_p)$ 的阶数；(2) 群 $GL_n(\\mathbb{F}_p)$ 的一个 Sylow $p$-子群。",
+  "hints": [
+   "按列向量线性无关计数。",
+   "阶中 $p$ 的幂次为 $n(n-1)/2$；上三角单位矩阵群可实现它。"
+  ],
+  "steps": [
+   {
+    "text": "可逆矩阵的 $n$ 列依次线性无关：第一列有 $p^n-1$ 种选法，第二列有 $p^n-p$ 种，…，第 $n$ 列有 $p^n-p^{n-1}$ 种。",
+    "points": 6
+   },
+   {
+    "text": "$|GL_n(\\mathbb{F}_p)|=\\prod_{i=0}^{n-1}(p^n-p^i)=p^{n(n-1)/2}\\prod_{i=1}^n(p^i-1)$，其中各 $p^i-1$ 不被 $p$ 整除。",
+    "points": 7
+   },
+   {
+    "text": "上三角单位矩阵群 $U_n=\\{(a_{ij}):a_{ii}=1,\\ a_{ij}=0\\ (i>j),\\ a_{ij}\\in\\mathbb{F}_p\\}$ 的阶为 $p^{n(n-1)/2}$，故它是 Sylow $p$-子群。",
+    "points": 7
+   }
+  ],
+  "answer": "解：(1) 按列计数，$|GL_n(\\mathbb{F}_p)|=(p^n-1)(p^n-p)\\cdots(p^n-p^{n-1})=\\prod_{i=0}^{n-1}(p^n-p^i)=p^{n(n-1)/2}\\prod_{i=1}^n(p^i-1)$。\n(2) 该阶中 $p$ 的指数为 $n(n-1)/2$。取所有主对角元为 $1$ 的上三角矩阵组成的群 $U_n$，其非对角线上方元素可任取 $\\mathbb{F}_p$ 中元素，共有 $p^{n(n-1)/2}$ 个，且 $U_n$ 是 $GL_n(\\mathbb{F}_p)$ 的子群。因此 $U_n$ 是 $GL_n(\\mathbb{F}_p)$ 的一个 Sylow $p$-子群。"
+ },
+ {
+  "num": "17",
+  "sec": "本章习题",
+  "difficulty": 3,
+  "question": "设 $\\alpha=\\sqrt{3}+\\sqrt{5}$。求：(1) $\\alpha$ 在有理数域 $\\mathbb{Q}$ 上的极小多项式 $p(x)$；(2) 多项式 $p(x)$ 的分裂域 $F$ 以及 $[F:\\mathbb{Q}]$；(3) 域扩张 $F/\\mathbb{Q}$ 的 Galois 群 $\\operatorname{Gal}(F/\\mathbb{Q})$；(4) 域扩张 $F/\\mathbb{Q}$ 的所有中间域。",
+  "hints": [
+   "先算 $\\alpha^2=8+2\\sqrt{15}$ 消去根号。",
+   "注意 $\\mathbb{Q}(\\alpha)$ 已包含 $\\sqrt3,\\sqrt5$，是双二次扩张。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\alpha^2=8+2\\sqrt{15}$ 得 $(\\alpha^2-8)^2=60$，即 $p(x)=x^4-16x^2+4$。",
+    "points": 5
+   },
+   {
+    "text": "又 $\\frac1\\alpha=\\frac{\\sqrt5-\\sqrt3}{2}$，可反解出 $\\sqrt3,\\sqrt5\\in\\mathbb{Q}(\\alpha)$，故 $[\\mathbb{Q}(\\alpha):\\mathbb{Q}]=4$，$p$ 不可约。",
+    "points": 5
+   },
+   {
+    "text": "四个根为 $\\pm\\sqrt3\\pm\\sqrt5$，均属于 $\\mathbb{Q}(\\sqrt3,\\sqrt5)=\\mathbb{Q}(\\alpha)$，故 $F=\\mathbb{Q}(\\sqrt3,\\sqrt5)$，$[F:\\mathbb{Q}]=4$。",
+    "points": 5
+   },
+   {
+    "text": "Galois 群由 $\\sqrt3\\mapsto\\pm\\sqrt3,\\sqrt5\\mapsto\\pm\\sqrt5$ 独立决定，$\\operatorname{Gal}(F/\\mathbb{Q})\\cong C_2\\times C_2$；中间域为 $\\mathbb{Q},\\mathbb{Q}(\\sqrt3),\\mathbb{Q}(\\sqrt5),\\mathbb{Q}(\\sqrt{15}),F$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) $\\alpha^2=8+2\\sqrt{15}$，故 $(\\alpha^2-8)^2=60$，得 $p(x)=x^4-16x^2+4$。又 $\\alpha^{-1}=\\frac{\\sqrt5-\\sqrt3}{2}$，从而 $\\sqrt3=(\\alpha-2\\alpha^{-1})/2$、$\\sqrt5=(\\alpha+2\\alpha^{-1})/2$，故 $\\mathbb{Q}(\\alpha)=\\mathbb{Q}(\\sqrt3,\\sqrt5)$，次数为 $4$，所以 $p(x)$ 是极小多项式。\n(2) $p(x)$ 的四个根为 $\\pm\\sqrt3\\pm\\sqrt5$，均属于 $\\mathbb{Q}(\\sqrt3,\\sqrt5)$，故分裂域 $F=\\mathbb{Q}(\\sqrt3,\\sqrt5)$，且 $[F:\\mathbb{Q}]=4$。\n(3) $\\operatorname{Gal}(F/\\mathbb{Q})$ 中的元素由 $\\sqrt3\\mapsto\\pm\\sqrt3$、$\\sqrt5\\mapsto\\pm\\sqrt5$ 独立确定，故 $\\operatorname{Gal}(F/\\mathbb{Q})\\cong C_2\\times C_2$。\n(4) 所有中间域为 $\\mathbb{Q}$、$\\mathbb{Q}(\\sqrt3)$、$\\mathbb{Q}(\\sqrt5)$、$\\mathbb{Q}(\\sqrt{15})$ 和 $F$。"
+ },
+ {
+  "num": "18",
+  "sec": "本章习题",
+  "difficulty": 1,
+  "question": "记 $\\omega=-\\frac12+\\frac{\\sqrt3}{2}\\mathrm{i}$。令 $\\mathbb{Q}(\\omega)=\\{a+b\\omega\\mid a,b\\in\\mathbb{Q}\\}$。证明 $\\mathbb{Q}(\\omega)$ 是数域，并求其自同构群 $\\operatorname{Aut}(\\mathbb{Q}(\\omega))$。",
+  "hints": [
+   "验证 $\\omega$ 满足 $x^2+x+1=0$ 且该多项式不可约。",
+   "任一自同构把 $\\omega$ 送到它的共轭根。"
+  ],
+  "steps": [
+   {
+    "text": "计算 $\\omega^2+\\omega+1=0$，故 $\\omega$ 是 $\\mathbb{Q}$ 上二次代数元；$x^2+x+1$ 无有理根，因而不可约。",
+    "points": 7
+   },
+   {
+    "text": "于是 $\\mathbb{Q}(\\omega)=\\{a+b\\omega:a,b\\in\\mathbb{Q}\\}$ 是 $\\mathbb{C}$ 的子域且 $[\\mathbb{Q}(\\omega):\\mathbb{Q}]=2$，所以是数域。",
+    "points": 6
+   },
+   {
+    "text": "自同构必固定 $\\mathbb{Q}$，并将 $\\omega$ 送到 $x^2+x+1$ 的根，即 $\\omega$ 或 $\\omega^2$；两种选择均给出自同构。因此 $\\operatorname{Aut}(\\mathbb{Q}(\\omega))=\\{\\mathrm{id},\\sigma\\}$，$\\sigma(\\omega)=\\omega^2=-1-\\omega$，同构于 $C_2$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：直接计算得 $\\omega^2+\\omega+1=0$，且 $x^2+x+1$ 在 $\\mathbb{Q}$ 上无根，故不可约。因此 $[\\mathbb{Q}(\\omega):\\mathbb{Q}]=2$，$\\mathbb{Q}(\\omega)$ 是 $\\mathbb{C}$ 的子域且为有限次代数扩张，即数域。任意自同构 $\\sigma\\in\\operatorname{Aut}(\\mathbb{Q}(\\omega))$ 固定 $\\mathbb{Q}$，并把 $\\omega$ 送到 $x^2+x+1$ 的根，故 $\\sigma(\\omega)=\\omega$ 或 $\\sigma(\\omega)=\\omega^2=-1-\\omega$。这两种选择分别给出恒等自同构与复共轭自同构，因此 $\\operatorname{Aut}(\\mathbb{Q}(\\omega))=\\{\\mathrm{id},\\sigma\\}\\cong C_2$。"
+ }
+]

@@ -1,0 +1,456 @@
+[
+ {
+  "num": "1",
+  "sec": "§4.1 域",
+  "difficulty": 1,
+  "question": "证明：有限次扩域是代数扩域。",
+  "hints": [
+   "任取扩域中的一个元素，利用有限维向量空间的线性相关性。",
+   "构造一个以该元素为根的非零多项式。"
+  ],
+  "steps": [
+   {
+    "text": "设 $[K:F]=n$，任取 $\\alpha\\in K$，考虑 $1,\\alpha,\\ldots,\\alpha^n$ 这 $n+1$ 个元素。",
+    "points": 7
+   },
+   {
+    "text": "它们在 $n$ 维 $F$-空间 $K$ 中线性相关，故存在不全为零的 $a_i\\in F$，使 $a_0+a_1\\alpha+\\cdots+a_n\\alpha^n=0$。",
+    "points": 8
+   },
+   {
+    "text": "令 $f(x)=a_0+a_1x+\\cdots+a_nx^n\\in F[x]$，则 $f(\\alpha)=0$，所以 $\\alpha$ 在 $F$ 上代数；由 $\\alpha$ 任意，$K/F$ 是代数扩域。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：设 $[K:F]=n$。对任意 $\\alpha\\in K$，由于 $K$ 是 $n$ 维 $F$-向量空间，元素 $1,\\alpha,\\ldots,\\alpha^n$ 必线性相关，即存在不全为零的 $a_0,\\ldots,a_n\\in F$，使 $a_0+a_1\\alpha+\\cdots+a_n\\alpha^n=0$。取非零多项式 $f(x)=a_0+a_1x+\\cdots+a_nx^n\\in F[x]$，则 $f(\\alpha)=0$。因此 $\\alpha$ 是 $F$ 上的代数元。由 $\\alpha$ 的任意性，$K/F$ 是代数扩域。"
+ },
+ {
+  "num": "2",
+  "sec": "§4.1 域",
+  "difficulty": 1,
+  "question": "若域扩张 $K/F$ 的次数 $[K:F]$ 为素数 $p$，则 $K/F$ 没有非平凡的中间域。",
+  "hints": [
+   "设出中间域，利用扩域次数的塔公式。",
+   "素数只有 $1$ 和自身两个正因数。"
+  ],
+  "steps": [
+   {
+    "text": "设 $F\\subseteq E\\subseteq K$，由塔公式得 $[K:F]=[K:E][E:F]=p$。",
+    "points": 7
+   },
+   {
+    "text": "因 $[K:E]$ 与 $[E:F]$ 都是正整数，故它们只能分别为 $1$ 或 $p$。",
+    "points": 7
+   },
+   {
+    "text": "若 $[E:F]=1$，则 $E=F$；若 $[K:E]=1$，则 $E=K$。故不存在真包含 $F$ 且真包含于 $K$ 的中间域。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $E$ 是 $K/F$ 的中间域，即 $F\\subseteq E\\subseteq K$。由塔公式 $[K:F]=[K:E][E:F]=p$。由于 $p$ 为素数，正因数 $[E:F]$ 只能是 $1$ 或 $p$。若 $[E:F]=1$，则 $E=F$；若 $[E:F]=p$，则 $[K:E]=1$，从而 $E=K$。因此 $K/F$ 没有非平凡的中间域。"
+ },
+ {
+  "num": "3",
+  "sec": "§4.1 域",
+  "difficulty": 1,
+  "question": "设 $K/F$ 是有限次扩域，且 $[K:F]$ 为素数 $p$。设 $\\alpha\\in K$ 且 $\\alpha\\notin F$，则 $K=F(\\alpha)$。",
+  "hints": [
+   "考察中间域 $F(\\alpha)$。",
+   "利用上一题或塔公式确定 $[F(\\alpha):F]$。"
+  ],
+  "steps": [
+   {
+    "text": "因 $\\alpha\\notin F$，有 $F\\subsetneq F(\\alpha)\\subseteq K$，故 $[F(\\alpha):F]>1$。",
+    "points": 6
+   },
+   {
+    "text": "由塔公式 $[K:F]=[K:F(\\alpha)][F(\\alpha):F]=p$。",
+    "points": 8
+   },
+   {
+    "text": "因 $p$ 为素数且 $[F(\\alpha):F]>1$，得 $[F(\\alpha):F]=p$，从而 $[K:F(\\alpha)]=1$，故 $K=F(\\alpha)$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由于 $\\alpha\\notin F$，$F(\\alpha)$ 是严格包含 $F$ 的中间域，所以 $[F(\\alpha):F]>1$。由塔公式 $p=[K:F]=[K:F(\\alpha)][F(\\alpha):F]$。正因数 $[F(\\alpha):F]$ 整除素数 $p$ 且大于 $1$，故 $[F(\\alpha):F]=p$。于是 $[K:F(\\alpha)]=1$，即 $K=F(\\alpha)$。"
+ },
+ {
+  "num": "4",
+  "sec": "§4.1 域",
+  "difficulty": 2,
+  "question": "考虑域扩张 $\\mathbb{Q}(\\sqrt2+\\sqrt3)/\\mathbb{Q}$：\n(1) 求扩张次数 $[\\mathbb{Q}(\\sqrt2+\\sqrt3):\\mathbb{Q}]$；\n(2) 写出 $\\mathbb{Q}(\\sqrt2+\\sqrt3)/\\mathbb{Q}$ 的所有中间域，并求这些中间域在 $\\mathbb{Q}$ 上的次数；\n(3) 证明 $\\mathbb{Q}(\\sqrt2+\\sqrt3)=\\mathbb{Q}(\\sqrt2,\\sqrt3)$。",
+  "hints": [
+   "先证明 $\\sqrt2,\\sqrt3$ 都可由 $\\sqrt2+\\sqrt3$ 有理表示。",
+   "利用双二次扩张的 Galois 群为 Klein 四元群。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\alpha=\\sqrt2+\\sqrt3$，计算得 $\\alpha^3-9\\alpha=2\\sqrt2$，故 $\\sqrt2\\in\\mathbb{Q}(\\alpha)$，进而 $\\sqrt3=\\alpha-\\sqrt2\\in\\mathbb{Q}(\\alpha)$。",
+    "points": 6
+   },
+   {
+    "text": "因此 $\\mathbb{Q}(\\alpha)=\\mathbb{Q}(\\sqrt2,\\sqrt3)$，且 $[\\mathbb{Q}(\\sqrt2,\\sqrt3):\\mathbb{Q}]=2\\cdot2=4$。",
+    "points": 6
+   },
+   {
+    "text": "该扩张的中间域为 $\\mathbb{Q}$、$\\mathbb{Q}(\\sqrt2)$、$\\mathbb{Q}(\\sqrt3)$、$\\mathbb{Q}(\\sqrt6)$、$\\mathbb{Q}(\\sqrt2,\\sqrt3)$，在 $\\mathbb{Q}$ 上的次数依次为 $1,2,2,2,4$。",
+    "points": 8
+   }
+  ],
+  "answer": "(1) 令 $\\alpha=\\sqrt2+\\sqrt3$。由 $(\\sqrt2+\\sqrt3)(\\sqrt3-\\sqrt2)=1$ 或由 $\\alpha^3-9\\alpha=2\\sqrt2$ 可得 $\\sqrt2,\\sqrt3\\in\\mathbb{Q}(\\alpha)$，故 $\\mathbb{Q}(\\alpha)=\\mathbb{Q}(\\sqrt2,\\sqrt3)$。于是 $[\\mathbb{Q}(\\alpha):\\mathbb{Q}]=[\\mathbb{Q}(\\sqrt2,\\sqrt3):\\mathbb{Q}]=2\\cdot2=4$。\n(2) 所有中间域为 $\\mathbb{Q}$、$\\mathbb{Q}(\\sqrt2)$、$\\mathbb{Q}(\\sqrt3)$、$\\mathbb{Q}(\\sqrt6)$、$\\mathbb{Q}(\\sqrt2,\\sqrt3)$，它们对 $\\mathbb{Q}$ 的次数依次为 $1,2,2,2,4$。\n(3) 由(1)已得 $\\mathbb{Q}(\\sqrt2+\\sqrt3)=\\mathbb{Q}(\\sqrt2,\\sqrt3)$。"
+ },
+ {
+  "num": "5",
+  "sec": "§4.1 域",
+  "difficulty": 1,
+  "question": "设 $K/F$ 是代数扩域，$\\alpha\\in K$，则存在 $f(x)\\in F[x]$，使得 $\\alpha^{-1}=f(\\alpha)$。",
+  "hints": [
+   "用 $\\alpha$ 在 $F$ 上的极小多项式。",
+   "注意 $\\alpha\\neq0$ 时极小多项式的常数项不为零。"
+  ],
+  "steps": [
+   {
+    "text": "设 $m(x)=x^n+a_{n-1}x^{n-1}+\\cdots+a_1x+a_0\\in F[x]$ 为 $\\alpha$ 的极小多项式，因 $\\alpha\\neq0$，有 $a_0\\neq0$。",
+    "points": 7
+   },
+   {
+    "text": "由 $m(\\alpha)=0$ 得 $\\alpha(\\alpha^{n-1}+a_{n-1}\\alpha^{n-2}+\\cdots+a_1)=-a_0$。",
+    "points": 7
+   },
+   {
+    "text": "故 $\\alpha^{-1}=-a_0^{-1}(\\alpha^{n-1}+a_{n-1}\\alpha^{n-2}+\\cdots+a_1)=f(\\alpha)$，其中 $f(x)\\in F[x]$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：若 $\\alpha=0$，则 $\\alpha^{-1}$ 不存在；以下设 $\\alpha\\neq0$。设 $\\alpha$ 的极小多项式为 $m(x)=x^n+a_{n-1}x^{n-1}+\\cdots+a_1x+a_0\\in F[x]$。因 $\\alpha\\neq0$，常数项 $a_0\\neq0$。由 $m(\\alpha)=0$ 得 $\\alpha^n+a_{n-1}\\alpha^{n-1}+\\cdots+a_1\\alpha+a_0=0$，即 $\\alpha(\\alpha^{n-1}+a_{n-1}\\alpha^{n-2}+\\cdots+a_1)=-a_0$。所以 $\\alpha^{-1}=-a_0^{-1}(\\alpha^{n-1}+a_{n-1}\\alpha^{n-2}+\\cdots+a_1)$。取 $f(x)=-a_0^{-1}(x^{n-1}+a_{n-1}x^{n-2}+\\cdots+a_1)\\in F[x]$，便有 $\\alpha^{-1}=f(\\alpha)$。"
+ },
+ {
+  "num": "6",
+  "sec": "§4.1 域",
+  "difficulty": 2,
+  "question": "设 $K/F$ 是代数扩域，$L,M$ 是中间域。求证：$$LM=\\left\\{\\sum_{i=1}^{n} l_i m_i\\mid n\\in\\mathbb{Z}^{+},\\ l_i\\in L,\\ m_i\\in M,\\ 1\\leqslant i\\leqslant n\\right\\}$$ 是 $K/F$ 的中间域。",
+  "hints": [
+   "先说明 $LM$ 是 $K$ 中包含 $L,M$ 的子环。",
+   "利用习题5证明每个非零元素的逆仍在 $LM$ 中。"
+  ],
+  "steps": [
+   {
+    "text": "记 $R=LM$。由定义可直接验证 $R$ 对加、减、乘封闭，且 $1\\in R$，故 $R$ 是 $K$ 中包含 $L$ 和 $M$ 的子环。",
+    "points": 6
+   },
+   {
+    "text": "任取 $0\\neq r\\in R$。因 $r\\in K$ 且 $K/F$ 是代数扩域，$r$ 在 $F$ 上代数。",
+    "points": 6
+   },
+   {
+    "text": "由习题5，存在 $f(x)\\in F[x]$ 使 $r^{-1}=f(r)$。由于 $F\\subseteq R$ 且 $R$ 对加乘封闭，$f(r)\\in R$，故 $r^{-1}\\in R$。因此 $R$ 是域，即 $K/F$ 的中间域。",
+    "points": 8
+   }
+  ],
+  "answer": "证明：令 $R=LM$。显然 $1=1\\cdot1\\in R$，且 $R$ 对加法、减法和乘法封闭，所以 $R$ 是 $K$ 的子环。又 $L\\subseteq R$、$M\\subseteq R$，且 $F\\subseteq L\\subseteq R$。\n任取 $0\\neq r\\in R$。因为 $r\\in K$，而 $K/F$ 是代数扩域，故 $r$ 在 $F$ 上代数。由习题5，存在 $f(x)\\in F[x]$ 使 $r^{-1}=f(r)$。由于 $F\\subseteq R$ 且 $R$ 对加乘封闭，所以 $f(r)\\in R$，即 $r^{-1}\\in R$。于是 $R$ 中每个非零元都在 $R$ 中可逆，$R$ 是域。又 $F\\subseteq R\\subseteq K$，故 $LM$ 是 $K/F$ 的中间域。"
+ },
+ {
+  "num": "1",
+  "sec": "§4.2 分裂域",
+  "difficulty": 2,
+  "question": "设 $E/F$ 是域扩张，$\\alpha,\\beta\\in E$ 是 $F$ 上的代数元。证明：$\\alpha\\pm\\beta$、$\\alpha\\beta$、$\\alpha\\beta^{-1}\\ (\\beta\\neq0)$ 均为 $F$ 上代数元。",
+  "hints": [
+   "考虑有限生成扩域 $F(\\alpha,\\beta)$。",
+   "有限次扩域是代数扩域。"
+  ],
+  "steps": [
+   {
+    "text": "因 $\\alpha$ 在 $F$ 上代数，$[F(\\alpha):F]<\\infty$；$\\beta$ 在 $F$ 上代数，也在 $F(\\alpha)$ 上代数，故 $[F(\\alpha,\\beta):F(\\alpha)]<\\infty$。",
+    "points": 7
+   },
+   {
+    "text": "由塔公式 $[F(\\alpha,\\beta):F]=[F(\\alpha,\\beta):F(\\alpha)][F(\\alpha):F]<\\infty$，所以 $F(\\alpha,\\beta)/F$ 是有限次扩域，从而是代数扩域。",
+    "points": 8
+   },
+   {
+    "text": "而 $\\alpha\\pm\\beta,\\alpha\\beta,\\alpha\\beta^{-1}$ 均属于 $F(\\alpha,\\beta)$，故它们都是 $F$ 上的代数元。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：因为 $\\alpha$ 在 $F$ 上代数，所以 $[F(\\alpha):F]<\\infty$。又 $\\beta$ 在 $F$ 上代数，它在扩域 $F(\\alpha)$ 上仍代数，所以 $[F(\\alpha,\\beta):F(\\alpha)]<\\infty$。由塔公式 $[F(\\alpha,\\beta):F]=[F(\\alpha,\\beta):F(\\alpha)][F(\\alpha):F]<\\infty$。因此 $F(\\alpha,\\beta)/F$ 为有限次扩域，从而是代数扩域。由于 $\\alpha\\pm\\beta,\\alpha\\beta,\\alpha\\beta^{-1}$ 都属于 $F(\\alpha,\\beta)$，它们都是 $F$ 上的代数元。"
+ },
+ {
+  "num": "2",
+  "sec": "§4.2 分裂域",
+  "difficulty": 1,
+  "question": "证明：域 $\\mathbb{Q}(\\sqrt{-1})$ 和域 $\\mathbb{Q}(\\sqrt2)$ 不同构。",
+  "hints": [
+   "域同构保持多项式的根。",
+   "$x^2+1$ 在其中一个域中有根，在另一个域中无根。"
+  ],
+  "steps": [
+   {
+    "text": "若存在域同构 $\\sigma:\\mathbb{Q}(\\sqrt{-1})\\to\\mathbb{Q}(\\sqrt2)$，则 $\\sigma$ 固定 $\\mathbb{Q}$，且 $\\sigma(\\sqrt{-1})^2=-1$。",
+    "points": 8
+   },
+   {
+    "text": "设 $\\sigma(\\sqrt{-1})=a+b\\sqrt2$，$a,b\\in\\mathbb{Q}$。由平方为 $-1$ 得 $a^2+2b^2=-1$ 且 $2ab=0$。",
+    "points": 7
+   },
+   {
+    "text": "若 $b=0$，则 $a^2=-1$ 无有理数解；若 $a=0$，则 $2b^2=-1$ 无有理数解，矛盾。因此两域不同构。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：假设存在域同构 $\\sigma:\\mathbb{Q}(\\sqrt{-1})\\to\\mathbb{Q}(\\sqrt2)$。由于同构保持 $\\mathbb{Q}$ 不动，设 $\\sigma(\\sqrt{-1})=a+b\\sqrt2$，$a,b\\in\\mathbb{Q}$。由 $(\\sqrt{-1})^2=-1$，有 $(a+b\\sqrt2)^2=-1$，即 $a^2+2b^2+2ab\\sqrt2=-1$。比较有理部分与 $\\sqrt2$ 部分得 $a^2+2b^2=-1$，$2ab=0$。若 $b=0$，则 $a^2=-1$；若 $a=0$，则 $2b^2=-1$，均无有理数解，矛盾。故两域不同构。"
+ },
+ {
+  "num": "3",
+  "sec": "§4.2 分裂域",
+  "difficulty": 2,
+  "question": "证明：$\\mathbb{Q}$ 上多项式 $x^{4}+1$ 的分裂域是一个单扩域 $\\mathbb{Q}(\\alpha)$，其中 $\\alpha$ 是 $x^{4}+1$ 的一个根。",
+  "hints": [
+   "用一根表示其余三根。",
+   "注意 $\\alpha^4=-1$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\alpha^4=-1$。则 $x^4+1$ 的四个根为 $\\alpha,-\\alpha,\\alpha^3,-\\alpha^3$。",
+    "points": 7
+   },
+   {
+    "text": "这四个根都含在 $\\mathbb{Q}(\\alpha)$ 中，故 $x^4+1$ 在 $\\mathbb{Q}(\\alpha)$ 上分裂，分裂域包含于 $\\mathbb{Q}(\\alpha)$。",
+    "points": 7
+   },
+   {
+    "text": "另一方面，任何分裂域都含有根 $\\alpha$，所以必包含 $\\mathbb{Q}(\\alpha)$。因此分裂域恰为单扩域 $\\mathbb{Q}(\\alpha)$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $\\alpha$ 是 $x^4+1$ 的一个根，则 $\\alpha^4=-1$。容易验证 $\\alpha,-\\alpha,\\alpha^3,-\\alpha^3$ 都是 $x^4+1$ 的根，且它们互不相同，因而恰为全部四个根。于是 $x^4+1=(x-\\alpha)(x+\\alpha)(x-\\alpha^3)(x+\\alpha^3)$。这四个根均在 $\\mathbb{Q}(\\alpha)$ 中，所以 $x^4+1$ 在 $\\mathbb{Q}(\\alpha)$ 上分裂，其分裂域包含于 $\\mathbb{Q}(\\alpha)$。反之，分裂域必须包含根 $\\alpha$，故包含 $\\mathbb{Q}(\\alpha)$。因此分裂域就是 $\\mathbb{Q}(\\alpha)$。"
+ },
+ {
+  "num": "4",
+  "sec": "§4.2 分裂域",
+  "difficulty": 2,
+  "question": "1) $\\mathbb{Q}(\\sqrt[3]{2})$ 是不是 $x^{3}-2$ 在 $\\mathbb{Q}$ 上的分裂域？\n2) 设 $F$ 的特征为 $p$，$F(\\mu)$ 是 $F$ 的单扩域，使得 $\\mu$ 是 $F[x]$ 中多项式 $x^{p}-a$ 的一个根。问 $F(\\mu)$ 是不是 $x^{p}-a$ 的分裂域？",
+  "hints": [
+   "(1) 检查 $x^3-2$ 的非实根是否在 $\\mathbb{Q}(\\sqrt[3]{2})$ 中。",
+   "(2) 特征 $p$ 时使用 $(x-\\mu)^p=x^p-\\mu^p$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $x^3-2$ 的根为 $\\sqrt[3]{2},\\omega\\sqrt[3]{2},\\omega^2\\sqrt[3]{2}$，其中 $\\omega=e^{2\\pi i/3}$ 非实；而 $\\mathbb{Q}(\\sqrt[3]{2})\\subseteq\\mathbb{R}$，不含非实根，故不是分裂域。",
+    "points": 7
+   },
+   {
+    "text": "(2) 因 $\\mu^p=a$，在特征 $p$ 的域中有 $x^p-a=x^p-\\mu^p=(x-\\mu)^p$。",
+    "points": 7
+   },
+   {
+    "text": "因此 $x^p-a$ 在 $F(\\mu)$ 上已经分解为一次因式，故 $F(\\mu)$ 就是其分裂域。所以(1)不是；(2)是。",
+    "points": 6
+   }
+  ],
+  "answer": "1) 不是。$x^3-2$ 的三个根为 $\\sqrt[3]{2},\\omega\\sqrt[3]{2},\\omega^2\\sqrt[3]{2}$，其中 $\\omega=e^{2\\pi i/3}$。而 $\\mathbb{Q}(\\sqrt[3]{2})\\subseteq\\mathbb{R}$ 不含非实根，故它不是 $x^3-2$ 的分裂域；其分裂域为 $\\mathbb{Q}(\\sqrt[3]{2},\\omega)$，次数为 $6$。\n2) 是。因为 $\\mu^p=a$，在特征 $p$ 的域中 $x^p-a=x^p-\\mu^p=(x-\\mu)^p$。故 $x^p-a$ 在 $F(\\mu)$ 上已完全分裂，$F(\\mu)$ 就是它的分裂域。"
+ },
+ {
+  "num": "5",
+  "sec": "§4.2 分裂域",
+  "difficulty": 2,
+  "question": "设 $f(x)$ 是域 $F$ 上任意 $n$ 次多项式 $(n>0)$，证明：$f(x)$ 的分裂域 $K$ 对于 $F$ 的次数 $[K:F]\\leqslant n!$。",
+  "hints": [
+   "逐个添加根，每次扩张次数不超过当前剩余多项式的次数。",
+   "用塔公式把各步次数相乘。"
+  ],
+  "steps": [
+   {
+    "text": "设 $f(x)=c\\prod_{i=1}^{n}(x-\\alpha_i)$，则其分裂域为 $K=F(\\alpha_1,\\ldots,\\alpha_n)$。",
+    "points": 5
+   },
+   {
+    "text": "首先 $\\alpha_1$ 在 $F$ 上的极小多项式次数不超过 $n$，故 $[F(\\alpha_1):F]\\leqslant n$。",
+    "points": 7
+   },
+   {
+    "text": "在 $F(\\alpha_1,\\ldots,\\alpha_{k-1})$ 上，$\\alpha_k$ 是剩余次数不超过 $n-k+1$ 的多项式的根，故相应扩张次数不超过 $n-k+1$。",
+    "points": 5
+   },
+   {
+    "text": "于是 $[K:F]\\leqslant n(n-1)\\cdots1=n!$。",
+    "points": 3
+   }
+  ],
+  "answer": "证明：设 $f(x)$ 在分裂域中分解为 $f(x)=c\\prod_{i=1}^{n}(x-\\alpha_i)$，则 $K=F(\\alpha_1,\\ldots,\\alpha_n)$。第一次添加 $\\alpha_1$ 时，它在 $F$ 上的极小多项式整除 $f(x)$，次数不超过 $n$，故 $[F(\\alpha_1):F]\\leqslant n$。继续在 $F(\\alpha_1,\\ldots,\\alpha_{k-1})$ 上添加 $\\alpha_k$ 时，$\\alpha_k$ 是剩余多项式 $\\prod_{i=k}^{n}(x-\\alpha_i)$ 的根，该多项式次数为 $n-k+1$，故 $[F(\\alpha_1,\\ldots,\\alpha_k):F(\\alpha_1,\\ldots,\\alpha_{k-1})]\\leqslant n-k+1$。由塔公式连乘得 $[K:F]\\leqslant n(n-1)\\cdots 1=n!$。"
+ },
+ {
+  "num": "6",
+  "sec": "§4.2 分裂域",
+  "difficulty": 2,
+  "question": "1) 求 $\\sqrt3+\\sqrt5$ 在 $\\mathbb{Q}$ 上的一个极小多项式 $p(x)$；\n2) 求 1) 中 $p(x)$ 在 $\\mathbb{C}$ 中的分裂域。",
+  "hints": [
+   "令 $\\alpha=\\sqrt3+\\sqrt5$，先消去根式。",
+   "证明 $\\sqrt3,\\sqrt5$ 都可由 $\\alpha$ 有理表示，以确定极小多项式次数。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\alpha=\\sqrt3+\\sqrt5$，则 $\\alpha^2=8+2\\sqrt{15}$，从而 $(\\alpha^2-8)^2=60$，即 $p(x)=x^4-16x^2+4$ 是零化多项式。",
+    "points": 6
+   },
+   {
+    "text": "由 $\\alpha^3-14\\alpha=4\\sqrt3$ 得 $\\sqrt3\\in\\mathbb{Q}(\\alpha)$，进而 $\\sqrt5=\\alpha-\\sqrt3\\in\\mathbb{Q}(\\alpha)$，故 $\\mathbb{Q}(\\alpha)=\\mathbb{Q}(\\sqrt3,\\sqrt5)$，次数为 $4$，所以 $p(x)$ 是极小多项式。",
+    "points": 8
+   },
+   {
+    "text": "因此 $p(x)$ 的四个根为 $\\pm\\sqrt3\\pm\\sqrt5$，它们均在 $\\mathbb{Q}(\\sqrt3,\\sqrt5)$ 中，故分裂域为 $\\mathbb{Q}(\\sqrt3,\\sqrt5)=\\mathbb{Q}(\\sqrt3+\\sqrt5)$。",
+    "points": 6
+   }
+  ],
+  "answer": "1) 令 $\\alpha=\\sqrt3+\\sqrt5$。由 $\\alpha^2=8+2\\sqrt{15}$ 得 $(\\alpha^2-8)^2=60$，即 $\\alpha^4-16\\alpha^2+4=0$。又 $\\alpha^3-14\\alpha=4\\sqrt3$，故 $\\sqrt3\\in\\mathbb{Q}(\\alpha)$，进而 $\\sqrt5=\\alpha-\\sqrt3\\in\\mathbb{Q}(\\alpha)$，于是 $\\mathbb{Q}(\\alpha)=\\mathbb{Q}(\\sqrt3,\\sqrt5)$，次数为 $4$。因此极小多项式为 $p(x)=x^4-16x^2+4$。\n2) $p(x)$ 的四个根为 $\\pm\\sqrt3\\pm\\sqrt5$，它们全在 $\\mathbb{Q}(\\sqrt3,\\sqrt5)=\\mathbb{Q}(\\sqrt3+\\sqrt5)$ 中，故 $p(x)$ 在 $\\mathbb{C}$ 中的分裂域为 $\\mathbb{Q}(\\sqrt3,\\sqrt5)$，其 $[\\mathbb{Q}(\\sqrt3,\\sqrt5):\\mathbb{Q}]=4$。"
+ },
+ {
+  "num": "1",
+  "sec": "§4.3 有限域（分裂域的一个应用）",
+  "difficulty": 1,
+  "question": "若域 $F$ 的元素个数为 $p^n$，这里 $p$ 为素数，则 $F$ 中每个元有唯一 $p$ 次根。",
+  "hints": [
+   "考虑 Frobenius 映射 $a\\mapsto a^p$。",
+   "有限域上单射域同态必为双射。"
+  ],
+  "steps": [
+   {
+    "text": "因 $\\operatorname{char}F=p$，映射 $\\varphi:F\\to F,\\ a\\mapsto a^p$ 满足 $\\varphi(a+b)=\\varphi(a)+\\varphi(b)$ 且 $\\varphi(ab)=\\varphi(a)\\varphi(b)$，是域同态。",
+    "points": 7
+   },
+   {
+    "text": "若 $\\varphi(a)=0$，则 $a^p=0$，故 $a=0$；所以 $\\ker\\varphi=\\{0\\}$，$\\varphi$ 为单射。",
+    "points": 7
+   },
+   {
+    "text": "由于 $F$ 有限，单射 $\\varphi$ 必为双射。因此每个 $b\\in F$ 都有唯一的 $a\\in F$ 使 $a^p=b$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：令 $\\varphi:F\\to F$，$\\varphi(a)=a^p$。由于 $\\operatorname{char}F=p$，有 $\\varphi(a+b)=(a+b)^p=a^p+b^p$，且 $\\varphi(ab)=a^pb^p$，故 $\\varphi$ 是域同态。若 $\\varphi(a)=a^p=0$，则 $a=0$，所以 $\\varphi$ 是单射。有限集合上的单射必为双射，故对任意 $b\\in F$，存在唯一的 $a\\in F$ 使 $a^p=b$。这就是每个元有唯一的 $p$ 次根。"
+ },
+ {
+  "num": "2",
+  "sec": "§4.3 有限域（分裂域的一个应用）",
+  "difficulty": 1,
+  "question": "四元域不能同构于八元域的子域。",
+  "hints": [
+   "比较素域上的扩张次数。",
+   "八元域是素域的 $3$ 次扩域，而四元域是 $2$ 次扩域。"
+  ],
+  "steps": [
+   {
+    "text": "四元域 $\\mathbb{F}_4$ 含素域 $\\mathbb{F}_2$，且 $[\\mathbb{F}_4:\\mathbb{F}_2]=2$；八元域 $\\mathbb{F}_8$ 含 $\\mathbb{F}_2$，且 $[\\mathbb{F}_8:\\mathbb{F}_2]=3$。",
+    "points": 6
+   },
+   {
+    "text": "若 $\\mathbb{F}_4$ 同构于 $\\mathbb{F}_8$ 的子域 $K$，则 $K$ 含 $\\mathbb{F}_2$ 且 $[K:\\mathbb{F}_2]=2$。",
+    "points": 7
+   },
+   {
+    "text": "由塔公式 $[\\mathbb{F}_8:\\mathbb{F}_2]=[\\mathbb{F}_8:K][K:\\mathbb{F}_2]$，得 $3=2[\\mathbb{F}_8:K]$，不可能。故四元域不能同构于八元域的子域。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：四元域 $\\mathbb{F}_4$ 是 $\\mathbb{F}_2$ 的 $2$ 次扩域，八元域 $\\mathbb{F}_8$ 是 $\\mathbb{F}_2$ 的 $3$ 次扩域。若 $\\mathbb{F}_4$ 同构于 $\\mathbb{F}_8$ 的某个子域 $K$，则 $K$ 含 $\\mathbb{F}_2$ 且 $[K:\\mathbb{F}_2]=2$。由塔公式 $3=[\\mathbb{F}_8:\\mathbb{F}_2]=[\\mathbb{F}_8:K][K:\\mathbb{F}_2]=2[\\mathbb{F}_8:K]$，矛盾。因此四元域不能同构于八元域的子域。"
+ },
+ {
+  "num": "3",
+  "sec": "§4.3 有限域（分裂域的一个应用）",
+  "difficulty": 1,
+  "question": "找出 $\\mathbb{Z}_2[x]$ 的一切三次不可约多项式。",
+  "hints": [
+   "三次多项式不可约当且仅当在 $\\mathbb{Z}_2$ 中无根。",
+   "只需检验 $0$ 和 $1$ 两个根。"
+  ],
+  "steps": [
+   {
+    "text": "$\\mathbb{Z}_2$ 上三次多项式不可约当且仅当它在 $\\mathbb{Z}_2$ 中没有根 $0$ 或 $1$。",
+    "points": 5
+   },
+   {
+    "text": "常数项必须为 $1$，设 $f(x)=x^3+ax^2+bx+1$。因 $f(0)=1$，只需 $f(1)=1+a+b+1=a+b\\neq0$，即 $a+b=1$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $(a,b)=(0,1)$ 或 $(1,0)$，得到 $x^3+x+1$ 与 $x^3+x^2+1$。",
+    "points": 7
+   }
+  ],
+  "answer": "$\\mathbb{Z}_2[x]$ 上三次不可约多项式为 $x^3+x+1$ 和 $x^3+x^2+1$。\n证明：三次多项式不可约当且仅当无 $\\mathbb{Z}_2$ 中的根。设首一三次多项式 $f(x)=x^3+ax^2+bx+c$。若 $c=0$，则 $0$ 是根；故 $c=1$。此时 $f(0)=1$，只需 $f(1)\\neq0$。而 $f(1)=1+a+b+1=a+b$，故需 $a+b=1$。于是 $(a,b)=(0,1)$ 或 $(1,0)$，对应 $x^3+x+1$ 和 $x^3+x^2+1$。"
+ },
+ {
+  "num": "4",
+  "sec": "§4.3 有限域（分裂域的一个应用）",
+  "difficulty": 1,
+  "question": "求 $\\mathbb{Z}_2$ 上不可约多项式 $f(x)$，使得 $\\operatorname{GF}(8)$ 是 $f(x)$ 在 $\\mathbb{Z}_2$ 上的分裂域。",
+  "hints": [
+   "$\\operatorname{GF}(8)$ 是 $\\mathbb{Z}_2$ 的 $3$ 次扩域。",
+   "取 $\\mathbb{Z}_2$ 上三次不可约多项式。"
+  ],
+  "steps": [
+   {
+    "text": "$\\operatorname{GF}(8)$ 是 $\\mathbb{Z}_2$ 的 $3$ 次扩域，故生成它的极小多项式应为 $\\mathbb{Z}_2$ 上三次不可约多项式。",
+    "points": 7
+   },
+   {
+    "text": "由上一题，$\\mathbb{Z}_2$ 上三次不可约多项式为 $x^3+x+1$ 和 $x^3+x^2+1$。",
+    "points": 7
+   },
+   {
+    "text": "取 $f(x)=x^3+x+1$。若 $\\alpha$ 为其一根，则 $\\mathbb{Z}_2(\\alpha)=\\operatorname{GF}(8)$；另两根为 $\\alpha^2,\\alpha^4$，均在 $\\operatorname{GF}(8)$ 中，故 $\\operatorname{GF}(8)$ 是 $f(x)$ 的分裂域。",
+    "points": 6
+   }
+  ],
+  "answer": "可取 $f(x)=x^3+x+1$（也可取 $f(x)=x^3+x^2+1$）。理由：$\\operatorname{GF}(8)$ 是 $\\mathbb{Z}_2$ 的 $3$ 次扩域，其任一本原元在 $\\mathbb{Z}_2$ 上的极小多项式是三次不可约多项式。若 $\\alpha$ 是 $x^3+x+1$ 的根，则 $\\mathbb{Z}_2(\\alpha)$ 有 $2^3=8$ 个元素，即 $\\operatorname{GF}(8)$。而 $x^3+x+1$ 的另外两根可由 $\\alpha^2,\\alpha^4$ 给出，且都在 $\\mathbb{Z}_2(\\alpha)$ 中，所以 $\\operatorname{GF}(8)$ 是它在 $\\mathbb{Z}_2$ 上的分裂域。"
+ },
+ {
+  "num": "5",
+  "sec": "§4.3 有限域（分裂域的一个应用）",
+  "difficulty": 3,
+  "question": "设 $n$ 是素数，试证 $\\mathbb{Z}_p$ 上 $n$ 次首一不可约多项式恰有 $(p^n-p)/n$ 个。",
+  "hints": [
+   "在有限域 $\\operatorname{GF}(p^n)$ 中按极小多项式次数分组计数。",
+   "$n$ 为素数时，非素域元素的极小多项式次数只能是 $n$。"
+  ],
+  "steps": [
+   {
+    "text": "取 $F=\\operatorname{GF}(p^n)$。对 $\\alpha\\in F\\setminus\\mathbb{F}_p$，其极小多项式次数 $d$ 满足 $d\\mid n$ 且 $d>1$；因 $n$ 素数，故 $d=n$。",
+    "points": 6
+   },
+   {
+    "text": "每个 $n$ 次首一不可约多项式在 $\\operatorname{GF}(p^n)$ 中恰有 $n$ 个不同的根，且这些根正好是 $F\\setminus\\mathbb{F}_p$ 中元素按极小多项式分组所得。",
+    "points": 8
+   },
+   {
+    "text": "因此 $n\\cdot N_p(n)=|\\operatorname{GF}(p^n)\\setminus\\mathbb{F}_p|=p^n-p$，其中 $N_p(n)$ 为所求个数，故 $N_p(n)=(p^n-p)/n$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设 $F=\\operatorname{GF}(p^n)$，其素域为 $\\mathbb{F}_p$。任取 $\\alpha\\in F\\setminus\\mathbb{F}_p$，设 $\\alpha$ 在 $\\mathbb{F}_p$ 上的极小多项式次数为 $d$。则 $\\mathbb{F}_p(\\alpha)=\\operatorname{GF}(p^d)$ 是 $F$ 的子域，故 $d\\mid n$。由于 $n$ 为素数且 $\\alpha\\notin\\mathbb{F}_p$，有 $d>1$，于是 $d=n$。\n每个 $n$ 次首一不可约多项式在 $\\operatorname{GF}(p^n)$ 中恰有 $n$ 个不同根，且每个非素域元素恰好属于一个这样的不可约多项式的根集。因此 $F\\setminus\\mathbb{F}_p$ 中 $p^n-p$ 个元素被这些不可约多项式的根集分割，每組 $n$ 个，故所求个数为 $(p^n-p)/n$。"
+ },
+ {
+  "num": "6",
+  "sec": "§4.3 有限域（分裂域的一个应用）",
+  "difficulty": 3,
+  "question": "证明定理 4.3.8。",
+  "hints": [
+   "按极小多项式次数对 $\\mathbb{F}_{q^n}$ 的元素分组计数。",
+   "利用 Möbius 反演消去求和。"
+  ],
+  "steps": [
+   {
+    "text": "记 $N_q(d)$ 为 $\\mathbb{F}_q$ 上 $d$ 次首一不可约多项式个数。在 $\\mathbb{F}_{q^n}$ 中，一个 $d$ 次首一不可约多项式的全部 $d$ 个根属于 $\\mathbb{F}_{q^n}$ 当且仅当 $d\\mid n$。",
+    "points": 6
+   },
+   {
+    "text": "于是 $\\mathbb{F}_{q^n}$ 的 $q^n$ 个元素按其在 $\\mathbb{F}_q$ 上的极小多项式分组，按根计数得 $q^n=\\sum_{d\\mid n}dN_q(d)$。",
+    "points": 7
+   },
+   {
+    "text": "令 $f(d)=dN_q(d)$，$g(n)=q^n$，则 $g(n)=\\sum_{d\\mid n}f(d)$。由 Möbius 反演 $nN_q(n)=\\sum_{d\\mid n}\\mu(d)q^{n/d}$，故 $N_q(n)=\\frac1n\\sum_{d\\mid n}\\mu(d)q^{n/d}$。",
+    "points": 7
+   }
+  ],
+  "answer": "（定理 4.3.8：设 $q=p^s$，以 $N_q(n)$ 表示 $\\mathbb{F}_q[x]$ 中 $n$ 次首一不可约多项式的个数，则 $$N_q(n)=\\frac1n\\sum_{d\\mid n}\\mu(d)q^{n/d}.$$）\n证明：对 $d\\mid n$，$\\mathbb{F}_{q^n}$ 包含子域 $\\mathbb{F}_{q^d}$；而 $d$ 次首一不可约多项式的根 $\\alpha$ 满足 $\\mathbb{F}_q(\\alpha)=\\mathbb{F}_{q^d}$，因此这些根属于 $\\mathbb{F}_{q^n}$ 当且仅当 $d\\mid n$。于是 $\\mathbb{F}_{q^n}$ 的每个元素都落在某个次数 $d\\mid n$ 的首一不可约多项式的根集中；而一个 $d$ 次不可约多项式有 $d$ 个不同根。故 $$q^n=\\sum_{d\\mid n}dN_q(d).$$ 令 $f(d)=dN_q(d)$，$g(n)=q^n$，则 $g(n)=\\sum_{d\\mid n}f(d)$。由 Möbius 反演公式得 $$nN_q(n)=\\sum_{d\\mid n}\\mu(d)q^{n/d},$$ 即 $$N_q(n)=\\frac1n\\sum_{d\\mid n}\\mu(d)q^{n/d}.$$ 当 $n$ 为素数时，该式化为 $N_q(n)=(q^n-q)/n$，与上一题一致。"
+ }
+]

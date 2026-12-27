@@ -1,0 +1,502 @@
+[
+ {
+  "num": "6.1",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "利用圆盘定理估计下列矩阵特征值的界： (1) $\\begin{pmatrix}-1&0&0\\\\-1&1&1\\\\-1&-1&2\\end{pmatrix}$； (2) $\\begin{pmatrix}3&2&1\\\\2&3&0\\\\1&0&3\\end{pmatrix}$； (3) $n$ 阶三对角矩阵，对角元均为 $4$，相邻非对角元均为 $1$。",
+  "hints": [
+   "按行写出 Gershgorin 圆盘，所有特征值都落在这些圆盘的并集中。",
+   "对称矩阵还可同时看列圆盘，需要时可取更小的包含区间。"
+  ],
+  "steps": [
+   {
+    "text": "矩阵 (1) 的行圆盘为 $\\{-1\\},[-1,3],[0,4]$，故特征值在 $[-1,4]$ 内。",
+    "points": 7
+   },
+   {
+    "text": "矩阵 (2) 的行圆盘为 $[0,6],[1,5],[2,4]$，并集为 $[0,6]$。",
+    "points": 7
+   },
+   {
+    "text": "矩阵 (3) 的首末行圆盘为 $[3,5]$，其余行圆盘为 $[2,6]$，并集为 $[2,6]$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：由圆盘定理： (1) 三个行圆盘分别为 $\\{-1\\},[-1,3],[0,4]$，所以所有特征值满足 $-1\\leqslant \\lambda\\leqslant 4$。 (2) 三个行圆盘为 $[0,6],[1,5],[2,4]$，所以 $0\\leqslant \\lambda\\leqslant 6$。 (3) 首末行圆盘为 $[3,5]$，中间各行圆盘为 $[2,6]$，所以 $2\\leqslant \\lambda\\leqslant 6$。"
+ },
+ {
+  "num": "6.2",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "对于下列矩阵 $A(\\varepsilon)$，当 $\\varepsilon=0$ 及 $\\varepsilon>0$ 时，确定其特征值和特征向量，并观察它们当 $\\varepsilon\\to0$ 时的性态： (1) $\\begin{pmatrix}1&1\\\\\\varepsilon&1\\end{pmatrix}$； (2) $\\begin{pmatrix}1&1\\\\0&1+\\varepsilon\\end{pmatrix}$； (3) $\\begin{pmatrix}1&\\varepsilon\\\\0&1\\end{pmatrix}$。",
+  "hints": [
+   "先分别讨论 $\\varepsilon=0$ 与 $\\varepsilon>0$，注意特征方程可能有重根。",
+   "观察特征向量标准化后的极限，以及极限矩阵是否仍可对角化。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 的特征多项式为 $(1-\\lambda)^2-\\varepsilon$，故 $\\varepsilon>0$ 时 $\\lambda=1\\pm\\sqrt{\\varepsilon}$。",
+    "points": 6
+   },
+   {
+    "text": "(2) 为上三角矩阵，$\\varepsilon>0$ 时特征值为 $1,1+\\varepsilon$；$\\varepsilon=0$ 时成为 Jordan 块。",
+    "points": 7
+   },
+   {
+    "text": "(3) 对 $\\varepsilon>0$ 恒为 Jordan 块，$\\varepsilon=0$ 时变为单位矩阵，特征子空间维数发生跳跃。",
+    "points": 7
+   }
+  ],
+  "answer": "解： (1) $\\varepsilon>0$ 时 $\\lambda_\\pm=1\\pm\\sqrt{\\varepsilon}$，对应特征向量可取 $(1,\\pm\\sqrt{\\varepsilon})^{\\mathrm{T}}$。$\\varepsilon=0$ 时 $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$，特征值 $1$ 为二重，特征向量仅为 $c(1,0)^{\\mathrm{T}}$。当 $\\varepsilon\\to0^+$ 时，两特征值趋于 $1$，两特征向量均趋于 $(1,0)^{\\mathrm{T}}$，极限矩阵不可对角化。 (2) $\\varepsilon>0$ 时 $\\lambda_1=1,\\ v_1=(1,0)^{\\mathrm{T}}$；$\\lambda_2=1+\\varepsilon,\\ v_2=(1,\\varepsilon)^{\\mathrm{T}}$。$\\varepsilon=0$ 时二重特征值 $1$，仅 $c(1,0)^{\\mathrm{T}}$ 为特征向量。当 $\\varepsilon\\to0^+$ 时 $\\lambda_2\\to1,\\ v_2\\to(1,0)^{\\mathrm{T}}$。 (3) $\\varepsilon>0$ 时特征值为 $1,1$，特征向量仅为 $c(1,0)^{\\mathrm{T}}$，矩阵为 Jordan 块。$\\varepsilon=0$ 时 $A=I$，任意非零向量都是特征向量。故当 $\\varepsilon\\to0^+$ 时特征值不变，但特征子空间由一维跳跃为二维。"
+ },
+ {
+  "num": "6.3",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "设 $A=[a_{ij}]$ 为 $n$ 阶实对称矩阵，$\\lambda_1\\geqslant\\lambda_2\\geqslant\\cdots\\geqslant\\lambda_n$ 为其特征值，证明：$$\\lambda_n\\leqslant a_{ii}\\leqslant\\lambda_1,\\quad i=1,2,\\dots,n.$$",
+  "hints": [
+   "利用实对称矩阵的 Rayleigh 商介于最小与最大特征值之间。",
+   "注意 $a_{ii}=e_i^{\\mathrm{T}}Ae_i$，其中 $e_i$ 是第 $i$ 个标准单位向量。"
+  ],
+  "steps": [
+   {
+    "text": "取 $A$ 的标准正交特征向量组 $q_1,\\dots,q_n$，对应特征值为 $\\lambda_1,\\dots,\\lambda_n$。",
+    "points": 6
+   },
+   {
+    "text": "将 $e_i$ 展开为 $e_i=\\sum_{k=1}^n c_kq_k$，则 $\\sum |c_k|^2=1$，且 $a_{ii}=e_i^{\\mathrm{T}}Ae_i=\\sum \\lambda_k|c_k|^2$。",
+    "points": 8
+   },
+   {
+    "text": "由 $\\lambda_n\\sum |c_k|^2\\leqslant\\sum \\lambda_k|c_k|^2\\leqslant\\lambda_1\\sum |c_k|^2$，即得结论。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由实对称矩阵可正交对角化，$a_{ii}=e_i^{\\mathrm{T}}Ae_i$ 正是单位向量 $e_i$ 的 Rayleigh 商。对任意单位向量 $x$，有 $\\lambda_n\\leqslant x^{\\mathrm{T}}Ax\\leqslant\\lambda_1$。取 $x=e_i$，得到 $\\lambda_n\\leqslant e_i^{\\mathrm{T}}Ae_i=a_{ii}\\leqslant\\lambda_1$，$i=1,\\dots,n$。证毕。"
+ },
+ {
+  "num": "6.4",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "利用乘幂法求下列矩阵按模最大的特征值和相应的特征向量： (1) $\\begin{pmatrix}1&1\\\\0&2\\end{pmatrix}$，取 $x^{(0)}=(1,1)^{\\mathrm{T}}$； (2) $\\begin{pmatrix}2&3&2\\\\10&3&4\\\\3&6&1\\end{pmatrix}$，取 $x^{(0)}=(1,1,1)^{\\mathrm{T}}$。",
+  "hints": [
+   "乘幂法迭代格式为 $y^{(k)}=Ax^{(k-1)}$，再按某种范数或最大模归一化。",
+   "若初值已是对应主特征值的特征向量，则一步即收敛。"
+  ],
+  "steps": [
+   {
+    "text": "对 (1)，$Ax^{(0)}=(2,2)^{\\mathrm{T}}=2(1,1)^{\\mathrm{T}}$，故主特征值为 $2$。",
+    "points": 6
+   },
+   {
+    "text": "对 (2)，先算 $Ax^{(0)}=(7,17,10)^{\\mathrm{T}}$，再按最大模归一化继续迭代。",
+    "points": 7
+   },
+   {
+    "text": "(2) 的主特征值为 $11$，对应特征向量可取 $(2,4,3)^{\\mathrm{T}}$，归一化形式如 $(2/\\sqrt{29},4/\\sqrt{29},3/\\sqrt{29})^{\\mathrm{T}}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解： (1) $x^{(0)}=(1,1)^{\\mathrm{T}}$ 已是特征向量，故按模最大的特征值为 $\\lambda_1=2$，相应特征向量为 $(1,1)^{\\mathrm{T}}$。 (2) 迭代得 $y^{(1)}=Ax^{(0)}=(7,17,10)^{\\mathrm{T}}$。继续乘幂迭代（例如用最大模归一化）趋于特征向量 $(2,4,3)^{\\mathrm{T}}$ 的方向，且 $A(2,4,3)^{\\mathrm{T}}=11(2,4,3)^{\\mathrm{T}}$。故按模最大的特征值为 $\\lambda_1=11$，相应特征向量为 $c(2,4,3)^{\\mathrm{T}}$，$c\\neq0$。"
+ },
+ {
+  "num": "6.5",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "用反乘幂法求矩阵$$\\begin{pmatrix}2&1&0\\\\1&3&1\\\\0&1&4\\end{pmatrix}$$的与 $\\tilde{\\lambda}=1.2679$ 最接近的那个特征值与相应的特征向量。",
+  "hints": [
+   "取位移 $p=\\tilde{\\lambda}$，对 $A-pI$ 作反乘幂迭代。",
+   "该矩阵为对称三对角矩阵，最近的特征值满足三次特征方程。"
+  ],
+  "steps": [
+   {
+    "text": "迭代格式为 $(A-\\tilde{\\lambda}I)y^{(k)}=x^{(k-1)}$，再归一化 $x^{(k)}=y^{(k)}/\\|y^{(k)}\\|$。",
+    "points": 6
+   },
+   {
+    "text": "特征多项式为 $\\det(\\lambda I-A)=\\lambda^3-9\\lambda^2+24\\lambda-18=(\\lambda-3)(\\lambda^2-6\\lambda+6)$。",
+    "points": 8
+   },
+   {
+    "text": "离 $1.2679$ 最近的是 $3-\\sqrt{3}\\approx1.267949$，代回 $(A-\\lambda I)x=0$ 得特征向量。",
+    "points": 6
+   }
+  ],
+  "answer": "解：矩阵的特征值为 $3,\\ 3+\\sqrt{3},\\ 3-\\sqrt{3}$。其中 $3-\\sqrt{3}\\approx1.267949$ 与 $\\tilde{\\lambda}=1.2679$ 最接近。取 $\\lambda=3-\\sqrt{3}$，解 $(A-\\lambda I)x=0$ 得一个特征向量为$$x=(1,\\ 1-\\sqrt{3},\\ 2-\\sqrt{3})^{\\mathrm{T}}\\approx(1,-0.73205,0.26795)^{\\mathrm{T}}.$$ 反乘幂迭代收敛到该特征对。"
+ },
+ {
+  "num": "6.6",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "设矩阵 $A$ 的特征值为实数，且满足条件 $\\lambda_1\\geqslant\\lambda_2\\geqslant\\cdots\\geqslant\\lambda_n$，试确定位移，使得关于 $A-pI$ 反乘幂法收敛到 $\\lambda_n$ 的速度最快。",
+  "hints": [
+   "反乘幂法等价于对 $(A-pI)^{-1}$ 作乘幂法。",
+   "考察收敛因子 $\\left|\\frac{\\lambda_n-p}{\\lambda_{n-1}-p}\\right|$。"
+  ],
+  "steps": [
+   {
+    "text": "$(A-pI)^{-1}$ 的特征值为 $1/(\\lambda_i-p)$，为收敛到 $\\lambda_n$，需使 $1/(\\lambda_n-p)$ 占优。",
+    "points": 7
+   },
+   {
+    "text": "误差主收敛因子为 $\\left|\\frac{\\lambda_n-p}{\\lambda_{n-1}-p}\\right|$。",
+    "points": 7
+   },
+   {
+    "text": "当 $p\\to\\lambda_n$ 时该因子趋于 $0$，故理论最优位移为 $p=\\lambda_n$；实际中取充分接近 $\\lambda_n$ 的非等值位移。",
+    "points": 6
+   }
+  ],
+  "answer": "解：理论上取位移 $p=\\lambda_n$ 时收敛最快（此时 $A-pI$ 奇异，通常实际计算取 $p$ 充分接近 $\\lambda_n$ 且不等于 $\\lambda_n$）。此时收敛因子为$$\\rho=\\left|\\frac{\\lambda_n-p}{\\lambda_{n-1}-p}\\right|,$$ 当 $p\\to\\lambda_n$ 时 $\\rho\\to0$，速度最快。"
+ },
+ {
+  "num": "6.7",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "在乘幂法的实际计算格式中，若取 $m_k=\\|y^{(k)}\\|_2$，其收敛性如何？",
+  "hints": [
+   "此时归一化向量满足 $\\|x^{(k)}\\|_2=1$，但 $m_k>0$。",
+   "若主特征值为负，范数只会给出其绝对值，需另取符号。"
+  ],
+  "steps": [
+   {
+    "text": "迭代为 $y^{(k)}=Ax^{(k-1)}$，$x^{(k)}=y^{(k)}/\\|y^{(k)}\\|_2$，故 $x^{(k)}$ 为单位向量。",
+    "points": 6
+   },
+   {
+    "text": "若主特征值 $\\lambda_1$ 为单实根且 $|\\lambda_1|>|\\lambda_2|$，则 $x^{(k)}$ 收敛到对应单位特征向量（$\\lambda_1<0$ 时相差交替符号）。",
+    "points": 8
+   },
+   {
+    "text": "$m_k=\\|Ax^{(k-1)}\\|_2\\to|\\lambda_1|$；若 $\\lambda_1<0$，需用 Rayleigh 商或分量比恢复符号。",
+    "points": 6
+   }
+  ],
+  "answer": "解：若 $A$ 有唯一按模最大的实特征值 $\\lambda_1$，且 $|\\lambda_1|>|\\lambda_2|$，则归一化向量 $x^{(k)}$ 仍按比值 $|\\lambda_2/\\lambda_1|$ 收敛到 $\\pm$ 相应的单位特征向量；但 $m_k=\\|y^{(k)}\\|_2$ 收敛到 $|\\lambda_1|$，不能直接区分 $\\lambda_1$ 的符号。当 $\\lambda_1<0$ 时，$x^{(k)}$ 的符号交替变化，可用 Rayleigh 商 $x^{(k)\\mathrm{T}}Ax^{(k)}$ 或相邻分量比得到带符号特征值。若主特征值为共轭复数对，则一般不对应单个特征向量，乘幂法不收敛。"
+ },
+ {
+  "num": "6.8",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "设 $u,v\\in\\mathbb{R}^n$，且 $\\sigma\\neq0$，证明当 $v^{\\mathrm{T}}u-\\sigma^{-1}\\neq0$ 时，初等矩阵$$E(u,v;\\sigma)=I-\\sigma uv^{\\mathrm{T}}$$非奇异，且其逆可表为$$I-(\\sigma+2\\tau-\\sigma\\tau v^{\\mathrm{T}}u)uv^{\\mathrm{T}},$$其中 $\\sigma^{-1}+\\tau^{-1}=v^{\\mathrm{T}}u$。",
+  "hints": [
+   "利用 Sherman-Morrison 公式，或直接利用关系 $\\sigma+\\tau=\\sigma\\tau v^{\\mathrm{T}}u$ 验证逆矩阵。",
+   "非奇异性由行列式引理或 $1-\\sigma v^{\\mathrm{T}}u\\neq0$ 得到。"
+  ],
+  "steps": [
+   {
+    "text": "由条件 $v^{\\mathrm{T}}u-\\sigma^{-1}\\neq0$ 得 $1-\\sigma v^{\\mathrm{T}}u\\neq0$，故 $\\det E=1-\\sigma v^{\\mathrm{T}}u\\neq0$。",
+    "points": 7
+   },
+   {
+    "text": "由 $\\sigma^{-1}+\\tau^{-1}=v^{\\mathrm{T}}u$ 得 $\\sigma+\\tau=\\sigma\\tau v^{\\mathrm{T}}u$，从而给定逆矩阵中的系数可化为 $-\\tau$。",
+    "points": 7
+   },
+   {
+    "text": "直接计算 $(I-\\sigma uv^{\\mathrm{T}})(I-\\tau uv^{\\mathrm{T}})=I-[\\sigma+\\tau-\\sigma\\tau v^{\\mathrm{T}}u]uv^{\\mathrm{T}}=I$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由 $v^{\\mathrm{T}}u-\\sigma^{-1}\\neq0$ 知 $1-\\sigma v^{\\mathrm{T}}u\\neq0$，故 $E$ 非奇异。又由 $\\sigma^{-1}+\\tau^{-1}=v^{\\mathrm{T}}u$ 有 $\\sigma+\\tau=\\sigma\\tau v^{\\mathrm{T}}u$。计算得$$(I-\\sigma uv^{\\mathrm{T}})(I-\\tau uv^{\\mathrm{T}})=I-(\\sigma+\\tau-\\sigma\\tau v^{\\mathrm{T}}u)uv^{\\mathrm{T}}=I.$$ 因此 $E^{-1}=I-\\tau uv^{\\mathrm{T}}$。再由 $\\sigma+\\tau=\\sigma\\tau v^{\\mathrm{T}}u$ 可化得 $-\\tau=-(\\sigma+2\\tau-\\sigma\\tau v^{\\mathrm{T}}u)$，故题中形式成立。"
+ },
+ {
+  "num": "6.9",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "设非零向量 $x,y\\in\\mathbb{R}^n$，试给出一个 Householder 矩阵 $H$，使 $Hx$ 为 $y$ 的倍数。",
+  "hints": [
+   "Householder 反射保持 2-范数，应使 $\\|\\alpha y\\|_2=\\|x\\|_2$。",
+   "若 $x-\\alpha y\\neq0$，取反射方向为 $v=x-\\alpha y$。"
+  ],
+  "steps": [
+   {
+    "text": "取 $\\alpha=\\pm\\|x\\|_2/\\|y\\|_2$，使 $\\|x\\|_2=\\|\\alpha y\\|_2$。",
+    "points": 7
+   },
+   {
+    "text": "若 $v=x-\\alpha y\\neq0$，令 $H=I-\\frac{2vv^{\\mathrm{T}}}{v^{\\mathrm{T}}v}$。",
+    "points": 7
+   },
+   {
+    "text": "由反射性质 $Hx=\\alpha y$；若 $v=0$ 即 $x=\\alpha y$，取 $H=I$ 即可。",
+    "points": 6
+   }
+  ],
+  "answer": "解：取 $\\alpha=\\pm\\|x\\|_2/\\|y\\|_2$，并令 $v=x-\\alpha y$。若 $v\\neq0$，取$$H=I-\\frac{2vv^{\\mathrm{T}}}{v^{\\mathrm{T}}v}.$$ 则 $H$ 为 Householder 矩阵，且$$Hx=x-v=\\alpha y.$$ 若 $x$ 本身已是 $y$ 的倍数（即 $v=0$），取 $H=I$ 即可。"
+ },
+ {
+  "num": "6.10",
+  "sec": "习题6",
+  "difficulty": 3,
+  "question": "使用 Householder 矩阵作矩阵$$\\begin{pmatrix}1&1&1\\\\2&-1&-1\\\\2&-4&5\\end{pmatrix}$$的 QR 分解。",
+  "hints": [
+   "先对第一列作 Householder 变换，使其除第一个分量外全为零。",
+   "本题矩阵在第一步后已化为上三角矩阵。"
+  ],
+  "steps": [
+   {
+    "text": "取第一列 $x=(1,2,2)^{\\mathrm{T}}$，$\\|x\\|_2=3$，作 $v=x-3e_1=(-2,2,2)^{\\mathrm{T}}$。",
+    "points": 7
+   },
+   {
+    "text": "令 $H=I-\\frac{2vv^{\\mathrm{T}}}{v^{\\mathrm{T}}v}=\\begin{pmatrix}1/3&2/3&2/3\\\\2/3&1/3&-2/3\\\\2/3&-2/3&1/3\\end{pmatrix}$。",
+    "points": 7
+   },
+   {
+    "text": "计算 $R=HA=\\begin{pmatrix}3&-3&3\\\\0&3&-3\\\\0&0&3\\end{pmatrix}$，故 $A=H^{\\mathrm{T}}R=HR$，取 $Q=H$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：取 Householder 矩阵$$Q=H=\\begin{pmatrix}1/3&2/3&2/3\\\\2/3&1/3&-2/3\\\\2/3&-2/3&1/3\\end{pmatrix},$$ 则$$R=HA=\\begin{pmatrix}3&-3&3\\\\0&3&-3\\\\0&0&3\\end{pmatrix}.$$ 因此 QR 分解为 $A=QR$。"
+ },
+ {
+  "num": "6.11",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "将矩阵$$\\begin{pmatrix}1&3&4\\\\3&1&2\\\\4&2&1\\end{pmatrix}$$约化为三对角对称矩阵。",
+  "hints": [
+   "对第一列次对角线以下部分作 Householder 相似变换。",
+   "取 $x=(3,4)^{\\mathrm{T}}$，构造二阶 Householder 反射使 $x$ 变为 $(5,0)^{\\mathrm{T}}$。"
+  ],
+  "steps": [
+   {
+    "text": "取二阶 Householder 矩阵 $P=\\begin{pmatrix}3/5&4/5\\\\4/5&-3/5\\end{pmatrix}$，并令 $H=\\operatorname{diag}(1,P)$。",
+    "points": 7
+   },
+   {
+    "text": "计算 $H A H$。",
+    "points": 7
+   },
+   {
+    "text": "得到 $H A H=\\begin{pmatrix}1&5&0\\\\5&73/25&14/25\\\\0&14/25&-23/25\\end{pmatrix}$，已是三对角对称矩阵。",
+    "points": 6
+   }
+  ],
+  "answer": "解：取$$H=\\begin{pmatrix}1&0&0\\\\0&3/5&4/5\\\\0&4/5&-3/5\\end{pmatrix},$$ 作相似变换得$$H A H=\\begin{pmatrix}1&5&0\\\\5&\\frac{73}{25}&\\frac{14}{25}\\\\0&\\frac{14}{25}&-\\frac{23}{25}\\end{pmatrix}.$$ 该矩阵与原矩阵相似，且为三对角对称矩阵。"
+ },
+ {
+  "num": "6.12",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "设 $(\\mu,x)$ 是 $A$ 的近似特征对，证明当 $\\mu$ 取为 $x$ 的 Rayleigh 商，即$$\\mu=\\frac{x^{\\mathrm{T}}Ax}{x^{\\mathrm{T}}x}$$时，残量 $r=Ax-\\mu x$ 的范数 $\\|r\\|_2$ 达到极小。",
+  "hints": [
+   "把 $\\|Ax-\\mu x\\|_2^2$ 看成关于 $\\mu$ 的一元二次函数。",
+   "对 $\\mu$ 求导并令其为零。"
+  ],
+  "steps": [
+   {
+    "text": "设 $x\\neq0$，则 $\\|Ax-\\mu x\\|_2^2=\\|Ax\\|_2^2-2\\mu x^{\\mathrm{T}}Ax+\\mu^2 x^{\\mathrm{T}}x$。",
+    "points": 7
+   },
+   {
+    "text": "对 $\\mu$ 求导得 $2(\\mu x^{\\mathrm{T}}x-x^{\\mathrm{T}}Ax)$。",
+    "points": 7
+   },
+   {
+    "text": "令导数为零，得唯一极小点 $\\mu=x^{\\mathrm{T}}Ax/(x^{\\mathrm{T}}x)$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：对 $\\mu$ 作二次函数$$f(\\mu)=\\|Ax-\\mu x\\|_2^2=\\|Ax\\|_2^2-2\\mu x^{\\mathrm{T}}Ax+\\mu^2 x^{\\mathrm{T}}x.$$ 因 $x^{\\mathrm{T}}x>0$，$f$ 为开口向上的二次函数。由 $f'(\\mu)=2(\\mu x^{\\mathrm{T}}x-x^{\\mathrm{T}}Ax)=0$ 得$$\\mu=\\frac{x^{\\mathrm{T}}Ax}{x^{\\mathrm{T}}x},$$ 此即 $f$ 的极小点，故残量 2-范数达到极小。证毕。"
+ },
+ {
+  "num": "6.13",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "已知矩阵$$A=\\begin{pmatrix}2&10&2\\\\10&5&-8\\\\2&-8&11\\end{pmatrix}$$的一个特征值 $\\lambda=9$，相应的特征向量 $x=(2/3,1/3,2/3)^{\\mathrm{T}}$，试利用矩阵收缩求 $A$ 的其余特征值与特征向量。",
+  "hints": [
+   "由于 $x$ 已是单位特征向量，可作收缩矩阵 $B=A-\\lambda xx^{\\mathrm{T}}$。",
+   "收缩后 $B$ 的零特征值对应已知特征对，其余特征对与原矩阵相同。"
+  ],
+  "steps": [
+   {
+    "text": "取收缩矩阵 $B=A-9xx^{\\mathrm{T}}=\\begin{pmatrix}-2&8&-2\\\\8&4&-10\\\\-2&-10&7\\end{pmatrix}$，则 $Bx=0$。",
+    "points": 7
+   },
+   {
+    "text": "在 $x^{\\perp}$ 上求 $B$ 的非零特征对，等价于求原矩阵其余特征对。",
+    "points": 6
+   },
+   {
+    "text": "解得其余特征值为 $18,-9$，对应特征向量可取 $(1,2,-2)^{\\mathrm{T}}$ 和 $(2,-2,-1)^{\\mathrm{T}}$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：因 $x$ 为单位向量，作收缩矩阵$$B=A-9xx^{\\mathrm{T}}=\\begin{pmatrix}-2&8&-2\\\\8&4&-10\\\\-2&-10&7\\end{pmatrix}.$$ 解 $B$ 在 $x^{\\perp}$ 上的特征问题，得其余特征值为 $\\lambda_2=18,\\ \\lambda_3=-9$。对应特征向量分别可取$$v_2=(1,2,-2)^{\\mathrm{T}},\\qquad v_3=(2,-2,-1)^{\\mathrm{T}}.$$ 它们也是原矩阵 $A$ 的特征向量。"
+ },
+ {
+  "num": "6.14",
+  "sec": "习题6",
+  "difficulty": 3,
+  "question": "证明 Jacobi 矩阵$$C=\\begin{pmatrix}\\alpha_1&r_2&&0\\\\\\beta_2&\\ddots&\\ddots&\\\\&\\ddots&\\ddots&r_n\\\\0&&\\beta_n&\\alpha_n\\end{pmatrix},\\quad \\beta_i r_i>0,\\ i=2,\\dots,n$$的特征值全为实数且互异。",
+  "hints": [
+   "用正对角矩阵作相似变换，把 $C$ 化为实对称三对角矩阵。",
+   "实对称矩阵特征值为实数；非零次对角线保证特征值单根。"
+  ],
+  "steps": [
+   {
+    "text": "取正对角矩阵 $D=\\operatorname{diag}(d_1,\\dots,d_n)$，使 $D^{-1}CD$ 的上下次对角元相等。",
+    "points": 7
+   },
+   {
+    "text": "由 $\\beta_i r_i>0$ 可选取 $d_{i+1}/d_i$ 使 $S=D^{-1}CD$ 为实对称三对角矩阵，故其特征值全为实数。",
+    "points": 7
+   },
+   {
+    "text": "对 $S$ 的特征向量，若首分量为零，则由非零次对角元递推得全零，矛盾；故每个特征值对应的一维特征子空间，特征值必互异。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：因 $\\beta_i r_i>0$，可选正对角矩阵 $D$，使 $S=D^{-1}CD$ 为实对称三对角矩阵，且所有次对角元非零。于是 $C$ 与实对称矩阵 $S$ 相似，特征值全为实数。又对 $S$ 的任一特征向量 $u$，若 $u_1=0$，由第一个方程及非零次对角元可得 $u_2=0$，继续递推得 $u=0$，矛盾；故 $u_1\\neq0$，特征向量由 $u_1$ 唯一确定，特征子空间均为一维。若 $S$ 有重特征值，由于 $S$ 实对称可对角化，将存在两个线性无关特征向量，与一维性矛盾。因此特征值互异。证毕。"
+ },
+ {
+  "num": "6.15",
+  "sec": "习题6",
+  "difficulty": 3,
+  "question": "设 $x=(x_1,\\dots,x_n)^{\\mathrm{T}}$ 是不可约对称三对角矩阵$$T=\\begin{pmatrix}\\alpha_1&\\beta_2&&\\\\\\beta_2&\\ddots&\\ddots&\\\\&\\ddots&\\ddots&\\beta_n\\\\&&\\beta_n&\\alpha_n\\end{pmatrix}\\in\\mathbb{R}^{n\\times n}$$对应于特征值 $\\lambda$ 的特征向量。证明： (1) $x_1x_n\\neq0$； (2) 若取 $x_1=1$，则$$\\beta_2\\cdots\\beta_i x_i=(-1)^{i-1}P_{i-1}(\\lambda),\\quad i=2,3,\\dots,n,$$其中 $P_i(\\lambda)$ 由教材 (6.30) 定义，满足 $P_0=1,\\ P_i=(\\alpha_i-\\lambda)P_{i-1}-\\beta_i^2P_{i-2}$。",
+  "hints": [
+   "不可约性给出所有 $\\beta_i\\neq0$。",
+   "由第一行方程算出 $\\beta_2x_2$，再利用相邻行递推。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 若 $x_1=0$，由第一行 $\\beta_2x_2=0$ 得 $x_2=0$，逐行递推得 $x=0$，矛盾；同理若 $x_n=0$ 则从最后一行逆推得 $x=0$。",
+    "points": 7
+   },
+   {
+    "text": "(2) 令 $Q_i=\\beta_2\\cdots\\beta_i x_i$。由第一行得 $Q_2=\\lambda-\\alpha_1=-P_1(\\lambda)$。",
+    "points": 7
+   },
+   {
+    "text": "由第 $i$ 行方程乘 $\\beta_2\\cdots\\beta_i$ 得 $Q_{i+1}=(\\lambda-\\alpha_i)Q_i-\\beta_i^2Q_{i-1}$，与 $Q_i=(-1)^{i-1}P_{i-1}(\\lambda)$ 的递推一致，归纳即得。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：不可约性意味着 $\\beta_i\\neq0$，$i=2,\\dots,n$。 (1) 若 $x_1=0$，由第一行 $\\beta_2x_2=0$，得 $x_2=0$，再由下一行逐步得所有 $x_i=0$，与 $x$ 为非零特征向量矛盾，故 $x_1\\neq0$。同理若 $x_n=0$，由最后一行逆推得 $x=0$，矛盾，故 $x_n\\neq0$。 (2) 取 $x_1=1$，令 $Q_i=\\beta_2\\cdots\\beta_i x_i$。由第一行得$$Q_2=\\beta_2x_2=\\lambda-\\alpha_1=-P_1(\\lambda).$$ 对第 $i$ 行$$\\beta_i x_{i-1}+(\\alpha_i-\\lambda)x_i+\\beta_{i+1}x_{i+1}=0$$ 两端乘以 $\\beta_2\\cdots\\beta_i$，得$$Q_{i+1}=(\\lambda-\\alpha_i)Q_i-\\beta_i^2Q_{i-1}.$$ 由 $P_i=(\\alpha_i-\\lambda)P_{i-1}-\\beta_i^2P_{i-2}$ 归纳可验证 $Q_i=(-1)^{i-1}P_{i-1}(\\lambda)$，即$$\\beta_2\\cdots\\beta_i x_i=(-1)^{i-1}P_{i-1}(\\lambda),\\quad i=2,\\dots,n.$$ 证毕。"
+ },
+ {
+  "num": "6.16",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "设$$T=\\begin{pmatrix}-2&1&0&0\\\\1&-2&1&0\\\\0&1&-2&1\\\\0&0&1&-2\\end{pmatrix}.$$ 问：(1) 矩阵 $T$ 是否负定？(2) 矩阵 $T$ 在区间 $[-2,0]$ 内有多少个特征值？",
+  "hints": [
+   "三对角 Toeplitz 矩阵的特征值可写成 $a+2b\\cos\\frac{k\\pi}{n+1}$。",
+   "也可考察 $-T$ 的顺序主子式或 Sturm 序列。"
+  ],
+  "steps": [
+   {
+    "text": "本题 $a=-2,b=1,n=4$，故特征值为 $\\lambda_k=-2+2\\cos\\frac{k\\pi}{5}$，$k=1,2,3,4$。",
+    "points": 8
+   },
+   {
+    "text": "四个特征值均小于 $0$，故 $T$ 负定。",
+    "points": 6
+   },
+   {
+    "text": "$\\lambda_1=-0.381966,\\ \\lambda_2=-1.381966$ 在 $[-2,0]$ 内，$\\lambda_3,\\lambda_4<-2$，故共有 $2$ 个。",
+    "points": 6
+   }
+  ],
+  "answer": "解：该矩阵为三对角 Toeplitz 矩阵，特征值为$$\\lambda_k=-2+2\\cos\\frac{k\\pi}{5},\\quad k=1,2,3,4.$$ 其数值约为 $-0.381966,-1.381966,-2.618034,-3.618034$。 (1) 因四个特征值全为负，所以 $T$ 负定。 (2) 在区间 $[-2,0]$ 内的特征值为前两个，故共有 $2$ 个。"
+ },
+ {
+  "num": "6.17",
+  "sec": "习题6",
+  "difficulty": 3,
+  "question": "试分别利用不带位移的 QR 方法与带位移的 QR 方法计算$$A=\\begin{pmatrix}3&1&0\\\\1&2&1\\\\0&1&1\\end{pmatrix}$$的特征值。",
+  "hints": [
+   "先求特征多项式，验证 QR 迭代的极限。",
+   "带位移 QR 可取 $\\mu_k=a_{33}^{(k)}$ 或 Wilkinson 位移以加速收敛。"
+  ],
+  "steps": [
+   {
+    "text": "特征多项式为 $\\lambda^3-6\\lambda^2+9\\lambda-2=(\\lambda-2)(\\lambda^2-4\\lambda+1)$。",
+    "points": 7
+   },
+   {
+    "text": "不带位移 QR 迭代逐步使非对角元趋于零，对角元收敛到 $2+\\sqrt{3},2,2-\\sqrt{3}$。",
+    "points": 7
+   },
+   {
+    "text": "带位移 QR 取位移 $\\mu_k=a_{33}^{(k)}$（或 Wilkinson 位移），同样收敛到这三个特征值，且速度更快。",
+    "points": 6
+   }
+  ],
+  "answer": "解：特征方程为$$\\det(\\lambda I-A)=\\lambda^3-6\\lambda^2+9\\lambda-2=0,$$ 因式分解得$$(\\lambda-2)(\\lambda^2-4\\lambda+1)=0.$$ 所以特征值为$$\\lambda_1=2+\\sqrt{3}\\approx3.73205,\\quad \\lambda_2=2,\\quad \\lambda_3=2-\\sqrt{3}\\approx0.26795.$$ 不带位移 QR 迭代产生的矩阵趋于对角元为这三个特征值的对角矩阵；带位移 QR 迭代（如取位移为右下角元素或 Wilkinson 位移）同样收敛到这三个特征值，但收敛更快。"
+ },
+ {
+  "num": "6.18",
+  "sec": "习题6",
+  "difficulty": 3,
+  "question": "设 $A=\\begin{pmatrix}a&b\\\\\\varepsilon&c\\end{pmatrix}$。对 $A$ 作一次带位移 $c$ 的 QR 方法，从而说明当 $a$ 与 $c$ 不很接近时，$a_{21}^{(2)}=O(\\varepsilon^{2})$；又当 $A$ 为对称矩阵时（$b=\\varepsilon$），$a_{21}^{(2)}=O(\\varepsilon^{3})$。",
+  "hints": [
+   "先作 $A-cI$，再作 QR 分解，然后计算 $RQ+cI$ 的左下角元素。",
+   "用 $r_{11}=\\sqrt{(a-c)^2+\\varepsilon^2}$ 和 $r_{22}=|\\det(A-cI)|/r_{11}$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $d=a-c$，则 $A-cI=\\begin{pmatrix}d&b\\\\\\varepsilon&0\\end{pmatrix}$，$r_{11}=\\sqrt{d^2+\\varepsilon^2}$，$q_{12}=\\varepsilon/r_{11}$。",
+    "points": 7
+   },
+   {
+    "text": "由 $r_{11}r_{22}=|\\det(A-cI)|=|b|\\varepsilon$，得 $r_{22}=|b|\\varepsilon/r_{11}$。",
+    "points": 7
+   },
+   {
+    "text": "故 $|a_{21}^{(2)}|=r_{22}|q_{12}|=\\frac{|b|\\varepsilon^2}{d^2+\\varepsilon^2}$；若 $b=\\varepsilon$，则为 $\\frac{\\varepsilon^3}{d^2+\\varepsilon^2}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $d=a-c$，作 QR 分解 $A-cI=QR$，则 $A^{(2)}=RQ+cI$。按 Gram-Schmidt 有$$r_{11}=\\sqrt{d^2+\\varepsilon^2},\\qquad q_{12}=\\frac{\\varepsilon}{r_{11}}.$$ 又因 $\\det(A-cI)=-b\\varepsilon$，故$$r_{22}=\\frac{|\\det(A-cI)|}{r_{11}}=\\frac{|b|\\varepsilon}{r_{11}}.$$ 于是$$|a_{21}^{(2)}|=r_{22}|q_{12}|=\\frac{|b|\\varepsilon^2}{(a-c)^2+\\varepsilon^2}.$$ 当 $a-c\\neq0$（即 $a$ 与 $c$ 不很接近）时，$|a_{21}^{(2)}|=O(\\varepsilon^2)$。若 $A$ 对称，即 $b=\\varepsilon$，则$$|a_{21}^{(2)}|=\\frac{\\varepsilon^3}{(a-c)^2+\\varepsilon^2}=O(\\varepsilon^3).$$"
+ },
+ {
+  "num": "6.19",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "验证对矩阵$$A=\\begin{pmatrix}0&0&0&1\\\\1&0&0&0\\\\0&1&0&0\\\\0&0&1&0\\end{pmatrix}$$使用基本 QR 方法不收敛。",
+  "hints": [
+   "注意 $A$ 是正交的循环置换矩阵，其特征值模全为 $1$。",
+   "若 $A$ 本身就是 QR 分解中的正交因子且 $R=I$，则 QR 迭代保持不动。"
+  ],
+  "steps": [
+   {
+    "text": "$A$ 的列向量为标准正交组，故可直接取 $Q=A,\\ R=I$，得 $A=QR$。",
+    "points": 7
+   },
+   {
+    "text": "基本 QR 迭代为 $A^{(1)}=RQ=I\\cdot A=A$，继续迭代仍有 $A^{(k)}=A$。",
+    "points": 7
+   },
+   {
+    "text": "$A$ 非上三角，且特征值为 $1,-1,\\mathrm{i},-\\mathrm{i}$，模全相等，故基本 QR 方法不收敛到上三角矩阵。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：矩阵 $A$ 是循环置换矩阵，且为正交矩阵。它有 QR 分解$$A=AI,$$ 其中 $Q=A,\\ R=I$。于是基本 QR 迭代为$$A^{(1)}=R Q=I\\cdot A=A,$$ 以后每一步都保持不变。因此 $A^{(k)}\\equiv A$，其非对角元不趋于零，不收敛为上三角矩阵。另一方面，$A$ 的特征值为四次单位根 $1,-1,\\mathrm{i},-\\mathrm{i}$，模全为 $1$，也说明基本 QR 方法缺乏收敛所要求的模分离条件。"
+ },
+ {
+  "num": "6.20",
+  "sec": "习题6",
+  "difficulty": 2,
+  "question": "设 $A$ 是实对称矩阵，若 Rayleigh 商$$R(x)=\\frac{x^{\\mathrm{T}}Ax}{x^{\\mathrm{T}}x}$$的梯度 $\\nabla R(x)$ 对某个向量 $z$ 为零，则 $z$ 必是 $A$ 的特征向量。",
+  "hints": [
+   "对 Rayleigh 商求梯度，利用 $A$ 的对称性。",
+   "梯度为零等价于 $Az=R(z)z$。"
+  ],
+  "steps": [
+   {
+    "text": "对 $R(x)$ 求梯度，得 $\\nabla R(x)=\\frac{2}{x^{\\mathrm{T}}x}(Ax-R(x)x)$。",
+    "points": 8
+   },
+   {
+    "text": "若 $\\nabla R(z)=0$，则 $Az-R(z)z=0$。",
+    "points": 6
+   },
+   {
+    "text": "即 $Az=R(z)z$，故 $z$ 是对应于特征值 $R(z)$ 的特征向量。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由 $A$ 实对称，Rayleigh 商 $R(x)=x^{\\mathrm{T}}Ax/x^{\\mathrm{T}}x$ 的梯度为$$\\nabla R(x)=\\frac{2}{x^{\\mathrm{T}}x}\\left(Ax-R(x)x\\right).$$ 若在非零向量 $z$ 处 $\\nabla R(z)=0$，则$$Az-R(z)z=0,$$ 即$$Az=R(z)z.$$ 因此 $z$ 是 $A$ 的特征向量，对应的特征值为 Rayleigh 商 $R(z)$。证毕。"
+ }
+]

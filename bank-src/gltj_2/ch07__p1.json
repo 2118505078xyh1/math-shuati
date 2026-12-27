@@ -1,0 +1,468 @@
+[
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设某地区的风速 $\\xi$ 服从 $\\Gamma(\\alpha,\\beta)$，密度函数为 $$f(x;\\alpha,\\beta)=\\begin{cases}\\frac{\\beta^{-(\\alpha+1)}}{\\Gamma(\\alpha+1)}x^{\\alpha}\\mathrm{e}^{-x/\\beta},&x>0;\\\\0,&x\\leqslant0,\\end{cases}$$ 其中 $\\alpha+1>0,\\ \\beta>0$。试按频率估计概率的原理，在 $\\beta=\\frac19,\\ \\alpha=2,\\ n=5$ 时求百年一遇的最大风速 $M$ 值（即 $\\bar{\\xi}$ 大于 $M$ 的概率为 $1\\%$）。",
+  "hints": [
+   "先写出样本均值 $\\bar{\\xi}$ 的分布，把上侧 $1\\%$ 分位数化为标准伽马分布分位数。"
+  ],
+  "steps": [
+   {
+    "text": "记 $S=\\sum_{i=1}^5\\xi_i$，则 $\\xi_i\\sim\\Gamma(3,1/9)$，故 $S\\sim\\Gamma(15,1/9)$，且 $Y=9S\\sim\\Gamma(15,1)$。",
+    "points": 6
+   },
+   {
+    "text": "由 $P(\\bar\\xi>M)=P(45\\bar\\xi>45M)=0.01$，查伽马分布表得 $\\Gamma(15,1)$ 的 $0.99$ 分位数 $y_{0.99}\\approx25.46$。",
+    "points": 8
+   },
+   {
+    "text": "$45M=y_{0.99}$，故 $M\\approx25.46/45\\approx0.566$。",
+    "points": 6
+   }
+  ],
+  "answer": "设 5 次风速独立同分布。因为 $\\xi_i\\sim\\Gamma(3,1/9)$，故 $S=\\sum_{i=1}^5\\xi_i\\sim\\Gamma(15,1/9)$。令 $Y=9S\\sim\\Gamma(15,1)$，由 $P(\\bar{\\xi}>M)=P(Y>45M)=0.01$，查表得 $45M=y_{0.99}\\approx25.46$，从而 $M\\approx0.566$。"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 2,
+  "question": "对任一地区，地震的震级数 $y$ 与其发生的次数 $n$ 之间有经验公式 $n(y)=\\mathrm{e}^{\\alpha-\\beta y}$，$\\alpha>0,\\ \\beta>0,\\ y\\geqslant0$。试按频率估计概率的原理，求震级 $\\xi$ 的分布函数。",
+  "hints": [
+   "把震级区间上的次数看成频率，先归一化得到密度函数。"
+  ],
+  "steps": [
+   {
+    "text": "频率与 $n(y)=\\mathrm{e}^{\\alpha-\\beta y}$ 成正比，归一化常数满足 $\\int_0^\\infty\\mathrm{e}^{\\alpha-\\beta y}\\,\\mathrm{d}y=\\frac{\\mathrm{e}^\\alpha}{\\beta}$，故密度为 $f(y)=\\beta\\mathrm{e}^{-\\beta y}\\ (y\\ge0)$。",
+    "points": 10
+   },
+   {
+    "text": "由 $F(y)=\\int_0^y\\beta\\mathrm{e}^{-\\beta t}\\,\\mathrm{d}t$ 得 $F(y)=1-\\mathrm{e}^{-\\beta y}\\ (y\\ge0)$，当 $y<0$ 时为 $0$。",
+    "points": 10
+   }
+  ],
+  "answer": "按频率估计概率，震级落在 $[y,y+\\mathrm{d}y)$ 的概率与 $n(y)$ 成正比。由 $\\int_0^\\infty\\mathrm{e}^{\\alpha-\\beta y}\\,\\mathrm{d}y=\\frac{\\mathrm{e}^\\alpha}{\\beta}$，得密度 $f(y)=\\beta\\mathrm{e}^{-\\beta y}\\ (y\\ge0)$。故 $$F(y)=\\begin{cases}0,&y<0,\\\\1-\\mathrm{e}^{-\\beta y},&y\\ge0.\\end{cases}$$"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从正态 $N(a,1)$，今观察了二十次，只记录是否为负值，若事件“$\\xi<0$”出现了十四次，试按频率估计概率的原理，求 $a$ 的估计值。",
+  "hints": [
+   "利用正态分布标准化，把“$\\xi<0$”的概率表示成 $a$ 的函数。"
+  ],
+  "steps": [
+   {
+    "text": "$P(\\xi<0)=\\Phi((0-a)/1)=\\Phi(-a)$。",
+    "points": 6
+   },
+   {
+    "text": "用频率估计概率：$\\Phi(-a)=14/20=0.7$。",
+    "points": 8
+   },
+   {
+    "text": "由标准正态分位数 $z_{0.7}\\approx0.5244$，得 $-a\\approx0.5244$，故 $\\hat a\\approx-0.524$。",
+    "points": 6
+   }
+  ],
+  "answer": "事件“$\\xi<0$”的概率为 $P(\\xi<0)=\\Phi((0-a)/1)=\\Phi(-a)$。令其等于频率 $14/20=0.7$，得 $-a=z_{0.7}\\approx0.5244$，故 $\\hat a\\approx-0.524$。"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设总体 $\\xi$ 的密度函数为 $f(x;\\theta)$，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为其样本，求参数 $\\theta$ 的极大似然估计量。(1) $f(x;\\theta)=\\frac12\\mathrm{e}^{-|x-\\theta|},\\ |x|>\\theta,\\ -\\infty<\\theta<0,\\ -\\infty<x<\\infty$；(2) $f(x;\\theta)=\\begin{cases}\\theta x^{\\theta-1},&0<x<1,\\\\0,&\\text{其他};\\end{cases}$（$\\theta>0$）；(3) $f(x;\\theta)=\\begin{cases}\\frac1\\theta,&0<x\\leqslant\\theta,\\\\0,&\\text{其他};\\end{cases}$；(4) $f(x;\\theta)=\\begin{cases}\\frac1\\theta\\mathrm{e}^{-x/\\theta},&0<x<\\infty,\\ 0<\\theta<\\infty,\\\\0,&\\text{其他}.\\end{cases}$",
+  "hints": [
+   "先写对数似然；若参数出现在支撑端点，要由样本的取值范围直接判断。",
+   "第 (1) 小题是拉普拉斯位置参数，关键是使绝对偏差和最小，即样本中位数；第 (3) 小题注意约束 $\\theta\\geqslant\\max x_i$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 对数似然为 $-\\sum_{i=1}^n|x_i-\\theta|+C$。无约束时最小化绝对偏差和得样本中位数 $\\tilde x$；若须满足 $\\theta<0$，则 $\\hat\\theta=\\min(\\tilde x,0)$（当 $\\tilde x\\ge0$ 时为边界上确界）。",
+    "points": 7
+   },
+   {
+    "text": "(2) $\\ell=n\\ln\\theta+(\\theta-1)\\sum\\ln x_i$，得 $\\hat\\theta=-n/\\sum\\ln x_i$；(4) $\\ell=-n\\ln\\theta-\\sum x_i/\\theta$，得 $\\hat\\theta=\\bar x$。",
+    "points": 7
+   },
+   {
+    "text": "(3) 似然为 $\\theta^{-n}$，但须 $\\theta\\ge\\max_i x_i$，故 $\\hat\\theta=\\max_i x_i$。",
+    "points": 6
+   }
+  ],
+  "answer": "（1）对数似然为 $-\\sum_{i=1}^n|x_i-\\theta|+C$，无约束极大点为样本中位数 $\\tilde x$；若保留 $\\theta<0$ 的约束，则 $\\hat\\theta=\\min(\\tilde x,0)$（当 $\\tilde x\\ge0$ 时通常按边界 $0$ 处理）。(2) $\\ln L=n\\ln\\theta+(\\theta-1)\\sum\\ln\\xi_i$，令导数为零得 $\\hat\\theta=-\\frac{n}{\\sum_{i=1}^n\\ln\\xi_i}$。(3) 似然为 $\\theta^{-n}$，且要求 $\\theta\\ge\\max_i\\xi_i$，故 $\\hat\\theta=\\max_{1\\le i\\le n}\\xi_i$。(4) $\\ln L=-n\\ln\\theta-\\frac1\\theta\\sum\\xi_i$，得 $\\hat\\theta=\\bar\\xi$。"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从二项分布 $b(N,p)$，$0<p<1$，$N$ 为正整数，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为其样本，求 $N$ 及 $p$ 的矩法估计量。",
+  "hints": [
+   "二项分布的均值与方差分别为 $Np$ 和 $Np(1-p)$，用样本一阶矩与二阶中心矩代替。"
+  ],
+  "steps": [
+   {
+    "text": "由矩法令 $\\bar\\xi=Np$，$S^2=\\frac1n\\sum(\\xi_i-\\bar\\xi)^2=Np(1-p)$。",
+    "points": 6
+   },
+   {
+    "text": "因 $Np(1-p)=\\bar\\xi(1-p)$，故 $\\hat p=1-\\frac{S^2}{\\bar\\xi}$，再得 $\\hat N=\\frac{\\bar\\xi}{\\hat p}=\\frac{\\bar\\xi^2}{\\bar\\xi-S^2}$。",
+    "points": 8
+   },
+   {
+    "text": "将 $\\bar\\xi$ 与 $S^2$ 代入即可；若要求 $N$ 为整数，取最接近的正整数。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $\\bar\\xi=\\frac1n\\sum\\xi_i,\\ S^2=\\frac1n\\sum(\\xi_i-\\bar\\xi)^2$。由 $E\\xi=Np$，$D\\xi=Np(1-p)$，矩法方程为 $Np=\\bar\\xi,\\ Np(1-p)=S^2$。解得 $$\\hat p=1-\\frac{S^2}{\\bar\\xi},\\qquad \\hat N=\\frac{\\bar\\xi^2}{\\bar\\xi-S^2}.$$ 若要求 $N$ 为整数，取最接近的正整数。"
+ },
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从对数正态分布，密度函数为 $$f(x;a,\\sigma)=\\frac{\\lg e}{\\sqrt{2\\pi}\\,\\sigma x}\\exp\\left\\{-\\frac1{2\\sigma^2}(\\lg x-a)^2\\right\\},$$ $\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为其样本，求 $a$ 及 $\\sigma$ 的矩法估计量。",
+  "hints": [
+   "令 $Y=\\lg\\xi$，说明 $Y$ 服从正态分布，再对 $Y$ 使用矩法。"
+  ],
+  "steps": [
+   {
+    "text": "令 $Y=\\lg\\xi$，由密度形式知 $Y\\sim N(a,\\sigma^2)$。",
+    "points": 6
+   },
+   {
+    "text": "对 $Y$ 用矩法：$EY=a,\\ DY=\\sigma^2$，用样本均值与样本二阶中心矩代替。",
+    "points": 8
+   },
+   {
+    "text": "得 $\\hat a=\\overline{\\lg\\xi}$，$\\hat\\sigma^2=\\frac1n\\sum(\\lg\\xi_i-\\hat a)^2$，故 $\\hat\\sigma=\\sqrt{\\frac1n\\sum(\\lg\\xi_i-\\hat a)^2}$。",
+    "points": 6
+   }
+  ],
+  "answer": "令 $Y=\\lg\\xi$，则 $Y\\sim N(a,\\sigma^2)$。由矩法，$\\hat a=\\frac1n\\sum_{i=1}^n\\lg\\xi_i$，$\\hat\\sigma^2=\\frac1n\\sum_{i=1}^n(\\lg\\xi_i-\\hat a)^2$，故 $\\hat\\sigma=\\sqrt{\\frac1n\\sum_{i=1}^n(\\lg\\xi_i-\\hat a)^2}$。"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $T$ 为电子元件的失效时间（单位：h），其密度函数为 $$f(t)=\\beta\\mathrm{e}^{-\\beta(t-t_0)},\\quad t>t_0>0,$$ 即随机变量 $T$ 具有在左边 $t_0$ 截头的、参数为 $\\beta$ 的指数分布。假定 $n$ 个元件独立地试验并记录其失效时间分别为 $T_1,T_2,\\cdots,T_n$。(1) 当 $t_0$ 为已知时，求 $\\beta$ 的极大似然法估计量；(2) 当 $\\beta$ 为已知时，求 $t_0$ 的极大似然法估计量。",
+  "hints": [
+   "写出联合密度后取对数；(2) 中 $t_0$ 只出现在样本支撑约束中，注意似然关于 $t_0$ 的单调性。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 似然为 $L(\\beta)=\\beta^n\\exp[-\\beta(\\sum T_i-nt_0)]$，$\\ell=n\\ln\\beta-\\beta(\\sum T_i-nt_0)$，令 $\\ell'=0$ 得 $\\hat\\beta=n/(\\sum T_i-nt_0)$。",
+    "points": 10
+   },
+   {
+    "text": "(2) 当 $\\beta$ 已知时，$L(t_0)=\\beta^n\\exp[-\\beta(\\sum T_i-nt_0)]$ 在 $0<t_0<\\min_i T_i$ 上随 $t_0$ 增大而增大，故 $\\hat t_0=\\min_i T_i$。",
+    "points": 10
+   }
+  ],
+  "answer": "（1）当 $t_0$ 已知时，似然函数为 $L(\\beta)=\\beta^n\\exp[-\\beta(\\sum T_i-nt_0)]$，$\\ln L=n\\ln\\beta-\\beta(\\sum T_i-nt_0)$，故 $\\hat\\beta=\\frac{n}{\\sum T_i-nt_0}=\\frac1{\\bar T-t_0}$。（2）当 $\\beta$ 已知时，$L(t_0)=\\beta^n\\exp[-\\beta(\\sum T_i-nt_0)]$ 在约束 $t_0<\\min_i T_i$ 下随 $t_0$ 增大而增大，故极大似然估计为 $\\hat t_0=\\min_{1\\le i\\le n}T_i$。"
+ },
+ {
+  "num": "8",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从正态 $N(a,\\sigma^2)$（$a$ 已知，$\\sigma$ 为未知标准差），$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 为其样本。(1) 求 $k$，使 $\\hat{\\sigma}=\\frac1k\\sum_{i=1}^n|\\xi_i-a|$ 为 $\\sigma$ 的无偏估计量；(2) 求 $k$，使 $\\hat{\\sigma}^2=\\frac1k\\sum_{i=1}^{n-1}(\\xi_{i+1}-\\xi_i)^2$ 为 $\\sigma^2$ 的无偏估计量。",
+  "hints": [
+   "利用半正态分布的一阶绝对矩 $E|\\xi-a|=\\sigma\\sqrt{2/\\pi}$。",
+   "相邻样本差仍服从正态分布，先求其方差。"
+  ],
+  "steps": [
+   {
+    "text": "$E|\\xi_i-a|=\\sigma\\sqrt{2/\\pi}$，故 $E\\hat\\sigma=\\frac{n\\sigma}{k}\\sqrt{2/\\pi}$，令其等于 $\\sigma$ 得 $k=n\\sqrt{2/\\pi}$。",
+    "points": 10
+   },
+   {
+    "text": "$\\xi_{i+1}-\\xi_i\\sim N(0,2\\sigma^2)$，故 $E(\\xi_{i+1}-\\xi_i)^2=2\\sigma^2$，于是 $E\\hat\\sigma^2=\\frac{2(n-1)}{k}\\sigma^2$，得 $k=2(n-1)$。",
+    "points": 10
+   }
+  ],
+  "answer": "（1）$E|\\xi_i-a|=\\sigma\\sqrt{2/\\pi}$，故 $E\\hat\\sigma=\\frac{n\\sigma}{k}\\sqrt{2/\\pi}$。令其等于 $\\sigma$，得 $k=n\\sqrt{2/\\pi}$。（2）$\\xi_{i+1}-\\xi_i\\sim N(0,2\\sigma^2)$，故 $E(\\xi_{i+1}-\\xi_i)^2=2\\sigma^2$。于是 $E\\hat\\sigma^2=\\frac{2(n-1)}{k}\\sigma^2$，令其等于 $\\sigma^2$，得 $k=2(n-1)$。"
+ },
+ {
+  "num": "9",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 的数学期望为 $a$，方差为 $\\sigma^2$，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 是它的样本，$T(\\xi_1,\\xi_2,\\cdots,\\xi_n)$ 为 $a$ 的任一线性无偏估计量。证明样本平均 $\\bar{\\xi}$ 与 $T$ 的相关系数为 $\\sqrt{D(\\bar{\\xi})/D(T)}$。",
+  "hints": [
+   "把线性无偏估计写成 $T=\\sum c_i\\xi_i$，利用无偏性得到 $\\sum c_i=1$，再直接算协方差。"
+  ],
+  "steps": [
+   {
+    "text": "设 $T=\\sum_{i=1}^n c_i\\xi_i$，由 $T$ 为 $a$ 的无偏估计得 $\\sum c_i=1$。",
+    "points": 6
+   },
+   {
+    "text": "由独立性得 $\\operatorname{Cov}(\\bar\\xi,T)=\\frac{\\sigma^2}{n}\\sum c_i=\\frac{\\sigma^2}{n}$，且 $D(\\bar\\xi)=\\frac{\\sigma^2}{n}$，$D(T)=\\sigma^2\\sum c_i^2$。",
+    "points": 8
+   },
+   {
+    "text": "故相关系数为 $\\frac{\\sigma^2/n}{\\sqrt{(\\sigma^2/n)(\\sigma^2\\sum c_i^2)}}=\\frac1{\\sqrt{n\\sum c_i^2}}=\\sqrt{D(\\bar\\xi)/D(T)}$。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $T=\\sum_{i=1}^n c_i\\xi_i$。由 $T$ 为 $a$ 的无偏估计得 $\\sum c_i=1$。于是 $$\\operatorname{Cov}(\\bar\\xi,T)=\\frac{\\sigma^2}{n}\\sum c_i=\\frac{\\sigma^2}{n},\\quad D(\\bar\\xi)=\\frac{\\sigma^2}{n},\\quad D(T)=\\sigma^2\\sum c_i^2.$$ 因而 $$\\rho_{\\bar\\xi,T}=\\frac{\\operatorname{Cov}(\\bar\\xi,T)}{\\sqrt{D(\\bar\\xi)D(T)}}=\\frac{1}{\\sqrt{n\\sum c_i^2}}=\\sqrt{\\frac{D(\\bar\\xi)}{D(T)}}.$$"
+ },
+ {
+  "num": "10",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设总体服从正态 $N(a,1)$，$-\\infty<a<\\infty$，$\\xi_1,\\xi_2,\\xi_3$ 为其样本。试证下述三个估计量 (1) $\\hat a_1=\\frac15\\xi_1+\\frac3{10}\\xi_2+\\frac12\\xi_3$；(2) $\\hat a_2=\\frac13\\xi_1+\\frac14\\xi_2+\\frac5{12}\\xi_3$；(3) $\\hat a_3=\\frac13\\xi_1+\\frac16\\xi_2+\\frac12\\xi_3$ 都是 $a$ 的无偏估计量，并求出每一估计量的方差，问哪一个最小？",
+  "hints": [
+   "无偏性看系数和，方差看系数平方和。"
+  ],
+  "steps": [
+   {
+    "text": "三个估计量的系数和分别为 $1$，故 $E\\hat a_j=a$，均为无偏估计量。",
+    "points": 6
+   },
+   {
+    "text": "$D(\\hat a_1)=\\frac1{25}+\\frac9{100}+\\frac14=\\frac{19}{50}$，$D(\\hat a_2)=\\frac19+\\frac1{16}+\\frac{25}{144}=\\frac{25}{72}$，$D(\\hat a_3)=\\frac19+\\frac1{36}+\\frac14=\\frac7{18}$。",
+    "points": 10
+   },
+   {
+    "text": "比较得 $D(\\hat a_2)<D(\\hat a_1)<D(\\hat a_3)$，故 $\\hat a_2$ 方差最小。",
+    "points": 4
+   }
+  ],
+  "answer": "三个估计量的系数和分别为 $1$，故均为 $a$ 的无偏估计量。方差分别为 $$D(\\hat a_1)=\\left(\\frac15\\right)^2+\\left(\\frac3{10}\\right)^2+\\left(\\frac12\\right)^2=\\frac{19}{50},$$ $$D(\\hat a_2)=\\frac19+\\frac1{16}+\\frac{25}{144}=\\frac{25}{72},$$ $$D(\\hat a_3)=\\frac19+\\frac1{36}+\\frac14=\\frac7{18}.$$ 因为 $\\frac{25}{72}<\\frac{19}{50}<\\frac7{18}$，所以 $\\hat a_2$ 的方差最小。"
+ },
+ {
+  "num": "11",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 的数学期望为 $a$，$\\hat a_1$ 及 $\\hat a_2$ 分别为参数 $a$ 的两个无偏估计量，它们的方差分别为 $\\sigma_1^2$ 及 $\\sigma_2^2$，相关系数为 $\\rho$，试确定常数 $c_1>0,c_2>0,c_1+c_2=1$，使得 $c_1\\hat a_1+c_2\\hat a_2$ 有最小方差。",
+  "hints": [
+   "令 $c=c_1$，把方差写成 $c$ 的二次函数后求极小值。"
+  ],
+  "steps": [
+   {
+    "text": "记 $c=c_1,\\ c_2=1-c$，则 $D(c_1\\hat a_1+c_2\\hat a_2)=c^2\\sigma_1^2+(1-c)^2\\sigma_2^2+2c(1-c)\\rho\\sigma_1\\sigma_2$。",
+    "points": 6
+   },
+   {
+    "text": "对 $c$ 求导并令其为零，解得 $c_1=\\frac{\\sigma_2^2-\\rho\\sigma_1\\sigma_2}{\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2}$。",
+    "points": 10
+   },
+   {
+    "text": "由 $c_1+c_2=1$ 得 $c_2=\\frac{\\sigma_1^2-\\rho\\sigma_1\\sigma_2}{\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2}$；在题设正数条件下即为最小方差组合。",
+    "points": 4
+   }
+  ],
+  "answer": "记 $c=c_1,\\ c_2=1-c$，则 $$D(c_1\\hat a_1+c_2\\hat a_2)=c^2\\sigma_1^2+(1-c)^2\\sigma_2^2+2c(1-c)\\rho\\sigma_1\\sigma_2.$$ 对 $c$ 求导并令其为零，得 $$c_1=\\frac{\\sigma_2^2-\\rho\\sigma_1\\sigma_2}{\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2},\\qquad c_2=\\frac{\\sigma_1^2-\\rho\\sigma_1\\sigma_2}{\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2}.$$ 在题设 $c_1>0,c_2>0$ 成立时，此即最小方差组合。"
+ },
+ {
+  "num": "12",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从正态 $N(a_1,1)$，总体 $\\eta$ 服从正态 $N(a_2,2)$（即 $D\\eta=2$），$\\xi_1,\\xi_2,\\cdots,\\xi_{n_1}$ 为总体 $\\xi$ 的样本，$\\eta_1,\\eta_2,\\cdots,\\eta_{n_2}$ 为总体 $\\eta$ 的样本，且这两个样本相互独立。(1) 试求 $a=a_1-a_2$ 的无偏估计量 $\\hat a$；(2) 如果 $n_1+n_2=n$ 固定，问 $n_1$ 及 $n_2$ 如何配置，可使 $\\hat a$ 的方差达到最小。",
+  "hints": [
+   "取两个样本均值之差作无偏估计；再在 $n_1+n_2=n$ 下最小化其方差。"
+  ],
+  "steps": [
+   {
+    "text": "$\\hat a=\\bar\\xi-\\bar\\eta$，则 $E\\hat a=a_1-a_2$。",
+    "points": 4
+   },
+   {
+    "text": "$D(\\hat a)=\\frac{D\\xi}{n_1}+\\frac{D\\eta}{n_2}=\\frac1{n_1}+\\frac2{n_2}$。",
+    "points": 6
+   },
+   {
+    "text": "在 $n_1+n_2=n$ 下用拉格朗日乘子法得 $n_2=\\sqrt2\\,n_1$，故 $n_1=\\frac{n}{1+\\sqrt2},\\ n_2=\\frac{\\sqrt2 n}{1+\\sqrt2}$。",
+    "points": 10
+   }
+  ],
+  "answer": "（1）$\\hat a=\\bar\\xi-\\bar\\eta$ 是 $a_1-a_2$ 的无偏估计量，且 $$D(\\hat a)=\\frac{1}{n_1}+\\frac{2}{n_2}.$$ （2）在 $n_1+n_2=n$ 下最小化上式。由拉格朗日乘子法 $n_2=\\sqrt2\\,n_1$，故 $$n_1=\\frac{n}{1+\\sqrt2},\\qquad n_2=\\frac{\\sqrt2\\,n}{1+\\sqrt2}.$$ 即 $n_1:n_2=1:\\sqrt2$。"
+ },
+ {
+  "num": "13",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 及 $\\eta$ 的数学期望及方差分别为 $a_1,a_2$ 及 $\\sigma_1^2,\\sigma_2^2$，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 及 $\\eta_1,\\eta_2,\\cdots,\\eta_n$ 分别为它们的样本，这两个样本相互独立，$\\bar{\\xi}=\\frac1n\\sum_{i=1}^n\\xi_i$，$\\bar{\\eta}=\\frac1n\\sum_{i=1}^n\\eta_i$。试证 $\\bar{\\xi}-\\bar{\\eta}$ 为 $a_1-a_2$ 的最优线性无偏估计量。",
+  "hints": [
+   "写出任一线性无偏估计量，用柯西不等式分别最小化两组系数的平方和。"
+  ],
+  "steps": [
+   {
+    "text": "任一线性无偏估计量形如 $\\hat a=\\sum_{i=1}^n\\alpha_i\\xi_i+\\sum_{j=1}^n\\beta_j\\eta_j$，无偏性给出 $\\sum\\alpha_i=1,\\ \\sum\\beta_j=-1$。",
+    "points": 4
+   },
+   {
+    "text": "$D(\\hat a)=\\sigma_1^2\\sum_i\\alpha_i^2+\\sigma_2^2\\sum_j\\beta_j^2$，而 $\\sum\\alpha_i^2\\ge\\frac1n(\\sum\\alpha_i)^2=\\frac1n$，$\\sum\\beta_j^2\\ge\\frac1n(\\sum\\beta_j)^2=\\frac1n$。",
+    "points": 8
+   },
+   {
+    "text": "等号成立当且仅当 $\\alpha_i=1/n,\\ \\beta_j=-1/n$，故最小方差无偏估计为 $\\bar\\xi-\\bar\\eta$。",
+    "points": 8
+   }
+  ],
+  "answer": "任一线性无偏估计量形如 $\\hat a=\\sum_{i=1}^n \\alpha_i\\xi_i+\\sum_{j=1}^n\\beta_j\\eta_j$，无偏性给出 $\\sum\\alpha_i=1,\\ \\sum\\beta_j=-1$。其方差为 $$D(\\hat a)=\\sigma_1^2\\sum_i\\alpha_i^2+\\sigma_2^2\\sum_j\\beta_j^2.$$ 由柯西不等式，$\\sum\\alpha_i^2\\ge\\frac1n(\\sum\\alpha_i)^2=\\frac1n$，$\\sum\\beta_j^2\\ge\\frac1n(\\sum\\beta_j)^2=\\frac1n$，等号均在系数全相等时成立。因此最小方差估计为 $\\bar\\xi-\\bar\\eta$，它就是 $a_1-a_2$ 的最优线性无偏估计量。"
+ },
+ {
+  "num": "14",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设总体 $\\xi$ 的密度函数为 $$f(x;\\theta)=\\begin{cases}\\frac1\\theta,&0<x\\leqslant\\theta,\\ 0<\\theta<\\infty;\\\\0,&\\text{其他},\\end{cases}$$ $\\xi_1,\\xi_2,\\xi_3$ 为其样本。试证 $\\frac43\\max_{1\\leqslant i\\leqslant3}\\xi_i$ 及 $4\\min_{1\\leqslant i\\leqslant3}\\xi_i$ 都是参数 $\\theta$ 的无偏估计量，问哪个较有效？",
+  "hints": [
+   "分别求样本最大值与样本最小值的分布，再计算其期望和方差。"
+  ],
+  "steps": [
+   {
+    "text": "对 $n=3$ 的均匀分布，$E M=\\frac{3}{4}\\theta$，$E m=\\frac14\\theta$，其中 $M=\\max_i\\xi_i,\\ m=\\min_i\\xi_i$。",
+    "points": 8
+   },
+   {
+    "text": "因此 $E\\left(\\frac43 M\\right)=\\theta$，$E(4m)=\\theta$，两者都是 $\\theta$ 的无偏估计量。",
+    "points": 4
+   },
+   {
+    "text": "$D\\left(\\frac43 M\\right)=\\frac{\\theta^2}{3}$，$D(4m)=\\frac35\\theta^2$；因 $\\frac13<\\frac35$，故 $\\frac43\\max_i\\xi_i$ 较有效。",
+    "points": 8
+   }
+  ],
+  "answer": "记 $M=\\max_i\\xi_i,\\ m=\\min_i\\xi_i$。对 $n=3$，$E M=\\frac{3}{4}\\theta$，故 $E(\\frac43 M)=\\theta$；$E m=\\frac14\\theta$，故 $E(4m)=\\theta$，二者均为无偏估计量。又 $$D\\left(\\frac43 M\\right)=\\frac{\\theta^2}{3},\\qquad D(4m)=\\frac35\\theta^2.$$ 因 $\\frac13<\\frac35$，故 $\\frac43\\max_i\\xi_i$ 较有效。"
+ },
+ {
+  "num": "15",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\hat{\\theta}_1$ 及 $\\hat{\\theta}_2$ 是参数 $\\theta$ 的两个独立的无偏估计量，且 $\\hat{\\theta}_1$ 的方差为 $\\hat{\\theta}_2$ 的方差的两倍，试确定常数 $c_1$ 及 $c_2$，使得 $c_1\\hat{\\theta}_1+c_2\\hat{\\theta}_2$ 为参数 $\\theta$ 的无偏估计量，并且在所有这样的线性估计中方差最小。",
+  "hints": [
+   "先用无偏性得 $c_1+c_2=1$，再最小化二次函数。"
+  ],
+  "steps": [
+   {
+    "text": "无偏性要求 $c_1+c_2=1$。令 $D(\\hat\\theta_2)=v$，则 $D(\\hat\\theta_1)=2v$，且独立。",
+    "points": 6
+   },
+   {
+    "text": "$D(c_1\\hat\\theta_1+c_2\\hat\\theta_2)=2vc_1^2+v(1-c_1)^2$，对 $c_1$ 求导得 $c_1=\\frac13$。",
+    "points": 8
+   },
+   {
+    "text": "于是 $c_2=\\frac23$，此时线性估计的方差最小。",
+    "points": 6
+   }
+  ],
+  "answer": "无偏性要求 $c_1+c_2=1$。令 $D(\\hat\\theta_2)=v$，则 $D(\\hat\\theta_1)=2v$，且独立，故 $$D(c_1\\hat\\theta_1+c_2\\hat\\theta_2)=2vc_1^2+v(1-c_1)^2.$$ 对 $c_1$ 求导得 $c_1=\\frac13$，于是 $c_2=\\frac23$。此时方差最小。"
+ },
+ {
+  "num": "16",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $T_1$ 及 $T_2$ 分别是参数 $\\theta$ 的可估计函数 $g_1(\\theta)$ 及 $g_2(\\theta)$ 的最优无偏估计量，试证 $b_1T_1+b_2T_2$ 是 $b_1g_1(\\theta)+b_2g_2(\\theta)$ 的最优无偏估计量，其中 $b_1$ 和 $b_2$ 是常数。",
+  "hints": [
+   "利用最优无偏估计与任一零均值无偏估计协方差为零的性质。"
+  ],
+  "steps": [
+   {
+    "text": "令 $L=b_1T_1+b_2T_2$，$h=b_1g_1(\\theta)+b_2g_2(\\theta)$。设 $W$ 为 $h$ 的任一无偏估计，令 $\\delta=W-L$，则 $E\\delta=0$。",
+    "points": 4
+   },
+   {
+    "text": "由 $T_1,T_2$ 的最优性，任一零均值无偏估计 $\\delta$ 与 $T_1,T_2$ 的协方差为零，故 $\\operatorname{Cov}(L,\\delta)=0$。",
+    "points": 8
+   },
+   {
+    "text": "$D(W)=D(L+\\delta)=D(L)+D(\\delta)\\ge D(L)$，所以 $L=b_1T_1+b_2T_2$ 是 $h$ 的最优无偏估计量。",
+    "points": 8
+   }
+  ],
+  "answer": "令 $L=b_1T_1+b_2T_2$，$h=b_1g_1(\\theta)+b_2g_2(\\theta)$。设 $W$ 为 $h$ 的任一无偏估计，令 $\\delta=W-L$，则 $E\\delta=0$。由于 $T_1,T_2$ 分别为 $g_1,g_2$ 的最优无偏估计，任一零均值无偏估计 $\\delta$ 与它们协方差为零，故 $\\operatorname{Cov}(L,\\delta)=0$。于是 $$D(W)=D(L+\\delta)=D(L)+D(\\delta)\\ge D(L).$$ 所以 $L=b_1T_1+b_2T_2$ 是 $b_1g_1(\\theta)+b_2g_2(\\theta)$ 的最优无偏估计量。"
+ },
+ {
+  "num": "17",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设总体 $\\xi$ 服从正态 $N(a_1,\\sigma_1^2)$，总体 $\\eta$ 服从正态 $N(a_2,\\sigma_2^2)$，$\\xi_1,\\xi_2,\\cdots,\\xi_{n_1}$ 及 $\\eta_1,\\eta_2,\\cdots,\\eta_{n_2}$ 分别为其样本，并且这两个样本相互独立。(1) 试建立 $\\sigma_1^2/\\sigma_2^2$ 的置信水平为 $1-\\alpha$ 的区间估计；(2) 假定 $\\sigma_1=\\sigma_2$，试建立 $a_1-a_2$ 的置信水平为 $1-\\alpha$ 的区间估计。",
+  "hints": [
+   "用样本方差之比构造 $F$ 统计量；均值差用合并方差和 $t$ 分布。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 设 $S_1^2,S_2^2$ 为两个样本方差，则 $\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F(n_1-1,n_2-1)$，由此得 $\\sigma_1^2/\\sigma_2^2$ 的 $F$ 区间估计。",
+    "points": 10
+   },
+   {
+    "text": "(2) 当 $\\sigma_1=\\sigma_2$ 时，用合并方差 $S_w^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$，统计量 $\\frac{(\\bar\\xi-\\bar\\eta)-(a_1-a_2)}{S_w\\sqrt{1/n_1+1/n_2}}\\sim t(n_1+n_2-2)$，据此得区间。",
+    "points": 10
+   }
+  ],
+  "answer": "设 $S_1^2=\\frac1{n_1-1}\\sum_{i=1}^{n_1}(\\xi_i-\\bar\\xi)^2$，$S_2^2=\\frac1{n_2-1}\\sum_{j=1}^{n_2}(\\eta_j-\\bar\\eta)^2$，并记 $F_p(\\nu_1,\\nu_2)$ 为 $F(\\nu_1,\\nu_2)$ 的 $p$ 分位数。(1) 由 $$\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F(n_1-1,n_2-1),$$ 得 $\\sigma_1^2/\\sigma_2^2$ 的 $1-\\alpha$ 区间估计为 $$\\left[\\frac{S_1^2/S_2^2}{F_{1-\\alpha/2}(n_1-1,n_2-1)},\\ \\frac{S_1^2/S_2^2}{F_{\\alpha/2}(n_1-1,n_2-1)}\\right].$$ (2) 当 $\\sigma_1=\\sigma_2=\\sigma$ 时，令 $$S_w^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2},$$ 则 $$(\\bar\\xi-\\bar\\eta)\\pm t_{1-\\alpha/2}(n_1+n_2-2)S_w\\sqrt{\\frac1{n_1}+\\frac1{n_2}}$$ 为 $a_1-a_2$ 的 $1-\\alpha$ 区间估计。"
+ },
+ {
+  "num": "18",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从正态 $N(a_1,\\sigma^2)$，总体 $\\eta$ 服从正态 $N(a_2,\\sigma^2)$，其中 $\\sigma$ 未知，$\\xi_1,\\xi_2,\\cdots,\\xi_n$ 及 $\\eta_1,\\eta_2,\\cdots,\\eta_n$ 分别为其样本，并且这两个样本相互独立，求 $a_1-a_2$ 的置信水平为 $0.95$ 的区间估计。",
+  "hints": [
+   "两个总体方差相同，先求合并方差，再用 $t$ 分布构造枢轴量。"
+  ],
+  "steps": [
+   {
+    "text": "两样本容量均为 $n$，共同方差用 $S_w^2=\\frac{S_\\xi^2+S_\\eta^2}{2}$ 估计，其中 $S_\\xi^2,S_\\eta^2$ 为样本方差。",
+    "points": 6
+   },
+   {
+    "text": "统计量 $\\frac{(\\bar\\xi-\\bar\\eta)-(a_1-a_2)}{S_w\\sqrt{2/n}}\\sim t(2n-2)$。",
+    "points": 8
+   },
+   {
+    "text": "故置信水平 $0.95$ 的区间为 $(\\bar\\xi-\\bar\\eta)\\pm t_{0.975}(2n-2)S_w\\sqrt{2/n}$。",
+    "points": 6
+   }
+  ],
+  "answer": "设 $S_\\xi^2=\\frac1{n-1}\\sum_{i=1}^n(\\xi_i-\\bar\\xi)^2$，$S_\\eta^2=\\frac1{n-1}\\sum_{i=1}^n(\\eta_i-\\bar\\eta)^2$。两总体方差相同，合并方差估计为 $S_w^2=\\frac{S_\\xi^2+S_\\eta^2}{2}$。于是 $a_1-a_2$ 的置信水平 $0.95$ 的区间估计为 $$(\\bar\\xi-\\bar\\eta)\\pm t_{0.975}(2n-2)\\sqrt{\\frac{S_\\xi^2+S_\\eta^2}{n}}.$$"
+ },
+ {
+  "num": "19",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设总体 $\\xi$ 服从正态 $N(a,\\sigma^2)$，已知 $\\sum_{i=1}^{15}x_i=8.7$，$\\sum_{i=1}^{15}x_i^2=25.05$，试分别求置信水平为 $0.95$ 的 $a$ 及 $\\sigma^2$ 的区间估计。",
+  "hints": [
+   "先算样本均值与样本方差；均值用 $t$ 分布，方差用卡方分布。"
+  ],
+  "steps": [
+   {
+    "text": "$\\bar x=8.7/15=0.58$，$(n-1)s^2=\\sum x_i^2-\\frac{(\\sum x_i)^2}{n}=25.05-\\frac{8.7^2}{15}=20.004$，故 $s^2=1.4289$，$s=1.1953$。",
+    "points": 6
+   },
+   {
+    "text": "$a$ 的 $95\\%$ 置信区间为 $\\bar x\\pm t_{0.975}(14)s/\\sqrt{15}\\approx0.58\\pm0.662$。",
+    "points": 7
+   },
+   {
+    "text": "$\\sigma^2$ 的 $95\\%$ 置信区间为 $(20.004/\\chi^2_{0.975}(14),\\ 20.004/\\chi^2_{0.025}(14))\\approx(0.766,3.553)$。",
+    "points": 7
+   }
+  ],
+  "answer": "$\\bar x=\\frac{8.7}{15}=0.58$，且 $$(n-1)s^2=\\sum x_i^2-\\frac{(\\sum x_i)^2}{n}=25.05-\\frac{8.7^2}{15}=20.004,$$ 故 $s^2=1.4289,\\ s=1.1953$。(1) $a$ 的 $95\\%$ 置信区间为 $$\\bar x\\pm t_{0.975}(14)\\frac{s}{\\sqrt{15}}\\approx0.58\\pm0.662,$$ 即 $(-0.082,\\ 1.242)$。(2) $\\sigma^2$ 的 $95\\%$ 置信区间为 $$\\left(\\frac{20.004}{\\chi^2_{0.975}(14)},\\ \\frac{20.004}{\\chi^2_{0.025}(14)}\\right)\\approx(0.766,\\ 3.553).$$"
+ },
+ {
+  "num": "20",
+  "sec": "",
+  "difficulty": 2,
+  "question": "若从自动车床加工的一批零件中随机抽取 $10$ 个，测得其尺寸与规定尺寸的偏差（单位：$\\mu\\mathrm{m}$）分别为 $2,1,-2,3,2,4,-2,5,3,4$。零件尺寸的偏差记作 $\\xi$，假设总体 $\\xi$ 服从正态 $N(a,\\sigma^2)$，试求 $a$ 及 $\\sigma^2$ 的无偏估计值，并求置信水平为 $0.9$ 的区间估计。",
+  "hints": [
+   "先用样本均值估计 $a$，用样本方差估计 $\\sigma^2$；再分别用 $t$ 分布和卡方分布构造区间。"
+  ],
+  "steps": [
+   {
+    "text": "$\\bar x=20/10=2$，$\\sum(x_i-\\bar x)^2=92-10\\cdot2^2=52$，故 $\\hat a=2$，$\\hat\\sigma^2=s^2=52/9\\approx5.778$。",
+    "points": 6
+   },
+   {
+    "text": "$a$ 的 $0.9$ 置信区间为 $2\\pm t_{0.95}(9)s/\\sqrt{10}\\approx2\\pm1.393$。",
+    "points": 7
+   },
+   {
+    "text": "$\\sigma^2$ 的 $0.9$ 置信区间为 $(52/\\chi^2_{0.95}(9),\\ 52/\\chi^2_{0.05}(9))\\approx(3.073,15.639)$。",
+    "points": 7
+   }
+  ],
+  "answer": "$\\bar x=2$，$\\sum(x_i-\\bar x)^2=52$，故 $a$ 的无偏估计值为 $\\hat a=2$，$\\sigma^2$ 的无偏估计值为 $$\\hat\\sigma^2=s^2=\\frac{52}{10-1}=\\frac{52}{9}\\approx5.778.$$ (1) $a$ 的 $0.9$ 置信区间为 $$2\\pm t_{0.95}(9)\\frac{s}{\\sqrt{10}}\\approx2\\pm1.393,$$ 即 $(0.607,\\ 3.393)$。(2) $\\sigma^2$ 的 $0.9$ 置信区间为 $$\\left(\\frac{52}{\\chi^2_{0.95}(9)},\\ \\frac{52}{\\chi^2_{0.05}(9)}\\right)\\approx(3.073,\\ 15.639).$$"
+ }
+]

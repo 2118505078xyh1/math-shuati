@@ -1,0 +1,394 @@
+[
+ {
+  "num": "4.1",
+  "sec": "习题4",
+  "difficulty": 1,
+  "question": "试分别画出单位圆 $S_p=\\{x\\in\\mathbb{R}^2:\\|x\\|_p=1\\}$（$p=1,2,\\infty$）的图形。",
+  "hints": [
+   "先写出 $p=1,2,\\infty$ 三种范数的表达式，再判断等值线的边界形状。"
+  ],
+  "steps": [
+   {
+    "text": "$p=1$ 时，$\\|x\\|_1=|x_1|+|x_2|=1$，图形是顶点为 $(\\pm1,0),(0,\\pm1)$ 的菱形边界。",
+    "points": 7
+   },
+   {
+    "text": "$p=2$ 时，$x_1^2+x_2^2=1$，图形是单位圆周。",
+    "points": 6
+   },
+   {
+    "text": "$p=\\infty$ 时，$\\max(|x_1|,|x_2|)=1$，图形是顶点为 $(\\pm1,\\pm1)$ 的正方形边界。",
+    "points": 7
+   }
+  ],
+  "answer": "解：$p=1$ 时为 $|x_1|+|x_2|=1$，是连接 $(1,0),(0,1),(-1,0),(0,-1)$ 的菱形边界；$p=2$ 时为 $x_1^2+x_2^2=1$，是单位圆周；$p=\\infty$ 时为 $\\max(|x_1|,|x_2|)=1$，是顶点为 $(\\pm1,\\pm1)$、边平行于坐标轴的正方形边界。"
+ },
+ {
+  "num": "4.2",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "试证矩阵 $A$ 的 Frobenius 范数满足定理 4.2 中的相容性条件 (4) 和 (5)，并说明当 $A$ 是一个秩为 1 的矩阵时，矩阵的 $F$ 范数和 2 范数的关系。",
+  "hints": [
+   "用 Cauchy–Schwarz 不等式证明 Frobenius 范数的次乘性和与向量范数的相容性；秩 1 矩阵可写成 $uv^{\\mathrm{T}}$。"
+  ],
+  "steps": [
+   {
+    "text": "条件 (4)：$\\|AB\\|_F^2=\\sum_{i,j}\\left(\\sum_k a_{ik}b_{kj}\\right)^2\\le \\sum_{i,j}\\left(\\sum_k a_{ik}^2\\right)\\left(\\sum_l b_{lj}^2\\right)=\\|A\\|_F^2\\|B\\|_F^2$。",
+    "points": 8
+   },
+   {
+    "text": "条件 (5)：$\\|Ax\\|_2^2=\\sum_i\\left(\\sum_j a_{ij}x_j\\right)^2\\le \\sum_i\\left(\\sum_j a_{ij}^2\\right)\\left(\\sum_j x_j^2\\right)=\\|A\\|_F^2\\|x\\|_2^2$。",
+    "points": 6
+   },
+   {
+    "text": "若 $A$ 秩为 1，则 $A=uv^{\\mathrm{T}}$，此时 $\\|A\\|_F=\\|u\\|_2\\|v\\|_2$，且 $A^{\\mathrm{T}}A$ 的唯一非零特征值为 $\\|u\\|_2^2\\|v\\|_2^2$，故 $\\|A\\|_2=\\|u\\|_2\\|v\\|_2$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：(4) 对 $A\\in\\mathbb{R}^{m\\times n},B\\in\\mathbb{R}^{n\\times p}$，由 Cauchy–Schwarz 不等式，$$\\|AB\\|_F^2=\\sum_{i=1}^m\\sum_{j=1}^p\\left(\\sum_{k=1}^n a_{ik}b_{kj}\\right)^2\\le\\sum_{i=1}^m\\sum_{j=1}^p\\left(\\sum_{k=1}^n a_{ik}^2\\right)\\left(\\sum_{l=1}^n b_{lj}^2\\right)=\\|A\\|_F^2\\|B\\|_F^2,$$ 故 $\\|AB\\|_F\\le\\|A\\|_F\\|B\\|_F$。\n(5) 对 $x\\in\\mathbb{R}^n$，$$\\|Ax\\|_2^2=\\sum_{i=1}^m\\left(\\sum_{j=1}^n a_{ij}x_j\\right)^2\\le\\sum_{i=1}^m\\left(\\sum_{j=1}^n a_{ij}^2\\right)\\|x\\|_2^2=\\|A\\|_F^2\\|x\\|_2^2,$$ 故 $\\|Ax\\|_2\\le\\|A\\|_F\\|x\\|_2$。\n当 $A$ 为秩 1 矩阵时，可写 $A=uv^{\\mathrm{T}}$，其中 $u\\ne0,v\\ne0$。于是 $\\|A\\|_F^2=\\sum_{i,j}u_i^2v_j^2=\\|u\\|_2^2\\|v\\|_2^2$，而 $A^{\\mathrm{T}}A=\\|u\\|_2^2vv^{\\mathrm{T}}$ 的唯一非零特征值为 $\\|u\\|_2^2\\|v\\|_2^2$，所以 $\\|A\\|_2=\\|u\\|_2\\|v\\|_2$。因此 $\\|A\\|_F=\\|A\\|_2$。"
+ },
+ {
+  "num": "4.3",
+  "sec": "习题4",
+  "difficulty": 1,
+  "question": "用 Gauss 逐步消去法解方程组 $$\\left[\\begin{array}{rrr}1&2&1\\\\2&2&3\\\\-1&-3&0\\end{array}\\right]\\left[\\begin{array}{c}x_1\\\\x_2\\\\x_3\\end{array}\\right]=\\left[\\begin{array}{c}0\\\\3\\\\2\\end{array}\\right].$$",
+  "hints": [
+   "对增广矩阵按第一列消元，将系数矩阵化为上三角形，再回代求解。"
+  ],
+  "steps": [
+   {
+    "text": "对增广矩阵作 $R_2-2R_1,\\ R_3+R_1$，得 $$\\left[\\begin{array}{rrrr}1&2&1&0\\\\0&-2&1&3\\\\0&-1&1&2\\end{array}\\right].$$",
+    "points": 5
+   },
+   {
+    "text": "再作 $R_3-\\frac12R_2$，得 $$\\left[\\begin{array}{rrrr}1&2&1&0\\\\0&-2&1&3\\\\0&0&\\frac12&\\frac12\\end{array}\\right].$$",
+    "points": 5
+   },
+   {
+    "text": "回代得 $\\frac12x_3=\\frac12$，故 $x_3=1$；再由 $-2x_2+x_3=3$ 得 $x_2=-1$。",
+    "points": 5
+   },
+   {
+    "text": "代入第一式 $x_1+2x_2+x_3=0$，得 $x_1=1$，故解为 $(1,-1,1)^{\\mathrm{T}}$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：增广矩阵为 $$\\left[\\begin{array}{rrrr}1&2&1&0\\\\2&2&3&3\\\\-1&-3&0&2\\end{array}\\right].$$ 经 $R_2-2R_1,\\ R_3+R_1$ 得 $$\\left[\\begin{array}{rrrr}1&2&1&0\\\\0&-2&1&3\\\\0&-1&1&2\\end{array}\\right];$$ 再经 $R_3-\\frac12R_2$ 得 $$\\left[\\begin{array}{rrrr}1&2&1&0\\\\0&-2&1&3\\\\0&0&\\frac12&\\frac12\\end{array}\\right].$$ 回代得 $x_3=1,x_2=-1,x_1=1$。所以 $x=(1,-1,1)^{\\mathrm{T}}$。"
+ },
+ {
+  "num": "4.4",
+  "sec": "习题4",
+  "difficulty": 1,
+  "question": "用列主元消去法解方程组 $$\\left[\\begin{array}{rrr}0&2&1\\\\1&1&0\\\\2&3&2\\end{array}\\right]\\left[\\begin{array}{c}x_1\\\\x_2\\\\x_3\\end{array}\\right]=\\left[\\begin{array}{c}5\\\\3\\\\0\\end{array}\\right].$$",
+  "hints": [
+   "每一步在当前列尚未消去的元素中选取绝对值最大的主元，并交换相应行。"
+  ],
+  "steps": [
+   {
+    "text": "第一列绝对值最大的元素为第 3 行的 $2$，交换第 1、3 行，再作 $R_2-\\frac12R_1$，得 $$\\left[\\begin{array}{rrrr}2&3&2&0\\\\0&-\\frac12&-1&3\\\\0&2&1&5\\end{array}\\right].$$",
+    "points": 6
+   },
+   {
+    "text": "第二列剩余元素中绝对值最大者为第 3 行的 $2$，交换第 2、3 行，再作 $R_3+\\frac14R_2$，得 $$\\left[\\begin{array}{rrrr}2&3&2&0\\\\0&2&1&5\\\\0&0&-\\frac34&\\frac{17}{4}\\end{array}\\right].$$",
+    "points": 7
+   },
+   {
+    "text": "回代得 $x_3=-\\frac{17}{3}$，$x_2=\\frac{16}{3}$，$x_1=-\\frac73$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：第一次选列主元为第 3 行元素 $2$，交换第 1、3 行并消元得 $$\\left[\\begin{array}{rrrr}2&3&2&0\\\\0&-\\frac12&-1&3\\\\0&2&1&5\\end{array}\\right].$$ 第二次选列主元为第 3 行元素 $2$，交换第 2、3 行并消元得 $$\\left[\\begin{array}{rrrr}2&3&2&0\\\\0&2&1&5\\\\0&0&-\\frac34&\\frac{17}{4}\\end{array}\\right].$$ 回代：$-\\frac34x_3=\\frac{17}{4}$ 得 $x_3=-\\frac{17}{3}$；$2x_2+x_3=5$ 得 $x_2=\\frac{16}{3}$；$2x_1+3x_2+2x_3=0$ 得 $x_1=-\\frac73$。故 $x=\\left(-\\frac73,\\frac{16}{3},-\\frac{17}{3}\\right)^{\\mathrm{T}}$。"
+ },
+ {
+  "num": "4.5",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设 $A$ 为 $n$ 阶按行严格对角占优矩阵，经 Gauss 消去法一步后 $A$ 变为如下形式：$$A^{(2)}=\\left[\\begin{array}{cc}a_{11}&A_{12}\\\\0&A_{22}^{(2)}\\end{array}\\right],$$ 试证 $A_{22}^{(2)}$ 是 $n-1$ 阶按行严格对角占优矩阵。",
+  "hints": [
+   "写出消元后的元素 $b_{ij}=a_{ij}-\\frac{a_{i1}}{a_{11}}a_{1j}$，利用原矩阵各行严格对角占优作三角不等式估计。"
+  ],
+  "steps": [
+   {
+    "text": "令 $m_i=\\frac{a_{i1}}{a_{11}}$，则 $A_{22}^{(2)}$ 的元素为 $b_{ij}=a_{ij}-m_i a_{1j}\\ (i,j=2,\\dots,n)$。",
+    "points": 6
+   },
+   {
+    "text": "记 $r_i=\\sum_{j\\ne i}|a_{ij}|$，则 $r_i<|a_{ii}|$，且 $\\sum_{j=2}^n|a_{1j}|<|a_{11}|$。对 $i\\ge2$，有 $$\\sum_{j=2,j\\ne i}^n|b_{ij}|\\le r_i-|a_{i1}|+\\frac{|a_{i1}|}{|a_{11}|}\\sum_{j=2,j\\ne i}^n|a_{1j}|\\le r_i-\\frac{|a_{i1}||a_{1i}|}{|a_{11}|}.$$",
+    "points": 8
+   },
+   {
+    "text": "另一方面 $$|b_{ii}|=\\left|a_{ii}-\\frac{a_{i1}a_{1i}}{a_{11}}\\right|\\ge |a_{ii}|-\\frac{|a_{i1}||a_{1i}|}{|a_{11}|}>r_i-\\frac{|a_{i1}||a_{1i}|}{|a_{11}|},$$ 故 $|b_{ii}|>\\sum_{j=2,j\\ne i}^n|b_{ij}|$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：严格对角占优保证 $a_{11}\\ne0$。一步消元后，对 $i,j=2,\\dots,n$，有 $$b_{ij}=a_{ij}-\\frac{a_{i1}}{a_{11}}a_{1j}.$$ 记 $r_i=\\sum_{j\\ne i}|a_{ij}|$，则 $r_i<|a_{ii}|$，且 $\\sum_{j=2}^n|a_{1j}|<|a_{11}|$。于是 $$\\sum_{j=2,j\\ne i}^n|b_{ij}|\\le\\sum_{j=2,j\\ne i}^n|a_{ij}|+\\frac{|a_{i1}|}{|a_{11}|}\\sum_{j=2,j\\ne i}^n|a_{1j}|\\le r_i-|a_{i1}|+\\frac{|a_{i1}|}{|a_{11}|}\\left(|a_{11}|-|a_{1i}|\\right)=r_i-\\frac{|a_{i1}||a_{1i}|}{|a_{11}|}.$$ 又 $$|b_{ii}|\\ge |a_{ii}|-\\frac{|a_{i1}||a_{1i}|}{|a_{11}|}>r_i-\\frac{|a_{i1}||a_{1i}|}{|a_{11}|}\\ge\\sum_{j=2,j\\ne i}^n|b_{ij}|.$$ 因此 $A_{22}^{(2)}$ 是按行严格对角占优的 $n-1$ 阶矩阵。"
+ },
+ {
+  "num": "4.6",
+  "sec": "习题4",
+  "difficulty": 3,
+  "question": "设 $A$ 为实对称非奇异矩阵，且各阶顺序主子式 $$\\Delta_k\\ne0,\\quad k=1,\\dots,n,$$ 试证 $A$ 可以分解为 $A=LDL^{\\mathrm{T}}$，其中 $L$ 为具有正对角元的下三角阵，$D$ 为对角矩阵，其对角元 $|d_{ii}|=1$。",
+  "hints": [
+   "先由顺序主子式非零得到无换行的 $L_0D_0L_0^{\\mathrm{T}}$ 分解，再通过正对角缩放把 $D_0$ 的对角元化为 $\\pm1$。"
+  ],
+  "steps": [
+   {
+    "text": "顺序主子式 $\\Delta_k\\ne0$ 保证 Gauss 消去法无换行进行，且存在 Doolittle 分解 $A=L_0D_0L_0^{\\mathrm{T}}$，其中 $L_0$ 为单位下三角阵，$D_0=\\operatorname{diag}(d_1,\\dots,d_n)$，$d_k=\\frac{\\Delta_k}{\\Delta_{k-1}}\\ne0$（$\\Delta_0=1$）。",
+    "points": 7
+   },
+   {
+    "text": "令 $S=\\operatorname{diag}(\\sqrt{|d_1|},\\dots,\\sqrt{|d_n|})$，$E=\\operatorname{diag}(\\operatorname{sgn}d_1,\\dots,\\operatorname{sgn}d_n)$，则 $D_0=SES$。",
+    "points": 6
+   },
+   {
+    "text": "取 $L=L_0S$、$D=E$，则 $L$ 为对角元 $\\sqrt{|d_i|}>0$ 的下三角阵，且 $A=LDL^{\\mathrm{T}}$，$|d_{ii}|=1$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：由于各阶顺序主子式 $\\Delta_k\\ne0$，Gauss 消去法可无换行进行，从而 $A$ 存在分解 $A=L_0D_0L_0^{\\mathrm{T}}$，其中 $L_0$ 为单位下三角阵，$D_0=\\operatorname{diag}(d_1,\\dots,d_n)$，且 $d_k=\\Delta_k/\\Delta_{k-1}\\ne0$。令 $S=\\operatorname{diag}(\\sqrt{|d_1|},\\dots,\\sqrt{|d_n|})$，$E=\\operatorname{diag}(\\operatorname{sgn}d_1,\\dots,\\operatorname{sgn}d_n)$，则 $D_0=SES$。于是 $$A=L_0SESL_0^{\\mathrm{T}}=(L_0S)E(L_0S)^{\\mathrm{T}}.$$ 取 $L=L_0S$、$D=E$，则 $L$ 为具有正对角元 $\\sqrt{|d_i|}$ 的下三角阵，$D$ 为对角矩阵且 $|d_{ii}|=1$，即 $A=LDL^{\\mathrm{T}}$。"
+ },
+ {
+  "num": "4.7",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "用追赶法解如下三对角方程组：$$\\left[\\begin{array}{cccc}2&1&&\\\\1&3&1&\\\\&1&1&1\\\\&&2&1\\end{array}\\right]\\left[\\begin{array}{c}x_1\\\\x_2\\\\x_3\\\\x_4\\end{array}\\right]=\\left[\\begin{array}{c}1\\\\2\\\\2\\\\0\\end{array}\\right].$$",
+  "hints": [
+   "按三对角矩阵的 Thomas 算法先消元得到修正的对角元与右端项，再由最后一行回代。"
+  ],
+  "steps": [
+   {
+    "text": "记系数为 $a_i,b_i,c_i$，右端为 $f_i$。第一步 $u_1=2$，$\\tilde c_1=\\frac12$，$\\tilde f_1=\\frac12$。",
+    "points": 5
+   },
+   {
+    "text": "依次得 $u_2=3-1\\cdot\\frac12=\\frac52$，$\\tilde c_2=\\frac25$，$\\tilde f_2=\\frac35$；$u_3=1-1\\cdot\\frac25=\\frac35$，$\\tilde c_3=\\frac53$，$\\tilde f_3=\\frac73$。",
+    "points": 6
+   },
+   {
+    "text": "第四行：$u_4=1-2\\cdot\\frac53=-\\frac73$，$\\tilde f_4=\\frac{0-2\\cdot\\frac73}{-\\frac73}=2$。",
+    "points": 4
+   },
+   {
+    "text": "回代 $x_4=2$，$x_3=\\frac73-\\frac53\\cdot2=-1$，$x_2=\\frac35-\\frac25(-1)=1$，$x_1=\\frac12-\\frac12\\cdot1=0$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：设方程组为 $a_ix_{i-1}+b_ix_i+c_ix_{i+1}=f_i$，其中 $b=(2,3,1,1)$，$c=(1,1,1,0)$，$a=(0,1,1,2)$，$f=(1,2,2,0)$。追赶法消元得 $$u_1=2,\\quad \\tilde c_1=\\frac12,\\quad \\tilde f_1=\\frac12;$$ $$u_2=\\frac52,\\quad \\tilde c_2=\\frac25,\\quad \\tilde f_2=\\frac35;$$ $$u_3=\\frac35,\\quad \\tilde c_3=\\frac53,\\quad \\tilde f_3=\\frac73;$$ $$u_4=-\\frac73,\\quad \\tilde f_4=2.$$ 回代：$x_4=2$，$x_3=\\frac73-\\frac53\\cdot2=-1$，$x_2=\\frac35-\\frac25(-1)=1$，$x_1=\\frac12-\\frac12\\cdot1=0$。故 $x=(0,1,-1,2)^{\\mathrm{T}}$。"
+ },
+ {
+  "num": "4.8",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "假定已知 $A\\in\\mathbb{R}^{n\\times n}$ 的三角分解 $A=LU$，试设计一个算法来计算 $A^{-1}$ 的 $(i,j)$ 元素。",
+  "hints": [
+   "$A^{-1}$ 的第 $j$ 列是 $Ax=e_j$ 的解；利用 $LU$ 分解先解下三角方程，再解上三角方程。"
+  ],
+  "steps": [
+   {
+    "text": "对给定 $j$，令 $e_j$ 为第 $j$ 个单位向量，先解 $Ly=e_j$：$y_k=\\left(\\delta_{kj}-\\sum_{m=1}^{k-1}l_{km}y_m\\right)/l_{kk}$，$k=1,\\dots,n$。",
+    "points": 7
+   },
+   {
+    "text": "再解 $Ux=y$：$x_k=\\left(y_k-\\sum_{m=k+1}^{n}u_{km}x_m\\right)/u_{kk}$，$k=n,\\dots,1$。",
+    "points": 8
+   },
+   {
+    "text": "所得 $x$ 即 $A^{-1}e_j$，故 $(A^{-1})_{ij}=x_i$。计算单个元素只需解两个三角方程，运算量为 $O(n^2)$。",
+    "points": 5
+   }
+  ],
+  "answer": "算法：给定 $i,j\\in\\{1,\\dots,n\\}$。\n1. 解下三角方程 $Ly=e_j$：$$y_k=\\frac{\\delta_{kj}-\\sum_{m=1}^{k-1}l_{km}y_m}{l_{kk}},\\quad k=1,2,\\dots,n.$$\n2. 解上三角方程 $Ux=y$：$$x_k=\\frac{y_k-\\sum_{m=k+1}^{n}u_{km}x_m}{u_{kk}},\\quad k=n,n-1,\\dots,1.$$\n3. 输出 $(A^{-1})_{ij}=x_i$。\n若 $L$ 为单位下三角阵，则 $l_{kk}=1$。重复 $j=1,\\dots,n$ 即可得到整个 $A^{-1}$；求单个 $(i,j)$ 元素的运算量为 $O(n^2)$。"
+ },
+ {
+  "num": "4.9",
+  "sec": "习题4",
+  "difficulty": 1,
+  "question": "试证对 $n$ 维向量 $x$ 有 $$\\|x\\|_{\\infty}\\leqslant\\|x\\|_1\\leqslant n\\|x\\|_{\\infty}.$$",
+  "hints": [
+   "从最大分量 $|x_i|\\leqslant\\|x\\|_{\\infty}$ 以及 $|x_i|\\leqslant\\|x\\|_1$ 出发放缩。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\|x\\|_{\\infty}=|x_k|$，则 $|x_k|\\leqslant\\sum_{j=1}^n|x_j|=\\|x\\|_1$，故 $\\|x\\|_{\\infty}\\leqslant\\|x\\|_1$。",
+    "points": 7
+   },
+   {
+    "text": "对每个 $j$，$|x_j|\\leqslant\\|x\\|_{\\infty}$，故 $\\|x\\|_1=\\sum_{j=1}^n|x_j|\\leqslant n\\|x\\|_{\\infty}$。",
+    "points": 7
+   },
+   {
+    "text": "合并两式即得 $\\|x\\|_{\\infty}\\leqslant\\|x\\|_1\\leqslant n\\|x\\|_{\\infty}$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由 $\\|x\\|_{\\infty}=\\max_j|x_j|$，有 $|x_j|\\leqslant\\|x\\|_1$ 对每个 $j$ 成立，故 $\\|x\\|_{\\infty}\\leqslant\\|x\\|_1$。另一方面，每个分量满足 $|x_j|\\leqslant\\|x\\|_{\\infty}$，所以 $$\\|x\\|_1=\\sum_{j=1}^n|x_j|\\leqslant\\sum_{j=1}^n\\|x\\|_{\\infty}=n\\|x\\|_{\\infty}.$$ 因此 $\\|x\\|_{\\infty}\\leqslant\\|x\\|_1\\leqslant n\\|x\\|_{\\infty}$。"
+ },
+ {
+  "num": "4.10",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设 $A$ 为 $n$ 阶实矩阵，试证 $$\\frac1{\\sqrt n}\\|A\\|_F\\leqslant\\|A\\|_2\\leqslant\\|A\\|_F.$$",
+  "hints": [
+   "设 $A^{\\mathrm{T}}A$ 的特征值为 $\\lambda_1\\ge\\cdots\\ge\\lambda_n\\ge0$，利用 $\\|A\\|_2^2=\\lambda_1$ 和 $\\|A\\|_F^2=\\sum_i\\lambda_i$。"
+  ],
+  "steps": [
+   {
+    "text": "设 $A^{\\mathrm{T}}A$ 的特征值为 $\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge\\lambda_n\\ge0$，则 $\\|A\\|_2^2=\\lambda_1$，$\\|A\\|_F^2=\\sum_{i=1}^n\\lambda_i$。",
+    "points": 6
+   },
+   {
+    "text": "由于 $\\lambda_1\\leqslant\\sum_{i=1}^n\\lambda_i$，得 $\\|A\\|_2^2\\leqslant\\|A\\|_F^2$，即 $\\|A\\|_2\\leqslant\\|A\\|_F$。",
+    "points": 7
+   },
+   {
+    "text": "又 $\\sum_{i=1}^n\\lambda_i\\leqslant n\\lambda_1$，故 $\\|A\\|_F^2\\leqslant n\\|A\\|_2^2$，即 $\\frac1{\\sqrt n}\\|A\\|_F\\leqslant\\|A\\|_2$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：$A^{\\mathrm{T}}A$ 为实对称半正定矩阵，设其特征值为 $\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge\\lambda_n\\ge0$。则 $$\\|A\\|_2=\\sqrt{\\lambda_1},\\qquad \\|A\\|_F^2=\\operatorname{tr}(A^{\\mathrm{T}}A)=\\sum_{i=1}^n\\lambda_i.$$ 因为 $\\lambda_1\\leqslant\\sum_{i=1}^n\\lambda_i$，所以 $\\|A\\|_2^2\\leqslant\\|A\\|_F^2$，即 $\\|A\\|_2\\leqslant\\|A\\|_F$。又因为 $\\sum_{i=1}^n\\lambda_i\\leqslant n\\lambda_1$，所以 $\\|A\\|_F^2\\leqslant n\\|A\\|_2^2$，即 $\\frac1{\\sqrt n}\\|A\\|_F\\leqslant\\|A\\|_2$。综上得证。"
+ },
+ {
+  "num": "4.11",
+  "sec": "习题4",
+  "difficulty": 1,
+  "question": "设 $\\|\\cdot\\|$ 是向量范数，$A$ 为 $n\\times n$ 实矩阵，$x$ 是 $n$ 维向量，证明 $\\|Ax\\|$ 是 $x$ 的连续函数。",
+  "hints": [
+   "用三角不等式估计 $\\|Ax\\|-\\|Ay\\|$ 的绝对值，并用诱导矩阵范数控制 $\\|A(x-y)\\|$。"
+  ],
+  "steps": [
+   {
+    "text": "由向量范数的三角不等式，对任意 $x,y$，有 $$|\\|Ax\\|-\\|Ay\\||\\leqslant\\|Ax-Ay\\|=\\|A(x-y)\\|.$$",
+    "points": 10
+   },
+   {
+    "text": "取与向量范数相容的矩阵范数 $\\|A\\|$，则 $\\|A(x-y)\\|\\leqslant\\|A\\|\\|x-y\\|$。因此 $f(x)=\\|Ax\\|$ 满足 Lipschitz 条件，从而连续。",
+    "points": 10
+   }
+  ],
+  "answer": "证明：记 $f(x)=\\|Ax\\|$。对任意 $x,y\\in\\mathbb{R}^n$，由三角不等式，$$|f(x)-f(y)|=|\\|Ax\\|-\\|Ay\\||\\leqslant\\|Ax-Ay\\|=\\|A(x-y)\\|\\leqslant\\|A\\|\\|x-y\\|,$$ 其中 $\\|A\\|$ 为与所给向量范数相容的矩阵范数。因此 $f$ 是 Lipschitz 连续的，故 $\\|Ax\\|$ 是 $x$ 的连续函数。"
+ },
+ {
+  "num": "4.12",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设 $A,B$ 为 $n$ 阶非奇异矩阵，$\\|\\cdot\\|$ 表示矩阵的任一种从属范数，试证：\n(1) $\\|A^{-1}\\|\\geqslant1/\\|A\\|$；\n(2) $\\|A^{-1}-B^{-1}\\|\\leqslant\\|A^{-1}\\|\\cdot\\|B^{-1}\\|\\cdot\\|A-B\\|$。",
+  "hints": [
+   "(1) 利用 $I=A^{-1}A$ 和 $\\|I\\|=1$；(2) 利用恒等式 $A^{-1}-B^{-1}=A^{-1}(B-A)B^{-1}$。"
+  ],
+  "steps": [
+   {
+    "text": "由从属范数满足 $\\|I\\|=1$ 且具有次乘性，$1=\\|I\\|=\\|A^{-1}A\\|\\leqslant\\|A^{-1}\\|\\|A\\|$，故 $\\|A^{-1}\\|\\geqslant1/\\|A\\|$。",
+    "points": 7
+   },
+   {
+    "text": "恒等式 $A^{-1}-B^{-1}=A^{-1}(B-A)B^{-1}$。",
+    "points": 7
+   },
+   {
+    "text": "由矩阵范数的次乘性，$\\|A^{-1}-B^{-1}\\|\\leqslant\\|A^{-1}\\|\\|B-A\\|\\|B^{-1}\\|=\\|A^{-1}\\|\\|B^{-1}\\|\\|A-B\\|$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：(1) 因为 $\\|\\cdot\\|$ 是从属范数，故 $\\|I\\|=1$ 且 $\\|XY\\|\\leqslant\\|X\\|\\|Y\\|$。于是 $$1=\\|I\\|=\\|A^{-1}A\\|\\leqslant\\|A^{-1}\\|\\|A\\|,$$ 从而 $\\|A^{-1}\\|\\geqslant1/\\|A\\|$。\n(2) 注意恒等式 $$A^{-1}-B^{-1}=A^{-1}(B-A)B^{-1}.$$ 由次乘性得 $$\\|A^{-1}-B^{-1}\\|\\leqslant\\|A^{-1}\\|\\|B-A\\|\\|B^{-1}\\|=\\|A^{-1}\\|\\|B^{-1}\\|\\|A-B\\|.$$ 证毕。"
+ },
+ {
+  "num": "4.13",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设 $\\|\\cdot\\|$ 是由向量范数 $\\|\\cdot\\|$ 诱导的矩阵范数，证明：若 $A\\in\\mathbb{R}^{n\\times n}$ 非奇异，则 $$\\|A^{-1}\\|^{-1}=\\min_{\\|x\\|=1}\\|Ax\\|.$$",
+  "hints": [
+   "把 $\\|A^{-1}\\|$ 的定义式中的 $y$ 换成 $Ax$，再注意单位球面上的最小值与任意非零向量上的最小值等价。"
+  ],
+  "steps": [
+   {
+    "text": "由诱导范数定义，$$\\|A^{-1}\\|=\\max_{y\\ne0}\\frac{\\|A^{-1}y\\|}{\\|y\\|}=\\max_{x\\ne0}\\frac{\\|x\\|}{\\|Ax\\|}=\\left(\\min_{x\\ne0}\\frac{\\|Ax\\|}{\\|x\\|}\\right)^{-1}.$$",
+    "points": 7
+   },
+   {
+    "text": "因 $A$ 非奇异，$\\|Ax\\|>0\\ (x\\ne0)$，且单位球面紧致，故 $m=\\min_{\\|x\\|=1}\\|Ax\\|>0$，且 $\\min_{x\\ne0}\\frac{\\|Ax\\|}{\\|x\\|}=m$。",
+    "points": 7
+   },
+   {
+    "text": "于是 $\\|A^{-1}\\|=1/m$，即 $\\|A^{-1}\\|^{-1}=m=\\min_{\\|x\\|=1}\\|Ax\\|$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由诱导矩阵范数定义，$$\\|A^{-1}\\|=\\max_{y\\ne0}\\frac{\\|A^{-1}y\\|}{\\|y\\|}.$$ 令 $y=Ax$，因 $A$ 非奇异，$y\\ne0$ 等价于 $x\\ne0$，故 $$\\|A^{-1}\\|=\\max_{x\\ne0}\\frac{\\|x\\|}{\\|Ax\\|}=\\frac1{\\min_{x\\ne0}\\frac{\\|Ax\\|}{\\|x\\|}}.$$ 又因 $\\frac{\\|Ax\\|}{\\|x\\|}$ 对 $x$ 齐次，故 $$\\min_{x\\ne0}\\frac{\\|Ax\\|}{\\|x\\|}=\\min_{\\|x\\|=1}\\|Ax\\|>0.$$ 所以 $$\\|A^{-1}\\|^{-1}=\\min_{\\|x\\|=1}\\|Ax\\|.$$"
+ },
+ {
+  "num": "4.14",
+  "sec": "习题4",
+  "difficulty": 3,
+  "question": "设 $A=LU$ 是 $A\\in\\mathbb{R}^{n\\times n}$ 的三角分解，其中 $|l_{ij}|\\leqslant1$。并设 $a_i^{\\mathrm{T}},u_i^{\\mathrm{T}}$ 分别表示 $A$ 和 $U$ 的第 $i$ 行，验证 $$u_i^{\\mathrm{T}}=a_i^{\\mathrm{T}}-\\sum_{j=1}^{i-1}l_{ij}u_j^{\\mathrm{T}},$$ 并证明 $\\|U\\|_{\\infty}\\leqslant2^{n-1}\\|A\\|_{\\infty}$。",
+  "hints": [
+   "由 $A=LU$ 按行相乘得到第一式；再对行和 $s_i=\\|u_i^{\\mathrm{T}}\\|_1$ 建立递推并用倍增估计。"
+  ],
+  "steps": [
+   {
+    "text": "在 $L$ 为单位下三角阵的通常约定下，$A=LU$ 的第 $i$ 行为 $a_i^{\\mathrm{T}}=\\sum_{j=1}^i l_{ij}u_j^{\\mathrm{T}}$，故 $u_i^{\\mathrm{T}}=a_i^{\\mathrm{T}}-\\sum_{j=1}^{i-1}l_{ij}u_j^{\\mathrm{T}}$。",
+    "points": 6
+   },
+   {
+    "text": "记 $s_i=\\|u_i^{\\mathrm{T}}\\|_1$，$\\beta=\\|A\\|_{\\infty}$。由 $|l_{ij}|\\leqslant1$ 得 $s_i\\leqslant\\|a_i^{\\mathrm{T}}\\|_1+\\sum_{j=1}^{i-1}s_j\\leqslant\\beta+\\sum_{j=1}^{i-1}s_j$。",
+    "points": 7
+   },
+   {
+    "text": "令 $T_0=\\beta,\\ T_k=\\beta+\\sum_{j=1}^k s_j$，则 $s_k\\leqslant T_{k-1}$ 且 $T_k=T_{k-1}+s_k\\leqslant2T_{k-1}$，故 $T_{i-1}\\leqslant2^{i-1}\\beta$，从而 $s_i\\leqslant2^{i-1}\\beta\\leqslant2^{n-1}\\beta$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：按通常的 Doolittle 分解约定，$L$ 为单位下三角阵。由 $A=LU$，第 $i$ 行为 $$a_i^{\\mathrm{T}}=\\sum_{j=1}^{i}l_{ij}u_j^{\\mathrm{T}}=u_i^{\\mathrm{T}}+\\sum_{j=1}^{i-1}l_{ij}u_j^{\\mathrm{T}},$$ 故 $$u_i^{\\mathrm{T}}=a_i^{\\mathrm{T}}-\\sum_{j=1}^{i-1}l_{ij}u_j^{\\mathrm{T}}.$$ 记 $s_i=\\|u_i^{\\mathrm{T}}\\|_1$，$\\beta=\\|A\\|_{\\infty}$。由于 $\\|a_i^{\\mathrm{T}}\\|_1\\leqslant\\beta$ 且 $|l_{ij}|\\leqslant1$，有 $$s_i\\leqslant\\|a_i^{\\mathrm{T}}\\|_1+\\sum_{j=1}^{i-1}|l_{ij}|s_j\\leqslant\\beta+\\sum_{j=1}^{i-1}s_j.$$ 令 $T_0=\\beta$，$T_k=\\beta+\\sum_{j=1}^k s_j$。则 $s_k\\leqslant T_{k-1}$，从而 $$T_k=T_{k-1}+s_k\\leqslant2T_{k-1},$$ 故 $T_k\\leqslant2^k\\beta$。于是 $$s_i\\leqslant T_{i-1}\\leqslant2^{i-1}\\beta\\leqslant2^{n-1}\\beta.$$ 取 $i$ 的最大值即得 $$\\|U\\|_{\\infty}=\\max_i s_i\\leqslant2^{n-1}\\|A\\|_{\\infty}.$$"
+ },
+ {
+  "num": "4.15",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设 $A$ 非奇异，$\\lambda_i$ 是方阵 $A^{\\mathrm{T}}A$ 的特征值，证明：$$\\mathrm{cond}_2^2(A)=\\mathrm{cond}_2(A^{\\mathrm{T}}A)=\\frac{\\max_i\\lambda_i}{\\min_i\\lambda_i}.$$",
+  "hints": [
+   "$A^{\\mathrm{T}}A$ 为实对称正定矩阵，其奇异值/特征值决定 $2$ 范数与条件数。"
+  ],
+  "steps": [
+   {
+    "text": "$A$ 非奇异时 $A^{\\mathrm{T}}A$ 正定，设其特征值为 $0<\\lambda_{\\min}=\\lambda_1\\leqslant\\cdots\\leqslant\\lambda_n=\\lambda_{\\max}$，则 $\\|A\\|_2=\\sqrt{\\lambda_{\\max}}$，$\\|A^{-1}\\|_2=1/\\sqrt{\\lambda_{\\min}}$。",
+    "points": 7
+   },
+   {
+    "text": "故 $\\mathrm{cond}_2^2(A)=\\|A\\|_2^2\\|A^{-1}\\|_2^2=\\frac{\\lambda_{\\max}}{\\lambda_{\\min}}$。",
+    "points": 6
+   },
+   {
+    "text": "对 $A^{\\mathrm{T}}A$，$\\|A^{\\mathrm{T}}A\\|_2=\\lambda_{\\max}$，$\\|(A^{\\mathrm{T}}A)^{-1}\\|_2=1/\\lambda_{\\min}$，故 $\\mathrm{cond}_2(A^{\\mathrm{T}}A)=\\lambda_{\\max}/\\lambda_{\\min}$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：因 $A$ 非奇异，$A^{\\mathrm{T}}A$ 为实对称正定矩阵，设其特征值为 $0<\\lambda_{\\min}\\leqslant\\cdots\\leqslant\\lambda_{\\max}$。则 $A$ 的奇异值为 $\\sqrt{\\lambda_i}$，所以 $$\\|A\\|_2=\\sqrt{\\lambda_{\\max}},\\qquad \\|A^{-1}\\|_2=\\frac1{\\sqrt{\\lambda_{\\min}}}.$$ 于是 $$\\mathrm{cond}_2^2(A)=\\|A\\|_2^2\\|A^{-1}\\|_2^2=\\frac{\\lambda_{\\max}}{\\lambda_{\\min}}.$$ 又 $A^{\\mathrm{T}}A$ 的特征值即 $\\lambda_i$，故 $$\\mathrm{cond}_2(A^{\\mathrm{T}}A)=\\|A^{\\mathrm{T}}A\\|_2\\|(A^{\\mathrm{T}}A)^{-1}\\|_2=\\lambda_{\\max}\\cdot\\frac1{\\lambda_{\\min}}=\\frac{\\lambda_{\\max}}{\\lambda_{\\min}}.$$ 因此 $\\mathrm{cond}_2^2(A)=\\mathrm{cond}_2(A^{\\mathrm{T}}A)=\\max_i\\lambda_i/\\min_i\\lambda_i$。"
+ },
+ {
+  "num": "4.16",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设 $$A=\\left[\\begin{array}{cc}1&0.99\\\\0.99&0.98\\end{array}\\right],\\quad b=\\left[\\begin{array}{c}1\\\\1\\end{array}\\right],$$ 已知方程组 $Ax=b$ 的精确解为 $x^*=(100,-100)^{\\mathrm{T}}$。\n(1) 计算条件数 $\\|A\\|_{\\infty}\\cdot\\|A^{-1}\\|_{\\infty}$；\n(2) 取 $\\tilde x_1=(1,0)^{\\mathrm{T}},\\ \\tilde x_2=(100.5,-99.5)^{\\mathrm{T}}$，分别计算它们的残余向量。本题的结果说明了什么问题？",
+  "hints": [
+   "先求 $A^{-1}$ 及 $\\infty$ 范数；取残余向量 $r=b-A\\tilde x$，再比较残差大小与解误差。"
+  ],
+  "steps": [
+   {
+    "text": "$\\det A=1\\cdot0.98-0.99^2=-0.0001$，故 $A^{-1}=\\left[\\begin{array}{rr}-9800&9900\\\\9900&-10000\\end{array}\\right]$，$\\|A\\|_{\\infty}=1.99$，$\\|A^{-1}\\|_{\\infty}=19900$。",
+    "points": 5
+   },
+   {
+    "text": "条件数 $\\|A\\|_{\\infty}\\|A^{-1}\\|_{\\infty}=1.99\\times19900=39601$。",
+    "points": 5
+   },
+   {
+    "text": "取 $r=b-A\\tilde x$：$r_1=b-A(1,0)^{\\mathrm{T}}=(0,0.01)^{\\mathrm{T}}$；$r_2=b-A(100.5,-99.5)^{\\mathrm{T}}=(-0.995,-0.985)^{\\mathrm{T}}$。",
+    "points": 5
+   },
+   {
+    "text": "$\\tilde x_1$ 残差很小但误差 $\\|\\tilde x_1-x^*\\|_{\\infty}=100$ 很大；$\\tilde x_2$ 残差约 $1$ 但误差仅 $0.5$。这说明残差小不能保证误差小，病态方程组的误差估计必须考虑条件数。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) $\\det A=0.98-0.99^2=-0.0001$，故 $$A^{-1}=\\left[\\begin{array}{rr}-9800&9900\\\\9900&-10000\\end{array}\\right].$$ 于是 $\\|A\\|_{\\infty}=\\max(1.99,1.97)=1.99$，$\\|A^{-1}\\|_{\\infty}=\\max(19700,19900)=19900$，条件数为 $$\\|A\\|_{\\infty}\\|A^{-1}\\|_{\\infty}=1.99\\times19900=39601.$$\n(2) 取残余向量 $r=b-A\\tilde x$。对 $\\tilde x_1=(1,0)^{\\mathrm{T}}$，$A\\tilde x_1=(1,0.99)^{\\mathrm{T}}$，故 $$r_1=(0,0.01)^{\\mathrm{T}}.$$ 对 $\\tilde x_2=(100.5,-99.5)^{\\mathrm{T}}$，$A\\tilde x_2=(1.995,1.985)^{\\mathrm{T}}$，故 $$r_2=(-0.995,-0.985)^{\\mathrm{T}}.$$ 虽然 $\\|r_1\\|_{\\infty}=0.01\\ll\\|r_2\\|_{\\infty}=0.995$，但 $\\tilde x_1$ 与精确解的误差为 $100$，而 $\\tilde x_2$ 与精确解的误差仅为 $0.5$。这说明：残余向量小并不意味着解的误差小；当矩阵条件数很大时，方程组是病态的，残差与误差之间可能严重不一致，误差估计必须结合条件数考虑。"
+ }
+]

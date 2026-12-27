@@ -29,7 +29,7 @@ window.QUESTION_BANK = [
   {
     id: "cv-01",
     subject: "复变函数",
-    chapter: "解析函数",
+    chapter: "第二章 解析函数",
     type: "single",
     difficulty: 1,
     question: String.raw`下列函数中，在 $z=0$ 处可导的是（　）`,
@@ -45,7 +45,7 @@ window.QUESTION_BANK = [
   {
     id: "cv-02",
     subject: "复变函数",
-    chapter: "柯西积分公式",
+    chapter: "第三章 复变函数的积分",
     type: "fill",
     difficulty: 1,
     question: String.raw`设 $C$ 为正向圆周 $|z|=1$，则 $\oint_C \dfrac{e^z}{z}\,dz=$ ____．`,
@@ -55,7 +55,7 @@ window.QUESTION_BANK = [
   {
     id: "cv-03",
     subject: "复变函数",
-    chapter: "留数定理",
+    chapter: "第六章 留数理论及其应用",
     type: "single",
     difficulty: 2,
     question: String.raw`设 $C$ 为正向圆周 $|z|=2$，则 $\oint_C \dfrac{1}{z^2+1}\,dz=$（　）`,
@@ -66,7 +66,7 @@ window.QUESTION_BANK = [
   {
     id: "cv-04",
     subject: "复变函数",
-    chapter: "幂级数",
+    chapter: "第四章 解析函数的幂级数表示法",
     type: "single",
     difficulty: 1,
     question: String.raw`幂级数 $\sum_{n=1}^{\infty}\dfrac{z^n}{n}$ 的收敛半径为（　）`,
@@ -77,7 +77,7 @@ window.QUESTION_BANK = [
   {
     id: "cv-05",
     subject: "复变函数",
-    chapter: "孤立奇点",
+    chapter: "第五章 洛朗展式与孤立奇点",
     type: "single",
     difficulty: 2,
     question: String.raw`$z=0$ 是函数 $f(z)=\dfrac{\sin z}{z^3}$ 的（　）`,
@@ -88,7 +88,7 @@ window.QUESTION_BANK = [
   {
     id: "cv-06",
     subject: "复变函数",
-    chapter: "原函数",
+    chapter: "第三章 复变函数的积分",
     type: "judge",
     difficulty: 1,
     question: String.raw`若函数 $f(z)$ 在单连通区域 $D$ 内解析，则 $f(z)$ 在 $D$ 内存在原函数．`,
@@ -99,7 +99,7 @@ window.QUESTION_BANK = [
   {
     id: "cv-07",
     subject: "复变函数",
-    chapter: "留数应用",
+    chapter: "第六章 留数理论及其应用",
     type: "single",
     difficulty: 3,
     question: String.raw`积分 $\displaystyle\int_0^{2\pi}\frac{1}{2+\cos\theta}\,d\theta=$（　）`,
@@ -115,7 +115,7 @@ window.QUESTION_BANK = [
   {
     id: "cv-08",
     subject: "复变函数",
-    chapter: "解析函数",
+    chapter: "第二章 解析函数",
     type: "multiple",
     difficulty: 1,
     question: String.raw`下列函数在复平面上处处解析的是（　）`,
@@ -126,7 +126,7 @@ window.QUESTION_BANK = [
   {
     id: "cv-09",
     subject: "复变函数",
-    chapter: "留数应用",
+    chapter: "第六章 留数理论及其应用",
     type: "essay",
     difficulty: 2,
     question: String.raw`利用留数计算反常积分：$$\int_{-\infty}^{+\infty}\frac{1}{1+x^2}\,dx$$`,
@@ -148,7 +148,7 @@ window.QUESTION_BANK = [
   {
     id: "dg-01",
     subject: "微分几何",
-    chapter: "曲线论",
+    chapter: "第一章 曲线论",
     type: "single",
     difficulty: 1,
     question: String.raw`空间曲线 $\boldsymbol r(t)$ 的曲率公式为（　）`,
@@ -164,7 +164,7 @@ window.QUESTION_BANK = [
   {
     id: "dg-02",
     subject: "微分几何",
-    chapter: "曲线论",
+    chapter: "第一章 曲线论",
     type: "fill",
     difficulty: 2,
     question: String.raw`圆柱螺线 $\boldsymbol r(t)=(a\cos t,\ a\sin t,\ bt)$（$a>0$）的曲率为 ____．`,
@@ -174,7 +174,7 @@ window.QUESTION_BANK = [
   {
     id: "dg-03",
     subject: "微分几何",
-    chapter: "曲线论",
+    chapter: "第一章 曲线论",
     type: "fill",
     difficulty: 2,
     question: String.raw`圆柱螺线 $\boldsymbol r(t)=(a\cos t,\ a\sin t,\ bt)$（$a>0$）的挠率为 ____．`,
@@ -184,7 +184,7 @@ window.QUESTION_BANK = [
   {
     id: "dg-04",
     subject: "微分几何",
-    chapter: "曲面论",
+    chapter: "第二章 曲面论",
     type: "judge",
     difficulty: 1,
     question: "曲面的高斯曲率完全由第一基本形式决定．",
@@ -195,7 +195,7 @@ window.QUESTION_BANK = [
   {
     id: "dg-05",
     subject: "微分几何",
-    chapter: "曲面论",
+    chapter: "第二章 曲面论",
     type: "single",
     difficulty: 1,
     question: String.raw`半径为 $R$ 的球面的高斯曲率为（　）`,
@@ -206,7 +206,7 @@ window.QUESTION_BANK = [
   {
     id: "dg-06",
     subject: "微分几何",
-    chapter: "曲面论",
+    chapter: "第二章 曲面论",
     type: "multiple",
     difficulty: 2,
     question: "下列曲面中属于可展曲面的是（　）",
@@ -217,7 +217,7 @@ window.QUESTION_BANK = [
   {
     id: "dg-07",
     subject: "微分几何",
-    chapter: "曲面论",
+    chapter: "第二章 曲面论",
     type: "single",
     difficulty: 1,
     question: String.raw`曲面 $\boldsymbol r(u,v)$ 的第一基本形式为 $E\,du^2+2F\,du\,dv+G\,dv^2$，其中 $E=$（　）`,
@@ -233,7 +233,7 @@ window.QUESTION_BANK = [
   {
     id: "dg-08",
     subject: "微分几何",
-    chapter: "曲线论",
+    chapter: "第一章 曲线论",
     type: "essay",
     difficulty: 2,
     question: String.raw`求圆柱螺线 $\boldsymbol r(t)=(a\cos t,\ a\sin t,\ bt)$（$a>0$）的曲率和挠率．`,
@@ -253,7 +253,7 @@ window.QUESTION_BANK = [
   {
     id: "dg-09",
     subject: "微分几何",
-    chapter: "曲面论",
+    chapter: "第二章 曲面论",
     type: "judge",
     difficulty: 1,
     question: "曲面上一点处两个主曲率之积等于该点的高斯曲率．",
@@ -266,7 +266,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-01",
     subject: "近世代数",
-    chapter: "群",
+    chapter: "第二章 群",
     type: "single",
     difficulty: 1,
     question: String.raw`设群 $G$ 中元素 $a$ 的阶为 $6$，则 $a^4$ 的阶为（　）`,
@@ -277,7 +277,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-02",
     subject: "近世代数",
-    chapter: "群",
+    chapter: "第二章 群",
     type: "judge",
     difficulty: 1,
     question: "循环群的子群都是循环群．",
@@ -288,7 +288,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-03",
     subject: "近世代数",
-    chapter: "环",
+    chapter: "第三章 环与域",
     type: "single",
     difficulty: 2,
     question: String.raw`模 $12$ 的剩余类环 $\mathbb Z_{12}$ 中零因子的个数为（　）`,
@@ -299,7 +299,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-04",
     subject: "近世代数",
-    chapter: "群",
+    chapter: "第二章 群",
     type: "fill",
     difficulty: 2,
     question: String.raw`$6$ 阶循环群的自同构个数为 ____．`,
@@ -309,7 +309,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-05",
     subject: "近世代数",
-    chapter: "环",
+    chapter: "第三章 环与域",
     type: "single",
     difficulty: 1,
     question: "下列环中不是整环的是（　）",
@@ -320,7 +320,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-06",
     subject: "近世代数",
-    chapter: "多项式环",
+    chapter: "第三章 环与域",
     type: "judge",
     difficulty: 2,
     question: String.raw`域 $F$ 上的一元多项式环 $F[x]$ 是主理想整环．`,
@@ -331,7 +331,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-07",
     subject: "近世代数",
-    chapter: "群",
+    chapter: "第二章 群",
     type: "single",
     difficulty: 1,
     question: String.raw`设 $p$ 为素数，群 $G$ 的阶为 $p$，则 $G$ 一定是（　）`,
@@ -342,7 +342,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-08",
     subject: "近世代数",
-    chapter: "置换群",
+    chapter: "第二章 群",
     type: "fill",
     difficulty: 2,
     question: String.raw`对称群 $S_4$ 中置换 $(12)(345)$ 的阶为 ____．`,
@@ -352,7 +352,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-09",
     subject: "近世代数",
-    chapter: "环",
+    chapter: "第三章 环与域",
     type: "single",
     difficulty: 2,
     question: String.raw`交换环 $R$（含幺）中理想 $I$ 使商环 $R/I$ 为域，当且仅当 $I$ 是（　）`,
@@ -363,7 +363,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-10",
     subject: "近世代数",
-    chapter: "域",
+    chapter: "第三章 环与域",
     type: "multiple",
     difficulty: 1,
     question: "下列集合关于通常的加法与乘法构成域的是（　）",
@@ -374,7 +374,7 @@ window.QUESTION_BANK = [
   {
     id: "jds-11",
     subject: "近世代数",
-    chapter: "群",
+    chapter: "第二章 群",
     type: "essay",
     difficulty: 2,
     question: String.raw`证明：设群 $G$ 中元素 $a$ 的阶为 $n$，则对任意正整数 $k$，$a^k$ 的阶为 $\dfrac{n}{\gcd(n,k)}$．`,
@@ -396,7 +396,7 @@ window.QUESTION_BANK = [
   {
     id: "ode-01",
     subject: "常微分方程",
-    chapter: "一阶方程",
+    chapter: "第二章 一阶微分方程的初等解法",
     type: "single",
     difficulty: 1,
     question: String.raw`方程 $y'=x+y$ 属于（　）`,
@@ -407,7 +407,7 @@ window.QUESTION_BANK = [
   {
     id: "ode-02",
     subject: "常微分方程",
-    chapter: "高阶线性方程",
+    chapter: "第四章 高阶微分方程",
     type: "single",
     difficulty: 1,
     question: String.raw`微分方程 $y''-3y'+2y=0$ 的通解为（　）`,
@@ -423,7 +423,7 @@ window.QUESTION_BANK = [
   {
     id: "ode-03",
     subject: "常微分方程",
-    chapter: "一阶方程",
+    chapter: "第二章 一阶微分方程的初等解法",
     type: "fill",
     difficulty: 1,
     question: String.raw`初值问题 $y'=y^2,\ y(0)=1$ 的解为 $y=$ ____．`,
@@ -433,7 +433,7 @@ window.QUESTION_BANK = [
   {
     id: "ode-04",
     subject: "常微分方程",
-    chapter: "高阶线性方程",
+    chapter: "第四章 高阶微分方程",
     type: "single",
     difficulty: 1,
     question: String.raw`二阶线性齐次方程 $y''+p(x)y'+q(x)y=0$ 的两个解 $y_1,y_2$ 线性无关的充要条件是（　）`,
@@ -449,7 +449,7 @@ window.QUESTION_BANK = [
   {
     id: "ode-05",
     subject: "常微分方程",
-    chapter: "高阶线性方程",
+    chapter: "第四章 高阶微分方程",
     type: "judge",
     difficulty: 1,
     question: String.raw`若 $y_1,y_2$ 都是 $y''+p(x)y'+q(x)y=0$ 的解，则 $y_1+y_2$ 也是该方程的解．`,
@@ -460,7 +460,7 @@ window.QUESTION_BANK = [
   {
     id: "ode-06",
     subject: "常微分方程",
-    chapter: "高阶线性方程",
+    chapter: "第四章 高阶微分方程",
     type: "single",
     difficulty: 1,
     question: String.raw`方程 $y''+y=0$ 的通解为（　）`,
@@ -476,7 +476,7 @@ window.QUESTION_BANK = [
   {
     id: "ode-07",
     subject: "常微分方程",
-    chapter: "一阶方程",
+    chapter: "第二章 一阶微分方程的初等解法",
     type: "multiple",
     difficulty: 1,
     question: "下列方程中属于一阶线性微分方程的是（　）",
@@ -492,7 +492,7 @@ window.QUESTION_BANK = [
   {
     id: "ode-08",
     subject: "常微分方程",
-    chapter: "一阶方程",
+    chapter: "第二章 一阶微分方程的初等解法",
     type: "fill",
     difficulty: 1,
     question: String.raw`方程 $y'=y$ 满足 $y(0)=2$ 的特解为 $y=$ ____．`,
@@ -502,7 +502,7 @@ window.QUESTION_BANK = [
   {
     id: "ode-09",
     subject: "常微分方程",
-    chapter: "高阶线性方程",
+    chapter: "第四章 高阶微分方程",
     type: "essay",
     difficulty: 2,
     question: String.raw`求解初值问题 $y''-3y'+2y=0,\ y(0)=1,\ y'(0)=0$．`,
@@ -522,7 +522,7 @@ window.QUESTION_BANK = [
   {
     id: "ode-10",
     subject: "常微分方程",
-    chapter: "一阶方程",
+    chapter: "第二章 一阶微分方程的初等解法",
     type: "single",
     difficulty: 1,
     question: String.raw`方程 $y'=\dfrac{y}{x}+\tan\dfrac{y}{x}$ 属于（　）`,
@@ -535,7 +535,7 @@ window.QUESTION_BANK = [
   {
     id: "num-01",
     subject: "计算方法",
-    chapter: "非线性方程求根",
+    chapter: "第5章 非线性方程的数值解法",
     type: "single",
     difficulty: 1,
     question: String.raw`用二分法求方程 $f(x)=0$ 在 $[a,b]$ 上的根，二分 $n$ 次后所得区间长度不超过 $\varepsilon$ 的条件是（　）`,
@@ -551,7 +551,7 @@ window.QUESTION_BANK = [
   {
     id: "num-02",
     subject: "计算方法",
-    chapter: "误差",
+    chapter: "第1章 引论",
     type: "fill",
     difficulty: 2,
     question: String.raw`设 $x^*=3.14159$ 是 $\pi$ 的近似值，则 $x^*$ 的有效数字位数为 ____．`,
@@ -561,7 +561,7 @@ window.QUESTION_BANK = [
   {
     id: "num-03",
     subject: "计算方法",
-    chapter: "非线性方程求根",
+    chapter: "第5章 非线性方程的数值解法",
     type: "single",
     difficulty: 1,
     question: String.raw`牛顿迭代法 $x_{k+1}=x_k-\dfrac{f(x_k)}{f'(x_k)}$ 在单根附近的收敛阶一般为（　）`,
@@ -572,7 +572,7 @@ window.QUESTION_BANK = [
   {
     id: "num-04",
     subject: "计算方法",
-    chapter: "数值积分",
+    chapter: "第2章 函数基本逼近（一）——插值逼近",
     type: "single",
     difficulty: 1,
     question: "辛普森（Simpson）求积公式的代数精度为（　）",
@@ -583,7 +583,7 @@ window.QUESTION_BANK = [
   {
     id: "num-05",
     subject: "计算方法",
-    chapter: "数值积分",
+    chapter: "第2章 函数基本逼近（一）——插值逼近",
     type: "judge",
     difficulty: 2,
     question: String.raw`具有 $n+1$ 个节点的高斯型求积公式的代数精度为 $2n+1$．`,
@@ -594,7 +594,7 @@ window.QUESTION_BANK = [
   {
     id: "num-06",
     subject: "计算方法",
-    chapter: "非线性方程求根",
+    chapter: "第5章 非线性方程的数值解法",
     type: "fill",
     difficulty: 1,
     question: String.raw`用牛顿迭代法求 $\sqrt2$，取初值 $x_0=1$，则 $x_1=$ ____．`,
@@ -604,7 +604,7 @@ window.QUESTION_BANK = [
   {
     id: "num-07",
     subject: "计算方法",
-    chapter: "线性方程组",
+    chapter: "第4章 线性代数方程组求解",
     type: "single",
     difficulty: 2,
     question: String.raw`解线性方程组 $Ax=b$ 的雅可比（Jacobi）迭代法收敛的一个充分条件是（　）`,
@@ -620,7 +620,7 @@ window.QUESTION_BANK = [
   {
     id: "num-08",
     subject: "计算方法",
-    chapter: "线性方程组",
+    chapter: "第4章 线性代数方程组求解",
     type: "multiple",
     difficulty: 1,
     question: "下列方法中属于求解线性方程组的迭代法的是（　）",
@@ -631,7 +631,7 @@ window.QUESTION_BANK = [
   {
     id: "num-09",
     subject: "计算方法",
-    chapter: "非线性方程求根",
+    chapter: "第5章 非线性方程的数值解法",
     type: "essay",
     difficulty: 2,
     question: "写出用牛顿迭代法求方程 $f(x)=0$ 的根的迭代公式，并说明其几何意义与收敛阶．",
@@ -650,7 +650,7 @@ window.QUESTION_BANK = [
   {
     id: "num-10",
     subject: "计算方法",
-    chapter: "数值积分",
+    chapter: "第2章 函数基本逼近（一）——插值逼近",
     type: "fill",
     difficulty: 1,
     question: "复合梯形求积公式的代数精度为 ____．",
@@ -662,7 +662,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-01",
     subject: "概率论与数理统计",
-    chapter: "随机变量",
+    chapter: "上册 第二章 随机变量及其分布函数",
     type: "single",
     difficulty: 1,
     question: String.raw`设 $X\sim N(0,1)$，则 $P(X=0)=$（　）`,
@@ -673,7 +673,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-02",
     subject: "概率论与数理统计",
-    chapter: "数字特征",
+    chapter: "上册 第三章 随机变量的数字特征",
     type: "fill",
     difficulty: 2,
     question: String.raw`设 $X\sim B(n,p)$，且 $E(X)=2,\ D(X)=1.2$，则 $p=$ ____．`,
@@ -683,7 +683,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-03",
     subject: "概率论与数理统计",
-    chapter: "正态分布",
+    chapter: "上册 第二章 随机变量及其分布函数",
     type: "single",
     difficulty: 1,
     question: String.raw`设 $X,Y$ 相互独立，且 $X\sim N(0,1),\ Y\sim N(0,1)$，则 $X+Y\sim$（　）`,
@@ -699,7 +699,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-04",
     subject: "概率论与数理统计",
-    chapter: "数字特征",
+    chapter: "上册 第三章 随机变量的数字特征",
     type: "fill",
     difficulty: 1,
     question: String.raw`设 $X\sim P(\lambda)$（泊松分布），且 $E(X)=3$，则 $D(X)=$ ____．`,
@@ -709,7 +709,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-05",
     subject: "概率论与数理统计",
-    chapter: "数理统计",
+    chapter: "下册 第六章 数理统计的基本概念",
     type: "single",
     difficulty: 1,
     question: String.raw`设 $X_1,\dots,X_n$ 是来自总体 $X$ 的简单随机样本，$E(X)=\mu$，则样本均值 $\bar X$ 是 $\mu$ 的（　）`,
@@ -720,7 +720,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-06",
     subject: "概率论与数理统计",
-    chapter: "数字特征",
+    chapter: "上册 第三章 随机变量的数字特征",
     type: "judge",
     difficulty: 2,
     question: String.raw`若随机变量 $X,Y$ 不相关，则 $X,Y$ 一定相互独立．`,
@@ -731,7 +731,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-07",
     subject: "概率论与数理统计",
-    chapter: "数字特征",
+    chapter: "上册 第三章 随机变量的数字特征",
     type: "fill",
     difficulty: 1,
     question: String.raw`设 $X\sim U(0,2)$，则 $D(X)=$ ____．`,
@@ -741,7 +741,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-08",
     subject: "概率论与数理统计",
-    chapter: "概率计算",
+    chapter: "上册 第一章 随机事件和概率",
     type: "fill",
     difficulty: 1,
     question: String.raw`设事件 $A,B$ 相互独立，$P(A)=0.5,\ P(B)=0.4$，则 $P(A\cup B)=$ ____．`,
@@ -751,7 +751,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-09",
     subject: "概率论与数理统计",
-    chapter: "抽样分布",
+    chapter: "下册 第六章 数理统计的基本概念",
     type: "single",
     difficulty: 1,
     question: String.raw`设 $X\sim\chi^2(n)$，则 $E(X)=$（　）`,
@@ -762,7 +762,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-10",
     subject: "概率论与数理统计",
-    chapter: "正态分布",
+    chapter: "上册 第二章 随机变量及其分布函数",
     type: "multiple",
     difficulty: 1,
     question: String.raw`设 $X\sim N(\mu,\sigma^2)$，则下列结论正确的是（　）`,
@@ -778,7 +778,7 @@ window.QUESTION_BANK = [
   {
     id: "prob-11",
     subject: "概率论与数理统计",
-    chapter: "随机变量函数的分布",
+    chapter: "上册 第二章 随机变量及其分布函数",
     type: "essay",
     difficulty: 3,
     question: String.raw`设 $X\sim N(0,1)$，求 $Y=X^2$ 的概率密度函数．`,

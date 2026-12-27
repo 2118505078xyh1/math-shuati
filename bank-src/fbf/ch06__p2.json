@@ -1,0 +1,410 @@
+[
+ {
+  "num": "16（一）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明：当 $0<a_0<a_1<\\cdots<a_n$ 时，方程 $$a_0+a_1\\cos\\theta+\\cdots+a_n\\cos n\\theta=0$$ 在区间 $0<\\theta<2\\pi$ 内有且仅有 $2n$ 个互异的根（均为单根）。",
+  "hints": [
+   "令 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$，把三角方程化为一个 $2n$ 次自反多项式的零点问题。",
+   "利用系数严格递增确定相关多项式零点的位置，再在单位圆上用辐角原理数零点。"
+  ],
+  "steps": [
+   {
+    "text": "设 $H(z)=a_0+a_1z+\\cdots+a_nz^n$，令 $P(z)=z^n[H(z)+H(1/z)]$。当 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$ 时，$P(z)=2\\mathrm{e}^{\\mathrm{i}n\\theta}(a_0+a_1\\cos\\theta+\\cdots+a_n\\cos n\\theta)$，故原方程的根对应 $P$ 在单位圆上的零点。",
+    "points": 5
+   },
+   {
+    "text": "由系数严格递增及 Eneström–Kakeya 定理，$H$ 的 $n$ 个零点全在 $|z|<1$。令 $A=z^nH(z)$，$A^*=z^nH(1/z)$，则 $A$ 的 $2n$ 个零点全在 $|z|<1$，$A^*$ 的零点全在 $|z|>1$，且 $B=A/A^*$ 在 $|z|<1$ 解析，在 $|z|=1$ 上 $|B|=1$。",
+    "points": 6
+   },
+   {
+    "text": "由最大模原理，$|z|<1$ 内 $|B|<1$，于是 $P=A^*(1+B)$ 在 $|z|<1$ 内无零点；又 $P$ 是自反多项式，零点关于单位圆成倒数对，故 $P$ 的全部 $2n$ 个零点都在 $|z|=1$ 上。",
+    "points": 5
+   },
+   {
+    "text": "在单位圆上 $B$ 是 $2n$ 阶有限布拉斯克乘积，$\\arg B$ 随 $\\theta$ 严格增加 $4n\\pi$，所以 $B=-1$ 恰有 $2n$ 个解，即原方程有 $2n$ 个互异单根。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：设 $H(z)=a_0+a_1z+\\cdots+a_nz^n$，$P(z)=z^n[H(z)+H(1/z)]$。对 $z=\\mathrm{e}^{\\mathrm{i}\\theta}$，有 $P(z)=2\\mathrm{e}^{\\mathrm{i}n\\theta}(a_0+a_1\\cos\\theta+\\cdots+a_n\\cos n\\theta)$，所以只须证 $P$ 在单位圆上有 $2n$ 个单零点。由 $0<a_0<a_1<\\cdots<a_n$ 及 Eneström–Kakeya 定理，$H(z)$ 的 $n$ 个零点全在 $|z|<1$。令 $A(z)=z^nH(z)$，$A^*(z)=z^nH(1/z)$，则 $A$ 的 $2n$ 个零点全在 $|z|<1$，而 $A^*$ 的 $n$ 个零点全在 $|z|>1$，且在 $|z|=1$ 上 $|A(z)|=|A^*(z)|$。$B(z)=A(z)/A^*(z)$ 在 $|z|<1$ 内解析且有 $2n$ 个零点，在 $|z|=1$ 上 $|B|=1$，由最大模原理得 $|B|<1$（$|z|<1$），故 $P=A^*(1+B)$ 在 $|z|<1$ 内无零点。又因 $P$ 的系数关于中点对称，$z^{2n}P(1/z)=P(z)$，若 $|z_0|>1$ 为 $P$ 的零点，则 $1/z_0$ 也是零点，与无圆内零点矛盾；因此 $P$ 的全部 $2n$ 个零点都在 $|z|=1$ 上。最后 $B$ 是 $2n$ 阶有限布拉斯克乘积，沿单位圆 $\\arg B(\\mathrm{e}^{\\mathrm{i}\\theta})$ 严格增加 $4n\\pi$，故 $B=-1$ 在 $0\\leqslant\\theta<2\\pi$ 内恰有 $2n$ 个解；而 $P=0\\Leftrightarrow B=-1$，且 $\\theta=0$ 时原式为正，故这 $2n$ 个根都在 $0<\\theta<2\\pi$ 内，并且均为单根。"
+ },
+ {
+  "num": "1（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "计算积分：(1) $\\int_{|z|=2}\\frac{z}{\\frac12-\\sin^2 z}\\,\\mathrm{d}z$；(2) $\\int_{|z|=2}\\frac{z}{z^4-1}\\,\\mathrm{d}z$；(3) $\\int_{|z|=2}\\frac{\\mathrm{d}z}{(z+\\mathrm{i})^{10}(z-1)(z-3)}$；(4) $\\int_0^{\\frac{\\pi}{2}}\\frac{\\mathrm{d}x}{a+\\sin^2 x}\\ (a>0)$；(5) $\\int_0^{+\\infty}\\frac{x\\sin ax}{x^2+b^2}\\,\\mathrm{d}x\\ (a>0,\\ b>0)$。",
+  "hints": [
+   "分别找出 $|z|=2$ 内的孤立奇点；(1) 中注意 $\\sin^2z=\\frac12$ 的根，留数求和即可。",
+   "(3) 可利用所有有限奇点留数之和为 $-\\operatorname{Res}_{z=\\infty}f$ 简化；(4)(5) 用代换或上半平面围道。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 在 $|z|=2$ 内有 $z=\\pm\\frac{\\pi}{4}$ 两个一阶极点，留数均为 $-\\frac{\\pi}{4}$，积分 $=-\\pi^2\\mathrm{i}$；(2) 四个四次单位根均在圆内，留数和 $\\sum_{a^4=1}\\frac1{4a^2}=0$，积分为 $0$。",
+    "points": 6
+   },
+   {
+    "text": "(3) 圆内奇点为 $-\\mathrm{i}$（十阶）和 $1$；利用圆外 $3$ 处留数，$\\operatorname{Res}_{z=3}f=\\frac{1}{2(3+\\mathrm{i})^{10}}$，故积分 $=-2\\pi\\mathrm{i}\\operatorname{Res}_{z=3}f=-\\frac{\\pi\\mathrm{i}}{(3+\\mathrm{i})^{10}}$。",
+    "points": 6
+   },
+   {
+    "text": "(4) 令 $t=\\tan x$，积分化为 $\\int_0^{\\infty}\\frac{\\mathrm{d}t}{a+(a+1)t^2}=\\frac{\\pi}{2\\sqrt{a(a+1)}}$。",
+    "points": 4
+   },
+   {
+    "text": "(5) 取 $f(z)=\\frac{z\\mathrm{e}^{\\mathrm{i}az}}{z^2+b^2}$，上半平面极点为 $z=\\mathrm{i}b$，由 $\\int_{-\\infty}^{\\infty}f(x)\\,\\mathrm{d}x=2\\pi\\mathrm{i}\\operatorname{Res}_{z=\\mathrm{i}b}f=\\pi\\mathrm{i}\\mathrm{e}^{-ab}$，取虚部再除以 $2$ 得原积分 $\\frac\\pi2\\mathrm{e}^{-ab}$。",
+    "points": 4
+   }
+  ],
+  "answer": "解：(1) $\\frac12-\\sin^2z=0$ 在 $|z|=2$ 内给出 $z=\\pm\\frac\\pi4$。在 $z=\\frac\\pi4$ 处 $\\operatorname{Res}=\\frac{\\pi/4}{-\\sin(\\pi/2)}=-\\frac\\pi4$；在 $z=-\\frac\\pi4$ 处 $\\operatorname{Res}=\\frac{-\\pi/4}{-\\sin(-\\pi/2)}=-\\frac\\pi4$。故积分 $=2\\pi\\mathrm{i}(-\\frac\\pi4-\\frac\\pi4)=-\\pi^2\\mathrm{i}$。(2) 四个一阶极点 $a$ 满足 $a^4=1$，$\\operatorname{Res}_{z=a}\\frac{z}{z^4-1}=\\frac1{4a^2}$，而 $\\sum_{a^4=1}a^{-2}=\\sum_{a^4=1}a^2=0$，故积分为 $0$。(3) 被积函数在 $|z|<2$ 内仅有 $-\\mathrm{i}$ 与 $1$。因为 $\\operatorname{Res}_{z=3}f=\\frac1{2(3+\\mathrm{i})^{10}}$ 且所有有限留数之和为 $0$，圆内留数之和为 $-\\frac1{2(3+\\mathrm{i})^{10}}$，故积分 $=-\\frac{\\pi\\mathrm{i}}{(3+\\mathrm{i})^{10}}$。(4) 令 $t=\\tan x$，则 $\\sin^2x=\\frac{t^2}{1+t^2}$，$\\mathrm{d}x=\\frac{\\mathrm{d}t}{1+t^2}$，积分 $=\\int_0^{\\infty}\\frac{\\mathrm{d}t}{a+(a+1)t^2}=\\frac{\\pi}{2\\sqrt{a(a+1)}}$。(5) 取上半平面围道计算 $\\int_{-\\infty}^{\\infty}\\frac{x\\mathrm{e}^{\\mathrm{i}ax}}{x^2+b^2}\\mathrm{d}x=2\\pi\\mathrm{i}\\operatorname{Res}_{z=\\mathrm{i}b}\\frac{z\\mathrm{e}^{\\mathrm{i}az}}{z^2+b^2}=\\pi\\mathrm{i}\\mathrm{e}^{-ab}$；虚部为 $\\pi\\mathrm{e}^{-ab}$，由被积函数为偶函数，原积分 $=\\frac\\pi2\\mathrm{e}^{-ab}$。"
+ },
+ {
+  "num": "2（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $C$ 是 $z$ 平面上一条不经过点 $z=0$ 和 $z=1$ 的正向简单闭曲线，试就 $C$ 的各种情况计算积分 $\\int_C\\frac{\\cos z}{z^3(z-1)}\\,\\mathrm{d}z$。",
+  "hints": [
+   "奇点为 $z=0$（三阶极点）与 $z=1$（一阶极点），分别求留数后按 $C$ 内部包含哪些奇点分类。",
+   "由复合闭路定理，积分只取决于 $C$ 内部所包含的奇点。"
+  ],
+  "steps": [
+   {
+    "text": "将 $\\frac{\\cos z}{z^3(z-1)}=-\\frac1{z^3}\\cos z(1+z+z^2+\\cdots)$ 展开，得 $z=0$ 处留数为 $-\\frac12$。",
+    "points": 8
+   },
+   {
+    "text": "$z=1$ 为一阶极点，$\\operatorname{Res}_{z=1}f=\\cos1$。",
+    "points": 6
+   },
+   {
+    "text": "按内部包含情况：不含 $0,1$ 时为 $0$；只含 $0$ 时为 $-\\pi\\mathrm{i}$；只含 $1$ 时为 $2\\pi\\mathrm{i}\\cos1$；同时含 $0,1$ 时为 $2\\pi\\mathrm{i}(\\cos1-\\frac12)$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：被积函数 $f(z)=\\frac{\\cos z}{z^3(z-1)}$ 的有限奇点为 $z=0$（三阶极点）与 $z=1$（一阶极点）。在 $z=1$ 处 $\\operatorname{Res}_{z=1}f=\\cos1$；在 $z=0$ 处由 $\\frac{\\cos z}{z^3(z-1)}=-\\frac1{z^3}\\cos z(1+z+z^2+\\cdots)$ 得 $\\operatorname{Res}_{z=0}f=-\\frac12$。按 $C$ 内部包含的奇点分类：不包含 $0,1$ 时积分为 $0$；只包含 $0$ 时为 $2\\pi\\mathrm{i}(-\\frac12)=-\\pi\\mathrm{i}$；只包含 $1$ 时为 $2\\pi\\mathrm{i}\\cos1$；同时包含 $0,1$ 时为 $2\\pi\\mathrm{i}(\\cos1-\\frac12)=\\pi\\mathrm{i}(2\\cos1-1)$。"
+ },
+ {
+  "num": "3（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $a,b,c$ 都是正常数，求 $$I=\\int_0^{+\\infty}\\mathrm{e}^{a\\cos bx}\\sin(a\\sin bx)\\frac{x\\,\\mathrm{d}x}{x^2+c^2}$$ 的值。",
+  "hints": [
+   "把被积函数看成 $\\operatorname{Im}\\mathrm{e}^{a\\mathrm{e}^{\\mathrm{i}bx}}$。",
+   "将指数展开为傅里叶级数，并套用 $\\int_0^{+\\infty}\\frac{x\\sin(kx)}{x^2+c^2}\\,\\mathrm{d}x=\\frac\\pi2\\mathrm{e}^{-kc}\\ (k>0,c>0)$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $\\mathrm{e}^{a\\mathrm{e}^{\\mathrm{i}bx}}=\\sum_{n=0}^{\\infty}\\frac{a^n}{n!}\\mathrm{e}^{\\mathrm{i}nbx}$，取虚部得 $\\mathrm{e}^{a\\cos bx}\\sin(a\\sin bx)=\\sum_{n=1}^{\\infty}\\frac{a^n}{n!}\\sin(nbx)$。",
+    "points": 6
+   },
+   {
+    "text": "对 $nb>0,c>0$，由上半平面围道（极点在 $z=\\mathrm{i}c$）得 $\\int_0^{+\\infty}\\frac{x\\sin(nbx)}{x^2+c^2}\\,\\mathrm{d}x=\\frac\\pi2\\mathrm{e}^{-nbc}$。",
+    "points": 7
+   },
+   {
+    "text": "逐项求和（可用阿贝尔定理说明逐项积分合法），得 $I=\\frac\\pi2\\sum_{n=1}^{\\infty}\\frac{(a\\mathrm{e}^{-bc})^n}{n!}=\\frac\\pi2(\\mathrm{e}^{a\\mathrm{e}^{-bc}}-1)$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：记 $\\operatorname{Im}\\mathrm{e}^{a\\mathrm{e}^{\\mathrm{i}bx}}=\\mathrm{e}^{a\\cos bx}\\sin(a\\sin bx)$，展开得 $\\mathrm{e}^{a\\cos bx}\\sin(a\\sin bx)=\\sum_{n=1}^{\\infty}\\frac{a^n}{n!}\\sin(nbx)$。对 $nb>0,c>0$ 有 $\\int_0^{+\\infty}\\frac{x\\sin(nbx)}{x^2+c^2}\\,\\mathrm{d}x=\\frac\\pi2\\mathrm{e}^{-nbc}$（由上半平面围道在 $z=\\mathrm{i}c$ 处的留数得到）。逐项积分（可用阿贝尔定理或带收敛因子的极限说明其合理性）得 $I=\\frac\\pi2\\sum_{n=1}^{\\infty}\\frac{(a\\mathrm{e}^{-bc})^n}{n!}=\\frac\\pi2(\\mathrm{e}^{a\\mathrm{e}^{-bc}}-1)$。"
+ },
+ {
+  "num": "4（二）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "用多种方法求 $f(z)=\\frac{5z-2}{z(z-1)}$ 的留数。",
+  "hints": [
+   "先找出有限奇点 $z=0,1$ 及无穷远点。",
+   "可用一阶极点公式、部分分式分解或无穷远点留数公式。"
+  ],
+  "steps": [
+   {
+    "text": "由一阶极点公式，$\\operatorname{Res}_{z=0}f=\\lim_{z\\to0}z f(z)=\\lim_{z\\to0}\\frac{5z-2}{z-1}=2$。",
+    "points": 6
+   },
+   {
+    "text": "$\\operatorname{Res}_{z=1}f=\\lim_{z\\to1}(z-1)f(z)=\\lim_{z\\to1}\\frac{5z-2}{z}=3$。",
+    "points": 6
+   },
+   {
+    "text": "部分分式 $f(z)=\\frac2z+\\frac3{z-1}$ 立即给出上述两留数；又 $f(z)=\\frac5z+\\frac3{z^2}+\\cdots\\ (|z|>1)$，故 $\\operatorname{Res}_{z=\\infty}f=-(2+3)=-5$。",
+    "points": 8
+   }
+  ],
+  "answer": "解：$f(z)=\\frac{5z-2}{z(z-1)}$ 的有限奇点为 $z=0,1$，另考虑 $z=\\infty$。方法一（一阶极点公式）：$\\operatorname{Res}_{z=0}f=\\lim_{z\\to0}zf(z)=\\lim_{z\\to0}\\frac{5z-2}{z-1}=2$，$\\operatorname{Res}_{z=1}f=\\lim_{z\\to1}(z-1)f(z)=\\lim_{z\\to1}\\frac{5z-2}{z}=3$。方法二（部分分式）：$f(z)=\\frac2z+\\frac3{z-1}$，故两个有限留数同上。方法三（无穷远点）：$f(z)=\\frac5z+\\frac3{z^2}+\\cdots\\ (|z|>1)$，或由 $\\operatorname{Res}_{z=\\infty}f=-\\sum_{a\\neq\\infty}\\operatorname{Res}_{z=a}f$，得 $\\operatorname{Res}_{z=\\infty}f=-(2+3)=-5$。综上，$\\operatorname{Res}_{z=0}f=2$，$\\operatorname{Res}_{z=1}f=3$，$\\operatorname{Res}_{z=\\infty}f=-5$（且三者之和为 $0$）。"
+ },
+ {
+  "num": "5（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "试证含点 $\\infty$ 的区域的留数定理（教材例6.20）：设区域 $D$ 包含点 $\\infty$，其边界由有限条互不相交的简单闭曲线组成；$f(z)$ 在 $D$ 内除有限个孤立奇点（允许 $\\infty$ 本身为孤立奇点）外解析，并在边界上解析。以 $C$ 表示使 $D$ 恒位于其左侧的边界正向，则 $$\\int_C f(z)\\,\\mathrm{d}z=2\\pi\\mathrm{i}\\sum_{a\\in D}\\operatorname{Res}_{z=a}f(z),$$ 其中求和包括 $D$ 内所有有限奇点；若 $\\infty$ 为 $f$ 的孤立奇点，还包括 $\\operatorname{Res}_{z=\\infty}f$。",
+  "hints": [
+   "用变换 $w=1/z$ 把含 $\\infty$ 的区域化为含 $0$ 的有界区域。",
+   "注意微分变换 $\\mathrm{d}z=-\\mathrm{d}w/w^2$，以及 $z=\\infty$ 的留数变为 $w=0$ 的留数。"
+  ],
+  "steps": [
+   {
+    "text": "令 $w=1/z$，则 $D$ 变为含 $w=0$ 的有界区域 $D'$，边界正向仍对应 $D'$ 的正向。设 $g(w)=-\\frac1{w^2}f(1/w)$，则 $\\int_C f(z)\\,\\mathrm{d}z=\\int_{\\partial D'}g(w)\\,\\mathrm{d}w$。",
+    "points": 7
+   },
+   {
+    "text": "$D$ 内有限奇点 $a$ 对应 $D'$ 内奇点 $1/a$，且 $\\operatorname{Res}_{w=1/a}g=\\operatorname{Res}_{z=a}f$；而 $z=\\infty$ 对应 $w=0$，按无穷远点留数定义 $\\operatorname{Res}_{w=0}g=\\operatorname{Res}_{z=\\infty}f$。",
+    "points": 7
+   },
+   {
+    "text": "对 $g$ 在 $D'$ 上应用通常的留数定理，再把各留数换回 $z$ 平面，即得所证公式；当 $\\infty$ 为解析点时其留数视为 $0$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：作变换 $w=1/z$，区域 $D$ 变为含 $w=0$ 的有界区域 $D'$，且 $D$ 位于左侧的边界正向对应于 $D'$ 的正向。令 $g(w)=-\\frac1{w^2}f(1/w)$，则 $\\mathrm{d}z=-\\frac{\\mathrm{d}w}{w^2}$，故 $\\int_C f(z)\\,\\mathrm{d}z=\\int_{\\partial D'}g(w)\\,\\mathrm{d}w$。$D$ 内每个有限奇点 $a$ 对应 $D'$ 内奇点 $1/a$，由留数的变量替换不变性，$\\operatorname{Res}_{w=1/a}g=\\operatorname{Res}_{z=a}f$；点 $z=\\infty$ 对应 $w=0$，且按定义 $\\operatorname{Res}_{w=0}g=\\operatorname{Res}_{w=0}[-f(1/w)/w^2]=\\operatorname{Res}_{z=\\infty}f$。对 $g(w)$ 在 $D'$ 上应用通常的留数定理，有 $\\int_{\\partial D'}g(w)\\,\\mathrm{d}w=2\\pi\\mathrm{i}[\\sum_{a\\in D,a\\neq\\infty}\\operatorname{Res}_{z=a}f+\\operatorname{Res}_{z=\\infty}f]$，即得所证公式。"
+ },
+ {
+  "num": "6（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明：若 $F(z)=\\mathrm{e}^{\\mathrm{i}mz}f(z)$，$m>0$，且满足：(1) 在上半平面仅有有限个奇点 $a_k\\ (k=1,2,\\dots,n)$；(2) 除实轴上的一阶极点 $x_k\\ (k=1,2,\\dots,p)$ 外，在实轴上解析；(3) 当 $\\operatorname{Im}z\\geqslant0,\\ z\\to\\infty$ 时，有 $f(z)\\to0$，则 $$\\operatorname{PV}\\int_{-\\infty}^{+\\infty}F(x)\\,\\mathrm{d}x=2\\pi\\mathrm{i}\\left[\\sum_{k=1}^n\\operatorname{Res}_{z=a_k}F(z)+\\frac12\\sum_{k=1}^p\\operatorname{Res}_{z=x_k}F(z)\\right],$$ 其中积分取主值：$$\\operatorname{PV}\\int_{-\\infty}^{+\\infty}F(x)\\,\\mathrm{d}x=\\lim_{R\\to+\\infty}\\lim_{\\varepsilon\\to0^+}\\left[\\int_{-R}^{x_1-\\varepsilon}F(x)\\,\\mathrm{d}x+\\sum_{k=1}^{p-1}\\int_{x_k+\\varepsilon}^{x_{k+1}-\\varepsilon}F(x)\\,\\mathrm{d}x+\\int_{x_p+\\varepsilon}^{R}F(x)\\,\\mathrm{d}x\\right].$$",
+  "hints": [
+   "作上半平面大圆弧并绕开实轴上的极点，取 $\\varepsilon\\to0^+,R\\to\\infty$。",
+   "大圆弧由若尔当引理趋于零，每个小半圆贡献 $-\\pi\\mathrm{i}$ 乘以该极点留数。"
+  ],
+  "steps": [
+   {
+    "text": "取上半平面半圆围道并在实轴各 $x_k$ 处用上半平面小半圆绕过。由 $f(z)\\to0$ 及 $m>0$，若尔当引理给出大圆弧积分趋于 $0$。",
+    "points": 6
+   },
+   {
+    "text": "每个绕 $x_k$ 的小半圆相对该极点顺时针绕行，故其积分趋于 $-\\pi\\mathrm{i}\\operatorname{Res}_{z=x_k}F$。",
+    "points": 7
+   },
+   {
+    "text": "对围道内上半平面奇点 $a_k$ 用留数定理，令 $\\varepsilon\\to0^+,R\\to\\infty$，整理得主值积分等于 $2\\pi\\mathrm{i}[\\sum\\operatorname{Res}_{a_k}F+\\frac12\\sum\\operatorname{Res}_{x_k}F]$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：取 $R>\\max|x_k|$ 及小 $\\varepsilon>0$，作上半平面半圆围道，实轴段避开各 $x_k$（绕以上半平面小半圆）。大圆弧上由 $f(z)\\to0$ 及若尔当引理，$\\int_{C_R}F(z)\\,\\mathrm{d}z\\to0$。每个小半圆顺时针绕过 $x_k$，有 $\\int_{\\gamma_{x_k}}F(z)\\,\\mathrm{d}z\\to-\\pi\\mathrm{i}\\operatorname{Res}_{z=x_k}F$。围道内上半平面奇点为 $a_k$，由留数定理，实轴各段积分之和加上小半圆积分与大圆弧积分等于 $2\\pi\\mathrm{i}\\sum_{k=1}^n\\operatorname{Res}_{z=a_k}F$。令 $R\\to\\infty,\\varepsilon\\to0$，实轴各段之和趋于所给主值，故 $\\operatorname{PV}\\int_{-\\infty}^{\\infty}F(x)\\,\\mathrm{d}x-\\pi\\mathrm{i}\\sum_{k=1}^p\\operatorname{Res}_{z=x_k}F=2\\pi\\mathrm{i}\\sum_{k=1}^n\\operatorname{Res}_{z=a_k}F$，整理即得所证公式。"
+ },
+ {
+  "num": "7（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设函数 $f(z)$ 在 $|z|\\leqslant r$ 上解析，在 $|z|=r$ 上 $f(z)\\neq0$。试证在 $|z|=r$ 上，$$\\operatorname{Re}\\left[z\\frac{f'(z)}{f(z)}\\right]$$ 的最大值至少等于 $f(z)$ 在 $|z|<r$ 内的零点个数。",
+  "hints": [
+   "由定理6.9（辐角原理）把零点个数写成 $\\frac1{2\\pi\\mathrm{i}}\\int_{|z|=r}\\frac{f'(z)}{f(z)}\\,\\mathrm{d}z$。",
+   "令 $z=r\\mathrm{e}^{\\mathrm{i}\\theta}$，把积分化为实部在一个周期上的平均值。"
+  ],
+  "steps": [
+   {
+    "text": "设 $N$ 为 $|z|<r$ 内零点个数（计重数），由辐角原理 $N=\\frac1{2\\pi\\mathrm{i}}\\int_{|z|=r}\\frac{f'(z)}{f(z)}\\,\\mathrm{d}z$。",
+    "points": 8
+   },
+   {
+    "text": "令 $z=r\\mathrm{e}^{\\mathrm{i}\\theta}$，则 $\\mathrm{d}z=\\mathrm{i}z\\,\\mathrm{d}\\theta$，故 $N=\\frac1{2\\pi}\\int_0^{2\\pi}\\operatorname{Re}\\left[z\\frac{f'(z)}{f(z)}\\right]\\mathrm{d}\\theta$。",
+    "points": 8
+   },
+   {
+    "text": "连续函数的平均值不超过其最大值，因此 $N\\leqslant\\max_{|z|=r}\\operatorname{Re}\\left[z\\frac{f'(z)}{f(z)}\\right]$。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：设 $N$ 为 $f(z)$ 在 $|z|<r$ 内零点个数（计重数）。因 $f$ 在 $|z|\\leqslant r$ 解析且 $|z|=r$ 上 $f\\neq0$，由定理6.9（辐角原理）$N=\\frac1{2\\pi\\mathrm{i}}\\int_{|z|=r}\\frac{f'(z)}{f(z)}\\,\\mathrm{d}z$。令 $z=r\\mathrm{e}^{\\mathrm{i}\\theta}$，则 $\\mathrm{d}z=\\mathrm{i}z\\,\\mathrm{d}\\theta$，且 $N$ 为实数，故 $N=\\frac1{2\\pi}\\int_0^{2\\pi}\\operatorname{Re}\\left[r\\mathrm{e}^{\\mathrm{i}\\theta}\\frac{f'(r\\mathrm{e}^{\\mathrm{i}\\theta})}{f(r\\mathrm{e}^{\\mathrm{i}\\theta})}\\right]\\mathrm{d}\\theta$。右端被积函数连续，其平均值不超过最大值，故 $N\\leqslant\\max_{|z|=r}\\operatorname{Re}\\left[z\\frac{f'(z)}{f(z)}\\right]$。"
+ },
+ {
+  "num": "8（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $C$ 是一条周线，且设：(1) $f(z)$ 符合定理6.9的条件：$a_k\\ (k=1,2,\\dots,p)$ 为 $f(z)$ 在 $C$ 内部的互异零点，其阶相应为 $n_k$；$b_j\\ (j=1,2,\\dots,q)$ 为 $f(z)$ 在 $C$ 内部的互异极点，其阶相应为 $m_j$；(2) $\\varphi(z)$ 在闭域 $\\overline{D}=\\overline{I(C)}$ 上解析。试证 $$\\frac1{2\\pi\\mathrm{i}}\\int_C\\varphi(z)\\frac{f'(z)}{f(z)}\\,\\mathrm{d}z=\\sum_{k=1}^p n_k\\varphi(a_k)-\\sum_{j=1}^q m_j\\varphi(b_j).$$",
+  "hints": [
+   "考察 $\\varphi(z)f'(z)/f(z)$ 在 $C$ 内各奇点处的留数。",
+   "在 $a_k$ 与 $b_j$ 附近分别作局部分解：零点贡献 $+n_k\\varphi(a_k)$，极点贡献 $-m_j\\varphi(b_j)$。"
+  ],
+  "steps": [
+   {
+    "text": "在 $n_k$ 阶零点 $a_k$ 附近写 $f(z)=(z-a_k)^{n_k}g(z)$，$g(a_k)\\neq0$ 且解析，则 $f'/f=n_k/(z-a_k)+g'/g$，故 $\\operatorname{Res}_{z=a_k}\\varphi f'/f=n_k\\varphi(a_k)$。",
+    "points": 7
+   },
+   {
+    "text": "在 $m_j$ 阶极点 $b_j$ 附近写 $f(z)=(z-b_j)^{-m_j}h(z)$，$h(b_j)\\neq0$ 且解析，则 $f'/f=-m_j/(z-b_j)+h'/h$，故 $\\operatorname{Res}_{z=b_j}\\varphi f'/f=-m_j\\varphi(b_j)$。",
+    "points": 7
+   },
+   {
+    "text": "除这些点外 $\\varphi f'/f$ 在 $C$ 内部解析，由留数定理积分等于 $2\\pi\\mathrm{i}$ 乘以全部这些留数之和，即得所证等式。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：在 $n_k$ 阶零点 $a_k$ 附近，$f(z)=(z-a_k)^{n_k}g(z)$，其中 $g$ 解析且 $g(a_k)\\neq0$，于是 $\\frac{f'(z)}{f(z)}=\\frac{n_k}{z-a_k}+\\frac{g'(z)}{g(z)}$，故 $\\operatorname{Res}_{z=a_k}\\left[\\varphi(z)\\frac{f'(z)}{f(z)}\\right]=n_k\\varphi(a_k)$。在 $m_j$ 阶极点 $b_j$ 附近，$f(z)=(z-b_j)^{-m_j}h(z)$，其中 $h$ 解析且 $h(b_j)\\neq0$，于是 $\\frac{f'(z)}{f(z)}=-\\frac{m_j}{z-b_j}+\\frac{h'(z)}{h(z)}$，故 $\\operatorname{Res}_{z=b_j}\\left[\\varphi(z)\\frac{f'(z)}{f(z)}\\right]=-m_j\\varphi(b_j)$。除这些点外 $\\varphi f'/f$ 在 $C$ 内部解析，由留数定理得 $\\frac1{2\\pi\\mathrm{i}}\\int_C\\varphi(z)\\frac{f'(z)}{f(z)}\\,\\mathrm{d}z=\\sum_{k=1}^p n_k\\varphi(a_k)-\\sum_{j=1}^q m_j\\varphi(b_j)$。"
+ },
+ {
+  "num": "9（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $C$ 是一条周线，且设：(1) $f(z),\\varphi(z)$ 在 $C$ 内部是亚纯的，且连续到 $C$；(2) 沿 $C$，$|f(z)|>|\\varphi(z)|$。试证 $$N(f(z)+\\varphi(z),C)-P(f(z)+\\varphi(z),C)=N(f(z),C)-P(f(z),C),$$ 其中 $N(\\cdot,C)$、$P(\\cdot,C)$ 分别表示在 $C$ 内的零点个数与极点个数（均计重数）。",
+  "hints": [
+   "令 $g=\\varphi/f$，在 $C$ 上 $|g|<1$，于是 $1+g$ 不绕原点。",
+   "对 $f+\\varphi=f(1+g)$ 应用亚纯函数的辐角原理。"
+  ],
+  "steps": [
+   {
+    "text": "沿 $C$ 有 $|f|>|\\varphi|\\geqslant0$，故 $f$ 在 $C$ 上无零点、无极点；$g=\\varphi/f$ 在 $C$ 上连续且 $|g|<1$。",
+    "points": 8
+   },
+   {
+    "text": "$1+g$ 的值恒位于圆盘 $|w-1|<1$ 内，该圆盘不含 $0$，故 $1+g$ 可沿 $C$ 取连续单值对数，绕原点的圈数为 $0$；于是 $f+\\varphi=f(1+g)$ 绕原点的圈数与 $f$ 相同。",
+    "points": 6
+   },
+   {
+    "text": "由亚纯函数的辐角原理，绕原点圈数等于零点数减极点数，故等式成立。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：沿 $C$，由 $|f(z)|>|\\varphi(z)|$ 知 $f(z)$ 在 $C$ 上既不为零也无极点，且 $g(z)=\\varphi(z)/f(z)$ 连续并满足 $|g(z)|<1$。因此 $1+g(z)$ 的值位于圆盘 $|w-1|<1$ 内，该圆盘不包含原点，故 $1+g(z)$ 沿 $C$ 有连续单值对数，从而 $1+g(z)$ 绕原点的圈数为 $0$。于是 $f+\\varphi=f(1+g)$ 沿 $C$ 绕原点的圈数与 $f$ 沿 $C$ 绕原点的圈数相等。由亚纯函数的辐角原理，$F$ 沿 $C$ 绕原点的圈数为 $N(F,C)-P(F,C)$，故 $N(f+\\varphi,C)-P(f+\\varphi,C)=N(f,C)-P(f,C)$。"
+ },
+ {
+  "num": "10（二）",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设 $\\varphi(z)$ 在 $a$ 点的邻域内解析，$\\varphi'(a)\\neq0$，且 $\\varphi(a)=\\xi_0$；$f(\\xi)$ 以 $\\xi_0$ 为一阶极点且 $\\operatorname{Res}_{\\xi=\\xi_0}f(\\xi)=A$。试证复合函数 $f[\\varphi(z)]$ 在 $a$ 点的留数 $$\\operatorname{Res}_{z=a}f[\\varphi(z)]=\\frac{A}{\\varphi'(a)}.$$",
+  "hints": [
+   "将一阶极点写成 $f(\\xi)=\\frac{A}{\\xi-\\xi_0}+g(\\xi)$，其中 $g$ 在 $\\xi_0$ 附近解析。",
+   "在 $a$ 附近展开 $\\varphi(z)-\\varphi(a)=\\varphi'(a)(z-a)+\\cdots$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $f$ 在 $\\xi_0$ 处为一阶极点且留数为 $A$，可写 $f(\\xi)=\\frac{A}{\\xi-\\xi_0}+g(\\xi)$，$g$ 在 $\\xi_0$ 解析。",
+    "points": 8
+   },
+   {
+    "text": "代入 $\\xi=\\varphi(z)$，$\\varphi(z)-\\varphi(a)=\\varphi'(a)(z-a)+O((z-a)^2)$，故 $\\frac{A}{\\varphi(z)-\\varphi(a)}=\\frac{A}{\\varphi'(a)(z-a)}+$ 解析项。",
+    "points": 8
+   },
+   {
+    "text": "$g(\\varphi(z))$ 在 $a$ 附近解析，不贡献留数；因此 $\\operatorname{Res}_{z=a}f[\\varphi(z)]=\\frac{A}{\\varphi'(a)}$。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：因 $f(\\xi)$ 以 $\\xi_0$ 为一阶极点且留数为 $A$，有 $f(\\xi)=\\frac{A}{\\xi-\\xi_0}+g(\\xi)$，其中 $g$ 在 $\\xi_0$ 的某邻域内解析。又 $\\varphi(a)=\\xi_0$，$\\varphi'(a)\\neq0$，在 $a$ 附近 $\\varphi(z)-\\varphi(a)=\\varphi'(a)(z-a)+O((z-a)^2)$，故 $\\frac{A}{\\varphi(z)-\\varphi(a)}=\\frac{A}{\\varphi'(a)(z-a)}\\cdot\\frac1{1+O(z-a)}=\\frac{A}{\\varphi'(a)(z-a)}+O(1)$。而 $g(\\varphi(z))$ 在 $a$ 附近解析，所以 $f[\\varphi(z)]$ 在 $a$ 的留数就是 $\\frac{A}{\\varphi'(a)}$。"
+ },
+ {
+  "num": "11（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\overline{D}$ 为闭圆 $|z|\\leqslant R$，证明：对于任一首项系数为 $1$ 的 $n$ 次多项式 $Q_n(z)$，有 $$\\max_{|z|\\leqslant R}|Q_n(z)|\\geqslant\\max_{|z|\\leqslant R}|z^n|.$$",
+  "hints": [
+   "用柯西积分公式表示 $Q_n$ 的首项系数 $1$。",
+   "在 $|z|=R$ 上估计该积分，再用最大模原理。"
+  ],
+  "steps": [
+   {
+    "text": "由柯西积分公式，$Q_n$ 的首项系数为 $1=\\frac1{2\\pi\\mathrm{i}}\\int_{|z|=R}\\frac{Q_n(z)}{z^{n+1}}\\,\\mathrm{d}z$。",
+    "points": 8
+   },
+   {
+    "text": "设 $M_R=\\max_{|z|=R}|Q_n(z)|$，则 $1\\leqslant\\frac1{2\\pi R^n}\\int_0^{2\\pi}|Q_n(R\\mathrm{e}^{\\mathrm{i}\\theta})|\\,\\mathrm{d}\\theta\\leqslant\\frac{M_R}{R^n}$，故 $M_R\\geqslant R^n$。",
+    "points": 8
+   },
+   {
+    "text": "由最大模原理，闭圆上的最大值在边界 $|z|=R$ 上取得，因此 $\\max_{|z|\\leqslant R}|Q_n(z)|\\geqslant R^n=\\max_{|z|\\leqslant R}|z^n|$。",
+    "points": 4
+   }
+  ],
+  "answer": "证明：写 $Q_n(z)=z^n+c_{n-1}z^{n-1}+\\cdots+c_0$。由柯西积分公式，首项系数 $1=\\frac{Q_n^{(n)}(0)}{n!}=\\frac1{2\\pi\\mathrm{i}}\\int_{|z|=R}\\frac{Q_n(z)}{z^{n+1}}\\,\\mathrm{d}z$。设 $M_R=\\max_{|z|=R}|Q_n(z)|$，则 $1\\leqslant\\frac1{2\\pi R^{n+1}}\\int_0^{2\\pi}|Q_n(R\\mathrm{e}^{\\mathrm{i}\\theta})|R\\,\\mathrm{d}\\theta\\leqslant\\frac{M_R}{R^n}$，从而 $M_R\\geqslant R^n$。又 $Q_n$ 在 $|z|\\leqslant R$ 上解析，由最大模原理，$|Q_n|$ 在闭圆上的最大值等于其在边界 $|z|=R$ 上的最大值，故 $\\max_{|z|\\leqslant R}|Q_n(z)|\\geqslant R^n=\\max_{|z|\\leqslant R}|z^n|$。"
+ },
+ {
+  "num": "12（二）",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $c>0$，$\\gamma$ 为直线 $\\operatorname{Re}z=c$，证明 $$\\frac1{2\\pi\\mathrm{i}}\\int_{\\gamma}\\frac{a^z}{z^2}\\,\\mathrm{d}z=\\frac1{2\\pi\\mathrm{i}}\\int_{c-\\mathrm{i}\\infty}^{c+\\mathrm{i}\\infty}\\frac{a^z}{z^2}\\,\\mathrm{d}z=\\begin{cases}\\ln a,&a>1,\\\\0,&0<a<1.\\end{cases}$$",
+  "hints": [
+   "令 $L=\\ln a$，积分化为 $\\frac1{2\\pi\\mathrm{i}}\\int\\mathrm{e}^{Lz}/z^2\\,\\mathrm{d}z$。",
+   "$L>0$ 时向左闭合围道并计入 $z=0$ 的二阶极点；$L<0$ 时向右闭合，不包围原点。"
+  ],
+  "steps": [
+   {
+    "text": "令 $L=\\ln a$，则 $a^z=\\mathrm{e}^{Lz}$。沿 $\\operatorname{Re}z=c$ 有 $|a^z|=a^c$，故积分绝对收敛，且 $z=0$ 为 $\\frac{\\mathrm{e}^{Lz}}{z^2}$ 的二阶极点。",
+    "points": 4
+   },
+   {
+    "text": "当 $a>1$ 时 $L>0$，向左闭合矩形围道包含 $z=0$；其余边积分随高度、宽度趋于零，而 $\\operatorname{Res}_{z=0}\\frac{\\mathrm{e}^{Lz}}{z^2}=L$，故积分为 $L=\\ln a$。",
+    "points": 8
+   },
+   {
+    "text": "当 $0<a<1$ 时 $L<0$，向右闭合矩形围道，因 $c>0$ 不包围 $z=0$，且各边积分趋于零，故积分为 $0$。",
+    "points": 8
+   }
+  ],
+  "answer": "证明：令 $L=\\ln a$，则 $a^z=\\mathrm{e}^{Lz}$。沿直线 $\\operatorname{Re}z=c$ 有 $|a^z|=a^c$，故积分绝对收敛，且被积函数仅有二阶极点 $z=0$，$\\operatorname{Res}_{z=0}\\frac{\\mathrm{e}^{Lz}}{z^2}=L$。当 $a>1$ 即 $L>0$ 时，取左边位于 $\\operatorname{Re}z=-M$、右边为 $\\operatorname{Re}z=c$ 的矩形围道，由 $\\mathrm{e}^{Lz}$ 在左半平面衰减，令高度和 $M$ 趋于无穷，其余三边积分趋于 $0$，围道包含 $z=0$，故 $\\frac1{2\\pi\\mathrm{i}}\\int_{\\gamma}\\frac{\\mathrm{e}^{Lz}}{z^2}\\,\\mathrm{d}z=\\operatorname{Res}_{z=0}\\frac{\\mathrm{e}^{Lz}}{z^2}=L=\\ln a$。当 $0<a<1$ 即 $L<0$ 时，向右闭合围道，$\\mathrm{e}^{Lz}$ 在右半平面衰减，且因 $c>0$，围道不包含 $z=0$，故积分为 $0$。"
+ },
+ {
+  "num": "13（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "方程 $$z^4-8z+10=0$$ 在圆 $|z|<1$ 与在圆环 $1<|z|<3$ 内各有几个根？",
+  "hints": [
+   "分别取 $|z|=1$ 与 $|z|=3$，用鲁歇定理比较主项与余项。",
+   "在 $|z|=1$ 上以 $10-8z$ 为主项，在 $|z|=3$ 上以 $z^4$ 为主项。"
+  ],
+  "steps": [
+   {
+    "text": "在 $|z|=1$ 上，$|z^4|=1$，而 $|10-8z|\\geqslant10-8=2>1$，故 $P(z)$ 与 $10-8z$ 在 $|z|<1$ 内零点数相同；$10-8z$ 的零点 $z=\\frac54$ 在圆外，故 $P$ 在 $|z|<1$ 内无根。",
+    "points": 8
+   },
+   {
+    "text": "在 $|z|=3$ 上，$|z^4|=81$，而 $|-8z+10|\\leqslant24+10=34<81$，故 $P$ 与 $z^4$ 在 $|z|<3$ 内零点数相同，共有 $4$ 个根。",
+    "points": 8
+   },
+   {
+    "text": "圆 $|z|<1$ 内无根，而 $|z|<3$ 内有 $4$ 个根，故圆环 $1<|z|<3$ 内有 $4$ 个根。",
+    "points": 4
+   }
+  ],
+  "answer": "解：设 $P(z)=z^4-8z+10$。在 $|z|=1$ 上，$|z^4|=1$，而 $|10-8z|\\geqslant10-8=2>1$，由鲁歇定理，$P(z)$ 与 $10-8z$ 在 $|z|<1$ 内零点数相同。$10-8z=0$ 的根为 $z=\\frac54$，不在 $|z|<1$ 内，故 $P(z)$ 在 $|z|<1$ 内无根。在 $|z|=3$ 上，$|z^4|=81$，而 $|-8z+10|\\leqslant|-8z|+10=24+10=34<81$，由鲁歇定理，$P(z)$ 与 $z^4$ 在 $|z|<3$ 内零点数相同，均为 $4$ 个。因此在 $|z|<1$ 内有 $0$ 个根，在圆环 $1<|z|<3$ 内有 $4$ 个根。"
+ },
+ {
+  "num": "14（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "应用鲁歇定理证明例3.16（代数学基本定理：任意 $n$ 次复系数多项式在复平面内恰有 $n$ 个零点，计重数）。",
+  "hints": [
+   "设 $P(z)=a_nz^n+\\cdots+a_0$，在足够大的圆周 $|z|=R$ 上估计低次项。",
+   "取 $R$ 使 $|a_n|R^n$ 严格大于低次项绝对值之和，再用鲁歇定理。"
+  ],
+  "steps": [
+   {
+    "text": "设 $P(z)=a_nz^n+a_{n-1}z^{n-1}+\\cdots+a_0$，$a_n\\neq0$。取 $R$ 足够大，使 $|a_n|R^n>\\sum_{k=0}^{n-1}|a_k|R^k$。",
+    "points": 7
+   },
+   {
+    "text": "在 $|z|=R$ 上，$|\\sum_{k=0}^{n-1}a_kz^k|\\leqslant\\sum_{k=0}^{n-1}|a_k|R^k<|a_nz^n|$，由鲁歇定理，$P(z)$ 与 $a_nz^n$ 在 $|z|<R$ 内零点数相同，均为 $n$（计重数）。",
+    "points": 8
+   },
+   {
+    "text": "$n$ 次多项式在复平面内至多有 $n$ 个零点，而上述圆内已有 $n$ 个，故恰有 $n$ 个零点。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：设 $P(z)=a_nz^n+a_{n-1}z^{n-1}+\\cdots+a_0$，其中 $a_n\\neq0$。当 $R$ 足够大时，$\\sum_{k=0}^{n-1}|a_k|R^k<|a_n|R^n$。于是在圆周 $|z|=R$ 上有 $\\left|\\sum_{k=0}^{n-1}a_kz^k\\right|\\leqslant\\sum_{k=0}^{n-1}|a_k|R^k<|a_nz^n|$。由鲁歇定理，$P(z)$ 与 $a_nz^n$ 在 $|z|<R$ 内的零点个数相同；$a_nz^n$ 在 $z=0$ 有 $n$ 重零点，故 $P(z)$ 在 $|z|<R$ 内有 $n$ 个零点（计重数）。又 $n$ 次多项式在全平面至多有 $n$ 个零点，因此 $P(z)$ 在全平面恰有 $n$ 个零点，即代数学基本定理成立。"
+ },
+ {
+  "num": "15（二）",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $D$ 是周线 $C$ 的内部，$f(z)$ 在闭域 $\\overline{D}=D+C$ 上解析。试证在 $D$ 内不可能存在一点 $z_0$，使 $$|f(z)|<|f(z_0)|\\quad(z\\in C).$$",
+  "hints": [
+   "反设存在这样的 $z_0$，则 $|f|$ 在 $D$ 内取到大于边界值的最大值。",
+   "应用最大模原理：闭区域上解析函数的模的最大值必在边界取得。"
+  ],
+  "steps": [
+   {
+    "text": "反设存在 $z_0\\in D$，使对一切 $z\\in C$ 有 $|f(z)|<|f(z_0)|$。由连续性，$|f|$ 在闭域 $\\overline D$ 上的最大值点不能位于边界 $C$，只能在 $D$ 内取得。",
+    "points": 8
+   },
+   {
+    "text": "由最大模原理，若 $|f|$ 在 $D$ 内某点取得最大值，则 $f$ 在 $D$ 内为常数。",
+    "points": 6
+   },
+   {
+    "text": "若 $f$ 为常数，则对边界 $z\\in C$ 有 $|f(z)|=|f(z_0)|$，与严格不等式 $|f(z)|<|f(z_0)|$ 矛盾。故这样的 $z_0$ 不存在。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：反设存在 $z_0\\in D$，使得对一切 $z\\in C$ 都有 $|f(z)|<|f(z_0)|$。由于 $f$ 在闭域 $\\overline D$ 上连续，$|f|$ 在 $\\overline D$ 上取得最大值；而边界 $C$ 上的值都严格小于 $|f(z_0)|$，故最大值必在 $D$ 内取得。由最大模原理，解析函数 $f$ 若在 $D$ 内某点使 $|f|$ 取得最大值，则 $f$ 在 $D$ 内为常数。于是对边界 $z\\in C$ 也应有 $|f(z)|=|f(z_0)|$，这与假设 $|f(z)|<|f(z_0)|$ 矛盾。因此 $D$ 内不存在这样的点 $z_0$。"
+ }
+]

@@ -1,0 +1,531 @@
+[
+ {
+  "num": "27",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明在曲面 $S$ 上一个双曲点 $P$ 处，若两条渐近曲线都不是直线，则它们之中一条在点 $P$ 的挠率是 $\\sqrt{-K}$，另一条在点 $P$ 的挠率是 $-\\sqrt{-K}$，其中 $K$ 是 $S$ 在点 $P$ 的高斯曲率。",
+  "hints": [
+   "取 $P$ 点沿主方向的正交标架，利用渐近方向满足第二基本形式为零。",
+   "比较曲面法向量沿渐近曲线的转动与曲线挠率。"
+  ],
+  "steps": [
+   {
+    "text": "设主曲率为 $k_1>0>k_2$，则 $K=k_1k_2<0$。渐近方向单位切向量可写为 $t=(\\cos\\theta,\\sin\\theta)$，并满足 $k_1\\cos^2\\theta+k_2\\sin^2\\theta=0$。",
+    "points": 7
+   },
+   {
+    "text": "取 $g=n\\times t$，由 Weingarten 公式和 Frenet 公式可算得渐近曲线的挠率 $\\tau=S(t)\\cdot g=(k_1-k_2)\\cos\\theta\\sin\\theta$。",
+    "points": 7
+   },
+   {
+    "text": "由 $k_1\\cos^2\\theta+k_2\\sin^2\\theta=0$ 得 $\\tau^2=-k_1k_2=-K$。两条渐近方向对应 $\\cos\\theta\\sin\\theta$ 的两种相反符号，故挠率分别为 $\\pm\\sqrt{-K}$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：在双曲点取主方向正交标架，设主曲率 $k_1>0>k_2$，$K=k_1k_2$。渐近曲线切向 $t=(\\cos\\theta,\\sin\\theta)$ 满足 $k_1\\cos^2\\theta+k_2\\sin^2\\theta=0$。沿该曲线取 $g=n\\times t$，由 Weingarten 公式 $dn(t)=-S(t)$ 及 Frenet 公式可得挠率 $\\tau=S(t)\\cdot g=(k_1-k_2)\\cos\\theta\\sin\\theta$。于是 $\\tau^2=(k_1-k_2)^2\\cos^2\\theta\\sin^2\\theta=-k_1k_2=-K$。两条渐近方向对应 $\\cos\\theta\\sin\\theta$ 的相反符号，因此一条的挠率为 $\\sqrt{-K}$，另一条为 $-\\sqrt{-K}$。"
+ },
+ {
+  "num": "28",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明如果曲面上无抛物点，则它上面的点和球面像上的点是一一对应的。",
+  "hints": [
+   "考察高斯映射 $n:S\\to S^2$ 的微分。",
+   "无抛物点即 $K\\neq0$，用反函数定理说明局部一一对应。"
+  ],
+  "steps": [
+   {
+    "text": "由 Weingarten 公式，$dn_p=-S_p$，其中 $S_p$ 为 Weingarten 变换；于是 $dn_p$ 的行列式为 $\\det(-S_p)=K(P)$。",
+    "points": 6
+   },
+   {
+    "text": "无抛物点意味着 $K(P)\\neq0$，故 $dn_p$ 可逆。由反函数定理，存在 $P$ 的邻域 $U$，使 $n|_U:U\\to n(U)$ 为微分同胚。",
+    "points": 7
+   },
+   {
+    "text": "因此曲面点与其球面像点在局部一一对应；在题设所指的整片对应中，高斯映射逐点局部双射，故曲面上的点与球面像上的点一一对应。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设 $n:S\\to S^2$ 为高斯映射。对 $P\\in S$，$dn_p=-S_p$，故 $\\det(dn_p)=K(P)$。若曲面上无抛物点，则 $K(P)\\neq0$，从而 $dn_p$ 可逆。由反函数定理，$P$ 有一个邻域 $U$ 使 $n|_U$ 为到球面像 $n(U)$ 的微分同胚，所以 $U$ 中的点与球面像上的点一一对应。逐点如此，即得曲面上的点与其球面像上的点一一对应。"
+ },
+ {
+  "num": "1",
+  "sec": "§ 4 直纹面和可展曲面",
+  "difficulty": 2,
+  "question": "证明曲面 $\\boldsymbol{r}=\\left\\{u^2+\\frac{1}{3}v,\\ 2u^3+uv,\\ u^4+\\frac{2}{3}u^2v\\right\\}$ 是可展曲面。",
+  "hints": [
+   "把它写成直纹面 $\\boldsymbol{r}=\\boldsymbol{a}(u)+v\\boldsymbol{b}(u)$。",
+   "验证可展条件 $(\\boldsymbol{a}' ,\\boldsymbol{b},\\boldsymbol{b}')=0$。"
+  ],
+  "steps": [
+   {
+    "text": "取 $\\boldsymbol{a}(u)=(u^2,2u^3,u^4)$，$\\boldsymbol{b}(u)=(\\frac13,u,\\frac{2}{3}u^2)$，则 $\\boldsymbol{r}=\\boldsymbol{a}(u)+v\\boldsymbol{b}(u)$。",
+    "points": 6
+   },
+   {
+    "text": "计算 $\\boldsymbol{a}'=(2u,6u^2,4u^3)$，$\\boldsymbol{b}'=(0,1,\\frac{4}{3}u)$，从而 $\\boldsymbol{b}\\times\\boldsymbol{b}'=(\\frac{2}{3}u^2,-\\frac{4}{9}u,\\frac13)$。",
+    "points": 7
+   },
+   {
+    "text": "$\\boldsymbol{a}'\\cdot(\\boldsymbol{b}\\times\\boldsymbol{b}')=2u\\cdot\\frac{2}{3}u^2+6u^2\\cdot(-\\frac{4}{9}u)+4u^3\\cdot\\frac13=0$，故高斯曲率为零，曲面可展。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：将曲面写成直纹面 $\\boldsymbol{r}=\\boldsymbol{a}(u)+v\\boldsymbol{b}(u)$，其中 $\\boldsymbol{a}(u)=(u^2,2u^3,u^4)$，$\\boldsymbol{b}(u)=(\\frac13,u,\\frac{2}{3}u^2)$。直纹面可展的充要条件是 $(\\boldsymbol{a}',\\boldsymbol{b},\\boldsymbol{b}')=0$。计算得 $\\boldsymbol{a}'=(2u,6u^2,4u^3)$，$\\boldsymbol{b}'=(0,1,\\frac{4}{3}u)$，于是 $\\boldsymbol{a}'\\cdot(\\boldsymbol{b}\\times\\boldsymbol{b}')=0$。故曲面为可展曲面。"
+ },
+ {
+  "num": "2",
+  "sec": "§ 4 直纹面和可展曲面",
+  "difficulty": 2,
+  "question": "证明曲面 $$\\boldsymbol{r}=\\{\\cos v-(u+v)\\sin v,\\ \\sin v+(u+v)\\cos v,\\ u+2v\\}$$ 是可展曲面。",
+  "hints": [
+   "把参数 $u$ 视为直纹面的直母线参数，写成 $\\boldsymbol{a}(v)+u\\boldsymbol{b}(v)$。",
+   "验证 $(\\boldsymbol{a}',\\boldsymbol{b},\\boldsymbol{b}')=0$。"
+  ],
+  "steps": [
+   {
+    "text": "取 $\\boldsymbol{a}(v)=(\\cos v-v\\sin v,\\sin v+v\\cos v,2v)$，$\\boldsymbol{b}(v)=(-\\sin v,\\cos v,1)$，则 $\\boldsymbol{r}=\\boldsymbol{a}(v)+u\\boldsymbol{b}(v)$。",
+    "points": 6
+   },
+   {
+    "text": "计算 $\\boldsymbol{a}'=(-2\\sin v-v\\cos v,2\\cos v-v\\sin v,2)$，$\\boldsymbol{b}'=(-\\cos v,-\\sin v,0)$，并且 $\\boldsymbol{b}\\times\\boldsymbol{b}'=(\\sin v,-\\cos v,1)$。",
+    "points": 7
+   },
+   {
+    "text": "$\\boldsymbol{a}'\\cdot(\\boldsymbol{b}\\times\\boldsymbol{b}')=(-2\\sin v-v\\cos v)\\sin v+(2\\cos v-v\\sin v)(-\\cos v)+2=0$，故曲面可展。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：曲面可写为 $\\boldsymbol{r}=\\boldsymbol{a}(v)+u\\boldsymbol{b}(v)$，其中 $\\boldsymbol{a}(v)=(\\cos v-v\\sin v,\\sin v+v\\cos v,2v)$，$\\boldsymbol{b}(v)=(-\\sin v,\\cos v,1)$。计算得 $\\boldsymbol{a}'\\cdot(\\boldsymbol{b}\\times\\boldsymbol{b}')=0$。由直纹面可展的充要条件，曲面是可展曲面。"
+ },
+ {
+  "num": "3",
+  "sec": "§ 4 直纹面和可展曲面",
+  "difficulty": 2,
+  "question": "证明正螺面 $\\boldsymbol{r}=\\{v\\cos u,\\ v\\sin u,\\ au+b\\}\\ (a\\neq0)$ 不是可展曲面。",
+  "hints": [
+   "写成直纹面 $\\boldsymbol{r}=\\boldsymbol{a}(u)+v\\boldsymbol{b}(u)$。",
+   "检查 $(\\boldsymbol{a}',\\boldsymbol{b},\\boldsymbol{b}')$ 是否为零。"
+  ],
+  "steps": [
+   {
+    "text": "取 $\\boldsymbol{a}(u)=(0,0,au+b)$，$\\boldsymbol{b}(u)=(\\cos u,\\sin u,0)$，则 $\\boldsymbol{r}=\\boldsymbol{a}(u)+v\\boldsymbol{b}(u)$。",
+    "points": 6
+   },
+   {
+    "text": "计算 $\\boldsymbol{a}'=(0,0,a)$，$\\boldsymbol{b}'=(-\\sin u,\\cos u,0)$，$\\boldsymbol{b}\\times\\boldsymbol{b}'=(0,0,1)$，故 $(\\boldsymbol{a}',\\boldsymbol{b},\\boldsymbol{b}')=a$。",
+    "points": 7
+   },
+   {
+    "text": "当 $a\\neq0$ 时该混合积不为零，故不可展；也可直接算得高斯曲率 $K=-\\frac{a^2}{(v^2+a^2)^2}\\neq0$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：正螺面是直纹面 $\\boldsymbol{r}=\\boldsymbol{a}(u)+v\\boldsymbol{b}(u)$，其中 $\\boldsymbol{a}'=(0,0,a)$，$\\boldsymbol{b}\\times\\boldsymbol{b}'=(0,0,1)$。直纹面可展的充要条件为 $(\\boldsymbol{a}',\\boldsymbol{b},\\boldsymbol{b}')=a$。因正螺面 $a\\neq0$，混合积不为零，故它不是可展曲面。"
+ },
+ {
+  "num": "4",
+  "sec": "§ 4 直纹面和可展曲面",
+  "difficulty": 3,
+  "question": "证明挠曲线的主法线曲面与副法线曲面都不是可展曲面。",
+  "hints": [
+   "设曲线 $\\boldsymbol{\\alpha}(s)$ 的挠率 $\\tau\\neq0$，用 Frenet 标架。",
+   "分别检查直纹面可展条件 $(\\boldsymbol{\\alpha}',\\boldsymbol{n},\\boldsymbol{n}')$ 与 $(\\boldsymbol{\\alpha}',\\boldsymbol{b},\\boldsymbol{b}')$。"
+  ],
+  "steps": [
+   {
+    "text": "主法线曲面 $\\boldsymbol{r}(s,v)=\\boldsymbol{\\alpha}(s)+v\\boldsymbol{n}(s)$，其可展条件为 $\\det(\\boldsymbol{\\alpha}',\\boldsymbol{n},\\boldsymbol{n}')$。",
+    "points": 6
+   },
+   {
+    "text": "由 Frenet 公式 $\\boldsymbol{\\alpha}'=\\boldsymbol{t}$，$\\boldsymbol{n}'=-k\\boldsymbol{t}+\\tau\\boldsymbol{b}$，得 $\\det(\\boldsymbol{t},\\boldsymbol{n},\\boldsymbol{n}')=\\tau$。",
+    "points": 7
+   },
+   {
+    "text": "副法线曲面 $\\boldsymbol{r}(s,v)=\\boldsymbol{\\alpha}(s)+v\\boldsymbol{b}(s)$，同理 $\\det(\\boldsymbol{t},\\boldsymbol{b},\\boldsymbol{b}')=\\det(\\boldsymbol{t},\\boldsymbol{b},-\\tau\\boldsymbol{n})=\\tau$。因挠曲线 $\\tau\\neq0$，两者均不可展。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：设曲线为 $\\boldsymbol{\\alpha}(s)$，Frenet 标架为 $\\{\\boldsymbol{t},\\boldsymbol{n},\\boldsymbol{b}\\}$。主法线曲面 $\\boldsymbol{r}=\\boldsymbol{\\alpha}+v\\boldsymbol{n}$ 的可展条件为 $\\det(\\boldsymbol{t},\\boldsymbol{n},\\boldsymbol{n}')=\\tau$。副法线曲面 $\\boldsymbol{r}=\\boldsymbol{\\alpha}+v\\boldsymbol{b}$ 的可展条件为 $\\det(\\boldsymbol{t},\\boldsymbol{b},\\boldsymbol{b}')=\\tau$。由于挠曲线 $\\tau\\neq0$，两个混合积均非零，故两种曲面都不是可展曲面。"
+ },
+ {
+  "num": "5",
+  "sec": "§ 4 直纹面和可展曲面",
+  "difficulty": 2,
+  "question": "求平面族 $x\\cos\\alpha+y\\sin\\alpha-z\\sin\\alpha=1$ 的包络。",
+  "hints": [
+   "令 $F(x,y,z,\\alpha)=x\\cos\\alpha+y\\sin\\alpha-z\\sin\\alpha-1$。",
+   "包络满足 $F=0$ 且 $F_\\alpha=0$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $F=0$ 得 $x\\cos\\alpha+(y-z)\\sin\\alpha=1$。",
+    "points": 6
+   },
+   {
+    "text": "对 $\\alpha$ 求偏导得 $-x\\sin\\alpha+(y-z)\\cos\\alpha=0$。解得 $x=\\cos\\alpha$，$y-z=\\sin\\alpha$。",
+    "points": 7
+   },
+   {
+    "text": "消去 $\\alpha$ 得包络方程 $x^2+(y-z)^2=1$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：设 $F=x\\cos\\alpha+y\\sin\\alpha-z\\sin\\alpha-1$，包络满足 $F=0$，$F_\\alpha=0$。即 $x\\cos\\alpha+(y-z)\\sin\\alpha=1$，$-x\\sin\\alpha+(y-z)\\cos\\alpha=0$。解得 $x=\\cos\\alpha$，$y-z=\\sin\\alpha$。消去 $\\alpha$，得包络为圆柱面 $$x^2+(y-z)^2=1.$$"
+ },
+ {
+  "num": "6",
+  "sec": "§ 4 直纹面和可展曲面",
+  "difficulty": 2,
+  "question": "求平面族 $a^2x+2ay+2z=2a$ 的包络。",
+  "hints": [
+   "令 $F=a^2x+2ay+2z-2a$。",
+   "包络满足 $F=0$ 与 $F_a=0$，消去参数 $a$。"
+  ],
+  "steps": [
+   {
+    "text": "由 $F_a=2ax+2y-2=0$，得 $ax+y=1$，即 $y=1-ax$。",
+    "points": 6
+   },
+   {
+    "text": "代入 $F=0$：$a^2x+2a(1-ax)+2z-2a=0$，化简得 $2z=a^2x$。",
+    "points": 7
+   },
+   {
+    "text": "由 $a=(1-y)/x$（或写成参数式 $\\boldsymbol{r}(a,t)=(t,1-at,\\frac12a^2t)$）消去 $a$，得 $2xz=(1-y)^2$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：令 $F=a^2x+2ay+2z-2a$。包络满足 $F=0$，$F_a=2ax+2y-2=0$，故 $y=1-ax$，$2z=a^2x$。消去 $a$，得包络方程 $$2xz=(1-y)^2.$$ 等价地，其参数式可写为 $$\\boldsymbol{r}(a,t)=\\left(t,\\ 1-at,\\ \\frac12a^2t\\right).$$"
+ },
+ {
+  "num": "7",
+  "sec": "§ 4 直纹面和可展曲面",
+  "difficulty": 2,
+  "question": "证明柱面、锥面、任意空间曲线的切线曲面是可展曲面。",
+  "hints": [
+   "把三类曲面统一写成直纹面 $\\boldsymbol{r}=\\boldsymbol{a}(u)+v\\boldsymbol{b}(u)$。",
+   "检查可展条件 $(\\boldsymbol{a}',\\boldsymbol{b},\\boldsymbol{b}')=0$。"
+  ],
+  "steps": [
+   {
+    "text": "柱面写为 $\\boldsymbol{r}=\\boldsymbol{a}(u)+v\\boldsymbol{c}$，其中 $\\boldsymbol{c}$ 为常向量，故 $\\boldsymbol{b}'=0$，$(\\boldsymbol{a}',\\boldsymbol{c},0)=0$。",
+    "points": 6
+   },
+   {
+    "text": "锥面写为 $\\boldsymbol{r}=\\boldsymbol{p}+v(\\boldsymbol{a}(u)-\\boldsymbol{p})$，令 $\\boldsymbol{b}=\\boldsymbol{a}-\\boldsymbol{p}$，则 $(\\boldsymbol{a}',\\boldsymbol{b},\\boldsymbol{b}')=v(\\boldsymbol{b}',\\boldsymbol{b},\\boldsymbol{b}')=0$。",
+    "points": 7
+   },
+   {
+    "text": "空间曲线的切线曲面为 $\\boldsymbol{r}=\\boldsymbol{\\alpha}(u)+v\\boldsymbol{\\alpha}'(u)$，此时 $\\boldsymbol{b}=\\boldsymbol{\\alpha}'$，$(\\boldsymbol{\\alpha}',\\boldsymbol{\\alpha}',\\boldsymbol{\\alpha}'')=0$。所以三者均可展。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：柱面可写为 $\\boldsymbol{r}=\\boldsymbol{a}(u)+v\\boldsymbol{c}$，其直母线方向 $\\boldsymbol{c}$ 固定，故 $\\boldsymbol{b}'=0$，混合积 $(\\boldsymbol{a}',\\boldsymbol{b},\\boldsymbol{b}')=0$。锥面可写为 $\\boldsymbol{r}=\\boldsymbol{p}+v(\\boldsymbol{a}(u)-\\boldsymbol{p})$，所有直母线过顶点，代入可展条件亦得零。空间曲线的切线曲面为 $\\boldsymbol{r}=\\boldsymbol{\\alpha}(u)+v\\boldsymbol{\\alpha}'(u)$，因 $\\boldsymbol{b}=\\boldsymbol{\\alpha}'$，有 $(\\boldsymbol{\\alpha}',\\boldsymbol{\\alpha}',\\boldsymbol{\\alpha}'')=0$。故它们都是可展曲面。"
+ },
+ {
+  "num": "8",
+  "sec": "§ 4 直纹面和可展曲面",
+  "difficulty": 2,
+  "question": "证明满足 $\\boldsymbol{r}_{uu}=\\boldsymbol{r}_{uv}=0$ 的曲面 $S:\\boldsymbol{r}=\\boldsymbol{r}(u,v)$ 是柱面。",
+  "hints": [
+   "先由 $\\boldsymbol{r}_{uu}=0$ 得到 $\\boldsymbol{r}_u$ 只与 $v$ 有关。",
+   "再由 $\\boldsymbol{r}_{uv}=0$ 说明 $\\boldsymbol{r}_u$ 为常向量。"
+  ],
+  "steps": [
+   {
+    "text": "$\\boldsymbol{r}_{uu}=0$ 推出 $\\boldsymbol{r}_u=\\boldsymbol{A}(v)$。",
+    "points": 7
+   },
+   {
+    "text": "$\\boldsymbol{r}_{uv}=(\\boldsymbol{r}_u)_v=\\boldsymbol{A}'(v)=0$，故 $\\boldsymbol{A}(v)=\\boldsymbol{a}$ 为常向量。",
+    "points": 7
+   },
+   {
+    "text": "积分得 $\\boldsymbol{r}(u,v)=u\\boldsymbol{a}+\\boldsymbol{b}(v)$。固定 $v$ 的 $u$-曲线都是平行于 $\\boldsymbol{a}$ 的直线，因此曲面为柱面。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由 $\\boldsymbol{r}_{uu}=0$，有 $\\boldsymbol{r}_u=\\boldsymbol{A}(v)$。又 $\\boldsymbol{r}_{uv}=0$，故 $\\boldsymbol{A}'(v)=0$，即 $\\boldsymbol{A}(v)=\\boldsymbol{a}$ 为常向量。于是 $\\boldsymbol{r}(u,v)=u\\boldsymbol{a}+\\boldsymbol{b}(v)$。这说明曲面由一族互相平行的直线 $u\\mapsto u\\boldsymbol{a}+\\boldsymbol{b}(v)$ 生成，故为柱面。"
+ },
+ {
+  "num": "1",
+  "sec": "§ 5 曲面论的基本定理",
+  "difficulty": 1,
+  "question": "平面上取极坐标系时，第一基本形式为 $\\mathrm{d}s^2=\\mathrm{d}\\rho^2+\\rho^2\\mathrm{d}\\theta^2$，试计算第二类克里斯托费尔符号 $\\Gamma_{ij}^{k}$。",
+  "hints": [
+   "取 $u^1=\\rho,u^2=\\theta$，则 $g_{11}=1,g_{22}=\\rho^2,g_{12}=0$。",
+   "用公式 $\\Gamma_{ij}^{k}=\\frac12g^{kl}(\\partial_i g_{jl}+\\partial_j g_{il}-\\partial_l g_{ij})$。"
+  ],
+  "steps": [
+   {
+    "text": "非零的度量分量为 $g_{11}=1,\\ g_{22}=\\rho^2$，且 $g_{12}=0$。只有 $\\partial_\\rho g_{22}=2\\rho$ 非零。",
+    "points": 6
+   },
+   {
+    "text": "代入克氏符号公式，得到 $\\Gamma^1_{22}=-\\rho$，$\\Gamma^2_{12}=\\Gamma^2_{21}=\\frac1\\rho$。",
+    "points": 7
+   },
+   {
+    "text": "其余分量 $\\Gamma^1_{11}=\\Gamma^1_{12}=\\Gamma^1_{21}=0$，$\\Gamma^2_{11}=\\Gamma^2_{22}=0$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：取 $u^1=\\rho,u^2=\\theta$。由公式计算得 $$\\Gamma^1_{11}=\\Gamma^1_{12}=\\Gamma^1_{21}=0,\\qquad \\Gamma^1_{22}=-\\rho,$$ $$\\Gamma^2_{11}=0,\\qquad \\Gamma^2_{12}=\\Gamma^2_{21}=\\frac1\\rho,\\qquad \\Gamma^2_{22}=0.$$ 即非零的第二类克里斯托费尔符号为 $\\Gamma^\\rho_{\\theta\\theta}=-\\rho$ 和 $\\Gamma^\\theta_{\\rho\\theta}=\\Gamma^\\theta_{\\theta\\rho}=\\frac1\\rho$。"
+ },
+ {
+  "num": "2",
+  "sec": "§ 5 曲面论的基本定理",
+  "difficulty": 2,
+  "question": "证明高斯曲率 $K=\\det(\\mu_i^j)$。",
+  "hints": [
+   "把 $(\\mu_i^j)$ 看作 Weingarten 映射在切空间基下的矩阵。",
+   "其两个特征值就是主曲率。"
+  ],
+  "steps": [
+   {
+    "text": "Weingarten 变换的矩阵为 $\\mu=(\\mu_i^j)$，它由第二基本形式与第一基本形式决定。",
+    "points": 7
+   },
+   {
+    "text": "在主轴标架下，$\\mu$ 可对角化，两个特征值为两个主曲率 $k_1,k_2$。",
+    "points": 7
+   },
+   {
+    "text": "高斯曲率 $K=k_1k_2=\\det\\mu=\\det(\\mu_i^j)$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：Weingarten 映射在切空间基下的矩阵为 $(\\mu_i^j)$。适当选取主方向作为基，该矩阵为对角矩阵 $\\operatorname{diag}(k_1,k_2)$，其中 $k_1,k_2$ 为主曲率。因此 $\\det(\\mu_i^j)=k_1k_2$。而高斯曲率定义为主曲率之积，故 $K=\\det(\\mu_i^j)$。"
+ },
+ {
+  "num": "3",
+  "sec": "§ 5 曲面论的基本定理",
+  "difficulty": 2,
+  "question": "证明平均曲率 $H=-\\frac12(\\mu_1^1+\\mu_2^2)$。",
+  "hints": [
+   "平均曲率等于主曲率的平均值。",
+   "按教材的 Weingarten 符号约定，$(\\mu_i^j)$ 的特征值为 $-k_1,-k_2$。"
+  ],
+  "steps": [
+   {
+    "text": "在主轴标架下，Weingarten 矩阵 $(\\mu_i^j)$ 为 $\\operatorname{diag}(-k_1,-k_2)$。",
+    "points": 7
+   },
+   {
+    "text": "因此 $\\mu_1^1+\\mu_2^2=-(k_1+k_2)$。",
+    "points": 7
+   },
+   {
+    "text": "平均曲率 $H=\\frac12(k_1+k_2)$，故 $H=-\\frac12(\\mu_1^1+\\mu_2^2)$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：按本书 Weingarten 公式的符号约定，$(\\mu_i^j)$ 的特征值为 $-k_1,-k_2$，于是 $\\mu_1^1+\\mu_2^2=-(k_1+k_2)$。又平均曲率为主曲率平均值 $H=\\frac12(k_1+k_2)$，故 $H=-\\frac12(\\mu_1^1+\\mu_2^2)$。"
+ },
+ {
+  "num": "4",
+  "sec": "§ 5 曲面论的基本定理",
+  "difficulty": 3,
+  "question": "求证 $$R_{mijk}=\\frac12\\left(\\frac{\\partial^2g_{mj}}{\\partial u^i\\partial u^k}+\\frac{\\partial^2g_{ik}}{\\partial u^m\\partial u^j}-\\frac{\\partial^2g_{mk}}{\\partial u^i\\partial u^j}-\\frac{\\partial^2g_{ij}}{\\partial u^m\\partial u^k}\\right)+\\sum_p\\left(\\Gamma_{ik}^p[mj,p]-\\Gamma_{ij}^p[mk,p]\\right).$$",
+  "hints": [
+   "从曲率张量的定义以及 Christoffel 符号的定义直接代入。",
+   "注意 $[ij,k]=\\frac12(\\partial_i g_{jk}+\\partial_j g_{ik}-\\partial_k g_{ij})$。"
+  ],
+  "steps": [
+   {
+    "text": "写出 $R_{mijk}=g_{ml}(\\partial_k\\Gamma^l_{ij}-\\partial_j\\Gamma^l_{ik}+\\Gamma^p_{ij}\\Gamma^l_{pk}-\\Gamma^p_{ik}\\Gamma^l_{pj})$。",
+    "points": 6
+   },
+   {
+    "text": "利用 $\\Gamma^l_{ij}=g^{lp}[ij,p]$ 及 $g_{ml}g^{lp}=\\delta_m^p$，把含有 Christoffel 符号的项化为第一类符号 $[ij,p]$。",
+    "points": 7
+   },
+   {
+    "text": "再注意 $\\partial_k g^{lp}=-g^{lr}g^{ps}\\partial_k g_{rs}$，展开并整理各项，即得题中公式。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：由曲率张量定义，$$R_{mijk}=g_{ml}(\\partial_k\\Gamma^l_{ij}-\\partial_j\\Gamma^l_{ik}+\\Gamma^p_{ij}\\Gamma^l_{pk}-\\Gamma^p_{ik}\\Gamma^l_{pj}).$$ 将 $\\Gamma^l_{ij}=g^{lp}[ij,p]$ 代入，并用 $[ij,k]=\\frac12(\\partial_i g_{jk}+\\partial_j g_{ik}-\\partial_k g_{ij})$ 以及 $\\partial_k g^{lp}=-g^{lr}g^{ps}\\partial_k g_{rs}$ 展开。二阶导数项给出题中前四项；乘积项利用 $g_{ml}g^{lp}=\\delta_m^p$ 化简，即得 $$\\sum_p\\left(\\Gamma_{ik}^p[mj,p]-\\Gamma_{ij}^p[mk,p]\\right).$$ 故题中恒等式成立。"
+ },
+ {
+  "num": "5",
+  "sec": "§ 5 曲面论的基本定理",
+  "difficulty": 3,
+  "question": "证明：对于 $\\mathbf{R}^3$ 中的空间曲面来说 $$R_{ijk}^{l}=-K(\\delta_j^l g_{ik}-\\delta_k^l g_{ij}),$$ 其中 $K$ 是曲面的高斯曲率。",
+  "hints": [
+   "使用 Gauss 方程，把曲率张量表示为第二基本形式的组合。",
+   "在二维情形利用 $K=\\det(L_i^j)$。"
+  ],
+  "steps": [
+   {
+    "text": "由 Gauss 方程，空间曲面的曲率张量满足 $R_{ijkl}=L_{ik}L_{jl}-L_{il}L_{jk}$（按本书符号约定）。",
+    "points": 6
+   },
+   {
+    "text": "升标得 $R^l_{ijk}=L_{ik}L^l_j-L_{ij}L^l_k$。",
+    "points": 7
+   },
+   {
+    "text": "二维时 Weingarten 矩阵 $(L_i^j)$ 的行列式为 $K$，于是 $L_{ik}L^l_j-L_{ij}L^l_k=K(\\delta_k^l g_{ij}-\\delta_j^l g_{ik})=-K(\\delta_j^l g_{ik}-\\delta_k^l g_{ij})$。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：由 Gauss 方程，$R_{ijkl}=L_{ik}L_{jl}-L_{il}L_{jk}$。升标得 $R^l_{ijk}=L_{ik}L^l_j-L_{ij}L^l_k$。在二维曲面中 $K=\\det(L_i^j)$，故有恒等式 $$L_{ik}L^l_j-L_{ij}L^l_k=K(\\delta^l_k g_{ij}-\\delta^l_j g_{ik}).$$ 于是 $$R^l_{ijk}=-K(\\delta^l_j g_{ik}-\\delta^l_k g_{ij}),$$ 即所证公式。"
+ },
+ {
+  "num": "6",
+  "sec": "§ 5 曲面论的基本定理",
+  "difficulty": 3,
+  "question": "证明以下公式：(1) $$K=\\frac1E\\left[(\\Gamma_{11}^2)_v-(\\Gamma_{12}^2)_u+\\Gamma_{11}^1\\Gamma_{12}^2+\\Gamma_{11}^2\\Gamma_{22}^2-\\Gamma_{12}^1\\Gamma_{11}^2-(\\Gamma_{12}^2)^2\\right];$$ (2) $$K=\\frac1{\\sqrt{EG-F^2}}\\left[\\frac{\\partial}{\\partial v}\\left(\\frac{\\sqrt{EG-F^2}}E\\Gamma_{11}^2\\right)-\\frac{\\partial}{\\partial u}\\left(\\frac{\\sqrt{EG-F^2}}E\\Gamma_{12}^2\\right)\\right];$$ (3) $$K=\\frac1{\\sqrt{EG-F^2}}\\left[\\frac{\\partial}{\\partial u}\\left(\\frac{\\sqrt{EG-F^2}}G\\Gamma_{22}^1\\right)-\\frac{\\partial}{\\partial v}\\left(\\frac{\\sqrt{EG-F^2}}G\\Gamma_{12}^1\\right)\\right];$$ (4) 对于曲面上的等温坐标网有 $\\mathrm{d}s^2=\\lambda^2(\\mathrm{d}u^2+\\mathrm{d}v^2)$，求证 $$K=-\\frac1{\\lambda^2}\\left[(\\ln\\lambda)_{uu}+(\\ln\\lambda)_{vv}\\right];$$ (5) 对于曲面上的半测地坐标网有 $\\mathrm{d}s^2=\\mathrm{d}u^2+G\\mathrm{d}v^2$，求证 $$K=-\\frac1{\\sqrt G}\\frac{\\partial^2\\sqrt G}{\\partial u^2}.$$",
+  "hints": [
+   "由高斯方程 $R^2_{112}=EK$ 展开得到 (1)。",
+   "等温和半测地情形只需把相应的度量代入公式 (2) 计算。"
+  ],
+  "steps": [
+   {
+    "text": "由 $R^2_{112}=EK$ 及曲率张量在 Christoffel 符号下的表达式展开，整理得公式 (1)。",
+    "points": 5
+   },
+   {
+    "text": "将 (1) 中的 Christoffel 符号用 $E,F,G$ 表示并合并导数，可化为 (2)；由 $u,v$ 的对称性同理得 (3)。",
+    "points": 5
+   },
+   {
+    "text": "等温情形 $E=G=\\lambda^2,F=0$，有 $\\Gamma^2_{11}=-\\lambda_v/\\lambda$，$\\Gamma^2_{12}=\\lambda_u/\\lambda$，代入 (2) 即得 (4)。",
+    "points": 5
+   },
+   {
+    "text": "半测地情形 $E=1,F=0$，有 $\\Gamma^2_{11}=0$，$\\Gamma^2_{12}=G_u/(2G)$，代入 (2) 化简得 (5)。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：设 $E,F,G$ 为第一类基本量，$[ij,k]$ 为第一类 Christoffel 符号。由高斯方程 $R^2_{112}=EK$，即 $$EK=\\partial_v\\Gamma^2_{11}-\\partial_u\\Gamma^2_{12}+\\Gamma^p_{11}\\Gamma^2_{p2}-\\Gamma^p_{12}\\Gamma^2_{p1},$$ 展开并整理得 (1)。将 (1) 中的 $\\Gamma$ 用 $E,F,G$ 表示，合并导数项可化为 (2)；由 $u,v$ 的对称性同理得 (3)。对于等温坐标网 $E=G=\\lambda^2,F=0$，有 $\\Gamma^2_{11}=-\\lambda_v/\\lambda$，$\\Gamma^2_{12}=\\lambda_u/\\lambda$。代入 (2) 得 $$K=-\\frac1{\\lambda^2}\\left[\\left(\\frac{\\lambda_v}{\\lambda}\\right)_v+\\left(\\frac{\\lambda_u}{\\lambda}\\right)_u\\right]=-\\frac1{\\lambda^2}\\left[(\\ln\\lambda)_{vv}+(\\ln\\lambda)_{uu}\\right].$$ 对于半测地坐标网 $E=1,F=0$，有 $\\Gamma^2_{11}=0$，$\\Gamma^2_{12}=G_u/(2G)$。代入 (2) 得 $$K=-\\frac1{\\sqrt G}\\frac{\\partial}{\\partial u}\\left(\\frac{G_u}{2\\sqrt G}\\right)=-\\frac1{\\sqrt G}\\frac{\\partial^2\\sqrt G}{\\partial u^2}.$$ 五式均得证。"
+ },
+ {
+  "num": "7",
+  "sec": "§ 5 曲面论的基本定理",
+  "difficulty": 2,
+  "question": "如果曲面的第一基本形式是 $\\mathrm{d}s^2=\\frac{\\mathrm{d}u^2+\\mathrm{d}v^2}{(u^2+v^2+C)^2}$，计算第二类克里斯托费尔符号。",
+  "hints": [
+   "记 $W=u^2+v^2+C$，则度量为 $\\lambda^2(\\mathrm{d}u^2+\\mathrm{d}v^2)$，$\\lambda=1/W$。",
+   "用共形度量公式 $\\Gamma^1_{11}=\\Gamma^2_{12}=\\lambda_u/\\lambda$ 等。"
+  ],
+  "steps": [
+   {
+    "text": "令 $W=u^2+v^2+C$，$\\lambda=1/W$，则 $g_{11}=g_{22}=\\lambda^2$，$g_{12}=0$。",
+    "points": 6
+   },
+   {
+    "text": "共形度量中 $\\Gamma^1_{11}=\\Gamma^2_{12}=\\frac{\\lambda_u}{\\lambda}$，$\\Gamma^1_{12}=\\Gamma^2_{22}=\\frac{\\lambda_v}{\\lambda}$，且 $\\Gamma^1_{22}=-\\Gamma^2_{11}=\\frac{\\lambda_v}{\\lambda}$ 的相应变形。",
+    "points": 7
+   },
+   {
+    "text": "由 $\\lambda_u/\\lambda=-2u/W$，$\\lambda_v/\\lambda=-2v/W$，得到全部分量。",
+    "points": 7
+   }
+  ],
+  "answer": "解：令 $W=u^2+v^2+C$，$\\lambda=1/W$。非零的第二类克里斯托费尔符号为 $$\\Gamma^1_{11}=-\\frac{2u}{W},\\quad \\Gamma^1_{12}=\\Gamma^1_{21}=-\\frac{2v}{W},\\quad \\Gamma^1_{22}=\\frac{2u}{W},$$ $$\\Gamma^2_{11}=\\frac{2v}{W},\\quad \\Gamma^2_{12}=\\Gamma^2_{21}=-\\frac{2u}{W},\\quad \\Gamma^2_{22}=-\\frac{2v}{W}.$$ 其余对称位置相同。"
+ },
+ {
+  "num": "8",
+  "sec": "§ 5 曲面论的基本定理",
+  "difficulty": 2,
+  "question": "求证第一基本形式是 $\\mathrm{d}s^2=\\frac{\\mathrm{d}u^2+\\mathrm{d}v^2}{(u^2+v^2+C)^2}$ 的曲面有常高斯曲率。",
+  "hints": [
+   "这是等温坐标网，可直接用公式 $K=-\\frac1{\\lambda^2}[(\\ln\\lambda)_{uu}+(\\ln\\lambda)_{vv}]$。",
+   "令 $W=u^2+v^2+C$ 计算 $\\Delta\\ln W$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $\\lambda=1/W$，$W=u^2+v^2+C$，则等温度量 $\\mathrm{d}s^2=\\lambda^2(\\mathrm{d}u^2+\\mathrm{d}v^2)$。",
+    "points": 6
+   },
+   {
+    "text": "由公式 $K=-\\frac1{\\lambda^2}\\Delta\\ln\\lambda=\\frac1{\\lambda^2}\\Delta\\ln W$。",
+    "points": 7
+   },
+   {
+    "text": "计算 $\\Delta\\ln W=\\frac{4C}{W^2}$，故 $K=W^2\\cdot\\frac{4C}{W^2}=4C$，为常数。",
+    "points": 7
+   }
+  ],
+  "answer": "证明：令 $W=u^2+v^2+C$，$\\lambda=1/W$。对等温坐标网有 $$K=-\\frac1{\\lambda^2}\\Delta\\ln\\lambda.$$ 因 $\\ln\\lambda=-\\ln W$，所以 $K=\\frac1{\\lambda^2}\\Delta\\ln W$。直接计算得 $$\\Delta\\ln W=\\frac{4C}{W^2},$$ 又 $1/\\lambda^2=W^2$，故 $K=4C$，是与 $u,v$ 无关的常数。"
+ },
+ {
+  "num": "9",
+  "sec": "§ 5 曲面论的基本定理",
+  "difficulty": 2,
+  "question": "求以 $E=1,F=0,G=1,L=-1,M=0,N=0$ 为第一、第二类基本量的曲面。",
+  "hints": [
+   "先找第一基本形式为 $\\mathrm{d}u^2+\\mathrm{d}v^2$ 的曲面，例如圆柱面。",
+   "选取单位法向量，使 $L=-1,M=N=0$。"
+  ],
+  "steps": [
+   {
+    "text": "取圆柱面 $\\boldsymbol{r}(u,v)=(\\sin u,v,\\cos u)$。",
+    "points": 7
+   },
+   {
+    "text": "计算得 $\\boldsymbol{r}_u=(\\cos u,0,-\\sin u)$，$\\boldsymbol{r}_v=(0,1,0)$，故 $E=1,F=0,G=1$。",
+    "points": 7
+   },
+   {
+    "text": "取单位法向 $\\boldsymbol{n}=(\\sin u,0,\\cos u)$，则 $\\boldsymbol{r}_{uu}=-\\boldsymbol{n}$，$\\boldsymbol{r}_{uv}=\\boldsymbol{r}_{vv}=0$，所以 $L=-1,M=0,N=0$。",
+    "points": 6
+   }
+  ],
+  "answer": "解：例如圆柱面 $$\\boldsymbol{r}(u,v)=(\\sin u,\\ v,\\ \\cos u).$$ 则 $\\boldsymbol{r}_u=(\\cos u,0,-\\sin u)$，$\\boldsymbol{r}_v=(0,1,0)$，于是 $E=G=1,F=0$。取单位法向 $\\boldsymbol{n}=(\\sin u,0,\\cos u)$，有 $\\boldsymbol{r}_{uu}=-\\boldsymbol{n}$，$\\boldsymbol{r}_{uv}=0$，$\\boldsymbol{r}_{vv}=0$，故 $L=-1,M=0,N=0$。由曲面论基本定理，所求曲面与该圆柱面在刚体运动下等价。"
+ },
+ {
+  "num": "10",
+  "sec": "§ 5 曲面论的基本定理",
+  "difficulty": 2,
+  "question": "证明不存在曲面，使 $E=G=1,F=0,L=1,M=0,N=-1$。",
+  "hints": [
+   "用高斯方程比较由第一、第二基本形式算出的高斯曲率。",
+   "第一基本形式 $\\mathrm{d}u^2+\\mathrm{d}v^2$ 的曲率为零。"
+  ],
+  "steps": [
+   {
+    "text": "由第一基本形式 $E=G=1,F=0$ 得 $\\mathrm{d}s^2=\\mathrm{d}u^2+\\mathrm{d}v^2$，其高斯曲率为 $K=0$。",
+    "points": 7
+   },
+   {
+    "text": "由第二基本形式计算 $K=\\frac{LN-M^2}{EG-F^2}=\\frac{1\\cdot(-1)-0}{1}=-1$。",
+    "points": 7
+   },
+   {
+    "text": "两者矛盾，故不存在以这些量为第一、第二基本形式的曲面。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：高斯方程要求 $$K=\\frac{LN-M^2}{EG-F^2}.$$ 由 $E=G=1,F=0,L=1,M=0,N=-1$ 得 $K=\\frac{-1}{1}=-1$。但第一基本形式 $\\mathrm{d}s^2=\\mathrm{d}u^2+\\mathrm{d}v^2$ 是平面度量，其高斯曲率应为 $0$。矛盾，故不存在这样的曲面。"
+ },
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求正交网的坐标曲线的测地曲率。",
+  "hints": [
+   "正交网即 $F=0$，设 $\\mathrm{d}s^2=E\\mathrm{d}u^2+G\\mathrm{d}v^2$。",
+   "分别取 $v=\\text{常数}$ 和 $u=\\text{常数}$ 的曲线，用测地曲率公式计算。"
+  ],
+  "steps": [
+   {
+    "text": "取单位标架 $\\boldsymbol{e}_1=\\boldsymbol{r}_u/\\sqrt E$，$\\boldsymbol{e}_2=\\boldsymbol{r}_v/\\sqrt G$，$\\boldsymbol{n}=\\boldsymbol{e}_1\\times\\boldsymbol{e}_2$。",
+    "points": 6
+   },
+   {
+    "text": "对 $v$ 为常数的 $u$-曲线，切向 $\\boldsymbol{T}=\\boldsymbol{e}_1$，由 Christoffel 符号计算得 $\\kappa_g^{(u)}=-\\frac1{2E\\sqrt G}\\frac{\\partial E}{\\partial v}$。",
+    "points": 7
+   },
+   {
+    "text": "对 $u$ 为常数的 $v$-曲线，切向 $\\boldsymbol{T}=\\boldsymbol{e}_2$，同理得 $\\kappa_g^{(v)}=\\frac1{2G\\sqrt E}\\frac{\\partial G}{\\partial u}$。符号随曲线定向和法向选取而改变。",
+    "points": 7
+   }
+  ],
+  "answer": "解：设正交网的第一基本形式为 $\\mathrm{d}s^2=E\\mathrm{d}u^2+G\\mathrm{d}v^2$。取 $\\boldsymbol{n}$ 使 $(\\boldsymbol{r}_u,\\boldsymbol{r}_v,\\boldsymbol{n})$ 为正定向，则 $v=\\text{常数}$ 的 $u$-曲线测地曲率为 $$\\kappa_g^{(u)}=-\\frac1{2E\\sqrt G}\\frac{\\partial E}{\\partial v};$$ $u=\\text{常数}$ 的 $v$-曲线测地曲率为 $$\\kappa_g^{(v)}=\\frac1{2G\\sqrt E}\\frac{\\partial G}{\\partial u}.$$ 若改变曲线定向或法向，符号相应改变。"
+ }
+]

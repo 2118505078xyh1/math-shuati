@@ -1,0 +1,472 @@
+[
+ {
+  "num": "1",
+  "sec": "习题6.1",
+  "difficulty": 3,
+  "question": "试求出下列方程组的所有驻定解，并讨论相应的驻定解的稳定性态：\n(1) $\\left\\{\\begin{array}{l} \\frac{\\mathrm{d}x}{\\mathrm{d}t}=x(1-x-y),\\\\ \\frac{\\mathrm{d}y}{\\mathrm{d}t}=\\frac14 y(2-3x-y); \\end{array}\\right.$\n(2) $\\left\\{\\begin{array}{l} \\frac{\\mathrm{d}x}{\\mathrm{d}t}=9x-6y+4xy-5x^2,\\\\ \\frac{\\mathrm{d}y}{\\mathrm{d}t}=6x-6y-5xy+4y^2. \\end{array}\\right.$",
+  "hints": [
+   "先令右端为零求出全部驻定解。",
+   "在各驻定点处计算雅可比矩阵，由特征值的符号判断驻定解的类型与稳定性。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 由 $x(1-x-y)=0$、$y(2-3x-y)=0$ 解得驻定解 $(0,0)$、$(0,2)$、$(1,0)$、$(\\frac12,\\frac12)$。",
+    "points": 5
+   },
+   {
+    "text": "(1) 分别线性化：在 $(0,0)$ 特征值为 $1,\\frac12$；在 $(0,2)$ 为 $-1,-\\frac12$；在 $(1,0)$ 为 $-1,-\\frac14$；在 $(\\frac12,\\frac12)$ 对应矩阵 $\\begin{pmatrix}-\\frac12&-\\frac12\\\\-\\frac38&-\\frac18\\end{pmatrix}$。",
+    "points": 5
+   },
+   {
+    "text": "(2) 由右端为零解得驻定解 $(0,0)$、$(1,2)$、$(2,1)$。",
+    "points": 5
+   },
+   {
+    "text": "(2) 线性化矩阵的特征值依次为：$(0,0)$ 处 $6,-3$；$(1,2)$ 处 $9,3$；$(2,1)$ 处 $-6,-9$。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) 驻定解为 $(0,0)$、$(0,2)$、$(1,0)$、$(\\frac12,\\frac12)$。对应线性化矩阵的特征值分别为：$(0,0)$ 处 $1,\\frac12$（两正，不稳定结点）；$(0,2)$ 处 $-1,-\\frac12$（两负，稳定结点）；$(1,0)$ 处 $-1,-\\frac14$（两负，稳定结点）；$(\\frac12,\\frac12)$ 处 $\\frac{-5\\pm\\sqrt{57}}{16}$（一正一负，鞍点，不稳定）。\n(2) 驻定解为 $(0,0)$、$(1,2)$、$(2,1)$。对应特征值为：$(0,0)$ 处 $6,-3$（鞍点，不稳定）；$(1,2)$ 处 $9,3$（两正，不稳定结点，即源）；$(2,1)$ 处 $-6,-9$（两负，稳定结点，即汇）。"
+ },
+ {
+  "num": "2",
+  "sec": "习题6.1",
+  "difficulty": 2,
+  "question": "研究下列方程（组）零解的稳定性：\n(1) $\\frac{\\mathrm{d}^3x}{\\mathrm{d}t^3}+5\\frac{\\mathrm{d}^2x}{\\mathrm{d}t^2}+6\\frac{\\mathrm{d}x}{\\mathrm{d}t}+x=0$；\n(2) $\\frac{\\mathrm{d}x}{\\mathrm{d}t}=\\mu x-y,\\quad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=\\mu y-z,\\quad \\frac{\\mathrm{d}z}{\\mathrm{d}t}=\\mu z-x$（$\\mu$ 为常数）。",
+  "hints": [
+   "(1) 写出特征方程，用 Routh-Hurwitz 判据判断根实部的符号。",
+   "(2) 先求系数矩阵的特征值，再按参数 $\\mu$ 分类讨论。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 特征方程为 $\\lambda^3+5\\lambda^2+6\\lambda+1=0$，系数全正且 $a_1a_2-a_3=5\\cdot6-1=29>0$，故所有特征根实部为负。",
+    "points": 7
+   },
+   {
+    "text": "(2) 系数矩阵为 $\\begin{pmatrix}\\mu&-1&0\\\\0&\\mu&-1\\\\-1&0&\\mu\\end{pmatrix}$，特征值为 $\\mu-1$ 和 $\\mu+\\frac12\\pm \\frac{\\sqrt3}{2}\\mathrm{i}$。",
+    "points": 7
+   },
+   {
+    "text": "要求所有特征值实部为负，须 $\\mu-1<0$ 且 $\\mu+\\frac12<0$，即 $\\mu<-\\frac12$；再考察边界情形。",
+    "points": 6
+   }
+  ],
+  "answer": "解：(1) 特征方程 $\\lambda^3+5\\lambda^2+6\\lambda+1=0$，由 Routh-Hurwitz 判据，$a_1=5>0$、$a_2=6>0$、$a_3=1>0$ 且 $a_1a_2-a_3=29>0$，故所有根实部为负，零解渐近稳定。\n(2) 特征值为 $\\lambda_1=\\mu-1$，$\\lambda_{2,3}=\\mu+\\frac12\\pm \\frac{\\sqrt3}{2}\\mathrm{i}$。因此：当 $\\mu<-\\frac12$ 时所有特征值实部为负，零解渐近稳定；当 $\\mu=-\\frac12$ 时有一对纯虚根，其余根实部为负，零解稳定但非渐近稳定；当 $\\mu>-\\frac12$ 时出现正实部特征值，零解不稳定。"
+ },
+ {
+  "num": "3",
+  "sec": "习题6.1",
+  "difficulty": 1,
+  "question": "试判别下列函数的定号性：\n(1) $V(x,y)=x^2$；\n(2) $V(x,y)=x^2-2xy^2$；\n(3) $V(x,y)=x^2-2xy^2+y^4+x^4$；\n(4) $V(x,y)=x^2+2xy+y^2+x^2y^2$；\n(5) $V(x,y)=x\\cos x+y\\sin y$。",
+  "hints": [
+   "在原点邻域内考察 $V$ 的符号以及零点集，注意区分正定、半正定与不定。",
+   "能配成完全平方的函数可优先配方。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $x^2\\geqslant0$，但沿 $y$ 轴 $x=0$ 时 $V\\equiv0$，故半正定而非正定；(2) 取 $y=0$，$V=x^2$ 可正可负，故不定。",
+    "points": 5
+   },
+   {
+    "text": "(3) 配方得 $V=(x-y^2)^2+x^4$，仅当 $x=0,y=0$ 时为零，故正定。",
+    "points": 5
+   },
+   {
+    "text": "(4) $V=(x+y)^2+x^2y^2$，为零须 $x+y=0$ 且 $xy=0$，只能 $x=y=0$，故正定。",
+    "points": 5
+   },
+   {
+    "text": "(5) $x\\cos x=x+O(x^3)$，$y\\sin y=O(y^2)$，在原点附近 $V$ 的符号由一次项 $x$ 决定，故变号，为不定。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) $V=x^2$ 半正定（非定号），因为沿 $y$ 轴 $V=0$。\n(2) $V=x^2-2xy^2$ 不定：取 $y=0$，$V=x^2$ 在 $x>0$ 与 $x<0$ 时分别取正、负值。\n(3) $V=(x-y^2)^2+x^4$ 正定。\n(4) $V=(x+y)^2+x^2y^2$ 正定。\n(5) $V=x\\cos x+y\\sin y$ 不定：在 $y=0$ 上 $V=x\\cos x$，当 $x$ 充分接近 $0$ 且变号时，$V$ 也变号。"
+ },
+ {
+  "num": "4",
+  "sec": "习题6.1",
+  "difficulty": 2,
+  "question": "试用形如 $V(x,y)=ax^2+by^2$ 的 $V$ 函数确定下列方程组零解的稳定性：\n(1) $\\frac{\\mathrm{d}x}{\\mathrm{d}t}=-xy^2,\\quad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=-yx^2$；\n(2) $\\frac{\\mathrm{d}x}{\\mathrm{d}t}=-x+2y^3,\\quad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=-2xy^2$；\n(3) $\\frac{\\mathrm{d}x}{\\mathrm{d}t}=x^3-2y^3,\\quad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=xy^2+x^2y+\\frac12 y^3$。",
+  "hints": [
+   "取 $a,b>0$ 使 $V$ 正定，再沿方程组计算 $\\dot V$ 并选取合适的 $a,b$。",
+   "若 $\\dot V\\leqslant0$，可进一步用 LaSalle 不变集原理；若 $\\dot V>0$，则零解不稳定。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 取 $V=\\frac12(x^2+y^2)$，则 $\\dot V=-(x^2+y^2? )$ 具体为 $-2x^2y^2\\leqslant0$，故零解稳定；由于坐标轴上存在非零驻定解，不能渐近稳定。",
+    "points": 5
+   },
+   {
+    "text": "(2) 取 $V=\\frac12(x^2+y^2)$，则 $\\dot V=-x^2\\leqslant0$；$x=0$ 上除原点外向量场不使轨线停留，最大不变集为原点，故渐近稳定。",
+    "points": 7
+   },
+   {
+    "text": "(3) 取 $a=1,b=2$，即 $V=x^2+2y^2$，得 $\\dot V=2(x^2+y^2)^2>0$，由不稳定性定理，零解不稳定。",
+    "points": 8
+   }
+  ],
+  "answer": "解：(1) 取 $V=\\frac12(x^2+y^2)$，则 $\\dot V=-2x^2y^2\\leqslant0$，故零解稳定。但 $x$ 轴和 $y$ 轴上都是驻定解，零解不是渐近稳定的。\n(2) 取 $V=\\frac12(x^2+y^2)$，则 $\\dot V=x(-x+2y^3)+y(-2xy^2)=-x^2\\leqslant0$。由 LaSalle 不变集原理，最大不变集为原点，故零解渐近稳定。\n(3) 取 $V=x^2+2y^2$，则 $\\dot V=2x(x^3-2y^3)+4y(xy^2+x^2y+\\frac12y^3)=2(x^2+y^2)^2>0$。正向定函数沿解严格增大，故零解不稳定。"
+ },
+ {
+  "num": "5",
+  "sec": "习题6.1",
+  "difficulty": 3,
+  "question": "研究下列方程组零解的稳定性：\n(1) $\\frac{\\mathrm{d}x}{\\mathrm{d}t}=-y^2+x(x^2+y^2),\\quad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=-x^2-y^2(x^2-y^2)$；\n(2) $\\frac{\\mathrm{d}x}{\\mathrm{d}t}=ax-xy^2,\\quad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=2x^4y$（$a$ 为参数）；\n(3) $\\frac{\\mathrm{d}x}{\\mathrm{d}t}=ax-y^2,\\quad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=2x^3y$（$a$ 为参数）。",
+  "hints": [
+   "(1) 考察第三象限的不变性及 $x$ 的单调性。",
+   "(2)(3) 先看线性化特征值，再对临界参数用 Lyapunov 函数或中心流形分析。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 在第三象限 $x<0,y<0$ 中，$\\dot x=-y^2+x(x^2+y^2)<0$，且坐标轴边界上向量场指向该象限内部，故该象限正不变；于是 $x(t)$ 单调远离 $0$，零解不稳定。",
+    "points": 5
+   },
+   {
+    "text": "(2) 取 $V=\\frac12(x^2+y^2)$，得 $\\dot V=x^2[a+y^2(-1+2x^2)]$；当 $a\\leqslant0$ 且 $|x|$ 足够小时 $\\dot V\\leqslant0$，零解稳定。",
+    "points": 5
+   },
+   {
+    "text": "(2) 当 $a>0$ 时线性化有正特征值 $a$，零解不稳定；$x=0$ 为驻点线，故 $a\\leqslant0$ 时只是稳定而非渐近稳定。",
+    "points": 5
+   },
+   {
+    "text": "(3) 线性化特征值为 $a,0$；当 $a>0$ 不稳定；当 $a<0$ 由中心流形约化为 $x\\approx y^2/a$（负），得 $\\dot y\\approx \\frac{2}{a^3}y^7$，故渐近稳定；当 $a=0$ 时 $\\dot x=-y^2$、$\\dot y=2x^3y$，轨线可离开原点邻域，不稳定。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) 零解不稳定。取第三象限 $x<0,y<0$，该象限正不变；在其中 $\\dot x=-y^2+x(x^2+y^2)<0$，故 $x(t)$ 单调减小并保持远离 $0$，轨线不可能趋于原点。\n(2) $a>0$ 时零解不稳定；$a\\leqslant0$ 时零解稳定。取 $V=\\frac12(x^2+y^2)$，有 $\\dot V=x^2[a+y^2(-1+2x^2)]\\leqslant0$（$a\\leqslant0$，$|x|$ 足够小），故稳定。由于 $x=0$ 整条直线上都是驻定解，零解不可能渐近稳定。\n(3) $a<0$ 时零解渐近稳定；$a\\geqslant0$ 时不稳定。$a<0$ 时中心流形近似为 $x\\approx y^2/a<0$，代入得 $\\dot y\\approx \\frac{2}{a^3}y^7$，因 $a^3<0$，$|y|$ 单调趋于 $0$；$a=0$ 时有轨线沿 $x<0$ 方向远离原点，故不稳定。"
+ },
+ {
+  "num": "6",
+  "sec": "习题6.1",
+  "difficulty": 2,
+  "question": "给定微分方程\n$$\\frac{\\mathrm{d}^2x}{\\mathrm{d}t^2}+f(x)=0,$$\n其中 $f(0)=0$，而当 $x\\neq0$ 时 $xf(x)>0$（$-k<x<k$）。试将其化为平面方程组，并用形如\n$$V(x,y)=\\frac12y^2+\\int_0^x f(s)\\,\\mathrm{d}s$$\n的 $V$ 函数讨论方程组零解的稳定性。",
+  "hints": [
+   "令 $y=\\dot x$，把二阶方程化为一阶方程组。",
+   "先由 $xf(x)>0$ 判断积分项的正负，再沿方程组求 $\\dot V$。"
+  ],
+  "steps": [
+   {
+    "text": "令 $y=\\frac{\\mathrm{d}x}{\\mathrm{d}t}$，则方程化为 $\\dot x=y,\\ \\dot y=-f(x)$。",
+    "points": 6
+   },
+   {
+    "text": "当 $x\\neq0$ 时 $xf(x)>0$，故 $\\int_0^x f(s)\\,\\mathrm{d}s>0$，从而 $V=\\frac12y^2+\\int_0^x f(s)\\,\\mathrm{d}s$ 在原点邻域内正定。",
+    "points": 7
+   },
+   {
+    "text": "沿方程组求导：$\\dot V=y(-f(x))+f(x)y=0$，$V$ 为首次积分，故零解稳定；但非渐近稳定（附近轨线为闭曲线，$V$ 保持正常数）。",
+    "points": 7
+   }
+  ],
+  "answer": "解：令 $y=\\dot x$，得平面方程组\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}t}=y,\\qquad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=-f(x).$$\n由 $xf(x)>0$（$x\\neq0$）知：$x>0$ 时 $f(x)>0$，$x<0$ 时 $f(x)<0$，因此\n$$\\int_0^x f(s)\\,\\mathrm{d}s>0\\quad(x\\neq0).$$\n于是 $V(x,y)=\\frac12y^2+\\int_0^x f(s)\\,\\mathrm{d}s$ 在原点邻域内正定。沿方程组\n$$\\dot V=\\frac{\\partial V}{\\partial x}\\dot x+\\frac{\\partial V}{\\partial y}\\dot y=f(x)y+y(-f(x))=0.$$\n由 Lyapunov 稳定性定理，零解稳定。又 $V$ 沿每条轨线为常数，非零初值对应的轨线不能趋于原点，故零解不是渐近稳定的。"
+ },
+ {
+  "num": "1",
+  "sec": "习题6.2",
+  "difficulty": 1,
+  "question": "试求下列方程组的奇点，并判断奇点的类型和稳定性：\n(1) $\\frac{\\mathrm{d}x}{\\mathrm{d}t}=-x-y+1,\\quad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=x-y-5$；\n(2) $\\frac{\\mathrm{d}x}{\\mathrm{d}t}=2x-7y+19,\\quad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=x-2y+5$。",
+  "hints": [
+   "令右端同时为零求出奇点，再平移奇点到原点作线性化。",
+   "由线性系统的特征值判定焦点、结点、中心或鞍点。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 解 $-x-y+1=0$、$x-y-5=0$ 得奇点 $(3,-2)$。平移后系数矩阵 $\\begin{pmatrix}-1&-1\\\\1&-1\\end{pmatrix}$，特征值 $-1\\pm \\mathrm{i}$，实部为负。",
+    "points": 10
+   },
+   {
+    "text": "(2) 解 $2x-7y+19=0$、$x-2y+5=0$ 得奇点 $(1,3)$。系数矩阵 $\\begin{pmatrix}2&-7\\\\1&-2\\end{pmatrix}$ 的特征值为 $\\pm\\sqrt3\\,\\mathrm{i}$，系统本身为线性系统。",
+    "points": 10
+   }
+  ],
+  "answer": "解：(1) 奇点为 $(3,-2)$。令 $u=x-3,v=y+2$，得线性系统 $\\dot u=-u-v,\\ \\dot v=u-v$，特征值 $-1\\pm\\mathrm{i}$，实部为负，故奇点为稳定焦点，且渐近稳定。\n(2) 奇点为 $(1,3)$。令 $u=x-1,v=y-3$，得 $\\dot u=2u-7v,\\ \\dot v=u-2v$，特征值 $\\pm\\sqrt3\\,\\mathrm{i}$，为纯虚根，故奇点为中心，稳定但非渐近稳定。"
+ },
+ {
+  "num": "2",
+  "sec": "习题6.2",
+  "difficulty": 2,
+  "question": "试讨论方程组\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}t}=ax+by,\\qquad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=cy$$\n的奇点类型，其中 $a,b,c$ 为实常数且 $ac\\neq0$。",
+  "hints": [
+   "先说明唯一奇点是原点，再写出系数矩阵的特征值 $a,c$。",
+   "按 $a,c$ 的符号及是否相等分类讨论。"
+  ],
+  "steps": [
+   {
+    "text": "由 $cy=0$ 及 $a\\neq0$ 得 $y=0$，再由 $ax+by=0$ 得 $x=0$，故唯一奇点为 $(0,0)$。系数矩阵 $\\begin{pmatrix}a&b\\\\0&c\\end{pmatrix}$ 的特征值为 $a,c$。",
+    "points": 6
+   },
+   {
+    "text": "若 $ac<0$，两特征值异号，奇点为鞍点，不稳定。",
+    "points": 7
+   },
+   {
+    "text": "若 $a,c$ 同号：两负时为稳定结点（$a=c,b\\neq0$ 为退化稳定结点，$b=0$ 为星形稳定结点）；两正时为不稳定结点（同理有退化或星形情形）。",
+    "points": 7
+   }
+  ],
+  "answer": "解：奇点只有原点 $(0,0)$。系数矩阵 $\\begin{pmatrix}a&b\\\\0&c\\end{pmatrix}$ 的特征值为 $\\lambda_1=a,\\lambda_2=c$。\n(1) 若 $ac<0$，则 $a,c$ 异号，奇点为鞍点，不稳定。\n(2) 若 $a<0,c<0$，则两特征值为负，奇点为稳定结点；当 $a\\neq c$ 时为正常稳定结点，当 $a=c,b\\neq0$ 时为退化稳定结点，当 $a=c,b=0$ 时为星形稳定结点。\n(3) 若 $a>0,c>0$，则两特征值为正，奇点为不稳定结点；当 $a\\neq c$ 时为正常不稳定结点，当 $a=c,b\\neq0$ 时为退化不稳定结点，当 $a=c,b=0$ 时为星形不稳定结点。"
+ },
+ {
+  "num": "3",
+  "sec": "习题6.2",
+  "difficulty": 2,
+  "question": "RLC 振动回路中电流变化规律满足微分方程\n$$L\\frac{\\mathrm{d}^2I}{\\mathrm{d}t^2}+R\\frac{\\mathrm{d}I}{\\mathrm{d}t}+\\frac{I}{C}=0\\qquad(L>0,\\ R\\geqslant0,\\ C>0),$$\n试讨论这一系统的平衡状态（即方程的奇点）的可能类型。",
+  "hints": [
+   "令 $x=I,y=\\dot I$，将二阶方程化为一阶平面系统。",
+   "特征方程为 $\\lambda^2+\\frac RL\\lambda+\\frac1{LC}=0$，按其判别式讨论。"
+  ],
+  "steps": [
+   {
+    "text": "令 $x=I,y=\\dot I$，得 $\\dot x=y,\\ \\dot y=-\\frac1{LC}x-\\frac RL y$，平衡状态（奇点）为 $(0,0)$。",
+    "points": 6
+   },
+   {
+    "text": "线性化特征方程为 $\\lambda^2+\\frac RL\\lambda+\\frac1{LC}=0$，判别式 $\\Delta=\\left(\\frac RL\\right)^2-\\frac4{LC}$。",
+    "points": 6
+   },
+   {
+    "text": "当 $R>0$ 时实部为 $-\\frac{R}{2L}<0$：$\\Delta>0$ 为稳定结点，$\\Delta=0$ 为稳定退化结点，$\\Delta<0$ 为稳定焦点；当 $R=0$ 时特征值为 $\\pm\\frac{\\mathrm{i}}{\\sqrt{LC}}$，奇点为中心。",
+    "points": 8
+   }
+  ],
+  "answer": "解：令 $x=I,y=\\dot I$，得\n$$\\dot x=y,\\qquad \\dot y=-\\frac1{LC}x-\\frac RL y,$$\n奇点为 $(0,0)$。特征方程\n$$\\lambda^2+\\frac RL\\lambda+\\frac1{LC}=0$$\n的判别式为 $\\Delta=\\frac{R^2}{L^2}-\\frac4{LC}$。\n当 $R>0$ 时：若 $R>2\\sqrt{L/C}$，$\\Delta>0$，两负实根，奇点为稳定结点（过阻尼）；若 $R=2\\sqrt{L/C}$，$\\Delta=0$，为稳定退化结点（临界阻尼）；若 $0<R<2\\sqrt{L/C}$，$\\Delta<0$，为稳定焦点（欠阻尼）。\n当 $R=0$ 时，$\\Delta<0$，特征值为纯虚根 $\\pm\\mathrm{i}/\\sqrt{LC}$，奇点为中心，轨线为等幅周期振动。"
+ },
+ {
+  "num": "4",
+  "sec": "习题6.2",
+  "difficulty": 2,
+  "question": "试确定下列方程组的周期解、极限环，并讨论极限环的稳定性：\n(1) $\\left\\{\\begin{array}{l} \\frac{\\mathrm{d}x}{\\mathrm{d}t}=-y-x(x^2+y^2-1)^2,\\\\ \\frac{\\mathrm{d}y}{\\mathrm{d}t}=x-y(x^2+y^2-1)^2; \\end{array}\\right.$\n(2) $\\left\\{\\begin{array}{l} \\frac{\\mathrm{d}x}{\\mathrm{d}t}=x(x^2+y^2-1)(x^2+y^2-9)-y(x^2+y^2-4),\\\\ \\frac{\\mathrm{d}y}{\\mathrm{d}t}=y(x^2+y^2-1)(x^2+y^2-9)+x(x^2+y^2-4). \\end{array}\\right.$",
+  "hints": [
+   "化为极坐标 $(r,\\theta)$，分别求出 $\\dot r$ 与 $\\dot\\theta$。",
+   "圆周 $r=\\text{常数}$ 为周期解；根据 $\\dot r$ 在圆周两侧的符号判断极限环的稳定性。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 令 $x=r\\cos\\theta,y=r\\sin\\theta$，得 $\\dot r=-r(r^2-1)^2,\\ \\dot\\theta=1$。",
+    "points": 5
+   },
+   {
+    "text": "(1) $r=1$ 对应周期解 $x=\\cos(t+t_0),y=\\sin(t+t_0)$；$r>1$ 时 $\\dot r<0$ 趋近 $r=1$，$r<1$ 时 $\\dot r<0$ 趋近原点，故 $r=1$ 为半稳定极限环（外侧稳定、内侧不稳定）。",
+    "points": 5
+   },
+   {
+    "text": "(2) 极坐标下 $\\dot r=r(r^2-1)(r^2-9),\\ \\dot\\theta=r^2-4$。",
+    "points": 5
+   },
+   {
+    "text": "(2) 不变圆周为 $r=1$ 与 $r=3$：$r=1$ 两侧 $\\dot r$ 均指向 $r=1$，为稳定极限环；$r=3$ 两侧 $\\dot r$ 均背离 $r=3$，为不稳定极限环。",
+    "points": 5
+   }
+  ],
+  "answer": "解：(1) 极坐标下\n$$\\dot r=-r(r^2-1)^2,\\qquad \\dot\\theta=1.$$\n故 $r=1$ 为周期解（极限环），可写为 $x=\\cos(t+t_0),y=\\sin(t+t_0)$。当 $r>1$ 时 $\\dot r<0$，轨线从外侧趋近 $r=1$；当 $0<r<1$ 时 $\\dot r<0$，轨线趋近原点（原点为稳定焦点）。因此 $r=1$ 是半稳定极限环：外侧稳定、内侧不稳定。\n(2) 极坐标下\n$$\\dot r=r(r^2-1)(r^2-9),\\qquad \\dot\\theta=r^2-4.$$\n在 $r=1$ 上 $\\dot r=0,\\ \\dot\\theta=-3\\neq0$；在 $r=3$ 上 $\\dot r=0,\\ \\dot\\theta=5\\neq0$，故 $r=1$ 与 $r=3$ 均为周期解（极限环）。对于 $r=1$：$r<1$ 时 $\\dot r>0$，$1<r<3$ 时 $\\dot r<0$，两侧均趋近 $r=1$，故为稳定极限环。对于 $r=3$：$1<r<3$ 时 $\\dot r<0$，$r>3$ 时 $\\dot r>0$，两侧均远离 $r=3$，故为不稳定极限环。另有原点为不稳定焦点（$r<1$ 时 $\\dot r>0$）。"
+ },
+ {
+  "num": "5",
+  "sec": "习题6.2",
+  "difficulty": 3,
+  "question": "试判别下列方程组有无极限环存在：\n(1) $\\left\\{\\begin{array}{l} \\frac{\\mathrm{d}x}{\\mathrm{d}t}=x+y+\\frac13x^3-y^2x,\\\\ \\frac{\\mathrm{d}y}{\\mathrm{d}t}=-x+y+yx^2+\\frac23y^3; \\end{array}\\right.$\n(2) $\\left\\{\\begin{array}{l} \\frac{\\mathrm{d}x}{\\mathrm{d}t}=y-x+x^3,\\\\ \\frac{\\mathrm{d}y}{\\mathrm{d}t}=-x-y+y^3. \\end{array}\\right.$",
+  "hints": [
+   "计算 $r\\dot r=x\\dot x+y\\dot y$，若在除原点外严格同号，则可排除闭轨。",
+   "(2) 用极坐标写出 $\\dot r$，并沿一条射线考察 Poincaré 映射的符号。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 计算得 $r\\dot r=x^2+y^2+\\frac13x^4+\\frac23y^4>0$（$r>0$），轨线始终向外，故无极限环存在。",
+    "points": 7
+   },
+   {
+    "text": "(2) 极坐标下 $\\dot r=r[-1+r^2(\\cos^4\\theta+\\sin^4\\theta)]$，且 $\\frac12\\leqslant \\cos^4\\theta+\\sin^4\\theta\\leqslant1$。",
+    "points": 6
+   },
+   {
+    "text": "(2) 在射线 $\\theta=0$ 上考察 Poincaré 映射：$r=1$ 时轨线转入 $r<1$，而 $r=\\sqrt2$ 时轨线转入 $r>\\sqrt2$；存在性由连续性得，故在 $1<r<\\sqrt2$ 内至少有一个极限环。",
+    "points": 7
+   }
+  ],
+  "answer": "解：(1) 无极限环。因为\n$$r\\dot r=x\\dot x+y\\dot y=x^2+y^2+\\frac13x^4+\\frac23y^4>0\\qquad(r>0),$$\n所以 $r$ 沿任何轨线严格增加；若存在闭轨，$r$ 在闭轨上应有极值，矛盾。\n(2) 有极限环。极坐标下\n$$\\dot r=r[-1+r^2(\\cos^4\\theta+\\sin^4\\theta)],\\qquad \\cos^4\\theta+\\sin^4\\theta\\in\\left[\\frac12,1\\right].$$\n在射线 $\\theta=0$ 上，$r=1$ 时 $\\dot r=0$，进入 $\\theta<0$ 后有 $\\dot r<0$；而 $r=\\sqrt2$ 时沿同一射线 $\\dot r>0$。以 $\\theta$ 为一圈参数作 Poincaré 映射 $P(r)$，由连续性存在 $r_*\\in(1,\\sqrt2)$ 使 $P(r_*)=r_*$，对应闭轨，故存在极限环。"
+ },
+ {
+  "num": "6",
+  "sec": "习题6.2",
+  "difficulty": 3,
+  "question": "证明下列方程（组）存在唯一的稳定极限环：\n(1) $\\left\\{\\begin{array}{l} \\frac{\\mathrm{d}x}{\\mathrm{d}t}=y,\\\\ \\frac{\\mathrm{d}y}{\\mathrm{d}t}=-x+y-x^5-3x^2y; \\end{array}\\right.$\n(2) $\\frac{\\mathrm{d}^2x}{\\mathrm{d}t^2}+\\alpha(x^{2n}-\\beta)\\frac{\\mathrm{d}x}{\\mathrm{d}t}+\\gamma x^{2m-1}=0$（$\\alpha,\\beta,\\gamma$ 为正常数，$n,m$ 为正整数）。",
+  "hints": [
+   "把方程组（或方程）化为 Liénard 方程 $\\ddot x+f(x)\\dot x+g(x)=0$。",
+   "利用 Liénard 定理：$g$ 为奇函数且 $xg(x)>0$，$F(x)=\\int_0^x f(s)\\,\\mathrm{d}s$ 有唯一正零点，并在其两侧取相反的符号。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 消去 $y$ 得 $\\ddot x+(3x^2-1)\\dot x+x+x^5=0$，故 $f(x)=3x^2-1$，$g(x)=x+x^5$。",
+    "points": 5
+   },
+   {
+    "text": "(1) $g$ 为奇函数且 $xg(x)>0$（$x\\neq0$），$F(x)=\\int_0^x f(s)\\mathrm{d}s=x^3-x=x(x-1)(x+1)$ 仅有正零点 $x=1$，且 $F<0$（$0<x<1$）、$F>0$（$x>1$），$F(x)\\to+\\infty$，由 Liénard 定理存在唯一稳定极限环。",
+    "points": 5
+   },
+   {
+    "text": "(2) 写成 $\\ddot x+f(x)\\dot x+g(x)=0$，其中 $f(x)=\\alpha(x^{2n}-\\beta)$，$g(x)=\\gamma x^{2m-1}$。",
+    "points": 5
+   },
+   {
+    "text": "(2) $g$ 为奇函数且 $xg(x)=\\gamma x^{2m}>0$（$x\\neq0$）；$F(x)=\\alpha\\left(\\frac{x^{2n+1}}{2n+1}-\\beta x\\right)$ 为奇函数，唯一正零点 $x_0=[\\beta(2n+1)]^{1/(2n)}$，在 $(0,x_0)$ 上 $F<0$，在 $(x_0,\\infty)$ 上 $F>0$ 且 $F\\to+\\infty$，由 Liénard 定理存在唯一稳定极限环。",
+    "points": 5
+   }
+  ],
+  "answer": "证明：(1) 由 $y=\\dot x$ 消去 $y$，得\n$$\\ddot x+(3x^2-1)\\dot x+x+x^5=0,$$\n这是 Liénard 方程，$f(x)=3x^2-1$，$g(x)=x+x^5$。显然 $g$ 为奇函数，且 $xg(x)=x^2+x^6>0$（$x\\neq0$）。令\n$$F(x)=\\int_0^x(3s^2-1)\\,\\mathrm{d}s=x^3-x=x(x-1)(x+1).$$\n$F$ 为奇函数，正零点仅为 $x=1$，且 $0<x<1$ 时 $F<0$，$x>1$ 时 $F>0$，并有 $F(x)\\to+\\infty$。由 Liénard 极限环定理，方程组存在唯一的稳定极限环。\n(2) 方程已是 Liénard 方程形式，$f(x)=\\alpha(x^{2n}-\\beta)$，$g(x)=\\gamma x^{2m-1}$。$g$ 为奇函数且 $xg(x)=\\gamma x^{2m}>0$（$x\\neq0$）。令\n$$F(x)=\\int_0^x\\alpha(s^{2n}-\\beta)\\,\\mathrm{d}s=\\alpha\\left(\\frac{x^{2n+1}}{2n+1}-\\beta x\\right).$$\n$F$ 为奇函数，其唯一正零点为\n$$x_0=[\\beta(2n+1)]^{1/(2n)}.$$\n当 $0<x<x_0$ 时 $F(x)<0$，当 $x>x_0$ 时 $F(x)>0$，且 $F(x)\\to+\\infty$（$x\\to+\\infty$）。由 Liénard 定理，方程存在唯一的稳定极限环。"
+ },
+ {
+  "num": "7",
+  "sec": "习题6.2",
+  "difficulty": 2,
+  "question": "试用等倾斜线法在相平面上画出下列方程的轨线图貌：\n(1) $\\dot x=x(1-x-2y),\\quad \\dot y=y(x-y-2)$；\n(2) $\\dot x=xy,\\quad \\dot y=y^2+x^4$；\n(3) $\\dot x=xy-x^3,\\quad \\dot y=y^2-2x^2y+x^4$。",
+  "hints": [
+   "等倾斜线方程为 $\\frac{\\dot y}{\\dot x}=k$，并分别注意 $\\dot x=0$（铅直方向）与 $\\dot y=0$（水平方向）的零倾线。",
+   "先求平衡点并判断局部类型，再按各区域中 $\\dot x,\\dot y$ 的符号勾画轨线走向。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 等倾斜线为 $y(x-y-2)=kx(1-x-2y)$；零倾线为 $x=0,1-x-2y=0$ 与 $y=0,x-y-2=0$。平衡点为 $(0,0),(0,-2),(1,0),(\\frac53,-\\frac13)$，局部类型依次为鞍点、不稳定结点、稳定退化结点、鞍点。",
+    "points": 7
+   },
+   {
+    "text": "(2) 等倾斜线为 $y^2-kxy+x^4=0$；$\\dot y=y^2+x^4>0$（除原点），故 $y$ 单调增加。唯一平衡点为 $(0,0)$，按 $\\dot x=xy$ 的符号分象限画出方向场。",
+    "points": 6
+   },
+   {
+    "text": "(3) 等倾斜线为 $y=x^2+kx$（$x\\neq0$），零倾线为 $x=0$ 与 $y=x^2$；整条抛物线 $y=x^2$ 上 $\\dot x=\\dot y=0$，是非孤立平衡线；$\\dot y=(y-x^2)^2\\geqslant0$，按 $\\dot x=x(y-x^2)$ 的符号勾画轨线。",
+    "points": 7
+   }
+  ],
+  "answer": "解：(1) 等倾斜线方程为\n$$\\frac{\\dot y}{\\dot x}=\\frac{y(x-y-2)}{x(1-x-2y)}=k.$$\n零倾线为 $x=0$、$1-x-2y=0$（铅直方向）及 $y=0$、$x-y-2=0$（水平方向）。平衡点为 $(0,0)$（鞍点）、$(0,-2)$（不稳定结点）、$(1,0)$（稳定退化结点）、$(\\frac53,-\\frac13)$（鞍点）。相图由这些零倾线分成若干区域，在各区域内按 $\\dot x,\\dot y$ 的符号画出轨线走向，$x=0$ 与 $y=0$ 为不变直线。\n(2) 等倾斜线方程为 $\\frac{\\dot y}{\\dot x}=\\frac{y^2+x^4}{xy}=k$，即 $y^2-kxy+x^4=0$；$x=0$ 与 $y=0$ 是 $\nx$ 的零倾线。除原点外 $\\dot y>0$，故所有轨线随 $t$ 增加向上运动；各象限中 $\\dot x=xy$ 的符号分别为：第一象限 $\\dot x>0$、第二象限 $\\dot x<0$、第三象限 $\\dot x>0$、第四象限 $\\dot x<0$。相图呈绕原点向外或沿坐标轴离开的图像，无闭轨。\n(3) 等倾斜线方程为 $\\frac{\\dot y}{\\dot x}=\\frac{(y-x^2)^2}{x(y-x^2)}=\\frac{y-x^2}{x}=k$（$y\\neq x^2$），即 $y=x^2+kx$。零倾线为 $x=0$ 与 $y=x^2$；整条抛物线 $y=x^2$ 上 $\\dot x=\\dot y=0$，故它是一条平衡线。由于 $\\dot y=(y-x^2)^2\\geqslant0$，抛物线下方轨线向上趋近抛物线，上方按 $\\dot x=x(y-x^2)$ 的符号向两侧弯曲并在 $x=0$ 附近向上离开；相图以抛物线 $y=x^2$ 为分界曲线。"
+ },
+ {
+  "num": "1",
+  "sec": "习题6.3",
+  "difficulty": 2,
+  "question": "将下列方程化为哈密顿方程（令 $\\dot x=-y$），并画出其相图：\n(1) $\\ddot x+x-x^2=0$；\n(2) $\\ddot x+x-x^3=0$；\n(3) $\\ddot x-x-x^3=0$。",
+  "hints": [
+   "令 $y=-\\dot x$，则 $\\dot y=-\\ddot x$，把二阶方程化为一阶系统。",
+   "寻找哈密顿量 $H(x,y)=\\frac12y^2+U(x)$；相图由等高线 $H=\\text{常数}$ 给出，并结合平衡点的类型描述。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 化为 $\\dot x=-y,\\ \\dot y=x-x^2$，取 $H=\\frac12y^2+\\frac12x^2-\\frac13x^3$；平衡点 $(0,0)$ 为中心，$(1,0)$ 为鞍点。",
+    "points": 6
+   },
+   {
+    "text": "(2) 化为 $\\dot x=-y,\\ \\dot y=x-x^3$，取 $H=\\frac12y^2+\\frac12x^2-\\frac14x^4$；$(0,0)$ 为中心，$(\\pm1,0)$ 为鞍点。",
+    "points": 7
+   },
+   {
+    "text": "(3) 化为 $\\dot x=-y,\\ \\dot y=-x-x^3$，取 $H=\\frac12y^2-\\frac12x^2-\\frac14x^4$；唯一平衡点 $(0,0)$ 为鞍点，等高线为双曲型开曲线。",
+    "points": 7
+   }
+  ],
+  "answer": "解：令 $\\dot x=-y$，则 $\\dot y=-\\ddot x$。\n(1) 系统为 $\\dot x=-y,\\ \\dot y=x-x^2$，哈密顿量可取 $H=\\frac12y^2+\\frac12x^2-\\frac13x^3$。平衡点 $(0,0)$ 为势能极小点，是中心；$(1,0)$ 为鞍点。相图为 $H$ 的等高线：在 $0<H<\\frac16$ 内为围绕原点的闭轨，$H=\\frac16$ 是经过鞍点 $(1,0)$ 的分界线。\n(2) 系统为 $\\dot x=-y,\\ \\dot y=x-x^3$，哈密顿量可取 $H=\\frac12y^2+\\frac12x^2-\\frac14x^4$。平衡点 $(0,0)$ 为中心，$(\\pm1,0)$ 为鞍点；在 $0<H<\\frac14$ 内有围绕原点的闭轨，$H=\\frac14$ 为连接两鞍点的分界线，外侧为开轨。\n(3) 系统为 $\\dot x=-y,\\ \\dot y=-x-x^3$，哈密顿量可取 $H=\\frac12y^2-\\frac12x^2-\\frac14x^4$。唯一平衡点为 $(0,0)$，因二次项不定，它是鞍点；等高线呈双曲型，无闭轨，四条分界线分别趋于或离开原点。"
+ },
+ {
+  "num": "2",
+  "sec": "习题6.3",
+  "difficulty": 2,
+  "question": "推导用双曲函数表示 $\\varphi'^2=\\varphi^2(a-2\\varphi)$ 的精确解(6.33)。",
+  "hints": [
+   "分离变量并注意 $a>0$（孤立子情形）。",
+   "作代换 $\\varphi=\\frac a2\\operatorname{sech}^2u$，或积分后化为 $\\tanh^2$ 的形式。"
+  ],
+  "steps": [
+   {
+    "text": "当 $a>0,\\varphi>0$ 时分离变量：$\\frac{\\mathrm{d}\\varphi}{\\varphi\\sqrt{a-2\\varphi}}=\\pm\\mathrm{d}\\xi$（其中 $\\xi$ 为自变量）。",
+    "points": 6
+   },
+   {
+    "text": "令 $\\varphi=\\frac a2\\operatorname{sech}^2u$，则 $a-2\\varphi=a\\tanh^2u$，代入得 $\\frac{\\mathrm{d}\\varphi}{\\varphi\\sqrt{a-2\\varphi}}=-\\frac2{\\sqrt a}\\mathrm{d}u$。",
+    "points": 7
+   },
+   {
+    "text": "积分得 $u=\\mp\\frac{\\sqrt a}{2}(\\xi-\\xi_0)$，即 $\\varphi=\\frac a2\\operatorname{sech}^2\\left(\\frac{\\sqrt a}{2}(\\xi-\\xi_0)\\right)$。",
+    "points": 7
+   }
+  ],
+  "answer": "解：取 $a>0$。由\n$$\\varphi'^2=\\varphi^2(a-2\\varphi)$$\n得\n$$\\frac{\\mathrm{d}\\varphi}{\\varphi\\sqrt{a-2\\varphi}}=\\pm\\mathrm{d}\\xi.$$\n令 $\\varphi=\\frac a2\\operatorname{sech}^2u$，则\n$$a-2\\varphi=a(1-\\operatorname{sech}^2u)=a\\tanh^2u,$$\n且\n$$\\mathrm{d}\\varphi=-a\\operatorname{sech}^2u\\tanh u\\,\\mathrm{d}u.$$\n于是\n$$\\frac{\\mathrm{d}\\varphi}{\\varphi\\sqrt{a-2\\varphi}}\n=\\frac{-a\\operatorname{sech}^2u\\tanh u}{\\frac a2\\operatorname{sech}^2u\\cdot\\sqrt a\\tanh u}\\,\\mathrm{d}u\n=-\\frac2{\\sqrt a}\\,\\mathrm{d}u.$$\n积分得\n$$-\\frac2{\\sqrt a}u=\\pm(\\xi-\\xi_0),$$\n即\n$$u=\\mp\\frac{\\sqrt a}{2}(\\xi-\\xi_0).$$\n因此精确解为\n$$\\varphi(\\xi)=\\frac a2\\operatorname{sech}^2\\left(\\frac{\\sqrt a}{2}(\\xi-\\xi_0)\\right),$$\n其中 $\\xi_0$ 为任意常数。"
+ },
+ {
+  "num": "3",
+  "sec": "习题6.3",
+  "difficulty": 2,
+  "question": "在空间 $(x,t,u)$ 中画出 KdV 方程的单、双孤立子解(6.33)、(6.37)图。",
+  "hints": [
+   "单孤立子是一条沿 $x$ 方向匀速平移的钟形波，脊线为 $x-ct=\\text{常数}$。",
+   "双孤立子可由 Hirota 双线性形式或两个不同速度的孤立子叠加公式描述；注意画出相互作用前后的形状保持与相位移动。"
+  ],
+  "steps": [
+   {
+    "text": "单孤立子：取 $u_1(x,t)=2k^2\\operatorname{sech}^2[k(x-4k^2t-x_0)]$（对应 KdV 方程 $u_t+6uu_x+u_{xxx}=0$），在 $(x,t)$ 平面脊线为 $x-4k^2t=x_0$，高度为 $2k^2$。",
+    "points": 7
+   },
+   {
+    "text": "双孤立子：可用 $u=2\\frac{\\partial^2}{\\partial x^2}\\ln\\tau$，$\\tau=1+e^{\\eta_1}+e^{\\eta_2}+Ae^{\\eta_1+\\eta_2}$，其中 $\\eta_i=2k_i x-8k_i^3t+\\eta_{i0}$，$A=\\left(\\frac{k_1-k_2}{k_1+k_2}\\right)^2$。",
+    "points": 7
+   },
+   {
+    "text": "作图要点：单孤子曲面是一个沿直线移动的钟形脊；双孤子曲面有两条斜率不同的脊线，在 $(x,t)$ 平面相交时两峰合并又分开，远处恢复为两个单孤立子，并产生相位移动。",
+    "points": 6
+   }
+  ],
+  "answer": "解：KdV 方程取 $u_t+6uu_x+u_{xxx}=0$。\n单孤立子解可写为\n$$u(x,t)=2k^2\\operatorname{sech}^2[k(x-4k^2t-x_0)].$$\n在空间 $(x,t,u)$ 中，它是一张沿直线 $x-4k^2t=x_0$ 匀速平移的钟形曲面；任一固定 $t$ 截面上均为一个单峰，峰高 $2k^2$，波速 $4k^2$。\n双孤立子解可由 Hirota 形式\n$$u=2\\frac{\\partial^2}{\\partial x^2}\\ln\\tau,\\qquad\n\\tau=1+e^{\\eta_1}+e^{\\eta_2}+Ae^{\\eta_1+\\eta_2},$$\n$$\\eta_i=2k_i x-8k_i^3t+\\eta_{i0},\\qquad\nA=\\left(\\frac{k_1-k_2}{k_1+k_2}\\right)^2$$\n表示。作图中可见两条斜率不同的脊线：$t\\to-\\infty$ 时为两个分离的单峰，某一时刻两峰相交并合成较高峰，$t\\to+\\infty$ 后又分裂为两个单峰，波形与速度保持不变，仅发生相位移动。"
+ },
+ {
+  "num": "4",
+  "sec": "习题6.3",
+  "difficulty": 1,
+  "question": "试证明 $n$ 维空间中容积变化率公式\n$$\\alpha\\equiv\\frac1U\\frac{\\mathrm{d}U}{\\mathrm{d}t}=\\sum_i\\frac{\\partial f_i}{\\partial x_i}=\\operatorname{div}f.$$",
+  "hints": [
+   "用流映射 $\\varphi_t$ 把初始小体积映到 $t$ 时刻的体积，利用 Jacobi 行列式求导。",
+   "也可用 Reynolds 输运公式把体积变化率化为边界通量，再用散度定理。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\dot x=f(x)$，$\\varphi_t$ 为对应的流映射，$\\varphi_t(x_0)=x(t;x_0)$；初始体积 $\\Omega_0$ 在 $t$ 时刻的体积为 $U(t)=\\int_{\\Omega_0}\\det\\frac{\\partial\\varphi_t}{\\partial x_0}\\,\\mathrm{d}x_0$。",
+    "points": 7
+   },
+   {
+    "text": "令 $J=\\det\\frac{\\partial\\varphi_t}{\\partial x_0}$，由行列式求导公式 $\\frac{\\mathrm{d}J}{\\mathrm{d}t}=J\\operatorname{tr}\\frac{\\partial f}{\\partial x}=J\\operatorname{div}f$，故 $\\frac{\\mathrm{d}U}{\\mathrm{d}t}=\\int_{\\Omega_0}J\\operatorname{div}f\\,\\mathrm{d}x_0=\\int_{\\Omega(t)}\\operatorname{div}f\\,\\mathrm{d}V$。",
+    "points": 7
+   },
+   {
+    "text": "对包含 $P$ 的无穷小体积 $U$，由积分中值定理 $\\frac1U\\frac{\\mathrm{d}U}{\\mathrm{d}t}\\to\\operatorname{div}f(P)$，即得 $\\alpha=\\sum_i\\frac{\\partial f_i}{\\partial x_i}$。",
+    "points": 6
+   }
+  ],
+  "answer": "证明：设系统为 $\\dot x=f(x)$，$f=(f_1,\\dots,f_n)$，其流映射为 $\\varphi_t$。任取初始小区域 $\\Omega_0$，记 $\\Omega(t)=\\varphi_t(\\Omega_0)$，则\n$$U(t)=\\int_{\\Omega_0}J(t,x_0)\\,\\mathrm{d}x_0,\\qquad J=\\det\\frac{\\partial\\varphi_t}{\\partial x_0}.$$\n沿轨线有\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial\\varphi_t}{\\partial x_0}\n=\\frac{\\partial f}{\\partial x}(\\varphi_t)\\frac{\\partial\\varphi_t}{\\partial x_0}.$$\n由行列式求导公式，\n$$\\frac{\\mathrm{d}J}{\\mathrm{d}t}\n=J\\operatorname{tr}\\frac{\\partial f}{\\partial x}\n=J\\sum_i\\frac{\\partial f_i}{\\partial x_i}\n=J\\operatorname{div}f.$$\n于是\n$$\\frac{\\mathrm{d}U}{\\mathrm{d}t}\n=\\int_{\\Omega_0}J\\operatorname{div}f\\,\\mathrm{d}x_0\n=\\int_{\\Omega(t)}\\operatorname{div}f\\,\\mathrm{d}V.$$\n当 $\\Omega(t)$ 收缩到一点 $P$ 时，由积分中值定理，\n$$\\frac1U\\frac{\\mathrm{d}U}{\\mathrm{d}t}\\longrightarrow \\operatorname{div}f(P)\n=\\sum_i\\frac{\\partial f_i}{\\partial x_i}(P).$$\n因此 $\\alpha=\\sum_i\\frac{\\partial f_i}{\\partial x_i}=\\operatorname{div}f$。"
+ },
+ {
+  "num": "5",
+  "sec": "习题6.3",
+  "difficulty": 2,
+  "question": "试用计算机绘出洛伦茨方程(6.38)在参数 $a=10,\\ b=\\frac83$ 和初值 $(1,1,0)$ 下不同参数 $c=\\frac13,13,20,120$ 的轨线图貌。",
+  "hints": [
+   "洛伦茨方程取标准形式 $\\dot x=a(y-x),\\ \\dot y=cx-y-xz,\\ \\dot z=xy-bz$，用四阶 Runge-Kutta 法数值积分。",
+   "分别观察 $c<1$、$1<c<24.74$ 以及 $c>24.74$ 时轨线的最终形态。"
+  ],
+  "steps": [
+   {
+    "text": "取方程 $\\dot x=10(y-x),\\ \\dot y=cx-y-xz,\\ \\dot z=xy-\\frac83z$，初值 $(1,1,0)$，用步长 $h=0.005$ 左右的 RK4 积分并投影到 $(x,y,z)$ 或 $(x,z)$ 平面。",
+    "points": 5
+   },
+   {
+    "text": "$c=\\frac13$：原点为全局稳定平衡点，轨线衰减并趋于 $(0,0,0)$。",
+    "points": 5
+   },
+   {
+    "text": "$c=13,20$：存在稳定非零平衡点 $C_\\pm=(\\pm\\sqrt{\\frac83(c-1)},\\pm\\sqrt{\\frac83(c-1)},c-1)$；由初值 $(1,1,0)$ 出发的轨线经暂态后螺旋趋于 $C_+$。",
+    "points": 5
+   },
+   {
+    "text": "$c=120$：出现混沌吸引子，轨线在 $C_+$、$C_-$ 两叶之间不规则切换，不收敛于周期解或平衡点。",
+    "points": 5
+   }
+  ],
+  "answer": "解：标准洛伦茨方程为\n$$\\dot x=a(y-x),\\qquad \\dot y=cx-y-xz,\\qquad \\dot z=xy-bz,$$\n取 $a=10,\\ b=\\frac83$，初值 $(x(0),y(0),z(0))=(1,1,0)$。用四阶 Runge-Kutta 法数值积分后可得如下轨线图貌：\n(1) $c=\\frac13<1$：原点 $(0,0,0)$ 渐近稳定，轨线很快衰减并进入原点附近，趋于平衡点 $(0,0,0)$。\n(2) $c=13$：存在非零稳定平衡点\n$$C_+=(\\sqrt{32},\\sqrt{32},12)\\approx(5.657,5.657,12),$$\n轨线经暂态后绕 $C_+$ 螺旋并趋于 $C_+$。\n(3) $c=20$：非零平衡点\n$$C_+=\\left(\\sqrt{\\frac{152}{3}},\\sqrt{\\frac{152}{3}},19\\right)\\approx(7.118,7.118,19),$$\n轨线经较长的暂态后在 $C_+$ 附近螺旋收敛（仍为稳定平衡点）。\n(4) $c=120$：系统进入混沌状态，轨线在正、负两叶之间随机切换，形成洛伦茨奇异吸引子；轨线对初值高度敏感，整体不趋于平衡点或稳定周期解。"
+ }
+]

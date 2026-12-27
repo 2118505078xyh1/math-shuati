@@ -1,0 +1,386 @@
+[
+ {
+  "num": "4.17",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "求矩阵 $Q$ 的 $\\|Q\\|_p,\\ p=1,2,\\infty$，以及 $\\operatorname{cond}_{\\infty}(Q)$，其中 $Q$ 的四行依次为 $(1,1,1,1)$、$(-1,1,-1,1)$、$(-1,-1,1,1)$、$(1,-1,-1,1)$。",
+  "hints": [
+   "先计算行和、列和，并观察 $Q$ 的行是否互相正交。"
+  ],
+  "steps": [
+   {
+    "text": "每行、每列元素绝对值之和均为 $4$，故 $\\|Q\\|_1=\\|Q\\|_{\\infty}=4$",
+    "points": 6
+   },
+   {
+    "text": "由 $Q^{\\mathrm T}Q=4I$ 得 $\\|Q\\|_2=2$",
+    "points": 7
+   },
+   {
+    "text": "$Q^{-1}=Q^{\\mathrm T}/4$，所以 $\\|Q^{-1}\\|_{\\infty}=1$，$\\operatorname{cond}_{\\infty}(Q)=4$",
+    "points": 7
+   }
+  ],
+  "answer": "解：$\\|Q\\|_1=4$，$\\|Q\\|_{\\infty}=4$。因为 $Q^{\\mathrm T}Q=4I$，所以 $\\|Q\\|_2=\\sqrt{\\lambda_{\\max}(Q^{\\mathrm T}Q)}=2$。又 $Q^{-1}=Q^{\\mathrm T}/4$，其无穷范数为 $1$，故 $\\operatorname{cond}_{\\infty}(Q)=\\|Q\\|_{\\infty}\\|Q^{-1}\\|_{\\infty}=4$。"
+ },
+ {
+  "num": "4.18",
+  "sec": "习题4",
+  "difficulty": 3,
+  "question": "若存在正定矩阵 $P$，使 $B=P-H^{\\mathrm T}PH$ 为对称正定矩阵，试证迭代法 $$x^{k+1}=Hx^k+b,\\quad k=0,1,2,\\dots$$ 收敛。",
+  "hints": [
+   "考察 $H$ 的特征值，并用 $P$、$B$ 的正定性估计该特征值的模。"
+  ],
+  "steps": [
+   {
+    "text": "设 $Hv=\\lambda v$，$v\\ne0$，则 $v^*Bv=v^*(P-H^{\\mathrm T}PH)v=(1-|\\lambda|^2)v^*Pv$",
+    "points": 8
+   },
+   {
+    "text": "由 $P$、$B$ 正定知 $v^*Pv>0$，$v^*Bv>0$，故 $1-|\\lambda|^2>0$",
+    "points": 7
+   },
+   {
+    "text": "于是 $|\\lambda|<1$，$\\rho(H)<1$，迭代法收敛",
+    "points": 5
+   }
+  ],
+  "answer": "证明：设 $\\lambda$ 为 $H$ 的任一特征值，$v\\ne0$ 为对应特征向量。由 $B=P-H^{\\mathrm T}PH$ 得 $v^*Bv=(1-|\\lambda|^2)v^*Pv$。因 $P$ 正定且 $B$ 正定，所以 $v^*Pv>0$、$v^*Bv>0$，从而 $1-|\\lambda|^2>0$，即 $|\\lambda|<1$。于是 $\\rho(H)<1$，故迭代 $x^{k+1}=Hx^k+b$ 对任意初值均收敛。"
+ },
+ {
+  "num": "4.19",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设有方程组 $Ax=b$，其中 $A$ 的三行依次为 $(1,0,-1)$、$(2,2,1)$、$(0,2,2)$，$b=(1/2,1/3,-2/3)^{\\mathrm T}$，已知它有解 $x=(1/2,-1/3,0)^{\\mathrm T}$。如果右端有小扰动 $\\|\\delta b\\|_{\\infty}=10^{-6}/2$，试估计由此引起的解的相对误差。",
+  "hints": [
+   "先求 $A^{-1}$ 的无穷范数，再由 $\\delta x=A^{-1}\\delta b$ 估计绝对误差。"
+  ],
+  "steps": [
+   {
+    "text": "计算得 $A^{-1}$ 的三行依次为 $(-1,1,-1)$、$(2,-1,3/2)$、$(-2,1,-1)$，故 $\\|A^{-1}\\|_{\\infty}=9/2$",
+    "points": 8
+   },
+   {
+    "text": "$\\|\\delta x\\|_{\\infty}\\leqslant \\|A^{-1}\\|_{\\infty}\\|\\delta b\\|_{\\infty}=\\frac94\\times10^{-6}$",
+    "points": 7
+   },
+   {
+    "text": "又 $\\|x\\|_{\\infty}=1/2$，所以相对误差不超过 $\\frac{9}{4}\\times10^{-6}\\big/\\frac12=4.5\\times10^{-6}$",
+    "points": 5
+   }
+  ],
+  "answer": "解：$A^{-1}$ 的三行依次为 $(-1,1,-1)$、$(2,-1,3/2)$、$(-2,1,-1)$，故 $\\|A^{-1}\\|_{\\infty}=9/2$。于是 $\\|\\delta x\\|_{\\infty}\\leqslant\\|A^{-1}\\|_{\\infty}\\|\\delta b\\|_{\\infty}=\\frac94\\times10^{-6}$。已知 $\\|x\\|_{\\infty}=1/2$，故解的精相对误差估计为 $$\\frac{\\|\\delta x\\|_{\\infty}}{\\|x\\|_{\\infty}}\\leqslant 4.5\\times10^{-6}.$$ 若用条件数作较粗估计，$\\operatorname{cond}_{\\infty}(A)=18$，$\\|b\\|_{\\infty}=2/3$，则相对误差不超过 $18\\cdot\\frac{10^{-6}/2}{2/3}=1.35\\times10^{-5}$。"
+ },
+ {
+  "num": "4.20",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设有迭代格式 $$x^k=Bx^{k-1}+g,\\quad k=1,2,\\dots,$$ 其中 $B$ 的三行依次为 $(0,1/2,-1/\\sqrt2)$、$(1/2,0,1/2)$、$(1/\\sqrt2,1/2,0)$，$g=(-1/2,1,-1/2)^{\\mathrm T}$。试证该迭代格式收敛，并取 $x^0=(0,0,0)^{\\mathrm T}$，计算 $x^4$。",
+  "hints": [
+   "先求迭代矩阵 $B$ 的谱半径；计算 $x^k$ 时可由 $x^k=Bx^{k-1}+g$ 逐步递推。"
+  ],
+  "steps": [
+   {
+    "text": "计算得 $\\det(\\lambda I-B)=\\lambda^3$，故 $\\rho(B)=0<1$，迭代格式收敛",
+    "points": 8
+   },
+   {
+    "text": "$x^1=g=(-1/2,1,-1/2)^{\\mathrm T}$，$x^2=(\\sqrt2/4,1/2,-\\sqrt2/4)^{\\mathrm T}$",
+    "points": 6
+   },
+   {
+    "text": "继续递推得 $x^3=(0,1,0)^{\\mathrm T}$，$x^4=(0,1,0)^{\\mathrm T}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：$B$ 的特征多项式为 $\\det(\\lambda I-B)=\\lambda^3$，故 $\\rho(B)=0<1$，迭代对任意初值收敛。由 $x^0=0$ 递推：$$x^1=g=\\left(-\\frac12,1,-\\frac12\\right)^{\\mathrm T},$$ $$x^2=\\left(\\frac{\\sqrt2}{4},\\frac12,-\\frac{\\sqrt2}{4}\\right)^{\\mathrm T},$$ $$x^3=(0,1,0)^{\\mathrm T},\\qquad x^4=(0,1,0)^{\\mathrm T}.$$"
+ },
+ {
+  "num": "4.21",
+  "sec": "习题4",
+  "difficulty": 3,
+  "question": "若 $A$ 严格对角占优或不可约对角占优，试证明求解方程组 $Ax=b$ 的 Jacobi 迭代法是收敛的。",
+  "hints": [
+   "写出 Jacobi 迭代矩阵 $B_J=D^{-1}(L+U)$，研究其特征值的模是否小于 $1$。"
+  ],
+  "steps": [
+   {
+    "text": "严格对角占优时，$\\|B_J\\|_{\\infty}=\\max_i\\sum_{j\\ne i}\\frac{|a_{ij}|}{|a_{ii}|}<1$，故 $\\rho(B_J)<1$",
+    "points": 8
+   },
+   {
+    "text": "不可约对角占优时，先由弱对角占优得 $B_J$ 的任一特征值满足 $|\\lambda|\\leqslant1$",
+    "points": 7
+   },
+   {
+    "text": "若 $|\\lambda|=1$，取特征向量最大模分量并由不可约性传播等号，与至少一行严格对角占优矛盾，故 $|\\lambda|<1$，从而 $\\rho(B_J)<1$",
+    "points": 5
+   }
+  ],
+  "answer": "证明：Jacobi 迭代矩阵为 $B_J=D^{-1}(L+U)$。若 $A$ 严格行对角占优，则 $$\\|B_J\\|_{\\infty}=\\max_i\\sum_{j\\ne i}\\frac{|a_{ij}|}{|a_{ii}|}<1,$$ 故 $\\rho(B_J)\\leqslant\\|B_J\\|_{\\infty}<1$，Jacobi 迭代收敛。若 $A$ 不可约弱对角占优且至少有一行严格对角占优，则对 $B_J$ 的特征值 $\\lambda$，由 $B_Jx=\\lambda x$ 可推出 $|\\lambda|\\leqslant1$。若 $|\\lambda|=1$，取 $x$ 的最大模分量并利用不可约性逐个传播等号，最终迫使每行都取等号，与至少一行严格对角占优矛盾。因此 $|\\lambda|<1$，即 $\\rho(B_J)<1$，Jacobi 迭代收敛。"
+ },
+ {
+  "num": "4.22",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "给定方程组，其系数矩阵三行依次为 $(1,2,-2)$、$(1,1,1)$、$(2,2,1)$，右端向量为 $(1,1,1)^{\\mathrm T}$，证明 Jacobi 迭代方法收敛而 G-S 迭代方法发散。",
+  "hints": [
+   "分别写出 Jacobi 迭代矩阵和 G-S 迭代矩阵，再比较它们的谱半径。"
+  ],
+  "steps": [
+   {
+    "text": "因对角元全为 $1$，Jacobi 矩阵 $B_J=I-A$ 的三行依次为 $(0,-2,2)$、$(-1,0,-1)$、$(-2,-2,0)$，其特征多项式为 $\\lambda^3$",
+    "points": 8
+   },
+   {
+    "text": "故 $\\rho(B_J)=0<1$，Jacobi 迭代收敛",
+    "points": 6
+   },
+   {
+    "text": "G-S 矩阵的三行依次为 $(0,-2,2)$、$(0,2,-3)$、$(0,0,2)$，其特征值为 $0,2,2$，故 $\\rho(B_{GS})=2>1$，G-S 迭代发散",
+    "points": 6
+   }
+  ],
+  "answer": "证明：系数矩阵对角阵为 $D=I$，故 Jacobi 迭代矩阵为 $$B_J=I-A=\\begin{pmatrix}0&-2&2\\\\-1&0&-1\\\\-2&-2&0\\end{pmatrix}.$$ 计算得 $\\det(\\lambda I-B_J)=\\lambda^3$，故 $\\rho(B_J)=0<1$，Jacobi 迭代收敛。G-S 迭代矩阵为 $$B_{GS}=\\begin{pmatrix}0&-2&2\\\\0&2&-3\\\\0&0&2\\end{pmatrix},$$ 其特征值为 $0,2,2$，谱半径 $\\rho(B_{GS})=2>1$，所以 G-S 迭代发散。"
+ },
+ {
+  "num": "4.23",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设 $A=(a_{ij})_{2\\times2}$ 是二阶矩阵，且 $a_{11}a_{22}\\ne0$。证明：求解 $Ax=b$ 的 Jacobi 迭代方法和 G-S 迭代方法同时收敛或同时发散。",
+  "hints": [
+   "二阶情形可直接算出 Jacobi 与 G-S 迭代矩阵的特征值，比较其谱半径。"
+  ],
+  "steps": [
+   {
+    "text": "Jacobi 矩阵为 $B_J=\\begin{pmatrix}0&-a_{12}/a_{11}\\\\-a_{21}/a_{22}&0\\end{pmatrix}$，其特征值为 $\\pm\\mu$，其中 $\\mu^2=\\frac{a_{12}a_{21}}{a_{11}a_{22}}$，故 $\\rho(B_J)=|\\mu|$",
+    "points": 8
+   },
+   {
+    "text": "直接计算二阶 G-S 矩阵可得其特征值为 $0$ 和 $\\mu^2$，故 $\\rho(B_{GS})=|\\mu|^2$",
+    "points": 8
+   },
+   {
+    "text": "由于 $|\\mu|<1$ 当且仅当 $|\\mu|^2<1$，所以两种迭代法同时收敛或同时发散",
+    "points": 4
+   }
+  ],
+  "answer": "证明：设 $$B_J=\\begin{pmatrix}0&-a_{12}/a_{11}\\\\-a_{21}/a_{22}&0\\end{pmatrix},$$ 其特征值满足 $\\lambda^2=\\mu^2=\\frac{a_{12}a_{21}}{a_{11}a_{22}}$，于是 $\\rho(B_J)=|\\mu|$。二阶矩阵的 G-S 迭代矩阵可直接算出，其特征值为 $0$ 与 $\\mu^2$，于是 $\\rho(B_{GS})=|\\mu|^2$。因此 $\\rho(B_J)<1\\iff |\\mu|<1\\iff |\\mu|^2<1\\iff \\rho(B_{GS})<1$，即两种迭代法同时收敛或同时发散。"
+ },
+ {
+  "num": "4.24",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设 $A$ 为正交矩阵，$B=2I-A$。求证线性方程组 $B^{\\mathrm T}Bx=b$ 用 G-S 方法求解必收敛。",
+  "hints": [
+   "证明 $B$ 非奇异，从而 $B^{\\mathrm T}B$ 对称正定；再用对称正定矩阵的 G-S 收敛定理。"
+  ],
+  "steps": [
+   {
+    "text": "$A$ 正交，其特征值模为 $1$，故 $2$ 不是 $A$ 的特征值，$B=2I-A$ 非奇异",
+    "points": 7
+   },
+   {
+    "text": "对任意 $x\\ne0$，$x^{\\mathrm T}B^{\\mathrm T}Bx=\\|Bx\\|_2^2>0$，故 $B^{\\mathrm T}B$ 对称正定",
+    "points": 8
+   },
+   {
+    "text": "对称正定矩阵的 G-S 迭代收敛，因此该方程组用 G-S 方法求解必收敛",
+    "points": 5
+   }
+  ],
+  "answer": "证明：$A$ 为正交矩阵，其特征值模均为 $1$，所以 $2$ 不是 $A$ 的特征值，$B=2I-A$ 可逆。于是对任意 $x\\ne0$，$$x^{\\mathrm T}(B^{\\mathrm T}B)x=(Bx)^{\\mathrm T}(Bx)=\\|Bx\\|_2^2>0,$$ 故 $B^{\\mathrm T}B$ 为实对称正定矩阵。由对称正定矩阵的 G-S 迭代收敛定理，线性方程组 $B^{\\mathrm T}Bx=b$ 用 G-S 方法求解必收敛。"
+ },
+ {
+  "num": "4.25",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设求解方程 $Ax=b$ 的简单迭代法 $$x^{k+1}=Gx^k+d,\\quad k=0,1,2,\\dots$$ 收敛。求证当 $0<\\omega<1$ 时，迭代法 $$x^{k+1}=[(1-\\omega)I+\\omega G]x^k+\\omega d,\\quad k=0,1,2,\\dots$$ 收敛。",
+  "hints": [
+   "设 $\\lambda$ 为 $G$ 的特征值，考察新迭代矩阵特征值 $1-\\omega+\\omega\\lambda$ 的模。"
+  ],
+  "steps": [
+   {
+    "text": "原迭代收敛，故 $\\rho(G)<1$；新迭代矩阵为 $H=(1-\\omega)I+\\omega G$",
+    "points": 7
+   },
+   {
+    "text": "$H$ 的特征值为 $\\mu=1-\\omega+\\omega\\lambda$，其中 $\\lambda$ 为 $G$ 的特征值",
+    "points": 7
+   },
+   {
+    "text": "因 $0<\\omega<1$，$|\\mu|\\leqslant 1-\\omega+\\omega|\\lambda|<1$，故 $\\rho(H)<1$，新迭代法收敛",
+    "points": 6
+   }
+  ],
+  "answer": "证明：由原迭代收敛知 $\\rho(G)<1$。设 $\\lambda$ 为 $G$ 的任一特征值，则新迭代矩阵 $H=(1-\\omega)I+\\omega G$ 的对应特征值为 $\\mu=1-\\omega+\\omega\\lambda$。由于 $0<\\omega<1$，有 $$|\\mu|\\leqslant 1-\\omega+\\omega|\\lambda|<1.$$ 因此 $\\rho(H)<1$，故当 $0<\\omega<1$ 时新迭代法收敛。"
+ },
+ {
+  "num": "4.26",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "求证矩阵 $A$ 的三行依次为 $(1,a,a)$、$(a,1,a)$、$(a,a,1)$ 时，当 $-0.5<a<1$ 时 $A$ 正定，当 $-0.5<a<0$ 时用 Jacobi 迭代法解 $Ax=b$ 收敛。",
+  "hints": [
+   "先求 $A$ 的特征值判断正定性，再求 Jacobi 迭代矩阵的谱半径。"
+  ],
+  "steps": [
+   {
+    "text": "$A$ 的特征值为 $1+2a$ 与 $1-a$（二重）",
+    "points": 8
+   },
+   {
+    "text": "$A$ 正定当且仅当 $1+2a>0$ 且 $1-a>0$，即 $-0.5<a<1$",
+    "points": 6
+   },
+   {
+    "text": "Jacobi 迭代矩阵特征值为 $-2a,a,a$，故 $\\rho(B_J)=2|a|$；当 $-0.5<a<0$ 时 $2|a|<1$，Jacobi 迭代收敛",
+    "points": 6
+   }
+  ],
+  "answer": "证明：矩阵 $A$ 的特征值为 $1+2a$（对应向量 $(1,1,1)^{\\mathrm T}$）和 $1-a$（二重）。因此 $A$ 正定当且仅当 $1+2a>0$ 且 $1-a>0$，即 $-0.5<a<1$。当 $-0.5<a<0$ 时，Jacobi 迭代矩阵为 $B_J=I-A$，其特征值为 $-2a,a,a$，故 $\\rho(B_J)=2|a|<1$，所以 Jacobi 迭代法收敛。"
+ },
+ {
+  "num": "4.27",
+  "sec": "习题4",
+  "difficulty": 3,
+  "question": "设 $A$ 的四行依次为 $(1,0,a,a)$、$(0,1,a,a)$、$(a,a,1,0)$、$(a,a,0,1)$，且 $a=-1/4$。计算 Jacobi、G-S 迭代矩阵的谱半径。",
+  "hints": [
+   "把 $A$ 写成分块形式 $A=\\begin{pmatrix}I&aE\\\\aE&I\\end{pmatrix}$，其中 $E$ 为二阶全 $1$ 矩阵，再利用 $E$ 的特征值求谱半径。"
+  ],
+  "steps": [
+   {
+    "text": "Jacobi 迭代矩阵 $B_J=-\\begin{pmatrix}0&aE\\\\aE&0\\end{pmatrix}$，其特征值为 $0$ 与 $\\pm2a$，故 $\\rho(B_J)=2|a|=1/2$",
+    "points": 7
+   },
+   {
+    "text": "取 $a=-1/4$，于是 $\\rho(B_J)=1/2$",
+    "points": 5
+   },
+   {
+    "text": "G-S 迭代矩阵为分块形式 $\\begin{pmatrix}0&-aE\\\\0&2a^2E\\end{pmatrix}$，非零特征值为 $4a^2$，故 $\\rho(B_{GS})=4a^2=1/4$",
+    "points": 8
+   }
+  ],
+  "answer": "解：将 $A$ 分块写成 $$A=\\begin{pmatrix}I&aE\\\\aE&I\\end{pmatrix},\\qquad E=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\ a=-\\frac14.$$ Jacobi 迭代矩阵的特征值为 $0$ 与 $\\pm2a$，故 $$\\rho(B_J)=2|a|=\\frac12.$$ 对 G-S 迭代，有 $$B_{GS}=\\begin{pmatrix}0&-aE\\\\0&2a^2E\\end{pmatrix},$$ 因 $E$ 的非零特征值为 $2$，所以 $B_{GS}$ 的非零特征值为 $2a^2\\cdot2=4a^2$，故 $$\\rho(B_{GS})=4a^2=4\\cdot\\frac1{16}=\\frac14.$$"
+ },
+ {
+  "num": "4.28",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设 $A$ 为实对称正定矩阵，试证对于如下 Jacobi 松弛法（简称 JOR 方法）：$$x^{k+1}=x^k+\\omega D^{-1}(b-Ax^k),$$ 总存在某个 $\\omega>0$，使得 JOR 方法收敛。",
+  "hints": [
+   "迭代矩阵为 $I-\\omega D^{-1}A$，研究其与对称正定矩阵 $D^{-1/2}AD^{-1/2}$ 的特征值关系。"
+  ],
+  "steps": [
+   {
+    "text": "JOR 迭代矩阵为 $H(\\omega)=I-\\omega D^{-1}A$；它相似于 $I-\\omega D^{-1/2}AD^{-1/2}$",
+    "points": 9
+   },
+   {
+    "text": "因 $A$ 实对称正定且 $D$ 对角正，矩阵 $D^{-1/2}AD^{-1/2}$ 对称正定，设其特征值为 $\\beta_i>0$",
+    "points": 7
+   },
+   {
+    "text": "$H(\\omega)$ 的特征值为 $1-\\omega\\beta_i$。只要 $0<\\omega<2/\\beta_{\\max}$，就有 $\\rho(H(\\omega))<1$，故存在这样的 $\\omega>0$ 使 JOR 收敛",
+    "points": 4
+   }
+  ],
+  "answer": "证明：JOR 迭代矩阵为 $$H(\\omega)=I-\\omega D^{-1}A.$$ 令 $\\widehat A=D^{-1/2}AD^{-1/2}$，则 $H(\\omega)$ 相似于 $I-\\omega\\widehat A$。由于 $A$ 实对称正定，$\\widehat A$ 也对称正定，设其特征值为 $\\beta_i>0$。于是 $H(\\omega)$ 的特征值为 $1-\\omega\\beta_i$。取任意 $\\omega$ 满足 $$0<\\omega<\\frac{2}{\\beta_{\\max}},$$ 则对所有 $i$ 有 $|1-\\omega\\beta_i|<1$，从而 $\\rho(H(\\omega))<1$，JOR 方法收敛。"
+ },
+ {
+  "num": "4.29",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设有方程组 $Ax=b$，其中 $A$ 为对称正定矩阵，试证当松弛因子 $\\omega$ 满足 $0<\\omega<2/\\beta$（$\\beta$ 为 $A$ 的最大特征值）时下述迭代法收敛：$$x^{k+1}=x^k+\\omega(b-Ax^k),\\quad k=0,1,2,\\dots.$$",
+  "hints": [
+   "迭代矩阵为 $I-\\omega A$，利用 $A$ 的正特征值判断其谱半径。"
+  ],
+  "steps": [
+   {
+    "text": "该迭代法的迭代矩阵为 $H=I-\\omega A$",
+    "points": 6
+   },
+   {
+    "text": "设 $A$ 的特征值为 $0<\\beta_i\\leqslant\\beta$，则 $H$ 的特征值为 $1-\\omega\\beta_i$",
+    "points": 8
+   },
+   {
+    "text": "$|1-\\omega\\beta_i|<1$ 等价于 $0<\\omega\\beta_i<2$；当 $0<\\omega<2/\\beta$ 时对所有 $i$ 成立，故 $\\rho(H)<1$，迭代收敛",
+    "points": 6
+   }
+  ],
+  "answer": "证明：迭代矩阵为 $H=I-\\omega A$。设 $A$ 的特征值为 $0<\\beta_1\\leqslant\\cdots\\leqslant\\beta_n=\\beta$，则 $H$ 的特征值为 $1-\\omega\\beta_i$。条件 $|1-\\omega\\beta_i|<1$ 等价于 $0<\\omega\\beta_i<2$。若 $0<\\omega<2/\\beta$，则对一切 $i$ 都有 $0<\\omega\\beta_i<2$，从而 $\\rho(H)<1$，故迭代法收敛。"
+ },
+ {
+  "num": "4.30",
+  "sec": "习题4",
+  "difficulty": 2,
+  "question": "设方程组为 $6x_1+3x_2=0,\\ 3x_1+2x_2=-1$。（1）试用最速下降法解方程组，取 $x^0=(0,0)^{\\mathrm T}$，计算到 $x^4$；（2）试用共轭梯度法解方程组，取 $x^0=(0,0)^{\\mathrm T}$。",
+  "hints": [
+   "最速下降法的步长取 $\\alpha_k=\\frac{(r^k,r^k)}{(r^k,Ar^k)}$，共轭梯度法用搜索方向 $p^k$ 并利用 $A$-共轭性。"
+  ],
+  "steps": [
+   {
+    "text": "最速下降：$r^0=(0,-1)^{\\mathrm T}$，$\\alpha_0=1/2$，得 $x^1=(0,-1/2)^{\\mathrm T}$；$r^1=(3/2,0)^{\\mathrm T}$，$\\alpha_1=1/6$，得 $x^2=(1/4,-1/2)^{\\mathrm T}$",
+    "points": 6
+   },
+   {
+    "text": "继续最速下降：$\\alpha_2=1/2$，$x^3=(1/4,-7/8)^{\\mathrm T}$；$\\alpha_3=1/6$，得 $x^4=(7/16,-7/8)^{\\mathrm T}$",
+    "points": 7
+   },
+   {
+    "text": "共轭梯度法：$p^0=r^0=(0,-1)^{\\mathrm T}$，$x^1=(0,-1/2)^{\\mathrm T}$；$r^1=(3/2,0)^{\\mathrm T}$，$p^1=(3/2,-9/4)^{\\mathrm T}$，$\\alpha_1=2/3$，得 $x^2=(1,-2)^{\\mathrm T}$，即为精确解",
+    "points": 7
+   }
+  ],
+  "answer": "解：精确解为 $x=(1,-2)^{\\mathrm T}$。（1）最速下降法：$$x^1=\\left(0,-\\frac12\\right)^{\\mathrm T},\\quad x^2=\\left(\\frac14,-\\frac12\\right)^{\\mathrm T},\\quad x^3=\\left(\\frac14,-\\frac78\\right)^{\\mathrm T},\\quad x^4=\\left(\\frac7{16},-\\frac78\\right)^{\\mathrm T}.$$ （2）共轭梯度法：第一步得 $x^1=(0,-1/2)^{\\mathrm T}$，第二步搜索方向 $p^1=(3/2,-9/4)^{\\mathrm T}$，步长 $\\alpha_1=2/3$，于是 $$x^2=\\left(0,-\\frac12\\right)^{\\mathrm T}+\\frac23\\left(\\frac32,-\\frac94\\right)^{\\mathrm T}=(1,-2)^{\\mathrm T},$$ 即二步得到精确解。"
+ },
+ {
+  "num": "4.31",
+  "sec": "习题4",
+  "difficulty": 3,
+  "question": "设 $\\{p^k\\},\\{r^k\\}$ 为共轭梯度法所定义，试证：（1）$(r^i,Ap^i)=(Ap^i,p^i)$；（2）$(Ar^i,p^j)=0,\\quad i\\ne j,j+1$。",
+  "hints": [
+   "利用共轭梯度法中的关系 $r^i=p^i-\\beta_{i-1}p^{i-1}$ 以及搜索方向的 $A$-共轭性。"
+  ],
+  "steps": [
+   {
+    "text": "由共轭梯度法定义，$r^i=p^i-\\beta_{i-1}p^{i-1}$，且 $A$ 对称",
+    "points": 7
+   },
+   {
+    "text": "利用 $(p^{i-1},Ap^i)=0$，得 $(r^i,Ap^i)=(p^i,Ap^i)-\\beta_{i-1}(p^{i-1},Ap^i)=(Ap^i,p^i)$",
+    "points": 7
+   },
+   {
+    "text": "当 $i\\ne j,j+1$，即 $j\\ne i,i-1$ 时，由 $r^i=p^i-\\beta_{i-1}p^{i-1}$ 和 $A$-共轭性得两项均为 $0$，故 $(Ar^i,p^j)=0$",
+    "points": 6
+   }
+  ],
+  "answer": "证明：（1）由共轭梯度法有 $r^i=p^i-\\beta_{i-1}p^{i-1}$，于是 $$(r^i,Ap^i)=(p^i,Ap^i)-\\beta_{i-1}(p^{i-1},Ap^i).$$ 因搜索方向 $A$-共轭，$(p^{i-1},Ap^i)=0$，所以 $$(r^i,Ap^i)=(p^i,Ap^i)=(Ap^i,p^i),$$ 最后一个等号用到 $A$ 的对称性。（2）同样地，$$(Ar^i,p^j)=(A(p^i-\\beta_{i-1}p^{i-1}),p^j)=(Ap^i,p^j)-\\beta_{i-1}(Ap^{i-1},p^j).$$ 当 $i\\ne j,j+1$ 时，$j\\ne i$ 且 $j\\ne i-1$，由搜索方向的 $A$-共轭性知右端两项均为 $0$，故 $(Ar^i,p^j)=0$。"
+ },
+ {
+  "num": "4.32",
+  "sec": "习题4",
+  "difficulty": 3,
+  "question": "设有方程组 $Ax=b$，其中 $A\\in\\mathbb R^{n\\times n}$，$b\\in\\mathbb R^n$。（1）设 $A$ 非奇异，试证明 $Ax=b$ 的解属于 Krylov 空间 $K(A,b,n_0)$，其中 $n_0$ 为 Krylov 序列 $K(A,b,m)$ 的维数达到最大值时的维数（$1\\leqslant m\\leqslant n$）；（2）设 $A$ 对称正定，试证明对任给的初始迭代向量 $x_0$，若令初始残量 $r_0=b-Ax_0$，则解向量为 $x=x_0+z$，其中 $z\\in K(A,r_0,n_0)$（满足 $Az=r_0$，可由初始迭代向量为 $0$ 的 $n_0$ 步 CG 迭代解向量精确得到）。",
+  "hints": [
+   "利用 Cayley-Hamilton 定理把 $A^{-1}$ 表示成 $A$ 的多项式；对（2）把方程化为 $Az=r_0$，再应用（1）及 CG 的 Krylov 子空间性质。"
+  ],
+  "steps": [
+   {
+    "text": "由 Cayley-Hamilton 定理，$A^{-1}=q(A)$ 为 $A$ 的多项式，故 $x=A^{-1}b=q(A)b\\in\\operatorname{span}\\{b,Ab,\\dots,A^{n-1}b\\}$",
+    "points": 7
+   },
+   {
+    "text": "$n_0$ 为 Krylov 序列维数达到最大值时的维数，故 $\\operatorname{span}\\{b,Ab,\\dots,A^{n-1}b\\}=K(A,b,n_0)$，于是 $x\\in K(A,b,n_0)$",
+    "points": 6
+   },
+   {
+    "text": "对（2），$r_0=b-Ax_0=A(x-x_0)=Az$，即 $Az=r_0$；由（1）知 $z\\in K(A,r_0,n_0)$，且从零初值出发的 CG 法在 Krylov 子空间内求近似，$n_0$ 步即可精确得到 $z$",
+    "points": 7
+   }
+  ],
+  "answer": "证明：（1）由 Cayley-Hamilton 定理，$A^{-1}$ 可表示为 $A$ 的多项式，因此 $$x=A^{-1}b\\in\\operatorname{span}\\{b,Ab,\\dots,A^{n-1}b\\}.$$ 又 $n_0$ 为 Krylov 序列 $K(A,b,m)$ 维数达到最大值时的维数，故该稳定子空间正是 $K(A,b,n_0)$，于是 $x\\in K(A,b,n_0)$。（2）对任意 $x_0$，令 $r_0=b-Ax_0$。若 $x$ 为精确解，则 $$r_0=b-Ax_0=A(x-x_0).$$ 令 $z=x-x_0$，则 $Az=r_0$。由（1）应用于方程 $Az=r_0$，得 $z\\in K(A,r_0,n_0)$。CG 法从 $0$ 初值出发解 $Az=r_0$ 时，其第 $k$ 步近似解属于 $K(A,r_0,k)$，且残差与相应 Krylov 子空间正交；当 $k=n_0$ 时 Krylov 子空间已包含精确解 $z$，故 $n_0$ 步 CG 迭代可精确得到 $z$。"
+ }
+]

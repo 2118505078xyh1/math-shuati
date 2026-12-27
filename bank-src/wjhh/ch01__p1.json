@@ -1,0 +1,463 @@
+[
+  {
+    "num": "1",
+    "sec": "§1 向量函数",
+    "difficulty": 2,
+    "question": "证明本节命题 3、命题 5 中未加证明的结论。",
+    "hints": [
+      "命题 3 是向量函数的求导法则，可逐分量化为实函数的求导公式；命题 5 是向量函数定积分的性质，可逐分量验证。",
+      "混合积求导可写成 $\\boldsymbol r\\cdot(\\boldsymbol s\\times\\boldsymbol u)$ 后先用点积、叉积的求导法则。"
+    ],
+    "steps": [
+      {
+        "text": "命题 3：由分量求导法则证明 $(\\lambda\\boldsymbol r)'=\\lambda'\\boldsymbol r+\\lambda\\boldsymbol r'$、$(\\boldsymbol r\\pm\\boldsymbol s)'=\\boldsymbol r'\\pm\\boldsymbol s'$、$(\\boldsymbol r\\cdot\\boldsymbol s)'=\\boldsymbol r'\\cdot\\boldsymbol s+\\boldsymbol r\\cdot\\boldsymbol s'$。",
+        "points": 6
+      },
+      {
+        "text": "命题 3：利用 $(\\boldsymbol r,\\boldsymbol s,\\boldsymbol u)=\\boldsymbol r\\cdot(\\boldsymbol s\\times\\boldsymbol u)$ 及已证的叉积求导法则，推出混合积求导公式。",
+        "points": 5
+      },
+      {
+        "text": "命题 5：由定积分对分量的线性性及区间可加性，验证积分存在性、区间可加性、常数倍以及常向量与向量函数积分的内积、外积性质。",
+        "points": 5
+      },
+      {
+        "text": "命题 5：令 $\\boldsymbol A=\\int_a^b\\boldsymbol r\\,\\mathrm dt$，由 $|\\boldsymbol A|^2=\\boldsymbol A\\cdot\\int_a^b\\boldsymbol r\\,\\mathrm dt\\leqslant |\\boldsymbol A|\\int_a^b|\\boldsymbol r|\\,\\mathrm dt$ 证明模的不等式。",
+        "points": 4
+      }
+    ],
+    "answer": "**命题 3（向量函数的求导法则）** 中教材已给出向量积的求导法则，其余结论补证如下。设 $\\boldsymbol r=(x_1,x_2,x_3)$，$\\boldsymbol s=(y_1,y_2,y_3)$，$\\boldsymbol u=(z_1,z_2,z_3)$，$\\lambda$ 为可微实函数，则各分量均为可微实函数，由实函数的求导法则：\n$$(\\lambda\\boldsymbol r)'=(\\lambda x_i)'=\\lambda'x_i+\\lambda x_i'=\\lambda'\\boldsymbol r+\\lambda\\boldsymbol r',\\qquad (\\boldsymbol r\\pm\\boldsymbol s)'=\\boldsymbol r'\\pm\\boldsymbol s'.$$\n$$(\\boldsymbol r\\cdot\\boldsymbol s)'=\\sum_{i=1}^3(x_iy_i)'=\\sum_{i=1}^3(x_i'y_i+x_iy_i')=\\boldsymbol r'\\cdot\\boldsymbol s+\\boldsymbol r\\cdot\\boldsymbol s'.$$\n又 $(\\boldsymbol r,\\boldsymbol s,\\boldsymbol u)=\\boldsymbol r\\cdot(\\boldsymbol s\\times\\boldsymbol u)$，结合点积与叉积的求导法则得\n$$(\\boldsymbol r,\\boldsymbol s,\\boldsymbol u)'=\\boldsymbol r'\\cdot(\\boldsymbol s\\times\\boldsymbol u)+\\boldsymbol r\\cdot(\\boldsymbol s'\\times\\boldsymbol u+\\boldsymbol s\\times\\boldsymbol u')=(\\boldsymbol r',\\boldsymbol s,\\boldsymbol u)+(\\boldsymbol r,\\boldsymbol s',\\boldsymbol u)+(\\boldsymbol r,\\boldsymbol s,\\boldsymbol u').$$\n\n**命题 5（向量函数积分的性质）**：设 $\\boldsymbol r(t)$ 在 $[a,b]$ 上连续，则各分量可积，故 $\\int_a^b\\boldsymbol r(t)\\,\\mathrm dt$ 存在且等于各分量积分组成的向量。\n\n(1) 当 $a<c<b$ 时，对各分量用实函数定积分对区间的可加性，再合成向量，即得\n$$\\int_a^b\\boldsymbol r(t)\\,\\mathrm dt=\\int_a^c\\boldsymbol r(t)\\,\\mathrm dt+\\int_c^b\\boldsymbol r(t)\\,\\mathrm dt.$$\n(2) 常数 $m$ 可提出积分号：$\\int_a^b m\\boldsymbol r(t)\\,\\mathrm dt=m\\int_a^b\\boldsymbol r(t)\\,\\mathrm dt$。\n(3) 设 $\\boldsymbol A$ 为常向量，按分量计算得\n$$\\int_a^b\\boldsymbol A\\cdot\\boldsymbol r(t)\\,\\mathrm dt=\\boldsymbol A\\cdot\\int_a^b\\boldsymbol r(t)\\,\\mathrm dt,\\qquad \\int_a^b\\boldsymbol A\\times\\boldsymbol r(t)\\,\\mathrm dt=\\boldsymbol A\\times\\int_a^b\\boldsymbol r(t)\\,\\mathrm dt.$$\n(4) 令 $\\boldsymbol A=\\int_a^b\\boldsymbol r(t)\\,\\mathrm dt$。若 $\\boldsymbol A=\\boldsymbol0$ 则不等式显然；否则由 (3) 及 $\\boldsymbol A\\cdot\\boldsymbol r\\leqslant|\\boldsymbol A||\\boldsymbol r|$，\n$$|\\boldsymbol A|^2=\\boldsymbol A\\cdot\\int_a^b\\boldsymbol r(t)\\,\\mathrm dt=\\int_a^b\\boldsymbol A\\cdot\\boldsymbol r(t)\\,\\mathrm dt\\leqslant\\int_a^b|\\boldsymbol A||\\boldsymbol r(t)|\\,\\mathrm dt=|\\boldsymbol A|\\int_a^b|\\boldsymbol r(t)|\\,\\mathrm dt.$$\n约去 $|\\boldsymbol A|$，得 $\\left|\\int_a^b\\boldsymbol r(t)\\,\\mathrm dt\\right|\\leqslant\\int_a^b|\\boldsymbol r(t)|\\,\\mathrm dt$。"
+  },
+  {
+    "num": "2",
+    "sec": "§1 向量函数",
+    "difficulty": 1,
+    "question": "求证常向量的微商等于零向量。",
+    "hints": [
+      "按向量函数微商的定义，常向量的增量恒为零向量。"
+    ],
+    "steps": [
+      {
+        "text": "设 $\\boldsymbol r(t)\\equiv\\boldsymbol C$（常向量），则 $\\boldsymbol r(t+\\Delta t)-\\boldsymbol r(t)=\\boldsymbol C-\\boldsymbol C=\\boldsymbol0$。",
+        "points": 10
+      },
+      {
+        "text": "故差商 $\\frac{\\boldsymbol r(t+\\Delta t)-\\boldsymbol r(t)}{\\Delta t}=\\boldsymbol0$，取极限得 $\\boldsymbol r'(t)=\\lim_{\\Delta t\\to0}\\frac{\\boldsymbol r(t+\\Delta t)-\\boldsymbol r(t)}{\\Delta t}=\\boldsymbol0$。",
+        "points": 10
+      }
+    ],
+    "answer": "设 $\\boldsymbol r(t)\\equiv\\boldsymbol C$ 为常向量。对任意 $t$ 及 $\\Delta t\\neq0$，\n$$\\Delta\\boldsymbol r=\\boldsymbol r(t+\\Delta t)-\\boldsymbol r(t)=\\boldsymbol C-\\boldsymbol C=\\boldsymbol0,\\qquad \\frac{\\Delta\\boldsymbol r}{\\Delta t}=\\boldsymbol0,$$\n所以\n$$\\boldsymbol r'(t)=\\lim_{\\Delta t\\to0}\\frac{\\boldsymbol r(t+\\Delta t)-\\boldsymbol r(t)}{\\Delta t}=\\boldsymbol0.$$\n即常向量的微商为零向量。（逐分量看，即三个常值实函数的导数均为零。）"
+  },
+  {
+    "num": "3",
+    "sec": "§1 向量函数",
+    "difficulty": 2,
+    "question": "证明\n$$\n\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left[\\frac{\\boldsymbol r(t)}{\\rho(t)}\\right]=\\frac{\\boldsymbol r'(t)\\rho(t)-\\boldsymbol r(t)\\rho'(t)}{\\rho^2(t)}.\n$$",
+    "hints": [
+      "把 $\\frac{\\boldsymbol r}{\\rho}$ 看成数乘向量 $\\frac1\\rho\\boldsymbol r$，用数乘向量函数的求导法则。"
+    ],
+    "steps": [
+      {
+        "text": "将 $\\frac{\\boldsymbol r(t)}{\\rho(t)}=\\frac{1}{\\rho(t)}\\boldsymbol r(t)$，并用数乘向量函数的求导法则：$\\left(\\frac1\\rho\\boldsymbol r\\right)'=\\left(\\frac1\\rho\\right)'\\boldsymbol r+\\frac1\\rho\\boldsymbol r'$。",
+        "points": 8
+      },
+      {
+        "text": "由 $\\left(\\frac1\\rho\\right)'=-\\frac{\\rho'}{\\rho^2}$ 代入并通分，得 $\\frac{\\boldsymbol r'\\rho-\\boldsymbol r\\rho'}{\\rho^2}$。",
+        "points": 12
+      }
+    ],
+    "answer": "由数乘向量函数的求导法则，\n$$\\frac{\\mathrm d}{\\mathrm dt}\\left[\\frac{\\boldsymbol r(t)}{\\rho(t)}\\right]=\\frac{\\mathrm d}{\\mathrm dt}\\left[\\frac1{\\rho(t)}\\boldsymbol r(t)\\right]=\\left(\\frac1\\rho\\right)'\\boldsymbol r+\\frac1\\rho\\boldsymbol r'=-\\frac{\\rho'}{\\rho^2}\\boldsymbol r+\\frac1\\rho\\boldsymbol r'=\\frac{\\boldsymbol r'(t)\\rho(t)-\\boldsymbol r(t)\\rho'(t)}{\\rho^2(t)}.$$\n故等式成立。"
+  },
+  {
+    "num": "4",
+    "sec": "§1 向量函数",
+    "difficulty": 2,
+    "question": "利用向量函数的泰勒公式证明：如果在某一区间内所有的点处，向量的微商为零，则此向量在该区间是常向量。",
+    "hints": [
+      "在区间内任取 $t_0,t$，用带拉格朗日余项的泰勒公式；由 $\\boldsymbol r'\\equiv\\boldsymbol0$ 可推出各阶导数均为零。"
+    ],
+    "steps": [
+      {
+        "text": "设 $\\boldsymbol r'(t)\\equiv\\boldsymbol0$（$t\\in I$），则 $\\boldsymbol r''=(\\boldsymbol r')'\\equiv\\boldsymbol0$，且各阶导数均为零。",
+        "points": 8
+      },
+      {
+        "text": "任取 $t_0,t\\in I$，由带拉格朗日余项的泰勒公式 $\\boldsymbol r(t)=\\boldsymbol r(t_0)+\\boldsymbol r'(t_0)(t-t_0)+\\frac12\\boldsymbol r''(\\xi)(t-t_0)^2$。",
+        "points": 8
+      },
+      {
+        "text": "代入 $\\boldsymbol r'(t_0)=\\boldsymbol0$、$\\boldsymbol r''(\\xi)=\\boldsymbol0$，得 $\\boldsymbol r(t)=\\boldsymbol r(t_0)$，故 $\\boldsymbol r$ 为常向量。",
+        "points": 4
+      }
+    ],
+    "answer": "设 $\\boldsymbol r(t)$ 在区间 $I$ 上满足 $\\boldsymbol r'(t)\\equiv\\boldsymbol0$。因 $\\boldsymbol r'$ 恒为零向量，故 $\\boldsymbol r''=(\\boldsymbol r')'\\equiv\\boldsymbol0$，从而各阶导数都为零向量。任取 $t_0,t\\in I$，由带拉格朗日余项的泰勒公式（逐分量应用后合并）\n$$\\boldsymbol r(t)=\\boldsymbol r(t_0)+\\boldsymbol r'(t_0)(t-t_0)+\\frac12\\boldsymbol r''(\\xi)(t-t_0)^2,$$\n其中 $\\xi$ 介于 $t_0$ 与 $t$ 之间。代入 $\\boldsymbol r'(t_0)=\\boldsymbol0$、$\\boldsymbol r''(\\xi)=\\boldsymbol0$，得\n$$\\boldsymbol r(t)=\\boldsymbol r(t_0).$$\n由 $t$ 的任意性，$\\boldsymbol r(t)$ 在区间 $I$ 上恒等于常向量 $\\boldsymbol r(t_0)$。"
+  },
+  {
+    "num": "5",
+    "sec": "§1 向量函数",
+    "difficulty": 2,
+    "question": "证明 $\\boldsymbol r(t)$ 具有固定方向的充要条件是 $\\boldsymbol r\\times\\boldsymbol r'=\\boldsymbol0$。",
+    "hints": [
+      "在 $\\boldsymbol r\\neq\\boldsymbol0$ 时写成 $\\boldsymbol r=\\lambda\\boldsymbol e$，其中 $\\boldsymbol e$ 为单位向量，方向固定等价于 $\\boldsymbol e$ 为常向量。",
+      "利用 $|\\boldsymbol e|=1\\Rightarrow\\boldsymbol e\\cdot\\boldsymbol e'=0$，以及 $|\\boldsymbol e\\times\\boldsymbol e'|^2=|\\boldsymbol e'|^2$。"
+    ],
+    "steps": [
+      {
+        "text": "若方向固定，可写 $\\boldsymbol r=\\lambda\\boldsymbol e_0$（$\\boldsymbol e_0$ 为固定单位向量），则 $\\boldsymbol r'=\\lambda'\\boldsymbol e_0$，故 $\\boldsymbol r\\times\\boldsymbol r'=\\boldsymbol0$。",
+        "points": 6
+      },
+      {
+        "text": "反之设 $\\boldsymbol r\\times\\boldsymbol r'=\\boldsymbol0$。在 $\\boldsymbol r\\neq\\boldsymbol0$ 处写 $\\boldsymbol r=\\lambda\\boldsymbol e$（$|\\boldsymbol e|=1$），求导得 $\\boldsymbol r\\times\\boldsymbol r'=\\lambda^2\\boldsymbol e\\times\\boldsymbol e'=\\boldsymbol0$，故 $\\boldsymbol e\\times\\boldsymbol e'=\\boldsymbol0$。",
+        "points": 7
+      },
+      {
+        "text": "由 $|\\boldsymbol e|=1$ 得 $\\boldsymbol e\\cdot\\boldsymbol e'=0$，于是 $|\\boldsymbol e'|^2=|\\boldsymbol e\\times\\boldsymbol e'|^2+(\\boldsymbol e\\cdot\\boldsymbol e')^2=0$，故 $\\boldsymbol e'=\\boldsymbol0$，$\\boldsymbol e$ 为常向量。",
+        "points": 7
+      }
+    ],
+    "answer": "**证明**：若 $\\boldsymbol r(t)$ 具有固定方向，则可写成 $\\boldsymbol r(t)=\\lambda(t)\\boldsymbol e_0$，其中 $\\boldsymbol e_0$ 为固定的单位向量，于是 $\\boldsymbol r'(t)=\\lambda'(t)\\boldsymbol e_0$，从而\n$$\\boldsymbol r\\times\\boldsymbol r'=\\lambda\\lambda'(\\boldsymbol e_0\\times\\boldsymbol e_0)=\\boldsymbol0.$$\n反之，设 $\\boldsymbol r\\times\\boldsymbol r'=\\boldsymbol0$。在 $\\boldsymbol r(t)\\neq\\boldsymbol0$ 处，令 $\\boldsymbol r=\\lambda\\boldsymbol e$，$|\\boldsymbol e|=1$，$\\lambda\\neq0$。求导得 $\\boldsymbol r'=\\lambda'\\boldsymbol e+\\lambda\\boldsymbol e'$，于是\n$$\\boldsymbol0=\\boldsymbol r\\times\\boldsymbol r'=\\lambda^2\\boldsymbol e\\times\\boldsymbol e',$$\n故 $\\boldsymbol e\\times\\boldsymbol e'=\\boldsymbol0$。又因 $|\\boldsymbol e|=1$，有 $\\boldsymbol e\\cdot\\boldsymbol e'=0$。由拉格朗日恒等式，\n$$|\\boldsymbol e'|^2=|\\boldsymbol e|^2|\\boldsymbol e'|^2=(\\boldsymbol e\\cdot\\boldsymbol e')^2+|\\boldsymbol e\\times\\boldsymbol e'|^2=0,$$\n所以 $\\boldsymbol e'=\\boldsymbol0$，即 $\\boldsymbol e$ 为常向量，$\\boldsymbol r$ 具有固定方向。当 $\\boldsymbol r=\\boldsymbol0$ 时零向量可视为与任意方向平行，结论平凡（教材默认在 $\\boldsymbol r\\neq\\boldsymbol0$ 的区间上讨论）。"
+  },
+  {
+    "num": "6",
+    "sec": "§1 向量函数",
+    "difficulty": 3,
+    "question": "证明 $\\boldsymbol r(t)$ 平行于固定平面的充要条件是 $(\\boldsymbol r,\\boldsymbol r',\\boldsymbol r'')=0$。",
+    "hints": [
+      "必要性：固定平面的法向量 $\\boldsymbol n$ 为常向量，对 $\\boldsymbol r\\cdot\\boldsymbol n=0$ 求导两次。",
+      "充分性：若 $\\boldsymbol r\\times\\boldsymbol r'\\neq\\boldsymbol0$，令 $\\boldsymbol n=\\boldsymbol r\\times\\boldsymbol r'$，由 $(\\boldsymbol r,\\boldsymbol r',\\boldsymbol r'')=0$ 证 $\\boldsymbol n$ 有固定方向。"
+    ],
+    "steps": [
+      {
+        "text": "设 $\\boldsymbol r$ 平行于固定平面，取平面法向量 $\\boldsymbol n$（常向量），则 $\\boldsymbol r\\cdot\\boldsymbol n=0$；求导两次得 $\\boldsymbol r'\\cdot\\boldsymbol n=\\boldsymbol r''\\cdot\\boldsymbol n=0$，故 $\\boldsymbol r,\\boldsymbol r',\\boldsymbol r''$ 共面，即 $(\\boldsymbol r,\\boldsymbol r',\\boldsymbol r'')=0$。",
+        "points": 6
+      },
+      {
+        "text": "反之，若 $(\\boldsymbol r,\\boldsymbol r',\\boldsymbol r'')=0$ 且 $\\boldsymbol r\\times\\boldsymbol r'=\\boldsymbol0$，由第 5 题 $\\boldsymbol r$ 有固定方向，必平行于某固定平面。",
+        "points": 5
+      },
+      {
+        "text": "若 $\\boldsymbol r\\times\\boldsymbol r'\\neq\\boldsymbol0$，则 $\\boldsymbol r,\\boldsymbol r'$ 线性无关，可设 $\\boldsymbol r''=\\lambda\\boldsymbol r+\\mu\\boldsymbol r'$。令 $\\boldsymbol n=\\boldsymbol r\\times\\boldsymbol r'$，则 $\\boldsymbol n'=\\boldsymbol r\\times\\boldsymbol r''=\\mu\\boldsymbol n$。",
+        "points": 5
+      },
+      {
+        "text": "由 $\\boldsymbol n\\times\\boldsymbol n'=\\boldsymbol0$ 及第 5 题，$\\boldsymbol n$ 有固定方向 $\\boldsymbol n_0$；又 $\\boldsymbol r\\cdot\\boldsymbol n_0=0$，故 $\\boldsymbol r$ 平行于以 $\\boldsymbol n_0$ 为法向量的固定平面。",
+        "points": 4
+      }
+    ],
+    "answer": "**证明**：设 $\\boldsymbol r(t)$ 平行于固定平面 $\\pi$，$\\boldsymbol n$ 为 $\\pi$ 的一个常法向量，则 $\\boldsymbol r\\cdot\\boldsymbol n=0$。两边求导两次得\n$$\\boldsymbol r'\\cdot\\boldsymbol n=0,\\qquad \\boldsymbol r''\\cdot\\boldsymbol n=0.$$\n因此 $\\boldsymbol r,\\boldsymbol r',\\boldsymbol r''$ 都垂直于同一非零向量 $\\boldsymbol n$，三者共面，故 $(\\boldsymbol r,\\boldsymbol r',\\boldsymbol r'')=0$。\n\n反之，设 $(\\boldsymbol r,\\boldsymbol r',\\boldsymbol r'')=0$。若 $\\boldsymbol r\\times\\boldsymbol r'=\\boldsymbol0$，由第 5 题 $\\boldsymbol r$ 具有固定方向，因而平行于任一包含该方向的固定平面。若 $\\boldsymbol r\\times\\boldsymbol r'\\neq\\boldsymbol0$，则 $\\boldsymbol r,\\boldsymbol r'$ 线性无关，由混合积为零可设\n$$\\boldsymbol r''=\\lambda\\boldsymbol r+\\mu\\boldsymbol r'.$$\n令 $\\boldsymbol n=\\boldsymbol r\\times\\boldsymbol r'\\neq\\boldsymbol0$，则 $\\boldsymbol r\\cdot\\boldsymbol n=0$，且\n$$\\boldsymbol n'=\\boldsymbol r\\times\\boldsymbol r''=\\lambda(\\boldsymbol r\\times\\boldsymbol r)+\\mu(\\boldsymbol r\\times\\boldsymbol r')=\\mu\\boldsymbol n,$$\n于是 $\\boldsymbol n\\times\\boldsymbol n'=\\mu(\\boldsymbol n\\times\\boldsymbol n)=\\boldsymbol0$。由第 5 题，$\\boldsymbol n$ 具有固定方向，即存在常向量 $\\boldsymbol n_0$ 使 $\\boldsymbol n(t)$ 始终平行于 $\\boldsymbol n_0$。由 $\\boldsymbol r\\cdot\\boldsymbol n=0$ 得 $\\boldsymbol r(t)\\cdot\\boldsymbol n_0=0$，即 $\\boldsymbol r(t)$ 位于过原点且以 $\\boldsymbol n_0$ 为法向量的固定平面内。"
+  },
+  {
+    "num": "1",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 1,
+    "question": "对于圆柱螺线 $x=\\cos t,\\ y=\\sin t,\\ z=t$，求它在点 $(1,0,0)$ 的切线和法平面方程。",
+    "hints": [
+      "先由点的坐标确定参数 $t$ 的值，再求切向量 $\\boldsymbol r'(t)$。"
+    ],
+    "steps": [
+      {
+        "text": "点 $(1,0,0)$ 对应 $t=0$；$\\boldsymbol r'(t)=(-\\sin t,\\cos t,1)$，故切向量 $\\boldsymbol r'(0)=(0,1,1)$。",
+        "points": 8
+      },
+      {
+        "text": "切线过 $(1,0,0)$ 且方向为 $(0,1,1)$，方程为 $\\frac{X-1}{0}=\\frac{Y}{1}=\\frac{Z}{1}$，即 $X=1,\\ Y=Z$。",
+        "points": 6
+      },
+      {
+        "text": "法平面以 $\\boldsymbol r'(0)=(0,1,1)$ 为法向量，方程为 $0\\cdot(X-1)+1\\cdot Y+1\\cdot Z=0$，即 $Y+Z=0$。",
+        "points": 6
+      }
+    ],
+    "answer": "点 $(1,0,0)$ 对应参数 $t=0$。由 $\\boldsymbol r(t)=(\\cos t,\\sin t,t)$ 得\n$$\\boldsymbol r'(t)=(-\\sin t,\\cos t,1),\\qquad \\boldsymbol r'(0)=(0,1,1).$$\n故\n- 切线方程：$\\dfrac{X-1}{0}=\\dfrac{Y}{1}=\\dfrac{Z}{1}$，即 $X=1,\\ Y=Z$；参数式为 $(X,Y,Z)=(1,0,0)+s(0,1,1)$。\n- 法平面方程：$0\\cdot(X-1)+1\\cdot Y+1\\cdot Z=0$，即 $Y+Z=0$。"
+  },
+  {
+    "num": "2",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 2,
+    "question": "求三次挠曲线 $\\boldsymbol r=\\{at,bt^2,ct^3\\}$ 在点 $t_0$ 的切线和法平面方程。",
+    "hints": [
+      "先求导矢 $\\boldsymbol r'(t)$，再代入 $t=t_0$ 得切向量；切线用点向式，法平面以切向量为法向量。"
+    ],
+    "steps": [
+      {
+        "text": "$\\boldsymbol r'(t)=\\{a,2bt,3ct^2\\}$，在 $t=t_0$ 处切点为 $P_0(at_0,bt_0^2,ct_0^3)$，切向量为 $\\boldsymbol v_0=\\{a,2bt_0,3ct_0^2\\}$。",
+        "points": 8
+      },
+      {
+        "text": "切线方程：$\\frac{X-at_0}{a}=\\frac{Y-bt_0^2}{2bt_0}=\\frac{Z-ct_0^3}{3ct_0^2}$（分母为零时按参数式理解）。",
+        "points": 6
+      },
+      {
+        "text": "法平面方程：$a(X-at_0)+2bt_0(Y-bt_0^2)+3ct_0^2(Z-ct_0^3)=0$，化简得 $aX+2bt_0Y+3ct_0^2Z=a^2t_0+2b^2t_0^3+3c^2t_0^5$。",
+        "points": 6
+      }
+    ],
+    "answer": "由 $\\boldsymbol r'(t)=\\{a,2bt,3ct^2\\}$，在 $t=t_0$ 处切点为 $P_0(at_0,bt_0^2,ct_0^3)$，切向量为\n$$\\boldsymbol v_0=\\boldsymbol r'(t_0)=\\{a,2bt_0,3ct_0^2\\}.$$\n因此\n- 切线方程：\n$$\\frac{X-at_0}{a}=\\frac{Y-bt_0^2}{2bt_0}=\\frac{Z-ct_0^3}{3ct_0^2},$$\n即参数式 $(X,Y,Z)=(at_0,bt_0^2,ct_0^3)+s(a,2bt_0,3ct_0^2),\\ s\\in\\mathbb R$（某个分母为零时用参数式表示）。\n- 法平面方程：\n$$a(X-at_0)+2bt_0(Y-bt_0^2)+3ct_0^2(Z-ct_0^3)=0,$$\n即\n$$aX+2bt_0Y+3ct_0^2Z=a^2t_0+2b^2t_0^3+3c^2t_0^5.$$"
+  },
+  {
+    "num": "3",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 2,
+    "question": "证明圆柱螺线 $\\boldsymbol r=\\{a\\cos\\theta,a\\sin\\theta,b\\theta\\}\\ (-\\infty<\\theta<+\\infty)$ 的切线和 $z$ 轴成固定角。",
+    "hints": [
+      "求单位切向量 $\\boldsymbol T=\\frac{\\boldsymbol r'}{|\\boldsymbol r'|}$，再与 $z$ 轴单位向量 $\\boldsymbol k$ 作数量积，看夹角余弦是否为常数。"
+    ],
+    "steps": [
+      {
+        "text": "$\\boldsymbol r'(\\theta)=\\{-a\\sin\\theta,a\\cos\\theta,b\\}$，$|\\boldsymbol r'|=\\sqrt{a^2\\sin^2\\theta+a^2\\cos^2\\theta+b^2}=\\sqrt{a^2+b^2}$。",
+        "points": 7
+      },
+      {
+        "text": "单位切向量 $\\boldsymbol T=\\frac{1}{\\sqrt{a^2+b^2}}\\{-a\\sin\\theta,a\\cos\\theta,b\\}$，$z$ 轴单位向量 $\\boldsymbol k=(0,0,1)$。",
+        "points": 6
+      },
+      {
+        "text": "$\\boldsymbol T\\cdot\\boldsymbol k=\\frac{b}{\\sqrt{a^2+b^2}}$ 为与 $\\theta$ 无关的常数，故切线与 $z$ 轴的夹角为定值。",
+        "points": 7
+      }
+    ],
+    "answer": "$\\boldsymbol r(\\theta)=\\{a\\cos\\theta,a\\sin\\theta,b\\theta\\}$，故\n$$\\boldsymbol r'(\\theta)=\\{-a\\sin\\theta,a\\cos\\theta,b\\},\\qquad |\\boldsymbol r'(\\theta)|=\\sqrt{a^2\\sin^2\\theta+a^2\\cos^2\\theta+b^2}=\\sqrt{a^2+b^2}$$\n（设 $a^2+b^2\\neq0$）。单位切向量为\n$$\\boldsymbol T(\\theta)=\\frac{\\boldsymbol r'(\\theta)}{|\\boldsymbol r'(\\theta)|}=\\frac{1}{\\sqrt{a^2+b^2}}\\{-a\\sin\\theta,a\\cos\\theta,b\\}.$$\n取 $z$ 轴单位向量 $\\boldsymbol k=(0,0,1)$，则\n$$\\boldsymbol T(\\theta)\\cdot\\boldsymbol k=\\frac{b}{\\sqrt{a^2+b^2}}=\\text{常数}.$$\n因此切线与 $z$ 轴正方向的夹角 $\\alpha=\\arccos\\frac{b}{\\sqrt{a^2+b^2}}$ 为定值（与 $z$ 轴的锐夹角余弦为 $\\frac{|b|}{\\sqrt{a^2+b^2}}$），即切线和 $z$ 轴成固定角。"
+  },
+  {
+    "num": "4",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 1,
+    "question": "求悬链线 $\\boldsymbol r=\\left\\{t,a\\cosh\\frac{t}{a}\\right\\}\\ (-\\infty<t<+\\infty)$ 从 $t=0$ 起计算的弧长。",
+    "hints": [
+      "用弧长公式 $s(t)=\\int_0^t|\\boldsymbol r'(u)|\\,\\mathrm du$，并利用 $\\cosh^2 u-\\sinh^2 u=1$ 化简。"
+    ],
+    "steps": [
+      {
+        "text": "$\\boldsymbol r'(t)=\\left\\{1,\\sinh\\frac ta\\right\\}$，于是 $|\\boldsymbol r'(t)|=\\sqrt{1+\\sinh^2\\frac ta}=\\cosh\\frac ta$。",
+        "points": 8
+      },
+      {
+        "text": "$s(t)=\\int_0^t\\cosh\\frac ua\\,\\mathrm du=a\\sinh\\frac ta$（若取无向弧长则为 $a|\\sinh\\frac ta|$）。",
+        "points": 12
+      }
+    ],
+    "answer": "由\n$$\\boldsymbol r'(t)=\\left\\{1,\\sinh\\frac ta\\right\\},$$\n得\n$$|\\boldsymbol r'(t)|=\\sqrt{1+\\sinh^2\\frac ta}=\\cosh\\frac ta.$$\n所以从 $t=0$ 起的弧长为\n$$s(t)=\\int_0^t|\\boldsymbol r'(u)|\\,\\mathrm du=\\int_0^t\\cosh\\frac ua\\,\\mathrm du=a\\sinh\\frac ta.$$\n若强调无向弧长（$t<0$ 时也为正），则写为 $s(t)=a\\left|\\sinh\\frac ta\\right|$。"
+  },
+  {
+    "num": "5",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 2,
+    "question": "求抛物线 $y=bx^2$ 对应于 $-a\\leqslant x\\leqslant a$ 的一段的弧长。",
+    "hints": [
+      "写出 $\\mathrm ds=\\sqrt{1+(y')^2}\\,\\mathrm dx$，利用偶函数对称性化为 $2\\int_0^a$，再作代换 $u=2bx$ 用 $\\int\\sqrt{1+u^2}\\,\\mathrm du$ 的公式。"
+    ],
+    "steps": [
+      {
+        "text": "$y'=2bx$，$\\mathrm ds=\\sqrt{1+4b^2x^2}\\,\\mathrm dx$，故 $L=2\\int_0^a\\sqrt{1+4b^2x^2}\\,\\mathrm dx$。",
+        "points": 6
+      },
+      {
+        "text": "利用 $\\int\\sqrt{1+u^2}\\,\\mathrm du=\\frac12\\left(u\\sqrt{1+u^2}+\\operatorname{arsinh}u\\right)$，令 $u=2bx$ 计算原函数。",
+        "points": 7
+      },
+      {
+        "text": "得 $L=a\\sqrt{1+4a^2b^2}+\\frac{1}{2|b|}\\operatorname{arsinh}(2a|b|)$（$b\\neq0$）；$b=0$ 时 $L=2a$。",
+        "points": 7
+      }
+    ],
+    "answer": "$y'=2bx$，弧长微元\n$$\\mathrm ds=\\sqrt{1+y'^2}\\,\\mathrm dx=\\sqrt{1+4b^2x^2}\\,\\mathrm dx.$$\n由被积函数为偶函数，\n$$L=\\int_{-a}^{a}\\sqrt{1+4b^2x^2}\\,\\mathrm dx=2\\int_0^a\\sqrt{1+4b^2x^2}\\,\\mathrm dx.$$\n当 $b\\neq0$ 时，令 $u=2bx$，则 $\\mathrm dx=\\frac{\\mathrm du}{2b}$，利用\n$$\\int\\sqrt{1+u^2}\\,\\mathrm du=\\frac12\\left(u\\sqrt{1+u^2}+\\operatorname{arsinh}u\\right),$$\n得\n$$L=a\\sqrt{1+4a^2b^2}+\\frac{1}{2|b|}\\operatorname{arsinh}(2a|b|)\n=a\\sqrt{1+4a^2b^2}+\\frac{1}{2|b|}\\ln\\left(2a|b|+\\sqrt{1+4a^2b^2}\\right).$$\n当 $b=0$ 时，曲线为线段 $y=0\\ (-a\\leqslant x\\leqslant a)$，$L=2a$（也符合上式 $b\\to0$ 的极限）。"
+  },
+  {
+    "num": "6",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 2,
+    "question": "求星形线 $x=a\\cos^3t,\\ y=a\\sin^3t$ 的弧长。",
+    "hints": [
+      "求导后化简 $|\\boldsymbol r'(t)|$，利用星形线关于坐标轴的对称性，只算第一象限部分再乘 4。"
+    ],
+    "steps": [
+      {
+        "text": "$\\boldsymbol r'(t)=(-3a\\cos^2t\\sin t,\\ 3a\\sin^2t\\cos t)$，$|\\boldsymbol r'(t)|=3a|\\sin t\\cos t|$（设 $a>0$）。",
+        "points": 7
+      },
+      {
+        "text": "由对称性，$L=4\\int_0^{\\pi/2}3a\\sin t\\cos t\\,\\mathrm dt$。",
+        "points": 7
+      },
+      {
+        "text": "计算得 $L=12a\\cdot\\frac12=6a$。",
+        "points": 6
+      }
+    ],
+    "answer": "由\n$$\\boldsymbol r'(t)=(-3a\\cos^2t\\sin t,\\ 3a\\sin^2t\\cos t),$$\n得\n$$|\\boldsymbol r'(t)|=3a|\\sin t\\cos t|\\qquad(a>0).$$\n星形线关于两坐标轴对称，且一整条星形线对应 $0\\leqslant t\\leqslant2\\pi$，故\n$$L=4\\int_0^{\\pi/2}3a\\sin t\\cos t\\,\\mathrm dt=12a\\left[\\frac{\\sin^2t}{2}\\right]_0^{\\pi/2}=12a\\cdot\\frac12=6a.$$\n所以星形线的弧长为 $6a$。"
+  },
+  {
+    "num": "7",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 2,
+    "question": "求旋轮线（或称摆线）$x=a(t-\\sin t),\\ y=a(1-\\cos t)$ 对应于 $0\\leqslant t\\leqslant2\\pi$ 的一段的弧长。",
+    "hints": [
+      "先算 $x'^2+y'^2$，用半角公式 $1-\\cos t=2\\sin^2\\frac t2$ 开方；注意 $0\\leqslant t\\leqslant2\\pi$ 时 $\\sin\\frac t2\\geqslant0$。"
+    ],
+    "steps": [
+      {
+        "text": "$x'=a(1-\\cos t)$，$y'=a\\sin t$，故 $x'^2+y'^2=2a^2(1-\\cos t)=4a^2\\sin^2\\frac t2$，$|\\boldsymbol r'|=2a\\sin\\frac t2$。",
+        "points": 8
+      },
+      {
+        "text": "$L=\\int_0^{2\\pi}2a\\sin\\frac t2\\,\\mathrm dt$。",
+        "points": 6
+      },
+      {
+        "text": "$L=\\left[-4a\\cos\\frac t2\\right]_0^{2\\pi}=4a+4a=8a$。",
+        "points": 6
+      }
+    ],
+    "answer": "$x'=a(1-\\cos t)$，$y'=a\\sin t$，于是\n$$x'^2+y'^2=a^2[(1-\\cos t)^2+\\sin^2t]=2a^2(1-\\cos t)=4a^2\\sin^2\\frac t2.$$\n当 $0\\leqslant t\\leqslant2\\pi$ 时 $\\sin\\frac t2\\geqslant0$，故 $|\\boldsymbol r'(t)|=2a\\sin\\frac t2$（设 $a>0$）。因此\n$$L=\\int_0^{2\\pi}2a\\sin\\frac t2\\,\\mathrm dt=\\left[-4a\\cos\\frac t2\\right]_0^{2\\pi}=4a+4a=8a.$$\n即该段摆线的弧长为 $8a$（若 $a<0$，弧长为 $8|a|$）。"
+  },
+  {
+    "num": "8",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 1,
+    "question": "求圆柱螺线 $x=3a\\cos t,\\ y=3a\\sin t,\\ z=4at$ 从它与 $Oxy$ 平面的交点到任意点 $M(t)$ 的弧长。",
+    "hints": [
+      "先令 $z=0$ 求与 $Oxy$ 平面的交点所对应的参数，再对 $|\\boldsymbol r'(t)|$ 积分。"
+    ],
+    "steps": [
+      {
+        "text": "令 $z=4at=0$ 得 $t=0$，交点对应参数 $t=0$。",
+        "points": 5
+      },
+      {
+        "text": "$\\boldsymbol r'(t)=(-3a\\sin t,3a\\cos t,4a)$，$|\\boldsymbol r'(t)|=\\sqrt{9a^2+16a^2}=5|a|$。",
+        "points": 8
+      },
+      {
+        "text": "$s(t)=\\int_0^t5|a|\\,\\mathrm du=5|a|\\,|t|$；当 $a>0$ 且取有向弧长（$t\\geqslant0$）时 $s=5at$。",
+        "points": 7
+      }
+    ],
+    "answer": "令 $z=4at=0$，得 $t=0$，故圆柱螺线与 $Oxy$ 平面的交点为 $(3a,0,0)$，对应参数 $t=0$。由\n$$\\boldsymbol r'(t)=(-3a\\sin t,3a\\cos t,4a),$$\n得\n$$|\\boldsymbol r'(t)|=\\sqrt{9a^2\\sin^2t+9a^2\\cos^2t+16a^2}=\\sqrt{25a^2}=5|a|.$$\n所以从交点到任意点 $M(t)$ 的弧长为\n$$s(t)=\\int_0^t5|a|\\,\\mathrm du=5|a|\\,|t|.$$\n通常设 $a>0$，并把 $t\\geqslant0$ 时的有向弧长写作 $s(t)=5at$。"
+  },
+  {
+    "num": "9",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 3,
+    "question": "求曲线 $x^3=3a^2y,\\ 2xz=a^2$ 在平面 $y=\\frac a3$ 与 $y=9a$ 之间的弧长。",
+    "hints": [
+      "以 $x$ 为参数：由 $y=\\frac{x^3}{3a^2}$ 和 $z=\\frac{a^2}{2x}$ 写出参数方程，并确定 $x$ 的范围。",
+      "计算 $|\\boldsymbol r'(x)|$ 时注意根号内可配成完全平方。"
+    ],
+    "steps": [
+      {
+        "text": "由 $y=\\frac{x^3}{3a^2}$ 得 $y=\\frac a3\\Leftrightarrow x=a$，$y=9a\\Leftrightarrow x=3a$；又 $z=\\frac{a^2}{2x}$，故 $\\boldsymbol r(x)=\\left(x,\\frac{x^3}{3a^2},\\frac{a^2}{2x}\\right)$，$a\\leqslant x\\leqslant3a$。",
+        "points": 6
+      },
+      {
+        "text": "$\\boldsymbol r'(x)=\\left(1,\\frac{x^2}{a^2},-\\frac{a^2}{2x^2}\\right)$，$|\\boldsymbol r'(x)|=\\sqrt{1+\\frac{x^4}{a^4}+\\frac{a^4}{4x^4}}=\\frac{x^2}{a^2}+\\frac{a^2}{2x^2}$。",
+        "points": 7
+      },
+      {
+        "text": "$L=\\int_a^{3a}\\left(\\frac{x^2}{a^2}+\\frac{a^2}{2x^2}\\right)\\mathrm dx=\\left[\\frac{x^3}{3a^2}-\\frac{a^2}{2x}\\right]_a^{3a}=\\frac{53a}{6}-\\left(-\\frac a6\\right)=9a$。",
+        "points": 7
+      }
+    ],
+    "answer": "设 $a>0$。由 $x^3=3a^2y$ 得 $y=\\frac{x^3}{3a^2}$，由 $2xz=a^2$ 得 $z=\\frac{a^2}{2x}$。当\n$$y=\\frac a3\\Rightarrow x^3=a^3\\Rightarrow x=a;\\qquad y=9a\\Rightarrow x^3=27a^3\\Rightarrow x=3a.$$\n以 $x$ 为参数，曲线为\n$$\\boldsymbol r(x)=\\left(x,\\frac{x^3}{3a^2},\\frac{a^2}{2x}\\right),\\qquad a\\leqslant x\\leqslant3a.$$\n求导得\n$$\\boldsymbol r'(x)=\\left(1,\\frac{x^2}{a^2},-\\frac{a^2}{2x^2}\\right),$$\n于是\n$$|\\boldsymbol r'(x)|=\\sqrt{1+\\frac{x^4}{a^4}+\\frac{a^4}{4x^4}}=\\sqrt{\\left(\\frac{x^2}{a^2}+\\frac{a^2}{2x^2}\\right)^2}=\\frac{x^2}{a^2}+\\frac{a^2}{2x^2}.$$\n故弧长\n$$L=\\int_a^{3a}\\left(\\frac{x^2}{a^2}+\\frac{a^2}{2x^2}\\right)\\mathrm dx=\\left[\\frac{x^3}{3a^2}-\\frac{a^2}{2x}\\right]_a^{3a}=\\left(9a-\\frac a6\\right)-\\left(\\frac a3-\\frac a2\\right)=9a.$$"
+  },
+  {
+    "num": "10",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 1,
+    "question": "将圆柱螺线 $\\boldsymbol r=\\{a\\cos t,a\\sin t,bt\\}$ 化为自然参数表示。",
+    "hints": [
+      "先求速率 $|\\boldsymbol r'(t)|$，它应为常数；再积分求弧长 $s(t)$ 并反解 $t=t(s)$。"
+    ],
+    "steps": [
+      {
+        "text": "$\\boldsymbol r'(t)=\\{-a\\sin t,a\\cos t,b\\}$，$|\\boldsymbol r'(t)|=\\sqrt{a^2+b^2}=c$（设 $c>0$）。",
+        "points": 6
+      },
+      {
+        "text": "取 $t=0$ 为弧长起点，$s(t)=\\int_0^tc\\,\\mathrm du=ct$，故 $t=\\frac sc$。",
+        "points": 7
+      },
+      {
+        "text": "代入得 $\\boldsymbol r(s)=\\left\\{a\\cos\\frac sc,\\ a\\sin\\frac sc,\\ \\frac{bs}{c}\\right\\}$。",
+        "points": 7
+      }
+    ],
+    "answer": "由\n$$\\boldsymbol r'(t)=\\{-a\\sin t,a\\cos t,b\\},\\qquad |\\boldsymbol r'(t)|=\\sqrt{a^2+b^2}=c>0.$$\n以 $t=0$ 为弧长起点，则\n$$s(t)=\\int_0^t c\\,\\mathrm du=ct,\\qquad t=\\frac sc.$$\n代入得自然参数表示\n$$\\boldsymbol r(s)=\\left\\{a\\cos\\frac sc,\\ a\\sin\\frac sc,\\ \\frac{bs}{c}\\right\\},\\qquad c=\\sqrt{a^2+b^2},\\ s\\in(-\\infty,+\\infty).$$"
+  },
+  {
+    "num": "11",
+    "sec": "§ 2 曲线的概念",
+    "difficulty": 2,
+    "question": "求用极坐标方程 $\\rho=\\rho(\\theta)$ 给定的曲线的弧长表达式。",
+    "hints": [
+      "先把极坐标方程化为直角坐标参数方程 $x=\\rho(\\theta)\\cos\\theta,\\ y=\\rho(\\theta)\\sin\\theta$，再代入弧长公式。"
+    ],
+    "steps": [
+      {
+        "text": "$\\frac{\\mathrm dx}{\\mathrm d\\theta}=\\rho'\\cos\\theta-\\rho\\sin\\theta$，$\\frac{\\mathrm dy}{\\mathrm d\\theta}=\\rho'\\sin\\theta+\\rho\\cos\\theta$。",
+        "points": 8
+      },
+      {
+        "text": "展开得 $\\left(\\frac{\\mathrm dx}{\\mathrm d\\theta}\\right)^2+\\left(\\frac{\\mathrm dy}{\\mathrm d\\theta}\\right)^2=\\rho^2+(\\rho')^2$。",
+        "points": 6
+      },
+      {
+        "text": "故 $s(\\theta)=\\int_{\\theta_0}^{\\theta}\\sqrt{\\rho^2+(\\rho')^2}\\,\\mathrm d\\theta$（$\\rho'=\\frac{\\mathrm d\\rho}{\\mathrm d\\theta}$）。",
+        "points": 6
+      }
+    ],
+    "answer": "取极轴为 $x$ 轴正方向，则曲线的直角坐标参数方程为\n$$x=\\rho(\\theta)\\cos\\theta,\\qquad y=\\rho(\\theta)\\sin\\theta.$$\n求导得\n$$\\frac{\\mathrm dx}{\\mathrm d\\theta}=\\rho'\\cos\\theta-\\rho\\sin\\theta,\\qquad \\frac{\\mathrm dy}{\\mathrm d\\theta}=\\rho'\\sin\\theta+\\rho\\cos\\theta,$$\n其中 $\\rho'=\\frac{\\mathrm d\\rho}{\\mathrm d\\theta}$。于是\n$$\\left(\\frac{\\mathrm dx}{\\mathrm d\\theta}\\right)^2+\\left(\\frac{\\mathrm dy}{\\mathrm d\\theta}\\right)^2\n=(\\rho'\\cos\\theta-\\rho\\sin\\theta)^2+(\\rho'\\sin\\theta+\\rho\\cos\\theta)^2\n=\\rho^2+(\\rho')^2.$$\n因此从 $\\theta_0$ 到 $\\theta$ 的弧长为\n$$s(\\theta)=\\int_{\\theta_0}^{\\theta}\\sqrt{\\rho^2(\\varphi)+\\left(\\frac{\\mathrm d\\rho}{\\mathrm d\\varphi}\\right)^2}\\,\\mathrm d\\varphi,$$\n即弧长微元 $\\mathrm ds=\\sqrt{\\rho^2+\\left(\\frac{\\mathrm d\\rho}{\\mathrm d\\theta}\\right)^2}\\,\\mathrm d\\theta$。"
+  },
+  {
+    "num": "1",
+    "sec": "",
+    "difficulty": 2,
+    "question": "求圆柱螺线 $x=a\\cos t,\\ y=a\\sin t,\\ z=bt$ 在任意点的密切平面的方程。",
+    "hints": [
+      "密切平面的法向量可取 $\\boldsymbol r'(t)\\times\\boldsymbol r''(t)$，再用点法式写出平面方程。"
+    ],
+    "steps": [
+      {
+        "text": "$\\boldsymbol r'(t)=\\{-a\\sin t,a\\cos t,b\\}$，$\\boldsymbol r''(t)=\\{-a\\cos t,-a\\sin t,0\\}$。",
+        "points": 5
+      },
+      {
+        "text": "$\\boldsymbol n=\\boldsymbol r'(t)\\times\\boldsymbol r''(t)=\\{ab\\sin t,-ab\\cos t,a^2\\}$。",
+        "points": 8
+      },
+      {
+        "text": "密切平面过点 $(a\\cos t,a\\sin t,bt)$，法向量为 $\\boldsymbol n$；当 $a\\neq0$ 时化简为 $b\\sin t\\,X-b\\cos t\\,Y+aZ=abt$。",
+        "points": 7
+      }
+    ],
+    "answer": "$\\boldsymbol r(t)=\\{a\\cos t,a\\sin t,bt\\}$，则\n$$\\boldsymbol r'(t)=\\{-a\\sin t,a\\cos t,b\\},\\qquad \\boldsymbol r''(t)=\\{-a\\cos t,-a\\sin t,0\\}.$$\n密切平面的法向量可取\n$$\\boldsymbol n=\\boldsymbol r'(t)\\times\\boldsymbol r''(t)=\\{ab\\sin t,-ab\\cos t,a^2\\}.$$\n设 $(X,Y,Z)$ 为密切平面上任一点，则密切平面方程为\n$$ab\\sin t\\,(X-a\\cos t)-ab\\cos t\\,(Y-a\\sin t)+a^2(Z-bt)=0.$$\n当 $a\\neq0$ 时化简得\n$$b\\sin t\\,X-b\\cos t\\,Y+aZ=abt.$$\n特别地，当 $b=0$ 时曲线是 $Oxy$ 平面内的圆，密切平面为 $Z=0$。"
+  },
+  {
+    "num": "2",
+    "sec": "",
+    "difficulty": 2,
+    "question": "求曲线 $x=t\\sin t,\\ y=t\\cos t,\\ z=t\\mathrm e^t$ 在原点的密切平面、法平面、从切平面、切线、主法线、副法线方程。",
+    "hints": [
+      "原点对应 $t=0$；求出 $\\boldsymbol r'(0),\\boldsymbol r''(0)$，则切线方向为 $\\boldsymbol r'(0)$，密切平面法向量为 $\\boldsymbol r'\\times\\boldsymbol r''$。",
+      "主法线方向为 $\\boldsymbol r''$ 中垂直于 $\\boldsymbol r'$ 的分量，副法线方向为 $\\boldsymbol r'\\times\\boldsymbol r''$；三个平面分别以 $\\boldsymbol r'\\times\\boldsymbol r''$、$\\boldsymbol r'$、主法向量为法向量。"
+    ],
+    "steps": [
+      {
+        "text": "原点对应 $t=0$；$\\boldsymbol r'(0)=\\{0,1,1\\}$，$\\boldsymbol r''(0)=\\{2,0,2\\}$。",
+        "points": 5
+      },
+      {
+        "text": "$\\boldsymbol r'(0)\\times\\boldsymbol r''(0)=\\{2,2,-2\\}$，故密切平面为 $X+Y-Z=0$，法平面为 $Y+Z=0$。",
+        "points": 5
+      },
+      {
+        "text": "主法向量 $\\boldsymbol N=\\{2,-1,1\\}$（即 $\\boldsymbol r''(0)$ 垂直于 $\\boldsymbol r'(0)$ 的分量），从切平面为 $2X-Y+Z=0$。",
+        "points": 5
+      },
+      {
+        "text": "切线：$X=0,\\ Y=Z$；主法线：$\\frac{X}{2}=\\frac{Y}{-1}=\\frac{Z}{1}$；副法线：$\\frac{X}{1}=\\frac{Y}{1}=\\frac{Z}{-1}$。",
+        "points": 5
+      }
+    ],
+    "answer": "$t=0$ 时 $\\boldsymbol r(0)=(0,0,0)$，故各对象均在原点处计算。由\n$$\\boldsymbol r(t)=(t\\sin t,\\ t\\cos t,\\ t\\mathrm e^t)$$\n得\n$$\\boldsymbol r'(t)=\\{\\sin t+t\\cos t,\\ \\cos t-t\\sin t,\\ \\mathrm e^t(1+t)\\},$$\n$$\\boldsymbol r''(t)=\\{2\\cos t-t\\sin t,\\ -2\\sin t-t\\cos t,\\ \\mathrm e^t(2+t)\\}.$$\n于是\n$$\\boldsymbol r'(0)=(0,1,1),\\qquad \\boldsymbol r''(0)=(2,0,2),\\qquad \\boldsymbol r'(0)\\times\\boldsymbol r''(0)=(2,2,-2).$$\n\n**三个平面**（均过原点）：\n- 密切平面：以 $\\boldsymbol r'(0)\\times\\boldsymbol r''(0)\\parallel(1,1,-1)$ 为法向量，\n$$X+Y-Z=0.$$\n- 法平面：以切向量 $\\boldsymbol r'(0)=(0,1,1)$ 为法向量，\n$$Y+Z=0.$$\n- 从切平面：以主法向量 $\\boldsymbol N$ 为法向量。因\n$$\\boldsymbol N=\\boldsymbol r''(0)-\\frac{\\boldsymbol r''(0)\\cdot\\boldsymbol r'(0)}{|\\boldsymbol r'(0)|^2}\\boldsymbol r'(0)=(2,0,2)-(0,1,1)=(2,-1,1),$$\n故从切平面为\n$$2X-Y+Z=0.$$\n\n**三条直线**（均过原点）：\n- 切线：方向 $(0,1,1)$，\n$$\\frac{X}{0}=\\frac{Y}{1}=\\frac{Z}{1},\\quad\\text{即 }X=0,\\ Y=Z.$$\n- 主法线：方向 $(2,-1,1)$，\n$$\\frac{X}{2}=\\frac{Y}{-1}=\\frac{Z}{1}.$$\n- 副法线：方向 $(1,1,-1)$，\n$$\\frac{X}{1}=\\frac{Y}{1}=\\frac{Z}{-1}.$$"
+  }
+]

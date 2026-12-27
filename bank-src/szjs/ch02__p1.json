@@ -1,0 +1,422 @@
+[
+  {
+    "num": "2.1",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "利用 Lagrange 插值公式求下列各离散函数的插值多项式（结果要简化）：\n\n(1)\n\n| $x_i$ | $-1$ | $0$ | $\\frac12$ | $1$ |\n|---|---|---|---|---|\n| $f_i$ | $-3$ | $-\\frac12$ | $0$ | $1$ |\n\n(2)\n\n| $x_i$ | $-1$ | $0$ | $\\frac12$ | $1$ |\n|---|---|---|---|---|\n| $f_i$ | $-\\frac32$ | $0$ | $0$ | $\\frac12$ |",
+    "hints": [
+      "写出四个节点的 Lagrange 基函数 $l_0(x),l_1(x),l_2(x),l_3(x)$，再按 $p(x)=\\sum_{i=0}^3 f_i l_i(x)$ 合并同类项。",
+      "两小问都有 $f_2=0$；第 (2) 问中 $f_1=f_2=0$，只剩两个基函数。"
+    ],
+    "steps": [
+      {
+        "text": "节点为 $-1,0,\\frac12,1$，Lagrange 基函数为 $l_0=-\\frac13x(x-\\frac12)(x-1)$，$l_1=2(x+1)(x-\\frac12)(x-1)$，$l_2=-\\frac83(x+1)x(x-1)$，$l_3=(x+1)x(x-\\frac12)$",
+        "points": 8
+      },
+      {
+        "text": "(1) $p_1=-3l_0-\\frac12l_1+l_3$，展开合并得 $p_1(x)=x^3-\\frac12x^2+x-\\frac12$",
+        "points": 6
+      },
+      {
+        "text": "(2) $p_2=-\\frac32l_0+\\frac12l_3=\\frac12x(x-\\frac12)\\left[(x-1)+(x+1)\\right]$，化简得 $p_2(x)=x^3-\\frac12x^2$",
+        "points": 6
+      }
+    ],
+    "answer": "解：取节点 $x_0=-1,x_1=0,x_2=\\frac12,x_3=1$，Lagrange 基函数为\n$$l_0(x)=-\\frac13x\\left(x-\\frac12\\right)(x-1),\\quad l_1(x)=2(x+1)\\left(x-\\frac12\\right)(x-1),$$\n$$l_2(x)=-\\frac83(x+1)x(x-1),\\quad l_3(x)=(x+1)x\\left(x-\\frac12\\right).$$\n(1) $p_1(x)=-3l_0(x)-\\frac12l_1(x)+l_3(x)=x^3-\\frac12x^2+x-\\frac12$。\n\n(2) $p_2(x)=-\\frac32l_0(x)+\\frac12l_3(x)=\\frac12x\\left(x-\\frac12\\right)\\cdot2x=x^3-\\frac12x^2$。"
+  },
+  {
+    "num": "2.2",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "设 $l_0(x),l_1(x),\\cdots,l_n(x)$ 是以 $x_0,x_1,\\cdots,x_n$ 为节点的 $n$ 次 Lagrange 插值基函数。试证明：\n\n(1) $\\displaystyle\\sum_{i=0}^{n}x_i^k l_i(x)=x^k,\\quad k=0,1,2,\\cdots,n$；\n\n(2) $\\displaystyle l_0(x)=1+\\frac{x-x_0}{x_0-x_1}+\\frac{(x-x_0)(x-x_1)}{(x_0-x_1)(x_0-x_2)}+\\cdots+\\frac{(x-x_0)(x-x_1)\\cdots(x-x_{n-1})}{(x_0-x_1)(x_0-x_2)\\cdots(x_0-x_n)}$。",
+    "hints": [
+      "(1) 两边都是次数不超过 $n$ 的多项式，比较它们在 $n+1$ 个节点处的值。",
+      "(2) 把 $l_0(x)$ 看作数据 $(1,0,\\cdots,0)$ 的 Newton 插值多项式，计算各阶差商。"
+    ],
+    "steps": [
+      {
+        "text": "(1) 记 $q(x)=\\sum_{i=0}^n x_i^k l_i(x)$，则 $\\deg q\\leqslant n$，且 $q(x_j)=\\sum_i x_i^k\\delta_{ij}=x_j^k$，故由插值多项式唯一性 $q(x)\\equiv x^k$",
+        "points": 8
+      },
+      {
+        "text": "(2) $l_0(x)$ 是数据 $f_0=1,f_1=\\cdots=f_n=0$ 的插值多项式，其 Newton 形式为 $l_0(x)=\\sum_{k=0}^n f[x_0,\\cdots,x_k]\\prod_{j=0}^{k-1}(x-x_j)$",
+        "points": 6
+      },
+      {
+        "text": "由差商递推得 $f[x_0,\\cdots,x_k]=\\frac{1}{(x_0-x_1)(x_0-x_2)\\cdots(x_0-x_k)}$（$k\\geqslant1$），代入即得所证展开式",
+        "points": 6
+      }
+    ],
+    "answer": "证明：(1) 令 $q(x)=\\sum_{i=0}^n x_i^k l_i(x)$。每个 $l_i(x)$ 是 $n$ 次多项式，故 $\\deg q\\leqslant n$。对节点 $x_j$，由 $l_i(x_j)=\\delta_{ij}$ 得 $q(x_j)=x_j^k$。因此 $q(x)$ 与 $x^k$ 在 $n+1$ 个不同节点处取值相同，由插值多项式唯一性，$q(x)\\equiv x^k$。\n\n(2) 由差商定义，对数据 $f_0=1,f_1=\\cdots=f_n=0$：\n$$f[x_0]=1,\\qquad f[x_0,x_1]=\\frac{0-1}{x_1-x_0}=\\frac{1}{x_0-x_1}.$$\n设 $f[x_0,\\cdots,x_{k-1}]=\\frac{1}{(x_0-x_1)\\cdots(x_0-x_{k-1})}$，则对 $k\\geqslant2$，因 $f[x_1,\\cdots,x_k]=0$，\n$$f[x_0,\\cdots,x_k]=\\frac{f[x_1,\\cdots,x_k]-f[x_0,\\cdots,x_{k-1}]}{x_k-x_0}=\\frac{f[x_0,\\cdots,x_{k-1}]}{x_0-x_k}=\\frac{1}{(x_0-x_1)\\cdots(x_0-x_k)}.$$\n代入 $l_0(x)$ 的 Newton 插值公式即得\n$$l_0(x)=\\sum_{k=0}^{n}f[x_0,\\cdots,x_k]\\prod_{j=0}^{k-1}(x-x_j)=1+\\frac{x-x_0}{x_0-x_1}+\\cdots+\\frac{(x-x_0)\\cdots(x-x_{n-1})}{(x_0-x_1)\\cdots(x_0-x_n)}.$$"
+  },
+  {
+    "num": "2.3",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "设 $f(x)\\in C^3[a,b]$，$0<\\varepsilon<b-a$。考虑以 $a,a+\\varepsilon,b$ 为节点的 Lagrange 插值公式当 $\\varepsilon\\to0$ 时的极限。证明：\n\n$$f(x)=p(x)+R(x),$$\n\n其中\n\n$$p(x)=\\frac{(b-x)(x+b-2a)}{(b-a)^2}f(a)+\\frac{(x-a)(b-x)}{b-a}f'(a)+\\frac{(x-a)^2}{(b-a)^2}f(b),$$\n\n$$R(x)=\\frac16(x-a)^2(x-b)f'''(\\xi),\\quad \\xi\\in(a,b),$$\n\n并计算 $p(a),p(b),p'(a)$。",
+    "hints": [
+      "先写出以 $a,a+\\varepsilon,b$ 为节点的二次 Lagrange 插值多项式 $L_\\varepsilon(x)$，再令 $\\varepsilon\\to0$，并利用 $f(a+\\varepsilon)=f(a)+\\varepsilon f'(a)+o(\\varepsilon)$。",
+      "取极限后得到以 $a$ 为二重节点、$b$ 为单节点的 Hermite 插值多项式，余项用 Hermite 插值余项。"
+    ],
+    "steps": [
+      {
+        "text": "写出 $L_\\varepsilon(x)=f(a)\\frac{(x-a-\\varepsilon)(x-b)}{(a-a-\\varepsilon)(a-b)}+f(a+\\varepsilon)\\frac{(x-a)(x-b)}{(a+\\varepsilon-a)(a+\\varepsilon-b)}+f(b)\\frac{(x-a)(x-a-\\varepsilon)}{(b-a)(b-a-\\varepsilon)}$",
+        "points": 7
+      },
+      {
+        "text": "令 $\\varepsilon\\to0$，把含 $f(a),f(a+\\varepsilon)$ 的两项合并，利用 $f(a+\\varepsilon)=f(a)+\\varepsilon f'(a)+o(\\varepsilon)$ 取极限，得 $p(x)$ 中前两项；第三项趋于 $\\frac{(x-a)^2}{(b-a)^2}f(b)$",
+        "points": 8
+      },
+      {
+        "text": "极限多项式满足 $p(a)=f(a),p'(a)=f'(a),p(b)=f(b)$，即为 $a$ 为二重节点、$b$ 为单节点的 Hermite 插值；由 Hermite 余项得 $R(x)=\\frac{f'''(\\xi)}{3!}(x-a)^2(x-b)$",
+        "points": 5
+      }
+    ],
+    "answer": "证明：以 $a,a+\\varepsilon,b$ 为节点的二次 Lagrange 插值多项式为\n$$L_\\varepsilon(x)=f(a)\\frac{(x-a-\\varepsilon)(x-b)}{-\\varepsilon(a-b)}+f(a+\\varepsilon)\\frac{(x-a)(x-b)}{\\varepsilon(a+\\varepsilon-b)}+f(b)\\frac{(x-a)(x-a-\\varepsilon)}{(b-a)(b-a-\\varepsilon)}.$$\n令 $\\varepsilon\\to0$，利用 $f(a+\\varepsilon)=f(a)+\\varepsilon f'(a)+o(\\varepsilon)$，前两项之和的极限为\n$$\\frac{(b-x)(x+b-2a)}{(b-a)^2}f(a)+\\frac{(x-a)(b-x)}{b-a}f'(a),$$\n第三项的极限为 $\\frac{(x-a)^2}{(b-a)^2}f(b)$。故 $\\lim_{\\varepsilon\\to0}L_\\varepsilon(x)=p(x)$。\n\n极限多项式 $p$ 满足 $p(a)=f(a)$，$p(b)=f(b)$，且 $p'(a)=f'(a)$，即 $p$ 是以 $a$ 为二重节点、$b$ 为单节点的 Hermite 插值多项式。由 Hermite 插值余项，\n$$f(x)-p(x)=f[x,a,a,b](x-a)^2(x-b)=\\frac{f'''(\\xi)}{3!}(x-a)^2(x-b),\\quad \\xi\\in(a,b).$$\n所以 $f(x)=p(x)+R(x)$。直接计算得\n$$p(a)=f(a),\\qquad p(b)=f(b),\\qquad p'(a)=f'(a).$$"
+  },
+  {
+    "num": "2.4",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "在节点 $x_0,x_1,\\cdots,x_n$ 处取值 $f_0,f_1,\\cdots,f_n$ 的次数不超过 $n$ 的多项式 $p(x)$ 可写成\n\n$$p(x)=C\\left|\\begin{array}{cccccc}0&1&x&x^2&\\cdots&x^n\\\\ f_0&1&x_0&x_0^2&\\cdots&x_0^n\\\\ f_1&1&x_1&x_1^2&\\cdots&x_1^n\\\\ \\vdots&\\vdots&\\vdots&\\vdots&&\\vdots\\\\ f_n&1&x_n&x_n^2&\\cdots&x_n^n\\end{array}\\right|,$$\n\n其中 $C$ 是某个常数。确定 $C$ 并证明此公式。",
+    "hints": [
+      "记右端行列式为 $D(x)$，它是关于 $x$ 的次数不超过 $n$ 的多项式；按第一列展开并利用 Vandermonde 行列式。",
+      "先由 $p(x_i)=f_i$ 在 $x=x_i$ 处定出 $C$，再说明次数与插值条件。"
+    ],
+    "steps": [
+      {
+        "text": "记 $V=\\prod_{0\\leqslant p<q\\leqslant n}(x_q-x_p)$。将 $D(x)$ 按第一列展开：$D(x)=\\sum_{i=0}^n(-1)^{i+3}f_i V_i(x)$，其中 $V_i(x)$ 是以 $x$ 及 $x_0,\\cdots,x_n$（去掉 $x_i$）为节点的 Vandermonde 行列式",
+        "points": 7
+      },
+      {
+        "text": "当 $x=x_j\\ (j\\neq i)$ 时 $V_i(x_j)=0$；当 $x=x_i$ 时 $V_i(x_i)=(-1)^iV$，故 $D(x_i)=(-1)^{i+3}f_i(-1)^iV=-Vf_i$",
+        "points": 7
+      },
+      {
+        "text": "因此取 $C=-\\frac1V=-\\frac{1}{\\prod_{0\\leqslant p<q\\leqslant n}(x_q-x_p)}$，则 $p(x)=CD(x)$ 满足 $p(x_i)=f_i$；又 $D(x)$ 关于 $x$ 次数不超过 $n$，由插值多项式唯一性即得公式",
+        "points": 6
+      }
+    ],
+    "answer": "解：记\n$$D(x)=\\left|\\begin{array}{cccccc}0&1&x&x^2&\\cdots&x^n\\\\ f_0&1&x_0&x_0^2&\\cdots&x_0^n\\\\ \\vdots&\\vdots&\\vdots&\\vdots&&\\vdots\\\\ f_n&1&x_n&x_n^2&\\cdots&x_n^n\\end{array}\\right|,\\qquad V=\\prod_{0\\leqslant p<q\\leqslant n}(x_q-x_p).$$\n按第一列展开，\n$$D(x)=\\sum_{i=0}^n(-1)^{i+3}f_iV_i(x),$$\n其中 $V_i(x)$ 是节点 $x$ 与 $x_0,\\cdots,x_n$（去掉 $x_i$）的 Vandermonde 行列式。若 $j\\neq i$，取 $x=x_j$ 时 $V_i(x_j)$ 有两行相同，故 $V_i(x_j)=0$；取 $x=x_i$ 时，由行列式性质\n$$V_i(x_i)=\\prod_{\\substack{p<q\\\\p,q\\neq i}}(x_q-x_p)\\prod_{j\\neq i}(x_j-x_i)=(-1)^i\\prod_{0\\leqslant p<q\\leqslant n}(x_q-x_p)=(-1)^iV.$$\n于是\n$$D(x_i)=(-1)^{i+3}f_i\\cdot(-1)^iV=-Vf_i.$$\n取\n$$C=-\\frac1V=-\\frac{1}{\\prod_{0\\leqslant p<q\\leqslant n}(x_q-x_p)},$$\n则 $p(x)=CD(x)$ 满足 $p(x_i)=f_i$。又 $D(x)$ 按第一行展开知它是关于 $x$ 的次数不超过 $n$ 的多项式，由 $n$ 次插值多项式的唯一性，此即所求公式。"
+  },
+  {
+    "num": "2.5",
+    "sec": "习题2",
+    "difficulty": 1,
+    "question": "给出 $f(x)=\\mathrm{e}^{x^2-1}$ 的数值表如下：\n\n| $x_i$ | 1.0 | 1.1 | 1.2 | 1.3 | 1.4 |\n|---|---|---|---|---|---|\n| $f(x_i)$ | 1.00000 | 1.23368 | 1.55271 | 1.99372 | 2.61170 |\n\n试利用 Neville 法求 $f(1.25)$ 的近似值。",
+    "hints": [
+      "Neville 法逐列合并相邻节点的插值值，递推公式为 $P_{i,k}(x)=\\frac{(x-x_{i+k})P_{i,k-1}(x)+(x_i-x)P_{i+1,k-1}(x)}{x_i-x_{i+k}}$。",
+      "取 $x=1.25$，依次计算一列、二列、三列、四列插值值，最后一个数即为所求。"
+    ],
+    "steps": [
+      {
+        "text": "令 $P_{i,0}=f(x_i)$，按 $P_{i,k}(x)=\\frac{(x-x_{i+k})P_{i,k-1}(x)+(x_i-x)P_{i+1,k-1}(x)}{x_i-x_{i+k}}$ 列表，取 $x=1.25$",
+        "points": 5
+      },
+      {
+        "text": "一列：$P_{0,1}=1.584200,\\ P_{1,1}=1.712225,\\ P_{2,1}=1.773215,\\ P_{3,1}=1.684730$；二列：$P_{0,2}=1.744231,\\ P_{1,2}=1.757967,\\ P_{2,2}=1.751094$",
+        "points": 8
+      },
+      {
+        "text": "三列：$P_{0,3}=1.755678,\\ P_{1,3}=1.754531$；四列：$P_{0,4}=\\frac{(1.25-1.4)P_{0,3}+(1.0-1.25)P_{1,3}}{1.0-1.4}=1.754961$",
+        "points": 7
+      }
+    ],
+    "answer": "解：Neville 递推表（$x=1.25$）为\n$$\\begin{array}{c|ccccc}\nk=0&1.000000&1.233680&1.552710&1.993720&2.611700\\\\\nk=1&&1.584200&1.712225&1.773215&1.684730\\\\\nk=2&&&1.744231&1.757967&1.751094\\\\\nk=3&&&&1.755678&1.754531\\\\\nk=4&&&&&1.754961\n\\end{array}$$\n故\n$$f(1.25)\\approx P_{0,4}(1.25)=1.754961.$$"
+  },
+  {
+    "num": "2.6",
+    "sec": "习题2",
+    "difficulty": 1,
+    "question": "设 $f(x)=x^7+x^3+1$，试求：\n\n(1) $f[3^0,3^1,\\cdots,3^7]$；\n\n(2) $f[2^0,2^1,\\cdots,2^8]$。",
+    "hints": [
+      "$n$ 个节点的 $n-1$ 阶差商等于插值多项式的最高次项系数；若差商阶数高于多项式次数，则差商为零。",
+      "数清每小问的节点个数与差商阶数，再结合 $f$ 的次数判断。"
+    ],
+    "steps": [
+      {
+        "text": "$f$ 是 7 次多项式，最高次项 $x^7$ 的系数为 1",
+        "points": 5
+      },
+      {
+        "text": "(1) 节点 $3^0,\\cdots,3^7$ 共 8 个，差商阶数为 7，等于 $f$ 的最高次项系数，故 $f[3^0,\\cdots,3^7]=1$",
+        "points": 8
+      },
+      {
+        "text": "(2) 节点 $2^0,\\cdots,2^8$ 共 9 个，差商阶数为 8，高于 $\\deg f=7$，故 $f[2^0,\\cdots,2^8]=0$",
+        "points": 7
+      }
+    ],
+    "answer": "解：$f(x)=x^7+x^3+1$ 是 7 次多项式，最高次项系数为 1。\n\n(1) $f[3^0,3^1,\\cdots,3^7]$ 是 8 个节点上的 7 阶差商，等于 $f$ 的最高次项系数，所以\n$$f[3^0,3^1,\\cdots,3^7]=1.$$\n\n(2) $f[2^0,2^1,\\cdots,2^8]$ 是 9 个节点上的 8 阶差商。由于 $\\deg f=7<8$，8 阶差商为零，所以\n$$f[2^0,2^1,\\cdots,2^8]=0.$$"
+  },
+  {
+    "num": "2.7",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "设 $f(x)=\\frac{1}{a-x}$，证明：\n\n$$f[x_0,x_1,\\cdots,x_n]=\\frac{1}{(a-x_0)(a-x_1)\\cdots(a-x_n)},$$\n\n而且\n\n$$\\frac{1}{a-x}=\\frac{1}{a-x_0}+\\frac{x-x_0}{(a-x_0)(a-x_1)}+\\cdots+\\frac{(x-x_0)\\cdots(x-x_{n-1})}{(a-x_0)\\cdots(a-x_n)}+\\frac{(x-x_0)\\cdots(x-x_n)}{(a-x_0)\\cdots(a-x_n)(a-x)}.$$",
+    "hints": [
+      "对差商阶数 $n$ 用数学归纳法，利用递推式 $f[x_0,\\cdots,x_n]=\\frac{f[x_1,\\cdots,x_n]-f[x_0,\\cdots,x_{n-1}]}{x_n-x_0}$。",
+      "第二式是 $f(x)=1/(a-x)$ 的 Newton 插值公式加上余项，余项中的差商用第一式的结果。"
+    ],
+    "steps": [
+      {
+        "text": "基础情形 $n=0$：$f[x_0]=\\frac{1}{a-x_0}$。设对 $n-1$ 阶成立，则 $f[x_0,\\cdots,x_n]=\\frac{1}{x_n-x_0}\\left[\\frac{1}{\\prod_{i=1}^n(a-x_i)}-\\frac{1}{\\prod_{i=0}^{n-1}(a-x_i)}\\right]$",
+        "points": 8
+      },
+      {
+        "text": "化简得 $f[x_0,\\cdots,x_n]=\\frac{(a-x_0)-(a-x_n)}{(x_n-x_0)\\prod_{i=0}^n(a-x_i)}=\\frac{1}{\\prod_{i=0}^n(a-x_i)}$，归纳完成",
+        "points": 6
+      },
+      {
+        "text": "由 Newton 插值公式 $f(x)=\\sum_{k=0}^n f[x_0,\\cdots,x_k]\\prod_{j=0}^{k-1}(x-x_j)+f[x_0,\\cdots,x_n,x]\\prod_{j=0}^n(x-x_j)$，代入第一式及 $f[x_0,\\cdots,x_n,x]=\\frac{1}{(a-x_0)\\cdots(a-x_n)(a-x)}$ 即得第二式",
+        "points": 6
+      }
+    ],
+    "answer": "证明：对 $n$ 用数学归纳法。$n=0$ 时 $f[x_0]=\\frac{1}{a-x_0}$，结论成立。\n\n设结论对 $n-1$ 阶差商成立，则\n$$f[x_0,x_1,\\cdots,x_n]=\\frac{f[x_1,\\cdots,x_n]-f[x_0,\\cdots,x_{n-1}]}{x_n-x_0}\n=\\frac{1}{x_n-x_0}\\left[\\frac{1}{\\prod_{i=1}^n(a-x_i)}-\\frac{1}{\\prod_{i=0}^{n-1}(a-x_i)}\\right].$$\n通分得\n$$f[x_0,\\cdots,x_n]=\\frac{(a-x_0)-(a-x_n)}{(x_n-x_0)\\prod_{i=0}^n(a-x_i)}\n=\\frac{x_n-x_0}{(x_n-x_0)\\prod_{i=0}^n(a-x_i)}\n=\\frac{1}{(a-x_0)(a-x_1)\\cdots(a-x_n)}.$$\n故第一式成立。\n\n再由 Newton 插值公式，\n$$f(x)=\\sum_{k=0}^{n}f[x_0,\\cdots,x_k]\\prod_{j=0}^{k-1}(x-x_j)+f[x_0,\\cdots,x_n,x]\\prod_{j=0}^{n}(x-x_j).$$\n将第一式的结果分别用于 $f[x_0,\\cdots,x_k]$ 和 $f[x_0,\\cdots,x_n,x]$，即得\n$$\\frac{1}{a-x}=\\frac{1}{a-x_0}+\\frac{x-x_0}{(a-x_0)(a-x_1)}+\\cdots+\\frac{(x-x_0)\\cdots(x-x_{n-1})}{(a-x_0)\\cdots(a-x_n)}+\\frac{(x-x_0)\\cdots(x-x_n)}{(a-x_0)\\cdots(a-x_n)(a-x)}.$$"
+  },
+  {
+    "num": "2.8",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "证明下列关系式（其中 $\\Delta$ 为步长 $h$ 的前向差分，即 $\\Delta f_i=f_{i+1}-f_i$）：\n\n(1) $\\Delta(f_i\\cdot g_i)=f_i\\Delta g_i+g_{i+1}\\Delta f_i$；\n\n(2) $\\Delta(f_i/g_i)=(g_i\\Delta f_i-f_i\\Delta g_i)/(g_ig_{i+1})$；\n\n(3) $\\Delta^n(1/x)=\\dfrac{(-1)^n n!h^n}{x(x+h)\\cdots(x+nh)}$。",
+    "hints": [
+      "(1)(2) 直接按定义 $\\Delta f_i=f_{i+1}-f_i$ 展开并凑出 $\\Delta f_i,\\Delta g_i$。",
+      "(3) 对 $n$ 用归纳法，注意 $\\Delta u(x)=u(x+h)-u(x)$。"
+    ],
+    "steps": [
+      {
+        "text": "(1) $\\Delta(f_ig_i)=f_{i+1}g_{i+1}-f_ig_i=f_i(g_{i+1}-g_i)+g_{i+1}(f_{i+1}-f_i)=f_i\\Delta g_i+g_{i+1}\\Delta f_i$",
+        "points": 6
+      },
+      {
+        "text": "(2) $\\Delta(f_i/g_i)=\\frac{f_{i+1}}{g_{i+1}}-\\frac{f_i}{g_i}=\\frac{f_{i+1}g_i-f_ig_{i+1}}{g_ig_{i+1}}=\\frac{(f_{i+1}-f_i)g_i-f_i(g_{i+1}-g_i)}{g_ig_{i+1}}=\\frac{g_i\\Delta f_i-f_i\\Delta g_i}{g_ig_{i+1}}$",
+        "points": 6
+      },
+      {
+        "text": "(3) $n=1$ 时 $\\Delta(1/x)=\\frac{1}{x+h}-\\frac1x=\\frac{-h}{x(x+h)}$；设对 $n$ 成立，则 $\\Delta^{n+1}(1/x)=(-1)^nn!h^n\\left[\\frac{1}{(x+h)\\cdots(x+(n+1)h)}-\\frac{1}{x(x+h)\\cdots(x+nh)}\\right]$",
+        "points": 5
+      },
+      {
+        "text": "化简括号得 $\\frac{-(n+1)h}{x(x+h)\\cdots(x+(n+1)h)}$，故 $\\Delta^{n+1}(1/x)=\\frac{(-1)^{n+1}(n+1)!h^{n+1}}{x(x+h)\\cdots(x+(n+1)h)}$，归纳完成",
+        "points": 3
+      }
+    ],
+    "answer": "证明：(1) 由前向差分定义，\n$$\\Delta(f_ig_i)=f_{i+1}g_{i+1}-f_ig_i=f_i(g_{i+1}-g_i)+g_{i+1}(f_{i+1}-f_i)=f_i\\Delta g_i+g_{i+1}\\Delta f_i.$$\n\n(2)\n$$\\Delta\\left(\\frac{f_i}{g_i}\\right)=\\frac{f_{i+1}}{g_{i+1}}-\\frac{f_i}{g_i}\n=\\frac{f_{i+1}g_i-f_ig_{i+1}}{g_ig_{i+1}}\n=\\frac{(f_{i+1}-f_i)g_i-f_i(g_{i+1}-g_i)}{g_ig_{i+1}}\n=\\frac{g_i\\Delta f_i-f_i\\Delta g_i}{g_ig_{i+1}}.$$\n\n(3) 对 $n$ 归纳。$n=1$ 时\n$$\\Delta\\left(\\frac1x\\right)=\\frac{1}{x+h}-\\frac1x=\\frac{-h}{x(x+h)}.$$\n设对 $n$ 成立，记 $u_n(x)=\\frac{(-1)^nn!h^n}{x(x+h)\\cdots(x+nh)}$，则\n$$\\Delta^{n+1}\\left(\\frac1x\\right)=u_n(x+h)-u_n(x)\n=(-1)^nn!h^n\\left[\\frac{1}{(x+h)\\cdots(x+(n+1)h)}-\\frac{1}{x(x+h)\\cdots(x+nh)}\\right].$$\n括号内通分得\n$$\\frac{x-(x+(n+1)h)}{x(x+h)\\cdots(x+(n+1)h)}=\\frac{-(n+1)h}{x(x+h)\\cdots(x+(n+1)h)}.$$\n所以\n$$\\Delta^{n+1}\\left(\\frac1x\\right)=\\frac{(-1)^{n+1}(n+1)!h^{n+1}}{x(x+h)\\cdots(x+(n+1)h)}.$$\n由归纳法知对任意正整数 $n$ 成立。"
+  },
+  {
+    "num": "2.9",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "证明下列关系式：\n\n(1) $\\Delta^n f_i=\\sum_{k=0}^{n}(-1)^k C_n^k f_{n+i-k}$；\n\n(2) $\\Delta^n f_i=n!h^n f[x_i,x_{i+1},\\cdots,x_{i+n}]$。",
+    "hints": [
+      "(1) 把前向差分写成算子形式 $\\Delta=E-I$，其中 $Ef_i=f_{i+1}$，再用二项式定理。",
+      "(2) 对 $n$ 归纳，并利用差商递推及等距节点 $x_{i+n+1}-x_i=(n+1)h$。"
+    ],
+    "steps": [
+      {
+        "text": "(1) 令 $E$ 为移位算子 $Ef_i=f_{i+1}$，则 $\\Delta=E-I$，故 $\\Delta^nf_i=(E-I)^nf_i=\\sum_{k=0}^n\\binom nk(-1)^kE^{n-k}f_i=\\sum_{k=0}^n(-1)^k\\binom nkf_{n+i-k}$",
+        "points": 10
+      },
+      {
+        "text": "(2) $n=1$ 时 $\\Delta f_i=f_{i+1}-f_i=h\\cdot\\frac{f(x_{i+1})-f(x_i)}{x_{i+1}-x_i}=h f[x_i,x_{i+1}]$",
+        "points": 4
+      },
+      {
+        "text": "设对 $n$ 成立，则 $\\Delta^{n+1}f_i=n!h^n\\left(f[x_{i+1},\\cdots,x_{i+n+1}]-f[x_i,\\cdots,x_{i+n}]\\right)=n!h^n(x_{i+n+1}-x_i)f[x_i,\\cdots,x_{i+n+1}]$",
+        "points": 4
+      },
+      {
+        "text": "因 $x_{i+n+1}-x_i=(n+1)h$，得 $\\Delta^{n+1}f_i=(n+1)!h^{n+1}f[x_i,\\cdots,x_{i+n+1}]$，归纳完成",
+        "points": 2
+      }
+    ],
+    "answer": "证明：(1) 令移位算子 $E$ 满足 $Ef_i=f_{i+1}$，则 $\\Delta=E-I$，且 $E$ 与 $I$ 可交换。由二项式定理，\n$$\\Delta^nf_i=(E-I)^nf_i=\\sum_{k=0}^{n}\\binom nk E^{n-k}(-I)^kf_i=\\sum_{k=0}^{n}(-1)^kC_n^kf_{i+n-k}.$$\n\n(2) 对 $n$ 归纳。$n=1$ 时\n$$\\Delta f_i=f_{i+1}-f_i=h\\cdot\\frac{f(x_{i+1})-f(x_i)}{x_{i+1}-x_i}=h\\,f[x_i,x_{i+1}].$$\n设对 $n$ 成立，则\n$$\\Delta^{n+1}f_i=\\Delta(\\Delta^nf_i)=n!h^n\\left(f[x_{i+1},\\cdots,x_{i+n+1}]-f[x_i,\\cdots,x_{i+n}]\\right).$$\n由差商递推，\n$$f[x_{i+1},\\cdots,x_{i+n+1}]-f[x_i,\\cdots,x_{i+n}]=(x_{i+n+1}-x_i)f[x_i,\\cdots,x_{i+n+1}].$$\n又等距节点满足 $x_{i+n+1}-x_i=(n+1)h$，故\n$$\\Delta^{n+1}f_i=n!h^n\\cdot(n+1)h\\,f[x_i,\\cdots,x_{i+n+1}]=(n+1)!h^{n+1}f[x_i,\\cdots,x_{i+n+1}].$$\n归纳完成。"
+  },
+  {
+    "num": "2.10",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "利用差分性质证明：\n\n$$g(n)=1^3+2^3+\\cdots+n^3=\\left[\\frac{n(n+1)}{2}\\right]^2.$$",
+    "hints": [
+      "设 $g(n)=\\left[\\frac{n(n+1)}{2}\\right]^2$，计算前向差分 $\\Delta g(n)=g(n+1)-g(n)$。",
+      "证明 $\\Delta g(n)=(n+1)^3$ 且 $g(0)=0$，再利用差分求和（逐项相消）。"
+    ],
+    "steps": [
+      {
+        "text": "令 $g(n)=\\left[\\frac{n(n+1)}2\\right]^2$，则 $g(0)=0$",
+        "points": 4
+      },
+      {
+        "text": "$\\Delta g(n)=g(n+1)-g(n)=\\frac{(n+1)^2(n+2)^2-n^2(n+1)^2}{4}=\\frac{(n+1)^2[(n+2)^2-n^2]}4=(n+1)^3$",
+        "points": 9
+      },
+      {
+        "text": "对 $k=0,1,\\cdots,n-1$ 求和：$g(n)-g(0)=\\sum_{k=0}^{n-1}\\Delta g(k)=\\sum_{k=0}^{n-1}(k+1)^3=1^3+2^3+\\cdots+n^3$，故 $\\sum_{k=1}^n k^3=g(n)=\\left[\\frac{n(n+1)}2\\right]^2$",
+        "points": 7
+      }
+    ],
+    "answer": "证明：令\n$$g(n)=\\left[\\frac{n(n+1)}{2}\\right]^2,$$\n则 $g(0)=0$。计算前向差分：\n$$\\Delta g(n)=g(n+1)-g(n)\n=\\frac{(n+1)^2(n+2)^2}{4}-\\frac{n^2(n+1)^2}{4}\n=\\frac{(n+1)^2\\left[(n+2)^2-n^2\\right]}{4}.$$\n因为 $(n+2)^2-n^2=4(n+1)$，所以\n$$\\Delta g(n)=(n+1)^3.$$\n于是对 $k=0,1,\\cdots,n-1$ 求和：\n$$g(n)-g(0)=\\sum_{k=0}^{n-1}\\Delta g(k)=\\sum_{k=0}^{n-1}(k+1)^3=1^3+2^3+\\cdots+n^3.$$\n又 $g(0)=0$，故\n$$1^3+2^3+\\cdots+n^3=g(n)=\\left[\\frac{n(n+1)}{2}\\right]^2.$$"
+  },
+  {
+    "num": "2.11",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "分别利用 Newton 向前与向后插值公式及下表数据\n\n| $x_i$ | 0.0 | 0.2 | 0.4 | 0.6 | 0.8 |\n|---|---|---|---|---|---|\n| $f(x_i)$ | 1.00000 | 1.22140 | 1.49182 | 1.82212 | 2.22554 |\n\n计算 $f(0.05)$ 与 $f(0.65)$ 的近似值。",
+    "hints": [
+      "先作差分表，取步长 $h=0.2$；向前公式用 $x_0=0$ 及 $\\Delta^kf_0$，向后公式用 $x_4=0.8$ 及 $\\nabla^kf_4$。",
+      "Newton 向前公式：$f(x)\\approx\\sum_{k=0}^4\\binom tk\\Delta^kf_0,\\ t=\\frac{x-x_0}{h}$；向后公式：$f(x)\\approx\\nabla^0f_4+\\sum_{k=1}^4\\frac{t(t+1)\\cdots(t+k-1)}{k!}\\nabla^kf_4,\\ t=\\frac{x-x_4}{h}$。"
+    ],
+    "steps": [
+      {
+        "text": "作差分表：$\\Delta f=(0.22140,0.27042,0.33030,0.40342)$，$\\Delta^2f=(0.04902,0.05988,0.07312)$，$\\Delta^3f=(0.01086,0.01324)$，$\\Delta^4f_0=0.00238$",
+        "points": 6
+      },
+      {
+        "text": "$f(0.05)$ 用向前公式，$x_0=0,\\ t=0.25$：$f(0.05)\\approx1+0.25(0.22140)+\\frac{0.25(-0.75)}2(0.04902)+\\frac{0.25(-0.75)(-1.75)}6(0.01086)+\\frac{0.25(-0.75)(-1.75)(-2.75)}{24}(0.00238)$",
+        "points": 6
+      },
+      {
+        "text": "$f(0.65)$ 用向后公式，$x_4=0.8,\\ t=-0.75$，$\\nabla^kf_4=(0.40342,0.07312,0.01324,0.00238)$：$f(0.65)\\approx2.22554-0.75(0.40342)+\\frac{(-0.75)(0.25)}2(0.07312)+\\frac{(-0.75)(0.25)(1.25)}6(0.01324)+\\frac{(-0.75)(0.25)(1.25)(2.25)}{24}(0.00238)$",
+        "points": 5
+      },
+      {
+        "text": "计算得 $f(0.05)\\approx1.051259$，$f(0.65)\\approx1.915551$",
+        "points": 3
+      }
+    ],
+    "answer": "解：取步长 $h=0.2$，差分表为\n$$\\begin{array}{c|ccccc}\nx_i&0.0&0.2&0.4&0.6&0.8\\\\ \\hline\nf_i&1.00000&1.22140&1.49182&1.82212&2.22554\\\\\n\\Delta f&0.22140&0.27042&0.33030&0.40342\\\\\n\\Delta^2f&&0.04902&0.05988&0.07312\\\\\n\\Delta^3f&&&0.01086&0.01324\\\\\n\\Delta^4f&&&&0.00238\n\\end{array}$$\n\n(1) 求 $f(0.05)$：用 Newton 向前插值公式，取 $x_0=0$，\n$$t=\\frac{0.05-0}{0.2}=0.25,$$\n$$\\begin{aligned}\nf(0.05)&\\approx f_0+t\\Delta f_0+\\frac{t(t-1)}{2!}\\Delta^2f_0+\\frac{t(t-1)(t-2)}{3!}\\Delta^3f_0+\\frac{t(t-1)(t-2)(t-3)}{4!}\\Delta^4f_0\\\\\n&=1+0.25\\times0.22140-0.09375\\times0.04902+0.0546875\\times0.01086-0.03759765625\\times0.00238\\\\\n&\\approx1.051259.\n\\end{aligned}$$\n\n(2) 求 $f(0.65)$：用 Newton 向后插值公式，取 $x_4=0.8$，\n$$t=\\frac{0.65-0.8}{0.2}=-0.75,$$\n$$\\nabla f_4=0.40342,\\quad \\nabla^2f_4=0.07312,\\quad \\nabla^3f_4=0.01324,\\quad \\nabla^4f_4=0.00238,$$\n$$\\begin{aligned}\nf(0.65)&\\approx f_4+t\\nabla f_4+\\frac{t(t+1)}{2!}\\nabla^2f_4+\\frac{t(t+1)(t+2)}{3!}\\nabla^3f_4+\\frac{t(t+1)(t+2)(t+3)}{4!}\\nabla^4f_4\\\\\n&=2.22554-0.75\\times0.40342-0.09375\\times0.07312-0.0390625\\times0.01324-0.02197265625\\times0.00238\\\\\n&\\approx1.915551.\n\\end{aligned}$$\n所以 $f(0.05)\\approx1.051259$，$f(0.65)\\approx1.915551$。"
+  },
+  {
+    "num": "2.12",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "给出自然对数 $\\ln x$ 和它的导数 $1/x$ 的数表如下：\n\n| $x$ | 0.50 | 0.70 |\n|---|---|---|\n| $\\ln x$ | -0.693147 | -0.356675 |\n| $1/x$ | 2.00 | 1.43 |\n\n利用 Hermite 插值公式求 $\\ln0.60$。",
+    "hints": [
+      "以 $x_0=0.50,x_1=0.70$ 为二重节点作三次 Hermite 插值，节点函数值与一阶导数值分别取表中 $\\ln x$ 与 $1/x$。",
+      "先算 $t=\\frac{x-x_0}{x_1-x_0}=0.5$，再用三次 Hermite 基函数 $h_{00},h_{10},h_{01},h_{11}$ 组合。"
+    ],
+    "steps": [
+      {
+        "text": "取 $x_0=0.5,x_1=0.7,h=0.2$，$f_0=-0.693147,f_1=-0.356675,m_0=2.00,m_1=1.43$，令 $t=\\frac{x-x_0}{h}$，则 $t(0.60)=0.5$",
+        "points": 5
+      },
+      {
+        "text": "三次 Hermite 基函数在 $t=\\frac12$ 处的值为 $h_{00}=h_{01}=\\frac12,\\ h_{10}=\\frac18,\\ h_{11}=-\\frac18$",
+        "points": 7
+      },
+      {
+        "text": "$H_3(0.60)=\\frac12(f_0+f_1)+\\frac{h}{8}(m_0-m_1)=\\frac12(-0.693147-0.356675)+\\frac{0.2}{8}(2.00-1.43)=-0.524911+0.01425=-0.510661$",
+        "points": 8
+      }
+    ],
+    "answer": "解：取 $x_0=0.50,x_1=0.70$，$h=x_1-x_0=0.2$，则\n$$f_0=-0.693147,\\quad f_1=-0.356675,\\quad m_0=2.00,\\quad m_1=1.43.$$\n令 $t=\\frac{x-x_0}{h}$，则 $x=0.60$ 时 $t=\\frac{0.60-0.50}{0.2}=0.5$。三次 Hermite 插值公式为\n$$H_3(x)=h_{00}(t)f_0+h_{10}(t)hm_0+h_{01}(t)f_1+h_{11}(t)hm_1,$$\n其中\n$$h_{00}=2t^3-3t^2+1,\\quad h_{10}=t^3-2t^2+t,\\quad h_{01}=-2t^3+3t^2,\\quad h_{11}=t^3-t^2.$$\n当 $t=\\frac12$ 时，\n$$h_{00}=h_{01}=\\frac12,\\qquad h_{10}=\\frac18,\\qquad h_{11}=-\\frac18.$$\n所以\n$$\\begin{aligned}\n\\ln0.60\\approx H_3(0.60)\n&=\\frac12(f_0+f_1)+\\frac{0.2}{8}(m_0-m_1)\\\\\n&=\\frac12(-0.693147-0.356675)+\\frac{0.2}{8}(2.00-1.43)\\\\\n&=-0.524911+0.01425=-0.510661.\n\\end{aligned}$$\n故 $\\ln0.60\\approx-0.510661$。"
+  },
+  {
+    "num": "2.13",
+    "sec": "习题2",
+    "difficulty": 3,
+    "question": "寻找一个 $2n-1$ 次多项式 $p_{2n-1}(x)$ 满足插值条件：\n\n$$p_{2n-1}(a)=f(a),\\quad p_{2n-1}'(a)=f'(a),\\quad\\cdots,\\quad p_{2n-1}^{(n-1)}(a)=f^{(n-1)}(a),$$\n\n$$p_{2n-1}(b)=f(b),\\quad p_{2n-1}'(b)=f'(b),\\quad\\cdots,\\quad p_{2n-1}^{(n-1)}(b)=f^{(n-1)}(b).$$",
+    "hints": [
+      "这是以 $a,b$ 为 $n$ 重节点的两点 Hermite 插值问题：共有 $2n$ 个条件，可唯一确定次数不超过 $2n-1$ 的多项式。",
+      "令 $t=\\frac{x-a}{b-a}$，分别在 $t=0$ 与 $t=1$ 匹配直到 $n-1$ 阶导数，构造两组 Hermite 基函数再线性组合。"
+    ],
+    "steps": [
+      {
+        "text": "令 $d=b-a,\\ t=\\frac{x-a}{d}$。对 $k=0,1,\\cdots,n-1$ 构造 $H_{a,k}(x)=\\frac{d^k}{k!}(1-t)^n\\sum_{j=0}^{n-1-k}\\binom{n+j-1}{j}t^{k+j}$",
+        "points": 7
+      },
+      {
+        "text": "构造 $H_{b,k}(x)=\\frac{d^k}{k!}t^n\\sum_{j=0}^{n-1-k}(-1)^j\\binom{n+j-1}{j}(t-1)^{k+j}$。由 $(1-t)^n$ 或 $t^n$ 因子，它们在另一端的 $0$ 至 $n-1$ 阶导数为零；在 $t=0$ 或 $t=1$ 处比较 Taylor 系数可知 $H_{a,k}^{(j)}(a)=\\delta_{kj},\\ H_{b,k}^{(j)}(b)=\\delta_{kj}$",
+        "points": 8
+      },
+      {
+        "text": "取 $p_{2n-1}(x)=\\sum_{k=0}^{n-1}\\left[f^{(k)}(a)H_{a,k}(x)+f^{(k)}(b)H_{b,k}(x)\\right]$，其次数不超过 $2n-1$，且满足全部 $2n$ 个插值条件；由齐次条件只有零多项式知解唯一",
+        "points": 5
+      }
+    ],
+    "answer": "解：令\n$$d=b-a,\\qquad t=\\frac{x-a}{d}\\in[0,1]\\ \\left(x\\in[a,b]\\right).$$\n对 $k=0,1,\\cdots,n-1$，定义\n$$H_{a,k}(x)=\\frac{d^k}{k!}(1-t)^n\\sum_{j=0}^{n-1-k}\\binom{n+j-1}{j}t^{k+j},$$\n$$H_{b,k}(x)=\\frac{d^k}{k!}t^n\\sum_{j=0}^{n-1-k}(-1)^j\\binom{n+j-1}{j}(t-1)^{k+j}.$$\n由于 $H_{a,k}$ 含因子 $(1-t)^n=(b-x)^n/d^n$，它在 $x=b$ 处的 $0$ 至 $n-1$ 阶导数为零；由于 $H_{b,k}$ 含因子 $t^n=(x-a)^n/d^n$，它在 $x=a$ 处的 $0$ 至 $n-1$ 阶导数为零。又利用\n$$(1-t)^{-n}=\\sum_{j=0}^{\\infty}\\binom{n+j-1}{j}t^j,\\qquad t^{-n}=\\sum_{j=0}^{\\infty}(-1)^j\\binom{n+j-1}{j}(t-1)^j,$$\n截取到 $t^{n-1}$（或 $(t-1)^{n-1}$）项，可知\n$$H_{a,k}(x)\\equiv\\frac{(x-a)^k}{k!}\\pmod{(x-a)^n},\\qquad H_{b,k}(x)\\equiv\\frac{(x-b)^k}{k!}\\pmod{(x-b)^n},$$\n故\n$$H_{a,k}^{(j)}(a)=\\delta_{kj},\\quad H_{a,k}^{(j)}(b)=0,\\qquad H_{b,k}^{(j)}(b)=\\delta_{kj},\\quad H_{b,k}^{(j)}(a)=0\\quad (0\\leqslant j,k\\leqslant n-1).$$\n于是所求多项式为\n$$\\boxed{\\,p_{2n-1}(x)=\\sum_{k=0}^{n-1}\\left[f^{(k)}(a)H_{a,k}(x)+f^{(k)}(b)H_{b,k}(x)\\right].\\,}$$\n它是次数不超过 $2n-1$ 的多项式，并满足题设全部 $2n$ 个插值条件（当 $n=2$ 时即为标准的两点三次 Hermite 插值公式）。由 $2n$ 个齐次条件只能有零解可知满足条件的次数不超过 $2n-1$ 的多项式唯一。"
+  },
+  {
+    "num": "2.14",
+    "sec": "习题2",
+    "difficulty": 3,
+    "question": "设 $x_0=0,x_2=1,x_1\\in(0,1)$，已知\n\n$$f(x_0)=f_0,\\quad f'(x_1)=f_1',\\quad f(x_2)=f_2,$$\n\n要求一个插值多项式 $p\\in P_2$ 且满足\n\n$$p(x_0)=f_0,\\quad p'(x_1)=f_1',\\quad p(x_2)=f_2.$$\n\n(1) 当 $x_1$ 满足什么条件时，上述插值问题是适定的；\n\n(2) 当插值问题适定时，求出 $p(x)$；\n\n(3) 试对 (2) 中求出的 $p(x)$ 进行误差分析。",
+    "hints": [
+      "设 $p(x)=ax^2+bx+c$，代入三个条件得到关于 $a,b,c$ 的线性方程组，其系数行列式非零时问题适定。",
+      "误差分析可把 $p$ 与 $f$ 在 $x_1$ 处的二阶 Taylor 多项式作差，利用 Taylor 余项估计。"
+    ],
+    "steps": [
+      {
+        "text": "设 $p(x)=ax^2+bx+c$，由 $p(0)=f_0$ 得 $c=f_0$；由 $p(1)=f_2$ 得 $a+b=f_2-f_0$；由 $p'(x_1)=2ax_1+b=f_1'$ 得 $(2x_1-1)a=f_1'-(f_2-f_0)$，故适定当且仅当 $2x_1-1\\neq0$，即 $x_1\\neq\\frac12$",
+        "points": 7
+      },
+      {
+        "text": "当 $x_1\\neq\\frac12$ 时，$a=\\frac{f_1'-(f_2-f_0)}{2x_1-1},\\ b=(f_2-f_0)-a$，故 $p(x)=f_0+(f_2-f_0)x+\\frac{f_1'-(f_2-f_0)}{2x_1-1}x(x-1)$",
+        "points": 6
+      },
+      {
+        "text": "误差：令 $T_2(t)=f(x_1)+f'(x_1)(t-x_1)+\\frac12f''(x_1)(t-x_1)^2$，$R(t)=f(t)-T_2(t)$，则 $f(x)-p(x)=R(x)-R(0)-\\frac{R(1)-R(0)}{1-2x_1}[(x-x_1)^2-x_1^2]$",
+        "points": 4
+      },
+      {
+        "text": "若 $f\\in C^3$，由 Taylor 余项 $|R(t)|\\leqslant\\frac{M_3}{6}|t-x_1|^3$（$M_3=\\max_{[0,1]}|f'''|$），得 $|f(x)-p(x)|\\leqslant\\frac{M_3}{6}\\left(|x-x_1|^3+x_1^3+\\frac{x_1^3+(1-x_1)^3}{|1-2x_1|}x|x-2x_1|\\right)$",
+        "points": 3
+      }
+    ],
+    "answer": "解：(1) 设 $p(x)=ax^2+bx+c$。由插值条件得\n$$c=f_0,\\qquad a+b+c=f_2,\\qquad 2ax_1+b=f_1'.$$\n消去 $b,c$ 得\n$$(2x_1-1)a=f_1'-(f_2-f_0).$$\n因此当 $2x_1-1\\neq0$，即 $x_1\\neq\\frac12$ 时，$a,b,c$ 唯一确定，插值问题适定；当 $x_1=\\frac12$ 时，仅当 $f_1'=f_2-f_0$ 才有解且解不唯一，否则无解。\n\n(2) 当 $x_1\\neq\\frac12$ 时，\n$$a=\\frac{f_1'-(f_2-f_0)}{2x_1-1},\\qquad b=(f_2-f_0)-a,\\qquad c=f_0,$$\n所以\n$$p(x)=f_0+(f_2-f_0)x+\\frac{f_1'-(f_2-f_0)}{2x_1-1}x(x-1).$$\n\n(3) 设 $f\\in C^3[0,1]$。令\n$$T_2(t)=f(x_1)+f'(x_1)(t-x_1)+\\frac12f''(x_1)(t-x_1)^2,\\qquad R(t)=f(t)-T_2(t),$$\n则 $R$ 为 Taylor 余项，且由 $p'(x_1)=f'(x_1)=T_2'(x_1)$ 知 $p(x)-T_2(x)$ 是 $(x-x_1)$ 的偶二次式。记 $S(x)=p(x)-T_2(x)=\\mu+\\lambda(x-x_1)^2$，由 $S(0)=R(0),S(1)=R(1)$ 解得\n$$S(x)=R(0)+\\frac{R(1)-R(0)}{1-2x_1}\\left[(x-x_1)^2-x_1^2\\right].$$\n故误差为\n$$f(x)-p(x)=R(x)-R(0)-\\frac{R(1)-R(0)}{1-2x_1}\\left[(x-x_1)^2-x_1^2\\right].$$\n当 $f$ 为次数不超过 2 的多项式时 $R\\equiv0$，插值精确。一般地，记 $M_3=\\max_{[0,1]}|f'''(t)|$，由 Taylor 余项\n$$|R(t)|\\leqslant\\frac{M_3}{6}|t-x_1|^3,$$\n从而\n$$|f(x)-p(x)|\\leqslant\\frac{M_3}{6}\\left(|x-x_1|^3+x_1^3+\\frac{x_1^3+(1-x_1)^3}{|1-2x_1|}x|x-2x_1|\\right),\\quad x\\in[0,1].$$"
+  },
+  {
+    "num": "2.15",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "设 $f(x)\\in C^4[a,b]$，且 $x_{i_1}$ 和 $x_{i_2}$ 为剖分单元 $e_i$ 的三等分点，试给出区间 $[a,b]$ 的分段三次 Lagrange 插值多项式的误差估计。",
+    "hints": [
+      "在每个单元 $e_i=[x_i,x_{i+1}]$ 上取 $x_i,x_{i_1},x_{i_2},x_{i+1}$ 为插值节点，写出三次 Lagrange 插值余项。",
+      "先求节点多项式 $\\omega_i(x)=(x-x_i)(x-x_{i_1})(x-x_{i_2})(x-x_{i+1})$ 在 $e_i$ 上的最大绝对值，再对单元取最大。"
+    ],
+    "steps": [
+      {
+        "text": "设 $e_i=[x_i,x_{i+1}],\\ h_i=x_{i+1}-x_i$，节点为 $x_i,x_i+\\frac{h_i}3,x_i+\\frac{2h_i}3,x_{i+1}$。在 $e_i$ 上 $f(x)-I_hf(x)=\\frac{f^{(4)}(\\xi_i)}{4!}\\omega_i(x)$",
+        "points": 6
+      },
+      {
+        "text": "令 $x=x_i+h_is$，则 $|\\omega_i(x)|=h_i^4|s(s-\\frac13)(s-\\frac23)(s-1)|$。配方或求导可知 $\\max_{0\\leqslant s\\leqslant1}|s(s-\\frac13)(s-\\frac23)(s-1)|=\\frac1{81}$（在 $s=\\frac12\\pm\\frac{\\sqrt5}6$ 处取得）",
+        "points": 8
+      },
+      {
+        "text": "因此 $|f(x)-I_hf(x)|\\leqslant\\frac{M_4}{24}\\cdot\\frac{h_i^4}{81}=\\frac{M_4h_i^4}{1944}$，其中 $M_4=\\max_{[a,b]}|f^{(4)}|$；记 $H=\\max_i h_i$，则 $\\max_{[a,b]}|f-I_hf|\\leqslant\\frac{M_4H^4}{1944}$，等距剖分 $h_i=h$ 时为 $\\frac{M_4h^4}{1944}$",
+        "points": 6
+      }
+    ],
+    "answer": "解：设剖分单元 $e_i=[x_i,x_{i+1}]$，长度 $h_i=x_{i+1}-x_i$，两个三等分点为\n$$x_{i_1}=x_i+\\frac{h_i}{3},\\qquad x_{i_2}=x_i+\\frac{2h_i}{3}.$$\n在每个 $e_i$ 上以 $x_i,x_{i_1},x_{i_2},x_{i+1}$ 为节点的三次 Lagrange 插值多项式记为 $I_hf$，则\n$$f(x)-I_hf(x)=\\frac{f^{(4)}(\\xi_i)}{4!}(x-x_i)(x-x_{i_1})(x-x_{i_2})(x-x_{i+1}),\\quad \\xi_i\\in e_i.$$\n令 $x=x_i+h_is\\ (0\\leqslant s\\leqslant1)$，则\n$$\\left|(x-x_i)(x-x_{i_1})(x-x_{i_2})(x-x_{i+1})\\right|\n=h_i^4\\left|s\\left(s-\\frac13\\right)\\left(s-\\frac23\\right)(s-1)\\right|.$$\n令 $u=s-\\frac12$，利用对称性可得\n$$\\left|s\\left(s-\\frac13\\right)\\left(s-\\frac23\\right)(s-1)\\right|\n=\\left|\\left(u^2-\\frac14\\right)\\left(u^2-\\frac1{36}\\right)\\right|\\leqslant\\frac1{81},$$\n等号在 $u^2=\\frac5{36}$，即 $s=\\frac12\\pm\\frac{\\sqrt5}6$ 时成立。记\n$$M_4=\\max_{a\\leqslant x\\leqslant b}|f^{(4)}(x)|,$$\n则\n$$|f(x)-I_hf(x)|\\leqslant\\frac{M_4}{24}\\cdot\\frac{h_i^4}{81}=\\frac{M_4h_i^4}{1944},\\quad x\\in e_i.$$\n因此在整个 $[a,b]$ 上\n$$\\max_{a\\leqslant x\\leqslant b}|f(x)-I_hf(x)|\\leqslant\\frac{M_4}{1944}\\max_i h_i^4=\\frac{M_4H^4}{1944},\\qquad H=\\max_i h_i.$$\n特别地，当剖分为等距剖分、步长为 $h$ 时，\n$$\\max_{a\\leqslant x\\leqslant b}|f(x)-I_hf(x)|\\leqslant\\frac{M_4h^4}{1944}.$$"
+  },
+  {
+    "num": "2.16",
+    "sec": "习题2",
+    "difficulty": 2,
+    "question": "设 $f(x)=x^4$，求 $f(x)$ 在区间 $[0,1]$ 上的分段三次 Hermite 插值函数 $f_h(x)$，并估计误差，取等距节点且 $h=1/10$。",
+    "hints": [
+      "在每个子区间 $[x_k,x_{k+1}]$ 上用端点函数值与导数值作三次 Hermite 插值，令 $x_k=kh,\\ h=0.1$。",
+      "利用 Hermite 插值余项 $f(x)-f_h(x)=\\frac{f^{(4)}(\\xi)}{4!}(x-x_k)^2(x-x_{k+1})^2$；本题 $f^{(4)}\\equiv24$，可得到精确误差表达式。"
+    ],
+    "steps": [
+      {
+        "text": "取 $x_k=kh,\\ k=0,1,\\cdots,10,\\ h=0.1$。在 $[x_k,x_{k+1}]$ 上以 $x_k$ 与 $x_{k+1}$ 为节点作三次 Hermite 插值，令 $s=\\frac{x-x_k}{h}$",
+        "points": 6
+      },
+      {
+        "text": "由 $f(x_k)=x_k^4,\\ f'(x_k)=4x_k^3$ 及 Hermite 公式展开可得 $f_h(x)=x_k^4+4x_k^3hs+(6x_k^2h^2-h^4)s^2+(4x_kh^3+2h^4)s^3$，即 $f_h(x)=x^4-h^4s^2(1-s)^2$",
+        "points": 8
+      },
+      {
+        "text": "误差 $f(x)-f_h(x)=\\frac{f^{(4)}(\\xi)}{24}(x-x_k)^2(x-x_{k+1})^2=h^4s^2(1-s)^2\\geqslant0$，因为 $\\max_{[0,1]}s^2(1-s)^2=\\frac1{16}$（在 $s=\\frac12$ 取得）",
+        "points": 3
+      },
+      {
+        "text": "故 $|f(x)-f_h(x)|\\leqslant\\frac{h^4}{16}=\\frac{1}{16\\times10^4}=6.25\\times10^{-6}$，且该上界在 $x=x_k+\\frac h2$ 处可达到",
+        "points": 3
+      }
+    ],
+    "answer": "解：取等距节点 $x_k=kh,\\ k=0,1,\\cdots,10$，其中 $h=\\frac1{10}$。\n\n在子区间 $[x_k,x_{k+1}]$ 上，令 $s=\\frac{x-x_k}{h}\\in[0,1]$。由两端点的函数值与导数值\n$$f(x_k)=x_k^4,\\quad f'(x_k)=4x_k^3,\\quad f(x_{k+1})=x_{k+1}^4,\\quad f'(x_{k+1})=4x_{k+1}^3,$$\n作三次 Hermite 插值，得\n$$\\begin{aligned}\nf_h(x)&=x_k^4+4x_k^3hs+(6x_k^2h^2-h^4)s^2+(4x_kh^3+2h^4)s^3\\\\\n&=x^4-h^4s^2(1-s)^2,\n\\end{aligned}$$\n其中 $x=x_k+hs$。因此分段表达式为\n$$f_h(x)=x^4-10^{-4}s^2(1-s)^2,\\qquad s=10x-k,\\quad x\\in\\left[\\frac{k}{10},\\frac{k+1}{10}\\right],\\ k=0,1,\\cdots,9.$$\n\n误差估计：由 Hermite 插值余项，在每个子区间上\n$$f(x)-f_h(x)=\\frac{f^{(4)}(\\xi)}{4!}(x-x_k)^2(x-x_{k+1})^2=h^4s^2(1-s)^2,\\quad \\xi\\in(x_k,x_{k+1}).$$\n因为 $0\\leqslant s\\leqslant1$ 时 $\\max s^2(1-s)^2=\\frac1{16}$（在 $s=\\frac12$ 处取得），所以\n$$|f(x)-f_h(x)|\\leqslant\\frac{h^4}{16}=\\frac{1}{16\\times10^4}=6.25\\times10^{-6},$$\n且最大值在每个小区间的中点 $x=x_k+\\frac h2$ 处达到。"
+  }
+]

@@ -1,0 +1,407 @@
+[
+ {
+  "num": "1",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设随机变量 $\\xi$ 的分布列为\n$$P\\{\\xi=-a\\}=\\frac{1}{2},\\qquad P\\{\\xi=a\\}=\\frac{1}{2}\\quad(a>0).$$\n求 $\\xi$ 的特征函数 $\\varphi(t)$ 以及 $E\\xi,\\ D\\xi$。",
+  "hints": [
+   "按定义 $\\varphi(t)=E\\mathrm{e}^{\\mathrm{i}t\\xi}$ 逐项求和，两项系数都是 $\\frac{1}{2}$。",
+   "分布关于原点对称，故特征函数为实偶函数；矩也可由 $\\varphi$ 在 $t=0$ 处的导数得到。"
+  ],
+  "steps": [
+   {
+    "text": "$\\varphi(t)=\\frac{1}{2}\\mathrm{e}^{-\\mathrm{i}at}+\\frac{1}{2}\\mathrm{e}^{\\mathrm{i}at}=\\cos at$",
+    "points": 8
+   },
+   {
+    "text": "由分布列得 $E\\xi=(-a)\\cdot\\frac{1}{2}+a\\cdot\\frac{1}{2}=0$",
+    "points": 6
+   },
+   {
+    "text": "$E\\xi^{2}=a^{2}\\cdot\\frac{1}{2}+a^{2}\\cdot\\frac{1}{2}=a^{2}$，故 $D\\xi=E\\xi^{2}-(E\\xi)^{2}=a^{2}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：由定义\n$$\\varphi(t)=E\\mathrm{e}^{\\mathrm{i}t\\xi}=\\frac{1}{2}\\mathrm{e}^{-\\mathrm{i}at}+\\frac{1}{2}\\mathrm{e}^{\\mathrm{i}at}=\\cos at.$$\n又\n$$E\\xi=-a\\cdot\\frac{1}{2}+a\\cdot\\frac{1}{2}=0,\\qquad E\\xi^{2}=a^{2},$$\n故 $D\\xi=E\\xi^{2}-(E\\xi)^{2}=a^{2}$。\n（验证：因 $\\varphi'(t)=-a\\sin at$，得 $\\varphi'(0)=0$，即 $E\\xi=0$；$\\varphi''(0)=-a^{2}$，即 $E\\xi^{2}=a^{2}$。）"
+ },
+ {
+  "num": "2",
+  "sec": "",
+  "difficulty": 1,
+  "question": "设随机变量 $\\xi$ 服从几何分布：$P\\{\\xi=n\\}=pq^{n-1}\\ (n=1,2,\\cdots)$，其中 $0<p<1$，$q=1-p$。求 $\\xi$ 的特征函数、$E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "特征函数是公比为 $q\\mathrm{e}^{\\mathrm{i}t}$ 的几何级数求和。",
+   "求矩可对 $\\varphi(t)$ 在 $t=0$ 处求一、二阶导数，或用几何分布的常用结论。"
+  ],
+  "steps": [
+   {
+    "text": "$\\varphi(t)=\\sum_{n=1}^{\\infty}pq^{n-1}\\mathrm{e}^{\\mathrm{i}tn}=\\frac{p\\mathrm{e}^{\\mathrm{i}t}}{1-q\\mathrm{e}^{\\mathrm{i}t}}$（因 $|q\\mathrm{e}^{\\mathrm{i}t}|=q<1$，级数绝对收敛）",
+    "points": 8
+   },
+   {
+    "text": "$\\varphi'(t)=\\frac{\\mathrm{i}p\\mathrm{e}^{\\mathrm{i}t}}{(1-q\\mathrm{e}^{\\mathrm{i}t})^{2}}$，故 $E\\xi=\\frac{\\varphi'(0)}{\\mathrm{i}}=\\frac{p}{(1-q)^{2}}=\\frac{1}{p}$",
+    "points": 6
+   },
+   {
+    "text": "$\\varphi''(0)=-\\frac{p(1+q)}{(1-q)^{3}}=-\\frac{1+q}{p^{2}}$，故 $D\\xi=E\\xi^{2}-(E\\xi)^{2}=\\frac{1+q}{p^{2}}-\\frac{1}{p^{2}}=\\frac{q}{p^{2}}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：\n$$\\varphi(t)=\\sum_{n=1}^{\\infty}pq^{n-1}\\mathrm{e}^{\\mathrm{i}nt}=\\frac{p\\mathrm{e}^{\\mathrm{i}t}}{1-q\\mathrm{e}^{\\mathrm{i}t}}.$$\n由 $\\varphi'(t)=\\dfrac{\\mathrm{i}p\\mathrm{e}^{\\mathrm{i}t}}{(1-q\\mathrm{e}^{\\mathrm{i}t})^{2}}$ 得\n$$E\\xi=\\frac{\\varphi'(0)}{\\mathrm{i}}=\\frac{p}{(1-q)^{2}}=\\frac{1}{p}.$$\n又 $\\varphi''(t)=\\dfrac{\\mathrm{i}p\\mathrm{e}^{\\mathrm{i}t}}{(1-q\\mathrm{e}^{\\mathrm{i}t})^{2}}+\\dfrac{\\mathrm{i}tp\\mathrm{e}^{\\mathrm{i}t}\\cdot(2q\\mathrm{e}^{\\mathrm{i}t})}{(1-q\\mathrm{e}^{\\mathrm{i}t})^{3}}\\cdot\\mathrm{i}$，取 $t=0$ 得 $\\varphi''(0)=-\\dfrac{p(1+q)}{(1-q)^{3}}=-\\dfrac{1+q}{p^{2}}$，故 $E\\xi^{2}=\\dfrac{1+q}{p^{2}}$，\n$$D\\xi=E\\xi^{2}-(E\\xi)^{2}=\\frac{1+q}{p^{2}}-\\frac{1}{p^{2}}=\\frac{q}{p^{2}}=\\frac{1-p}{p^{2}}.$$"
+ },
+ {
+  "num": "3",
+  "sec": "",
+  "difficulty": 2,
+  "question": "求帕斯卡分布 $P\\{\\xi=m\\}=C_{m-1}^{r-1}p^{r}(1-p)^{m-r}\\ (m=r,r+1,\\cdots)$ 的特征函数、数学期望 $E\\xi$ 及方差 $D\\xi$（其中 $0<p<1$，$r$ 为正整数）。",
+  "hints": [
+   "把 $\\xi$ 看成 $r$ 个独立同分布的几何分布随机变量之和，利用特征函数的乘法性质。",
+   "也可直接对级数求和，注意 $C_{m-1}^{r-1}$ 的组合意义。"
+  ],
+  "steps": [
+   {
+    "text": "设 $\\xi_{1},\\cdots,\\xi_{r}$ 独立，均服从参数为 $p$ 的几何分布，则 $\\xi=\\xi_{1}+\\cdots+\\xi_{r}$ 服从帕斯卡分布",
+    "points": 6
+   },
+   {
+    "text": "由几何分布 $\\varphi_{\\xi_{i}}(t)=\\frac{p\\mathrm{e}^{\\mathrm{i}t}}{1-q\\mathrm{e}^{\\mathrm{i}t}}$（$q=1-p$），故 $\\varphi(t)=\\left(\\frac{p\\mathrm{e}^{\\mathrm{i}t}}{1-q\\mathrm{e}^{\\mathrm{i}t}}\\right)^{r}$",
+    "points": 8
+   },
+   {
+    "text": "由可加性：$E\\xi=rE\\xi_{1}=\\frac{r}{p}$，$D\\xi=rD\\xi_{1}=\\frac{rq}{p^{2}}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：设 $\\xi_{1},\\cdots,\\xi_{r}$ 独立同分布，都服从几何分布 $P\\{\\xi_{i}=n\\}=pq^{n-1}\\ (n\\geqslant1,\\ q=1-p)$。由卷积（组合）计算可知 $\\xi=\\xi_{1}+\\cdots+\\xi_{r}$ 的分布为\n$$P\\{\\xi=m\\}=C_{m-1}^{r-1}p^{r}q^{m-r},\\qquad m=r,r+1,\\cdots,$$\n正是帕斯卡分布。由特征函数的乘法性质及第 2 题结果\n$$\\varphi(t)=\\prod_{i=1}^{r}\\frac{p\\mathrm{e}^{\\mathrm{i}t}}{1-q\\mathrm{e}^{\\mathrm{i}t}}=\\left(\\frac{p\\mathrm{e}^{\\mathrm{i}t}}{1-q\\mathrm{e}^{\\mathrm{i}t}}\\right)^{r}.$$\n再由几何分布的 $E\\xi_{i}=\\frac{1}{p}$，$D\\xi_{i}=\\frac{q}{p^{2}}$ 及独立性得\n$$E\\xi=\\frac{r}{p},\\qquad D\\xi=\\frac{r(1-p)}{p^{2}}.$$"
+ },
+ {
+  "num": "4",
+  "sec": "",
+  "difficulty": 2,
+  "question": "若 $\\Gamma$-分布的密度函数为\n$$f(x)=\\begin{cases}\\dfrac{\\lambda^{r}}{\\Gamma(r)}x^{r-1}\\mathrm{e}^{-\\lambda x}, & x>0,\\\\ 0, & x\\leqslant 0,\\end{cases}$$\n（$\\lambda>0,\\ r>0$），求它的特征函数、数学期望 $E\\xi$ 及方差 $D\\xi$。",
+  "hints": [
+   "把积分化成 $\\mathrm{e}^{-\\frac{1}{2}...}$ 型的 $\\Gamma$ 积分，利用 $\\int_{0}^{+\\infty}x^{r-1}\\mathrm{e}^{-sx}\\mathrm{d}x=\\frac{\\Gamma(r)}{s^{r}}$（$\\mathrm{Re}\\,s>0$）。",
+   "因 $|\\mathrm{e}^{\\mathrm{i}tx}|=1<\\lambda$ 对一切 $t$ 成立，积分总收敛；随后对 $t$ 求导得矩。"
+  ],
+  "steps": [
+   {
+    "text": "$\\varphi(t)=\\int_{0}^{+\\infty}\\frac{\\lambda^{r}}{\\Gamma(r)}x^{r-1}\\mathrm{e}^{-(\\lambda-\\mathrm{i}t)x}\\mathrm{d}x=\\frac{\\lambda^{r}}{\\Gamma(r)}\\cdot\\frac{\\Gamma(r)}{(\\lambda-\\mathrm{i}t)^{r}}=\\left(1-\\frac{\\mathrm{i}t}{\\lambda}\\right)^{-r}$",
+    "points": 8
+   },
+   {
+    "text": "$\\varphi'(t)=\\frac{\\mathrm{i}r}{\\lambda}\\left(1-\\frac{\\mathrm{i}t}{\\lambda}\\right)^{-r-1}$，故 $E\\xi=\\frac{\\varphi'(0)}{\\mathrm{i}}=\\frac{r}{\\lambda}$",
+    "points": 6
+   },
+   {
+    "text": "$\\varphi''(0)=-\\frac{r(r+1)}{\\lambda^{2}}$，故 $E\\xi^{2}=\\frac{r(r+1)}{\\lambda^{2}}$，$D\\xi=E\\xi^{2}-(E\\xi)^{2}=\\frac{r}{\\lambda^{2}}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：因 $\\mathrm{Re}(\\lambda-\\mathrm{i}t)=\\lambda>0$，故\n$$\\varphi(t)=\\int_{0}^{+\\infty}\\frac{\\lambda^{r}}{\\Gamma(r)}x^{r-1}\\mathrm{e}^{-(\\lambda-\\mathrm{i}t)x}\\mathrm{d}x=\\frac{\\lambda^{r}}{\\Gamma(r)}\\cdot\\frac{\\Gamma(r)}{(\\lambda-\\mathrm{i}t)^{r}}=\\left(1-\\frac{\\mathrm{i}t}{\\lambda}\\right)^{-r}.$$\n求导得 $\\varphi'(t)=\\frac{\\mathrm{i}r}{\\lambda}\\left(1-\\frac{\\mathrm{i}t}{\\lambda}\\right)^{-r-1}$，$\\varphi''(t)=-\\frac{r(r+1)}{\\lambda^{2}}\\left(1-\\frac{\\mathrm{i}t}{\\lambda}\\right)^{-r-2}$，于是\n$$E\\xi=\\frac{\\varphi'(0)}{\\mathrm{i}}=\\frac{r}{\\lambda},\\qquad E\\xi^{2}=-\\varphi''(0)=\\frac{r(r+1)}{\\lambda^{2}},$$\n$$D\\xi=E\\xi^{2}-(E\\xi)^{2}=\\frac{r(r+1)}{\\lambda^{2}}-\\frac{r^{2}}{\\lambda^{2}}=\\frac{r}{\\lambda^{2}}.$$"
+ },
+ {
+  "num": "5",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi$ 有密度函数 $f(x)=\\dfrac{a}{2}\\mathrm{e}^{-a|x|}\\ (a>0)$，求 $\\xi$ 的特征函数、$E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "把积分区间拆成 $(-\\infty,0)$ 与 $(0,+\\infty)$ 两段，注意 $|x|$ 在两段上的符号。",
+   "被积函数是偶函数，可由 $\\varphi''(0)$ 直接给出二阶矩。"
+  ],
+  "steps": [
+   {
+    "text": "$\\varphi(t)=\\frac{a}{2}\\left[\\int_{-\\infty}^{0}\\mathrm{e}^{(a+\\mathrm{i}t)x}\\mathrm{d}x+\\int_{0}^{+\\infty}\\mathrm{e}^{-(a-\\mathrm{i}t)x}\\mathrm{d}x\\right]=\\frac{a}{2}\\left(\\frac{1}{a+\\mathrm{i}t}+\\frac{1}{a-\\mathrm{i}t}\\right)=\\frac{a^{2}}{a^{2}+t^{2}}$",
+    "points": 8
+   },
+   {
+    "text": "$f(x)$ 是偶函数，故 $E\\xi=0$（也可由 $\\varphi'(0)=0$ 得到）",
+    "points": 6
+   },
+   {
+    "text": "$\\varphi''(t)=\\frac{2a^{2}(3t^{2}-a^{2})}{(a^{2}+t^{2})^{3}}$，$\\varphi''(0)=-\\frac{2}{a^{2}}$，故 $D\\xi=E\\xi^{2}=\\frac{2}{a^{2}}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：\n$$\\varphi(t)=\\frac{a}{2}\\left[\\int_{-\\infty}^{0}\\mathrm{e}^{(a+\\mathrm{i}t)x}\\mathrm{d}x+\\int_{0}^{+\\infty}\\mathrm{e}^{-(a-\\mathrm{i}t)x}\\mathrm{d}x\\right]=\\frac{a}{2}\\left(\\frac{1}{a+\\mathrm{i}t}+\\frac{1}{a-\\mathrm{i}t}\\right)=\\frac{a^{2}}{a^{2}+t^{2}}.$$\n因 $f(x)$ 为偶函数，故 $E\\xi=0$；又\n$$E\\xi^{2}=\\int_{-\\infty}^{+\\infty}x^{2}\\frac{a}{2}\\mathrm{e}^{-a|x|}\\mathrm{d}x=a\\int_{0}^{+\\infty}x^{2}\\mathrm{e}^{-ax}\\mathrm{d}x=\\frac{2}{a^{2}},$$\n所以\n$$E\\xi=0,\\qquad D\\xi=E\\xi^{2}-(E\\xi)^{2}=\\frac{2}{a^{2}}.$$"
+ },
+ {
+  "num": "6",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi$ 的密度函数为\n$$f(x)=\\begin{cases}\\dfrac{1}{2}\\cos x, & |x|\\leqslant\\dfrac{\\pi}{2},\\\\ 0, & \\text{其他}.\\end{cases}$$\n求 $\\xi$ 的特征函数、$E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "$f$ 为偶函数，故特征函数为实偶函数，可化为 $\\int_{0}^{\\pi/2}\\cos x\\cos tx\\,\\mathrm{d}x$，用积化和差。",
+   "$t=\\pm1$ 时分母为零，需单独取极限（或直接积分）。"
+  ],
+  "steps": [
+   {
+    "text": "$\\varphi(t)=\\frac{1}{2}\\int_{-\\pi/2}^{\\pi/2}\\cos x\\cos tx\\,\\mathrm{d}x=\\frac{1}{2}\\int_{0}^{\\pi/2}\\big[\\cos(1-t)x+\\cos(1+t)x\\big]\\mathrm{d}x$，得 $\\varphi(t)=\\frac{\\cos\\frac{\\pi t}{2}}{1-t^{2}}\\ (t\\neq\\pm1)$，$\\varphi(\\pm1)=\\frac{\\pi}{4}$",
+    "points": 8
+   },
+   {
+    "text": "$f$ 为偶函数，故 $E\\xi=0$；也可由 $\\varphi(t)$ 是实偶函数得 $\\varphi'(0)=0$",
+    "points": 6
+   },
+   {
+    "text": "$E\\xi^{2}=\\int_{0}^{\\pi/2}x^{2}\\cos x\\,\\mathrm{d}x=\\left[x^{2}\\sin x+2x\\cos x-2\\sin x\\right]_{0}^{\\pi/2}=\\frac{\\pi^{2}}{4}-2$，故 $D\\xi=E\\xi^{2}=\\frac{\\pi^{2}}{4}-2$",
+    "points": 6
+   }
+  ],
+  "answer": "解：密度为偶函数，故 $\\varphi(t)$ 为实函数，且\n$$\\varphi(t)=\\int_{0}^{\\pi/2}\\cos x\\cos tx\\,\\mathrm{d}x=\\frac{1}{2}\\int_{0}^{\\pi/2}\\big[\\cos(1-t)x+\\cos(1+t)x\\big]\\mathrm{d}x,$$\n计算得\n$$\\varphi(t)=\\frac{\\cos\\frac{\\pi t}{2}}{1-t^{2}}\\quad(t\\neq\\pm1);\\qquad \\varphi(\\pm1)=\\lim_{t\\to1}\\frac{\\cos\\frac{\\pi t}{2}}{1-t^{2}}=\\frac{\\pi}{4}.$$\n又由密度为偶函数得 $E\\xi=0$；\n$$E\\xi^{2}=\\frac{1}{2}\\int_{-\\pi/2}^{\\pi/2}x^{2}\\cos x\\,\\mathrm{d}x=\\int_{0}^{\\pi/2}x^{2}\\cos x\\,\\mathrm{d}x=\\left[x^{2}\\sin x+2x\\cos x-2\\sin x\\right]_{0}^{\\pi/2}=\\frac{\\pi^{2}}{4}-2,$$\n所以\n$$E\\xi=0,\\qquad D\\xi=E\\xi^{2}=\\frac{\\pi^{2}}{4}-2.$$"
+ },
+ {
+  "num": "7",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设随机变量 $\\xi$ 服从拉普拉斯分布，即其密度函数为\n$$f(x)=\\frac{1}{2\\lambda}\\mathrm{e}^{-|x-\\mu|/\\lambda},\\quad \\lambda>0,\\ -\\infty<x<+\\infty.$$\n求 $\\xi$ 的特征函数、$E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "令 $u=x-\\mu$ 平移变量，把 $\\mathrm{e}^{\\mathrm{i}t\\mu}$ 提出，剩下的是与第 5 题同型的积分（取 $a=1/\\lambda$）。",
+   "也可先求平移后的特征函数，再求矩；方差与 $\\mu$ 无关。"
+  ],
+  "steps": [
+   {
+    "text": "令 $u=x-\\mu$，$\\varphi(t)=\\mathrm{e}^{\\mathrm{i}t\\mu}\\cdot\\frac{1}{2\\lambda}\\int_{-\\infty}^{+\\infty}\\mathrm{e}^{-|u|/\\lambda}\\mathrm{e}^{\\mathrm{i}tu}\\mathrm{d}u=\\mathrm{e}^{\\mathrm{i}t\\mu}\\cdot\\frac{1}{1+\\lambda^{2}t^{2}}$",
+    "points": 8
+   },
+   {
+    "text": "由 $\\varphi'(0)=\\mathrm{i}\\mu$ 得 $E\\xi=\\frac{\\varphi'(0)}{\\mathrm{i}}=\\mu$（分布的对称中心即均值）",
+    "points": 6
+   },
+   {
+    "text": "$E(\\xi-\\mu)^{2}=\\frac{1}{\\lambda}\\int_{0}^{+\\infty}u^{2}\\mathrm{e}^{-u/\\lambda}\\mathrm{d}u=2\\lambda^{2}$，其中 $\\frac{1}{2\\lambda}\\int_{-\\infty}^{+\\infty}u^{2}\\mathrm{e}^{-|u|/\\lambda}\\mathrm{d}u=2\\lambda^{2}$，故 $D\\xi=2\\lambda^{2}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：令 $u=x-\\mu$，则\n$$\\varphi(t)=\\mathrm{e}^{\\mathrm{i}t\\mu}\\cdot\\frac{1}{2\\lambda}\\int_{-\\infty}^{+\\infty}\\mathrm{e}^{-|u|/\\lambda}\\mathrm{e}^{\\mathrm{i}tu}\\mathrm{d}u=\\mathrm{e}^{\\mathrm{i}t\\mu}\\cdot\\frac{1}{1+\\lambda^{2}t^{2}}$$\n（用第 5 题结果，取 $a=\\frac{1}{\\lambda}$）。由 $\\varphi'(0)=\\mathrm{i}\\mu$ 得 $E\\xi=\\mu$。又\n$$E(\\xi-\\mu)^{2}=\\frac{1}{2\\lambda}\\int_{-\\infty}^{+\\infty}u^{2}\\mathrm{e}^{-|u|/\\lambda}\\mathrm{d}u=\\frac{1}{\\lambda}\\int_{0}^{+\\infty}u^{2}\\mathrm{e}^{-u/\\lambda}\\mathrm{d}u=2\\lambda^{2},$$\n故\n$$E\\xi=\\mu,\\qquad D\\xi=E(\\xi-\\mu)^{2}=2\\lambda^{2}.$$"
+ },
+ {
+  "num": "8",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设随机变量 $\\xi$ 服从麦克斯韦分布，即其密度函数为\n$$f(x)=\\begin{cases}\\sqrt{\\dfrac{2}{\\pi}}\\dfrac{x^{2}}{\\sigma^{3}}\\mathrm{e}^{-\\frac{x^{2}}{2\\sigma^{2}}}, & x>0,\\\\ 0, & x\\leqslant 0\\end{cases}\\quad(\\sigma>0).$$\n求 $\\xi$ 的特征函数、$E\\xi$ 及 $D\\xi$。",
+  "hints": [
+   "被积函数中 $\\sin tx$ 部分在 $(0,+\\infty)$ 上不为零，故 $\\varphi$ 不是实值函数，需分别求实部与虚部。",
+   "实部由高斯积分 $G(t)=\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\cos tx\\,\\mathrm{d}x$ 对 $t$ 求二阶导（即 $-G''$）得到；虚部由 $S(t)=\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\sin tx\\,\\mathrm{d}x$ 满足的一阶方程求解。",
+   "矩可直接对 $\\varphi$ 求导或直接积分（$E\\xi$ 用 $\\int_{0}^{+\\infty}x^{3}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\mathrm{d}x$）。"
+  ],
+  "steps": [
+   {
+    "text": "记 $G(t)=\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\cos tx\\,\\mathrm{d}x=\\sigma\\sqrt{\\frac{\\pi}{2}}\\,\\mathrm{e}^{-\\sigma^{2}t^{2}/2}$，则 $\\int_{0}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\cos tx\\,\\mathrm{d}x=-G''(t)=\\sigma^{3}\\sqrt{\\frac{\\pi}{2}}(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}$，故 $\\mathrm{Re}\\,\\varphi(t)=(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}$",
+    "points": 8
+   },
+   {
+    "text": "$S(t)=\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\sin tx\\,\\mathrm{d}x$ 满足 $S'(t)=\\sigma^{2}-\\sigma^{2}tS(t),\\ S(0)=0$，解得 $S(t)=\\sigma^{2}\\mathrm{e}^{-\\sigma^{2}t^{2}/2}\\int_{0}^{t}\\mathrm{e}^{\\sigma^{2}s^{2}/2}\\mathrm{d}s$，于是 $\\int_{0}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\sin tx\\,\\mathrm{d}x=-S''(t)=\\sigma^{4}\\left[t+(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}\\int_{0}^{t}\\mathrm{e}^{\\sigma^{2}s^{2}/2}\\mathrm{d}s\\right]$，故 $\\mathrm{Im}\\,\\varphi(t)=\\sigma\\sqrt{\\frac{2}{\\pi}}\\left[t+(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}\\int_{0}^{t}\\mathrm{e}^{\\sigma^{2}s^{2}/2}\\mathrm{d}s\\right]$",
+    "points": 8
+   },
+   {
+    "text": "$E\\xi=\\frac{\\varphi'(0)}{\\mathrm{i}}=2\\sigma\\sqrt{\\frac{2}{\\pi}}$，$E\\xi^{2}=-\\varphi''(0)=3\\sigma^{2}$，故 $D\\xi=\\sigma^{2}\\left(3-\\frac{8}{\\pi}\\right)$",
+    "points": 4
+   }
+  ],
+  "answer": "解：\n$$\\varphi(t)=\\sqrt{\\frac{2}{\\pi}}\\frac{1}{\\sigma^{3}}\\int_{0}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\mathrm{e}^{\\mathrm{i}tx}\\,\\mathrm{d}x.$$\n由于 $\\sin tx$ 部分在 $(0,+\\infty)$ 上的积分不为零，$\\varphi$ 不是实值函数，需分实部与虚部计算。\n实部：记 $G(t)=\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\cos tx\\,\\mathrm{d}x=\\sigma\\sqrt{\\frac{\\pi}{2}}\\,\\mathrm{e}^{-\\sigma^{2}t^{2}/2}$，则\n$$\\int_{0}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\cos tx\\,\\mathrm{d}x=-G''(t)=\\sigma^{3}\\sqrt{\\frac{\\pi}{2}}(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2},$$\n$$\\mathrm{Re}\\,\\varphi(t)=(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}.$$\n虚部：记 $S(t)=\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\sin tx\\,\\mathrm{d}x$，分部积分得 $S'(t)=\\sigma^{2}-\\sigma^{2}tS(t)$，$S(0)=0$，解得\n$$S(t)=\\sigma^{2}\\mathrm{e}^{-\\sigma^{2}t^{2}/2}\\int_{0}^{t}\\mathrm{e}^{\\sigma^{2}s^{2}/2}\\,\\mathrm{d}s,$$\n从而\n$$\\int_{0}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\sin tx\\,\\mathrm{d}x=-S''(t)=\\sigma^{4}\\left[t+(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}\\int_{0}^{t}\\mathrm{e}^{\\sigma^{2}s^{2}/2}\\mathrm{d}s\\right],$$\n$$\\mathrm{Im}\\,\\varphi(t)=\\sigma\\sqrt{\\frac{2}{\\pi}}\\left[t+(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}\\int_{0}^{t}\\mathrm{e}^{\\sigma^{2}s^{2}/2}\\mathrm{d}s\\right].$$\n（其中 $\\int_{0}^{t}\\mathrm{e}^{\\sigma^{2}s^{2}/2}\\mathrm{d}s=\\frac{\\sqrt{2\\pi}}{2\\sigma}\\operatorname{erfi}\\frac{\\sigma t}{\\sqrt{2}}$，即 $\\mathrm{Im}\\,\\varphi(t)=\\sigma t\\sqrt{\\frac{2}{\\pi}}+(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}\\operatorname{erfi}\\frac{\\sigma t}{\\sqrt{2}}$。）\n所以\n$$\\varphi(t)=(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}+\\mathrm{i}\\sigma\\sqrt{\\frac{2}{\\pi}}\\left[t+(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}\\int_{0}^{t}\\mathrm{e}^{\\sigma^{2}s^{2}/2}\\mathrm{d}s\\right].$$\n矩：由 $\\mathrm{Im}\\,\\varphi(t)=E\\sin t\\xi\\sim tE\\xi$（或直接积分 $E\\xi=\\sqrt{\\frac{2}{\\pi}}\\frac{1}{\\sigma^{3}}\\int_{0}^{+\\infty}x^{3}\\mathrm{e}^{-x^{2}/(2\\sigma^{2})}\\mathrm{d}x$）得\n$$E\\xi=2\\sigma\\sqrt{\\frac{2}{\\pi}}=\\frac{2\\sqrt{2}\\,\\sigma}{\\sqrt{\\pi}};$$\n由 $\\mathrm{Re}\\,\\varphi(t)=(1-\\sigma^{2}t^{2})\\mathrm{e}^{-\\sigma^{2}t^{2}/2}=1-\\frac{3}{2}\\sigma^{2}t^{2}+O(t^{4})$ 得 $E\\xi^{2}=3\\sigma^{2}$，故\n$$D\\xi=3\\sigma^{2}-\\frac{8\\sigma^{2}}{\\pi}=\\sigma^{2}\\left(3-\\frac{8}{\\pi}\\right).$$"
+ },
+ {
+  "num": "9",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\xi$ 服从二项分布 $B(n,p)$，求\n$$\\eta_{n}=\\frac{\\xi-np}{\\sqrt{npq}}$$\n的特征函数、$E\\eta_{n}$ 及 $D\\eta_{n}$（其中 $q=1-p$）。",
+  "hints": [
+   "先写出二项分布的特征函数 $\\varphi_{\\xi}(t)=(q+p\\mathrm{e}^{\\mathrm{i}t})^{n}$，再用线性变换公式 $\\varphi_{a\\xi+b}(t)=\\mathrm{e}^{\\mathrm{i}tb}\\varphi_{\\xi}(at)$。",
+   "$\\eta_n$ 是标准化变量，期望为 0、方差为 1，可作检验。"
+  ],
+  "steps": [
+   {
+    "text": "$\\varphi_{\\xi}(t)=(q+p\\mathrm{e}^{\\mathrm{i}t})^{n}$",
+    "points": 6
+   },
+   {
+    "text": "取 $a=\\frac{1}{\\sqrt{npq}},\\ b=-\\frac{np}{\\sqrt{npq}}$，得 $\\varphi_{\\eta_{n}}(t)=\\mathrm{e}^{-\\mathrm{i}t\\frac{np}{\\sqrt{npq}}}\\left(q+p\\mathrm{e}^{\\mathrm{i}t/\\sqrt{npq}}\\right)^{n}=\\left[\\left(q+p\\mathrm{e}^{\\mathrm{i}t/\\sqrt{npq}}\\right)\\mathrm{e}^{-\\mathrm{i}tp/\\sqrt{npq}}\\right]^{n}$",
+    "points": 8
+   },
+   {
+    "text": "由 $E\\xi=np,\\ D\\xi=npq$ 得 $E\\eta_{n}=\\frac{E\\xi-np}{\\sqrt{npq}}=0$，$D\\eta_{n}=\\frac{D\\xi}{npq}=1$",
+    "points": 6
+   }
+  ],
+  "answer": "解：$\\xi\\sim B(n,p)$ 的特征函数为 $\\varphi_{\\xi}(t)=(q+p\\mathrm{e}^{\\mathrm{i}t})^{n}$。由 $\\varphi_{a\\xi+b}(t)=\\mathrm{e}^{\\mathrm{i}tb}\\varphi_{\\xi}(at)$，取 $a=\\frac{1}{\\sqrt{npq}}$，$b=-\\frac{np}{\\sqrt{npq}}$，得\n$$\\varphi_{\\eta_{n}}(t)=\\mathrm{e}^{-\\mathrm{i}t\\frac{np}{\\sqrt{npq}}}\\left(q+p\\mathrm{e}^{\\mathrm{i}t/\\sqrt{npq}}\\right)^{n}=\\left[\\left(q+p\\mathrm{e}^{\\mathrm{i}t/\\sqrt{npq}}\\right)\\mathrm{e}^{-\\mathrm{i}tp/\\sqrt{npq}}\\right]^{n}.$$\n又 $E\\xi=np$，$D\\xi=npq$，所以\n$$E\\eta_{n}=\\frac{E\\xi-np}{\\sqrt{npq}}=0,\\qquad D\\eta_{n}=\\frac{D\\xi}{npq}=\\frac{npq}{npq}=1.$$"
+ },
+ {
+  "num": "10",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\xi$ 服从参数为 $\\lambda\\ (\\lambda>0)$ 的泊松分布，求\n$$\\eta_{\\lambda}=\\frac{\\xi-\\lambda}{\\sqrt{\\lambda}}$$\n的特征函数、$E\\eta_{\\lambda}$ 及 $D\\eta_{\\lambda}$。",
+  "hints": [
+   "泊松分布的特征函数为 $\\varphi_{\\xi}(t)=\\mathrm{e}^{\\lambda(\\mathrm{e}^{\\mathrm{i}t}-1)}$，再用线性变换公式。",
+   "$\\eta_\\lambda$ 是标准化变量，期望为 0、方差为 1。"
+  ],
+  "steps": [
+   {
+    "text": "$\\varphi_{\\xi}(t)=\\sum_{k=0}^{\\infty}\\frac{\\lambda^{k}}{k!}\\mathrm{e}^{-\\lambda}\\mathrm{e}^{\\mathrm{i}tk}=\\mathrm{e}^{\\lambda(\\mathrm{e}^{\\mathrm{i}t}-1)}$",
+    "points": 6
+   },
+   {
+    "text": "取 $a=\\frac{1}{\\sqrt{\\lambda}},\\ b=-\\sqrt{\\lambda}$，得 $\\varphi_{\\eta_{\\lambda}}(t)=\\mathrm{e}^{-\\mathrm{i}t\\sqrt{\\lambda}}\\varphi_{\\xi}\\left(\\frac{t}{\\sqrt{\\lambda}}\\right)=\\exp\\left\\{\\lambda\\left(\\mathrm{e}^{\\mathrm{i}t/\\sqrt{\\lambda}}-1\\right)-\\mathrm{i}t\\sqrt{\\lambda}\\right\\}$",
+    "points": 8
+   },
+   {
+    "text": "由 $E\\xi=\\lambda,\\ D\\xi=\\lambda$ 得 $E\\eta_{\\lambda}=\\frac{E\\xi-\\lambda}{\\sqrt{\\lambda}}=0$，$D\\eta_{\\lambda}=\\frac{D\\xi}{\\lambda}=1$",
+    "points": 6
+   }
+  ],
+  "answer": "解：$\\xi\\sim P(\\lambda)$ 的特征函数为\n$$\\varphi_{\\xi}(t)=\\sum_{k=0}^{\\infty}\\frac{\\lambda^{k}\\mathrm{e}^{-\\lambda}}{k!}\\mathrm{e}^{\\mathrm{i}tk}=\\mathrm{e}^{\\lambda(\\mathrm{e}^{\\mathrm{i}t}-1)}.$$\n由 $\\varphi_{a\\xi+b}(t)=\\mathrm{e}^{\\mathrm{i}tb}\\varphi_{\\xi}(at)$，取 $a=\\frac{1}{\\sqrt{\\lambda}}$，$b=-\\sqrt{\\lambda}$，得\n$$\\varphi_{\\eta_{\\lambda}}(t)=\\exp\\left\\{\\lambda\\left(\\mathrm{e}^{\\mathrm{i}t/\\sqrt{\\lambda}}-1\\right)-\\mathrm{i}t\\sqrt{\\lambda}\\right\\}.$$\n又 $E\\xi=\\lambda$，$D\\xi=\\lambda$，故\n$$E\\eta_{\\lambda}=\\frac{E\\xi-\\lambda}{\\sqrt{\\lambda}}=0,\\qquad D\\eta_{\\lambda}=\\frac{D\\xi}{\\lambda}=1.$$"
+ },
+ {
+  "num": "11",
+  "sec": "",
+  "difficulty": 2,
+  "question": "设 $\\xi_{n}$ 服从几何分布，即其概率函数为\n$$P\\{\\xi_{n}=m\\}=p_{n}q_{n}^{m-1},\\quad m=1,2,\\cdots$$\n其中 $q_{n}=1-p_{n}\\ (n=1,2,\\cdots)$。求\n$$\\eta_{n}=p_{n}\\xi_{n}$$\n的特征函数 $\\varphi_{\\eta_{n}}(t)$，并指出当 $p_{n}\\to 0\\ (n\\to\\infty)$ 时，\n$$\\lim_{n\\to\\infty}\\varphi_{\\eta_{n}}(t)=\\frac{1}{1-\\mathrm{i}t},$$\n即 $\\eta_{n}$ 的极限分布是例 4.1.6 中的指数分布（$\\lambda=1$）。其次，求 $E\\eta_{n}$ 及 $D\\eta_{n}$。",
+  "hints": [
+   "先写 $\\varphi_{\\xi_{n}}(t)=\\frac{p_{n}\\mathrm{e}^{\\mathrm{i}t}}{1-q_{n}\\mathrm{e}^{\\mathrm{i}t}}$（第 2 题），再按 $\\eta_{n}=p_{n}\\xi_{n}$ 用 $\\varphi_{p_{n}\\xi_{n}}(t)=\\varphi_{\\xi_{n}}(p_{n}t)$。",
+   "求极限时把分母按 $\\frac{1-\\mathrm{e}^{\\mathrm{i}p_{n}t}}{p_{n}}\\to-\\mathrm{i}t$ 处理，不要分别对分子分母取极限。"
+  ],
+  "steps": [
+   {
+    "text": "由几何分布的特征函数（第 2 题）$\\varphi_{\\xi_{n}}(t)=\\frac{p_{n}\\mathrm{e}^{\\mathrm{i}t}}{1-q_{n}\\mathrm{e}^{\\mathrm{i}t}}$，故 $\\varphi_{\\eta_{n}}(t)=\\varphi_{\\xi_{n}}(p_{n}t)=\\frac{p_{n}\\mathrm{e}^{\\mathrm{i}p_{n}t}}{1-q_{n}\\mathrm{e}^{\\mathrm{i}p_{n}t}}$",
+    "points": 6
+   },
+   {
+    "text": "改写分母 $1-q_{n}\\mathrm{e}^{\\mathrm{i}p_{n}t}=p_{n}\\left[\\frac{1-\\mathrm{e}^{\\mathrm{i}p_{n}t}}{p_{n}}+\\mathrm{e}^{\\mathrm{i}p_{n}t}\\right]$，故 $\\varphi_{\\eta_{n}}(t)=\\frac{\\mathrm{e}^{\\mathrm{i}p_{n}t}}{\\frac{1-\\mathrm{e}^{\\mathrm{i}p_{n}t}}{p_{n}}+\\mathrm{e}^{\\mathrm{i}p_{n}t}}\\to\\frac{1}{-\\mathrm{i}t+1}=\\frac{1}{1-\\mathrm{i}t}$（$p_{n}\\to0$）",
+    "points": 8
+   },
+   {
+    "text": "$E\\eta_{n}=p_{n}E\\xi_{n}=p_{n}\\cdot\\frac{1}{p_{n}}=1$；$D\\eta_{n}=p_{n}^{2}D\\xi_{n}=p_{n}^{2}\\cdot\\frac{q_{n}}{p_{n}^{2}}=q_{n}=1-p_{n}$",
+    "points": 6
+   }
+  ],
+  "answer": "解：由第 2 题，$\\xi_{n}$ 的特征函数为 $\\varphi_{\\xi_{n}}(t)=\\dfrac{p_{n}\\mathrm{e}^{\\mathrm{i}t}}{1-q_{n}\\mathrm{e}^{\\mathrm{i}t}}$。于是\n$$\\varphi_{\\eta_{n}}(t)=E\\mathrm{e}^{\\mathrm{i}tp_{n}\\xi_{n}}=\\varphi_{\\xi_{n}}(p_{n}t)=\\frac{p_{n}\\mathrm{e}^{\\mathrm{i}p_{n}t}}{1-(1-p_{n})\\mathrm{e}^{\\mathrm{i}p_{n}t}}.$$\n当 $n\\to\\infty$，即 $p_{n}\\to0$ 时，把分母写成\n$$1-(1-p_{n})\\mathrm{e}^{\\mathrm{i}p_{n}t}=1-\\mathrm{e}^{\\mathrm{i}p_{n}t}+p_{n}\\mathrm{e}^{\\mathrm{i}p_{n}t}=p_{n}\\left[\\frac{1-\\mathrm{e}^{\\mathrm{i}p_{n}t}}{p_{n}}+\\mathrm{e}^{\\mathrm{i}p_{n}t}\\right],$$\n于是\n$$\\varphi_{\\eta_{n}}(t)=\\frac{\\mathrm{e}^{\\mathrm{i}p_{n}t}}{\\dfrac{1-\\mathrm{e}^{\\mathrm{i}p_{n}t}}{p_{n}}+\\mathrm{e}^{\\mathrm{i}p_{n}t}}\\longrightarrow\\frac{1}{-\\mathrm{i}t+1}=\\frac{1}{1-\\mathrm{i}t}\\qquad(n\\to\\infty),$$\n因为 $\\frac{1-\\mathrm{e}^{\\mathrm{i}p_{n}t}}{p_{n}}\\to-\\mathrm{i}t$，$\\mathrm{e}^{\\mathrm{i}p_{n}t}\\to1$。而 $\\frac{1}{1-\\mathrm{i}t}$ 正是参数 $\\lambda=1$ 的指数分布的特征函数，故 $\\eta_{n}$ 的极限分布为指数分布。\n又 $E\\xi_{n}=\\frac{1}{p_{n}}$，$D\\xi_{n}=\\frac{q_{n}}{p_{n}^{2}}$，故\n$$E\\eta_{n}=p_{n}E\\xi_{n}=1,\\qquad D\\eta_{n}=p_{n}^{2}D\\xi_{n}=q_{n}=1-p_{n}.$$"
+ },
+ {
+  "num": "12",
+  "sec": "",
+  "difficulty": 2,
+  "question": "证明对任意实值特征函数 $\\varphi(t)$ 满足下列两个不等式：\n$$1-\\varphi(2t)\\leqslant 4[1-\\varphi(t)],$$\n$$1+\\varphi(2t)\\geqslant 2\\varphi^{2}(t).$$",
+  "hints": [
+   "把 $\\varphi(t)$ 写成 $E\\cos t\\xi$，则 $1-\\varphi(t)=2E\\sin^{2}\\frac{t\\xi}{2}$，由此用 $\\sin^{2}u=4\\sin^{2}\\frac{u}{2}\\cos^{2}\\frac{u}{2}$ 与 $1+\\cos2u=2\\cos^{2}u$。",
+   "第二式在取期望前先用 $E\\cos^{2}t\\xi\\geqslant(E\\cos t\\xi)^{2}$。"
+  ],
+  "steps": [
+   {
+    "text": "$\\varphi$ 实值，故 $\\varphi(t)=E\\cos t\\xi$，$1-\\varphi(t)=E(1-\\cos t\\xi)=2E\\sin^{2}\\frac{t\\xi}{2}$",
+    "points": 6
+   },
+   {
+    "text": "第一式：$1-\\varphi(2t)=E(1-\\cos2t\\xi)=E\\cdot 2\\sin^{2}t\\xi$，而 $\\sin^{2}u=4\\sin^{2}\\frac{u}{2}\\cos^{2}\\frac{u}{2}\\leqslant 4\\sin^{2}\\frac{u}{2}=2(1-\\cos u)$，取 $u=t\\xi$ 后求期望得 $1-\\cos2t\\xi\\leqslant4(1-\\cos t\\xi)$，即 $1-\\varphi(2t)\\leqslant4[1-\\varphi(t)]$",
+    "points": 8
+   },
+   {
+    "text": "第二式：$1+\\varphi(2t)=E(1+\\cos2t\\xi)=2E\\cos^{2}t\\xi\\geqslant2(E\\cos t\\xi)^{2}=2\\varphi^{2}(t)$",
+    "points": 6
+   }
+  ],
+  "answer": "证明：因 $\\varphi(t)$ 为实值特征函数，故 $\\varphi(t)=E\\cos t\\xi$，从而\n$$1-\\varphi(t)=E(1-\\cos t\\xi)=2E\\sin^{2}\\frac{t\\xi}{2}.$$\n(1) 对任意实数 $u$，由 $\\sin u=2\\sin\\frac{u}{2}\\cos\\frac{u}{2}$ 得\n$$\\sin^{2}u=4\\sin^{2}\\frac{u}{2}\\cos^{2}\\frac{u}{2}\\leqslant4\\sin^{2}\\frac{u}{2}=2(1-\\cos u),$$\n即 $1-\\cos2u=2\\sin^{2}u\\leqslant4(1-\\cos u)$。取 $u=t\\xi$ 并求期望：\n$$1-\\varphi(2t)=E(1-\\cos2t\\xi)\\leqslant4E(1-\\cos t\\xi)=4[1-\\varphi(t)].$$\n(2) 由 $1+\\cos2u=2\\cos^{2}u$ 得\n$$1+\\varphi(2t)=E(1+\\cos2t\\xi)=2E\\cos^{2}t\\xi\\geqslant2\\big(E\\cos t\\xi\\big)^{2}=2\\varphi^{2}(t),$$\n这里用了 $E\\cos^{2}t\\xi\\geqslant(E\\cos t\\xi)^{2}$（即 $D(\\cos t\\xi)\\geqslant0$）。证毕。"
+ },
+ {
+  "num": "13",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明：随机变量 $\\xi$ 的特征函数 $\\varphi(t)$ 是实值的充要条件是其分布函数 $F(x)$ 对称（即 $F(x)=1-F(-x_{+0})$）。",
+  "hints": [
+   "$\\varphi(t)$ 实值等价于 $\\varphi(t)=\\varphi(-t)$，而 $\\varphi(-t)$ 恰是 $-\\xi$ 的特征函数；由唯一性定理，$\\xi$ 与 $-\\xi$ 同分布。",
+   "把“$\\xi$ 与 $-\\xi$ 同分布”翻译成分布函数关系 $F(x)=P\\{\\xi\\leqslant x\\}=P\\{\\xi\\geqslant -x\\}$。"
+  ],
+  "steps": [
+   {
+    "text": "$\\varphi(t)$ 实值 $\\iff\\varphi(t)=\\overline{\\varphi(t)}=\\varphi(-t)$；而 $\\varphi_{-\\xi}(t)=E\\mathrm{e}^{\\mathrm{i}t(-\\xi)}=\\varphi(-t)$",
+    "points": 6
+   },
+   {
+    "text": "由特征函数唯一性定理，$\\varphi(t)=\\varphi(-t)$ 对一切 $t$ 成立 $\\iff\\xi$ 与 $-\\xi$ 同分布，即 $F_{\\xi}(x)=F_{-\\xi}(x)$ 对一切 $x$",
+    "points": 8
+   },
+   {
+    "text": "$F_{-\\xi}(x)=P\\{-\\xi\\leqslant x\\}=P\\{\\xi\\geqslant-x\\}=1-P\\{\\xi<-x\\}=1-F(-x_{+0})$，故 $F$ 对称 $\\iff$ 特征函数实值",
+    "points": 6
+   }
+  ],
+  "answer": "证明：记 $F(x)=P\\{\\xi\\leqslant x\\}$。首先注意，$-\\xi$ 的特征函数为\n$$\\varphi_{-\\xi}(t)=E\\mathrm{e}^{\\mathrm{i}t(-\\xi)}=E\\mathrm{e}^{-\\mathrm{i}t\\xi}=\\varphi(-t).$$\n必要性：设 $\\varphi(t)$ 为实值。由 $\\overline{\\varphi(t)}=\\varphi(-t)$ 知 $\\varphi(t)$ 实值当且仅当 $\\varphi(-t)=\\varphi(t)$ 对一切 $t$ 成立，即 $\\varphi_{-\\xi}(t)=\\varphi_{\\xi}(t)$。由特征函数的唯一性定理，$\\xi$ 与 $-\\xi$ 同分布，故 $F_{\\xi}(x)=F_{-\\xi}(x)$ 对一切 $x$ 成立。而\n$$F_{-\\xi}(x)=P\\{-\\xi\\leqslant x\\}=P\\{\\xi\\geqslant-x\\}=1-P\\{\\xi<-x\\}=1-F(-x_{+0}),$$\n所以 $F(x)=1-F(-x_{+0})$，即 $F$ 对称。\n充分性：若 $F(x)=1-F(-x_{+0})\\ (x\\in\\mathbb{R})$，则 $\\xi$ 与 $-\\xi$ 同分布，从而对一切实数 $t$\n$$\\varphi(t)=\\varphi_{-\\xi}(t)=\\varphi(-t)=\\overline{\\varphi(t)},$$\n故 $\\varphi(t)$ 为实值。证毕。"
+ },
+ {
+  "num": "14",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设 $\\varphi(t)$ 是随机变量的特征函数，证明\n(1) $|\\varphi(t+h)-\\varphi(t)|\\leqslant\\sqrt{2\\mathrm{Re}[1-\\varphi(h)]}$；\n(2) $1-\\mathrm{Re}\\,\\varphi(2t)\\leqslant4[1-\\mathrm{Re}\\,\\varphi(t)]$。",
+  "hints": [
+   "(1) 把 $\\varphi(t+h)-\\varphi(t)=E[\\mathrm{e}^{\\mathrm{i}t\\xi}(\\mathrm{e}^{\\mathrm{i}h\\xi}-1)]$，再用 $|EZ|\\leqslant E|Z|$ 与 $E|Z|\\leqslant\\sqrt{E|Z|^{2}}$，并计算 $|\\mathrm{e}^{\\mathrm{i}h\\xi}-1|^{2}$。",
+   "(2) 用 $1-\\mathrm{Re}\\,\\varphi(s)=E(1-\\cos s\\xi)=2E\\sin^{2}\\frac{s\\xi}{2}$ 及 $\\sin^{2}u\\leqslant4\\sin^{2}\\frac{u}{2}$。"
+  ],
+  "steps": [
+   {
+    "text": "(1) $|\\varphi(t+h)-\\varphi(t)|\\leqslant E\\big|\\mathrm{e}^{\\mathrm{i}t\\xi}\\big|\\cdot\\big|\\mathrm{e}^{\\mathrm{i}h\\xi}-1\\big|=E\\big|\\mathrm{e}^{\\mathrm{i}h\\xi}-1\\big|$",
+    "points": 6
+   },
+   {
+    "text": "$|\\mathrm{e}^{\\mathrm{i}h\\xi}-1|^{2}=2-2\\cos h\\xi$，取期望得 $2\\mathrm{Re}[1-\\varphi(h)]$，由 $E|Z|\\leqslant\\sqrt{E|Z|^{2}}$ 得 (1)",
+    "points": 8
+   },
+   {
+    "text": "(2) $1-\\mathrm{Re}\\,\\varphi(2t)=2E\\sin^{2}t\\xi\\leqslant 2\\cdot 4E\\sin^{2}\\frac{t\\xi}{2}=4\\cdot 2E\\sin^{2}\\frac{t\\xi}{2}=4[1-\\mathrm{Re}\\,\\varphi(t)]$",
+    "points": 6
+   }
+  ],
+  "answer": "证明：(1) 由 $\\varphi(t)=E\\mathrm{e}^{\\mathrm{i}t\\xi}$ 得\n$$\\varphi(t+h)-\\varphi(t)=E\\big[\\mathrm{e}^{\\mathrm{i}t\\xi}(\\mathrm{e}^{\\mathrm{i}h\\xi}-1)\\big],$$\n故\n$$|\\varphi(t+h)-\\varphi(t)|\\leqslant E\\big|\\mathrm{e}^{\\mathrm{i}t\\xi}\\big|\\cdot\\big|\\mathrm{e}^{\\mathrm{i}h\\xi}-1\\big|=E\\big|\\mathrm{e}^{\\mathrm{i}h\\xi}-1\\big|.$$\n又\n$$\\big|\\mathrm{e}^{\\mathrm{i}h\\xi}-1\\big|^{2}=2-2\\cos h\\xi,$$\n取期望得 $E\\big|\\mathrm{e}^{\\mathrm{i}h\\xi}-1\\big|^{2}=2-2\\mathrm{Re}\\,\\varphi(h)=2\\mathrm{Re}[1-\\varphi(h)]$。于是由 $E|Z|\\leqslant\\sqrt{E|Z|^{2}}$ 得\n$$|\\varphi(t+h)-\\varphi(t)|\\leqslant\\sqrt{2\\mathrm{Re}[1-\\varphi(h)]}.$$\n(2) 因 $1-\\mathrm{Re}\\,\\varphi(t)=E(1-\\cos t\\xi)=2E\\sin^{2}\\frac{t\\xi}{2}$，所以\n$$1-\\mathrm{Re}\\,\\varphi(2t)=E(1-\\cos2t\\xi)=2E\\sin^{2}t\\xi.$$\n由 $\\sin u=2\\sin\\frac{u}{2}\\cos\\frac{u}{2}$ 得 $\\sin^{2}u\\leqslant4\\sin^{2}\\frac{u}{2}$，取 $u=t\\xi$ 后求期望：\n$$1-\\mathrm{Re}\\,\\varphi(2t)=2E\\sin^{2}t\\xi\\leqslant8E\\sin^{2}\\frac{t\\xi}{2}=4\\big[1-\\mathrm{Re}\\,\\varphi(t)\\big].$$\n证毕。"
+ },
+ {
+  "num": "15",
+  "sec": "",
+  "difficulty": 3,
+  "question": "设随机变量 $\\xi$ 的分布函数和特征函数分别为 $F(x)$ 和 $\\varphi(t)$。证明\n(1) $G(x)=\\dfrac{1}{2h}\\displaystyle\\int_{x-h}^{x+h}F(y)\\,\\mathrm{d}y$ 是分布函数；\n(2) $G(x)$ 的特征函数为 $g(t)=\\dfrac{\\sin ht}{ht}\\varphi(t)\\ (h>0)$。",
+  "hints": [
+   "(1) 按分布函数三条性质验证：单调不减、右连续（事实上连续）、$G(-\\infty)=0$，$G(+\\infty)=1$。",
+   "(2) 关键是把 $G(x)$ 看成 $\\xi$ 与 $(-h,h)$ 上均匀分布随机变量 $U$ 之和的分布函数，再用独立性变成特征函数相乘。"
+  ],
+  "steps": [
+   {
+    "text": "(1) 由 $F$ 单调不减知 $G$ 单调不减；由 $0\\leqslant G(x+\\delta)-G(x)\\leqslant\\frac{\\delta}{h}$ 知 $G$ 连续（从而右连续）；由 $F(y)\\to0\\ (y\\to-\\infty)$ 及 $F(y)\\to1\\ (y\\to+\\infty)$ 得 $G(-\\infty)=0$，$G(+\\infty)=1$，故 $G$ 是分布函数",
+    "points": 6
+   },
+   {
+    "text": "(2) 设 $U$ 服从 $(-h,h)$ 上均匀分布且与 $\\xi$ 独立，则 $P\\{\\xi+U\\leqslant x\\}=\\int_{-h}^{h}\\frac{1}{2h}F(x-u)\\,\\mathrm{d}u=\\frac{1}{2h}\\int_{x-h}^{x+h}F(y)\\,\\mathrm{d}y=G(x)$，即 $G$ 是 $\\xi+U$ 的分布函数",
+    "points": 8
+   },
+   {
+    "text": "由独立性 $g(t)=\\varphi_{\\xi}(t)\\varphi_{U}(t)$，而 $\\varphi_{U}(t)=\\frac{1}{2h}\\int_{-h}^{h}\\mathrm{e}^{\\mathrm{i}tu}\\,\\mathrm{d}u=\\frac{\\sin ht}{ht}$，故 $g(t)=\\frac{\\sin ht}{ht}\\varphi(t)$",
+    "points": 6
+   }
+  ],
+  "answer": "证明：(1) ① 单调性：由 $F$ 单调不减，$G(x)=\\frac{1}{2h}\\int_{x-h}^{x+h}F(y)\\,\\mathrm{d}y$ 关于 $x$ 单调不减。\n② 连续性：对 $\\delta>0$，\n$$|G(x+\\delta)-G(x)|=\\frac{1}{2h}\\left|\\int_{x-h}^{x+h}\\big[F(y+\\delta)-F(y)\\big]\\,\\mathrm{d}y\\right|\\leqslant\\frac{1}{2h}\\int_{x-h}^{x+h}\\delta\\,\\mathrm{d}y=\\delta,$$\n故 $G$ 连续，从而右连续。\n③ 极限：由 $F(y)\\to0\\ (y\\to-\\infty)$ 且 $0\\leqslant F\\leqslant1$，得 $\\lim_{x\\to-\\infty}G(x)=0$；同理由 $F(y)\\to1\\ (y\\to+\\infty)$ 得 $\\lim_{x\\to+\\infty}G(x)=1$。故 $G$ 是分布函数。\n(2) 令 $U\\sim U(-h,h)$ 且与 $\\xi$ 独立，则对任意 $x$，\n$$P\\{\\xi+U\\leqslant x\\}=\\int_{-h}^{h}\\frac{1}{2h}P\\{\\xi\\leqslant x-u\\}\\,\\mathrm{d}u=\\frac{1}{2h}\\int_{x-h}^{x+h}F(y)\\,\\mathrm{d}y=G(x),$$\n即 $G$ 正是 $\\xi+U$ 的分布函数（换元 $y=x-u$）。而\n$$\\varphi_{U}(t)=\\frac{1}{2h}\\int_{-h}^{h}\\mathrm{e}^{\\mathrm{i}tu}\\,\\mathrm{d}u=\\frac{\\mathrm{e}^{\\mathrm{i}th}-\\mathrm{e}^{-\\mathrm{i}th}}{2\\mathrm{i}th}=\\frac{\\sin ht}{ht}\\quad(t\\neq0),\\qquad \\varphi_U(0)=1.$$\n由独立性与特征函数的乘法性质，$\\xi+U$ 的特征函数为\n$$g(t)=\\varphi_{\\xi}(t)\\varphi_{U}(t)=\\frac{\\sin ht}{ht}\\varphi(t).$$\n证毕。"
+ },
+ {
+  "num": "16",
+  "sec": "",
+  "difficulty": 3,
+  "question": "证明满足下列三个等式的连续函数 $\\varphi(t)$ 是特征函数：\n(1) $\\varphi(t)=\\varphi(-t)$；\n(2) $\\varphi(t+2a)=\\varphi(t)$；\n(3) $\\varphi(t)=\\dfrac{a-t}{a}\\quad(0\\leqslant t<a)$。",
+  "hints": [
+   "由 (1)(2)(3) 可定出 $\\varphi$ 在 $[-a,a]$ 上为 $1-\\frac{|t|}{a}$，并以 $2a$ 为周期延拓——即连续的“三角波”；再把它展成 Fourier 级数。",
+   "计算 Fourier 系数后若所有系数 $c_{k}\\geqslant0$ 且 $\\sum c_{k}=1$，则可取离散分布 $P\\{\\xi=k\\pi/a\\}=c_{k}$，使 $\\varphi(t)=\\sum c_{k}\\mathrm{e}^{\\mathrm{i}tk\\pi/a}$ 成为特征函数。"
+  ],
+  "steps": [
+   {
+    "text": "由 (1)(3) 得 $|t|\\leqslant a$ 时 $\\varphi(t)=1-\\frac{|t|}{a}$；由 (2) 知 $\\varphi$ 以 $2a$ 为周期，故 $\\varphi$ 是连续的实偶周期（三角波）函数",
+    "points": 5
+   },
+   {
+    "text": "作为以 $2a$ 为周期的连续分段光滑函数，$\\varphi(t)=\\sum_{k=-\\infty}^{+\\infty}c_{k}\\mathrm{e}^{\\mathrm{i}k\\pi t/a}$（一致收敛），其中 $c_{k}=\\frac{1}{2a}\\int_{-a}^{a}\\Big(1-\\frac{|t|}{a}\\Big)\\mathrm{e}^{-\\mathrm{i}k\\pi t/a}\\,\\mathrm{d}t$",
+    "points": 5
+   },
+   {
+    "text": "计算系数：$c_{0}=\\frac{1}{2}$，$c_{k}=\\frac{1-(-1)^{k}}{k^{2}\\pi^{2}}=\\begin{cases}\\frac{2}{k^{2}\\pi^{2}}, & k\\text{ 为奇数},\\\\ 0, & k\\neq0\\text{ 为偶数},\\end{cases}$ 且 $\\sum_{k}c_{k}=\\frac{1}{2}+\\frac{4}{\\pi^{2}}\\cdot\\frac{\\pi^{2}}{8}=1$",
+    "points": 6
+   },
+   {
+    "text": "取离散分布 $P\\{\\xi=k\\pi/a\\}=c_{k}$（$k\\in\\mathbb{Z}$），因 $c_{k}\\geqslant0$、$\\sum c_{k}=1$ 它确为分布律，且 $E\\mathrm{e}^{\\mathrm{i}t\\xi}=\\sum c_{k}\\mathrm{e}^{\\mathrm{i}tk\\pi/a}=\\varphi(t)$，故 $\\varphi$ 是特征函数",
+    "points": 4
+   }
+  ],
+  "answer": "证明：由 (3)，当 $0\\leqslant t<a$ 时 $\\varphi(t)=\\frac{a-t}{a}=1-\\frac{t}{a}$；由 (1)，当 $-a<t\\leqslant0$ 时\n$$\\varphi(t)=\\varphi(-t)=1-\\frac{-t}{a}=1+\\frac{t}{a}=1-\\frac{|t|}{a}.$$\n再由 (2) 知 $\\varphi$ 以 $2a$ 为周期，所以由 (1)(2)(3) 完全确定了 $\\varphi$：它是连续的、以 $2a$ 为周期的实偶“三角波”，在 $|t|\\leqslant a$ 上 $\\varphi(t)=1-\\frac{|t|}{a}$。\n$\\varphi$ 连续、以 $2a$ 为周期且分段光滑，故其 Fourier 级数处处一致收敛于 $\\varphi$：\n$$\\varphi(t)=\\sum_{k=-\\infty}^{+\\infty}c_{k}\\mathrm{e}^{\\mathrm{i}k\\pi t/a},\\qquad c_{k}=\\frac{1}{2a}\\int_{-a}^{a}\\Big(1-\\frac{|t|}{a}\\Big)\\mathrm{e}^{-\\mathrm{i}k\\pi t/a}\\,\\mathrm{d}t.$$\n计算系数：\n$$c_{0}=\\frac{1}{2a}\\int_{-a}^{a}\\Big(1-\\frac{|t|}{a}\\Big)\\mathrm{d}t=\\frac{1}{2a}\\cdot a=\\frac{1}{2};$$\n当 $k\\neq0$ 时，由被积函数为偶函数\n$$c_{k}=\\frac{1}{a}\\int_{0}^{a}\\Big(1-\\frac{t}{a}\\Big)\\cos\\frac{k\\pi t}{a}\\,\\mathrm{d}t=\\frac{1-(-1)^{k}}{k^{2}\\pi^{2}}=\\begin{cases}\\dfrac{2}{k^{2}\\pi^{2}}, & k\\text{ 为奇数},\\\\ 0, & k\\neq0\\text{ 为偶数}.\\end{cases}$$\n可见所有 $c_{k}\\geqslant0$，并且\n$$\\sum_{k=-\\infty}^{+\\infty}c_{k}=\\frac{1}{2}+2\\sum_{m=0}^{\\infty}\\frac{2}{(2m+1)^{2}\\pi^{2}}=\\frac{1}{2}+\\frac{4}{\\pi^{2}}\\cdot\\frac{\\pi^{2}}{8}=\\frac{1}{2}+\\frac{1}{2}=1.$$\n于是 $\\{c_{k}\\}$ 是 $\\mathbb{Z}$ 上的一个概率分布。取随机变量 $\\zeta$ 使\n$$P\\Big\\{\\zeta=\\frac{k\\pi}{a}\\Big\\}=c_{k},\\qquad k\\in\\mathbb{Z},$$\n则其级数 $\\sum c_{k}\\mathrm{e}^{\\mathrm{i}tk\\pi/a}$ 绝对收敛（$\\sum c_{k}<\\infty$），且\n$$E\\mathrm{e}^{\\mathrm{i}t\\zeta}=\\sum_{k=-\\infty}^{+\\infty}c_{k}\\mathrm{e}^{\\mathrm{i}tk\\pi/a}=\\varphi(t),$$\n故 $\\varphi(t)$ 是特征函数。证毕。"
+ }
+]
